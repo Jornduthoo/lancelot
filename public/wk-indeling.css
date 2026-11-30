@@ -135,3 +135,10 @@
   .ki-lokaal { box-shadow: none; outline-color: #888; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .ki-lokaal * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Groot: alleen het lokaal over het hele scherm, zodat de namen goed leesbaar zijn (Jorn 30 nov). */
+.ki-klein { display: none; }
+#t-indeling.ki-groot { position: fixed; inset: 0; z-index: 80; padding: 20px; overflow: auto; background: rgb(var(--k-bg)); }
+#t-indeling.ki-groot > .wk-titel, #t-indeling.ki-groot > .ki-balk, #t-indeling.ki-groot > #ki-tip, #t-indeling.ki-groot .ki-zij { display: none !important; }
+#t-indeling.ki-groot .ki-veld { display: block; }
+#t-indeling.ki-groot .ki-klein { display: inline-flex; position: absolute; top: 14px; right: 16px; z-index: 30; }

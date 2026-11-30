@@ -297,14 +297,25 @@ const Indeling = (() => {
     if (printen) cel = Math.floor(Math.min(980 / o.w, 560 / o.h));
     else {
       // Past in wat er onder de kop nog vrij is, zodat je niet moet scrollen (Jorn 30 nov).
+      const isGroot = $('t-indeling').classList.contains('ki-groot');
       const boven = wrap.getBoundingClientRect().top + scrollY;
-      const hoog = Math.max(280, innerHeight - boven - 70);
+      const hoog = isGroot ? innerHeight - 90 : Math.max(280, innerHeight - boven - 70);
       cel = Math.max(14, Math.min(84, Math.floor(Math.min((wrap.clientWidth - 8) / o.w, hoog / o.h))));
       if (!wrap.clientWidth) return;
     }
     $('ki-lokaal').style.setProperty('--cel', `${cel}px`);
   }
   new ResizeObserver(() => maatZet()).observe($('ki-wrap'));
+  // Groot: alleen het lokaal, over het hele scherm. Escape, ✕ Klein of een klik op een lege plek zet het terug.
+  function groot(aan) {
+    $('t-indeling').classList.toggle('ki-groot', aan);
+    menu = null;
+    teken();
+    maatZet();
+  }
+  $('ki-groot').addEventListener('click', () => groot(true));
+  $('ki-klein').addEventListener('click', () => groot(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('t-indeling').classList.contains('ki-groot')) groot(false); });
   addEventListener('beforeprint', () => maatZet(true));
   addEventListener('afterprint', () => maatZet());
 
@@ -582,6 +593,8 @@ const Indeling = (() => {
     else if (modus === 'zit' && kaart) { sleep = { soort: 'klik', k: kaart.dataset.k, x0: e.clientX, y0: e.clientY }; }
     else {
       if (!e.target.closest('#ki-menu') && (menu || gekozen) && e.target.closest('#ki-lokaal, .ki-wrap')) { menu = null; gekozen = null; teken(); }
+      // Klik op een lege plek in het lokaal: over het hele scherm, of terug klein (Jorn 30 nov).
+      else if (modus === 'zit' && e.target.closest('#ki-lokaal') && !e.target.closest('#ki-menu')) groot(!$('t-indeling').classList.contains('ki-groot'));
       return;
     }
     e.preventDefault();
