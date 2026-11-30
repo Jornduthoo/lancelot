@@ -1,0 +1,24 @@
+{
+  "titel": "⚡ Snelle werkers - week 30 november",
+  "onderwerp": "⚡ SNELLE WERKERS",
+  "tekst": "Klaar met je werk? Kies een opdracht en vink ze af in de spreadsheet!\n\n1. De zakken van Sinterklaas (denkpuzzel): Sinterklaas verdeelt 36 cadeautjes over 3 zakken. In de tweede zak zitten er 4 meer dan in de eerste. In de derde zak zitten er dubbel zoveel als in de eerste. Hoeveel cadeautjes zitten er in elke zak? Toon je berekening.\n2. Cijferjacht (getallenkennis): Gebruik de cijfers 3, 5, 7 en 0, elk precies één keer. Maak het grootste getal, het kleinste getal (niet beginnen met 0) en het getal dat het dichtst bij 5000 ligt. Schrijf ze ook in woorden.\n3. Winterreus (schrijven): Ontwerp een winterreus. Teken hem en schrijf er 5 zinnen bij met bijvoeglijke naamwoorden. Controleer alle werkwoorden: d, t of dt?\n4. Quel temps fait-il? (Frans): Maak de weerberichten van maandag tot en met donderdag in Quebec in het Frans. Gebruik minstens 6 uitdrukkingen over het weer uit Mission 16.\n5. Pentomino's (Polypad): Ga naar Polypad en kies de pentomino's (12 vormen van 5 vierkantjes). Maak een rechthoek van 6 bij 10 met alle 12 vormen. Neem een foto van je oplossing.\n\n⭐ BONUS: Maak in Chrome Music Lab een ritme dat past bij een sinterklaasfeest en laat het aan de juf of meester horen.",
+  "punten": 100,
+  "sjabloon": "1ys56v5EldZCEaxW8WWNfq3vTyJBx8QbZLk252nZQp4Q",
+  "sheetTitel": "Snelle werkers - week 30 november",
+  "cellen": {
+    "C2": "Snelle werkers",
+    "D2": "week 30 november",
+    "C4:E8": [
+      ["Puzzel", "De zakken van Sinterklaas", "36 cadeautjes in 3 zakken: de tweede zak heeft 4 meer dan de eerste, de derde zak dubbel zoveel als de eerste. Hoeveel in elke zak? Toon je berekening."],
+      ["Rekenen", "Cijferjacht", "Met de cijfers 3, 5, 7 en 0 (elk één keer): maak het grootste getal, het kleinste getal en het getal dat het dichtst bij 5000 ligt. Schrijf ze ook in woorden."],
+      ["Schrijven", "Winterreus", "Teken een winterreus en schrijf er 5 zinnen bij met bijvoeglijke naamwoorden. Controleer de werkwoorden (d, t of dt)."],
+      ["Frans", "Quel temps fait-il?", "Maak in het Frans de weerberichten van maandag tot donderdag in Quebec. Gebruik minstens 6 uitdrukkingen uit Mission 16."],
+      ["Website", "Pentomino's", "Ga naar Polypad en kies de pentomino's. Maak een rechthoek van 6 bij 10 met alle 12 vormen en neem een foto."]
+    ],
+    "C11:E11": [["BONUS", "Sinterklaasritme", "Maak in Chrome Music Lab een ritme dat past bij een sinterklaasfeest en laat het horen."]]
+  },
+  "links": [
+    { "url": "https://polypad.amplify.com/", "titel": "Polypad (pentomino's)" },
+    { "url": "https://musiclab.chromeexperiments.com/", "titel": "Chrome Music Lab" }
+  ]
+}
