@@ -2882,3 +2882,27 @@ html[data-skin="neonburcht"] .av-tile.weapon canvas { width: 60px; }
   html[data-skin="neonburcht"] .av-buttons button { font-size: 1.05rem; min-height: 50px; white-space: nowrap; }
   html[data-skin="neonburcht"] .av-options { max-height: none; }
 }
+
+/* NB-ACHTER: elke pagina een eigen rustige ruimte-achtergrond (Jorn 30 nov). ui.js zet html[data-pagina]. */
+html[data-skin="neonburcht"][data-pagina="chromebooks"] { --achter: url('/skins/neonburcht/achter/chromebooks.webp'); }
+html[data-skin="neonburcht"][data-pagina="koppel"] { --achter: url('/skins/neonburcht/achter/koppel.webp'); }
+html[data-skin="neonburcht"][data-pagina="kringgesprek"] { --achter: url('/skins/neonburcht/achter/kringgesprek.webp'); }
+html[data-skin="neonburcht"][data-pagina="kronieken"] { --achter: url('/skins/neonburcht/achter/kronieken.webp'); }
+html[data-skin="neonburcht"][data-pagina="lezen"] { --achter: url('/skins/neonburcht/achter/lezen.webp'); }
+html[data-skin="neonburcht"][data-pagina="netwerk"] { --achter: url('/skins/neonburcht/achter/netwerk.webp'); }
+html[data-skin="neonburcht"][data-pagina="oefenblad"] { --achter: url('/skins/neonburcht/achter/oefenblad.webp'); }
+html[data-skin="neonburcht"][data-pagina="ontdek-beheer"] { --achter: url('/skins/neonburcht/achter/ontdek-beheer.webp'); }
+html[data-skin="neonburcht"][data-pagina="postduif"] { --achter: url('/skins/neonburcht/achter/postduif.webp'); }
+html[data-skin="neonburcht"][data-pagina="privacy"] { --achter: url('/skins/neonburcht/achter/privacy.webp'); }
+html[data-skin="neonburcht"][data-pagina="proef"] { --achter: url('/skins/neonburcht/achter/proef.webp'); }
+html[data-skin="neonburcht"][data-pagina="reeks"] { --achter: url('/skins/neonburcht/achter/reeks.webp'); }
+html[data-skin="neonburcht"][data-pagina="rondetafel"] { --achter: url('/skins/neonburcht/achter/rondetafel.webp'); }
+html[data-skin="neonburcht"][data-pagina="runenraadsel"] { --achter: url('/skins/neonburcht/achter/runenraadsel.webp'); }
+html[data-skin="neonburcht"][data-pagina="wapenkamer"] { --achter: url('/skins/neonburcht/achter/wapenkamer.webp'); }
+html[data-skin="neonburcht"][data-pagina="zegelrol"] { --achter: url('/skins/neonburcht/achter/zegelrol.webp'); }
+html[data-skin="neonburcht"][data-pagina="zonnewijzer"] { --achter: url('/skins/neonburcht/achter/zonnewijzer.webp'); }
+html[data-skin="neonburcht"][data-pagina="zorg"] { --achter: url('/skins/neonburcht/achter/zorg.webp'); }
+/* De beelden zijn al donker: minder overschilderen dan bij Klassiek, zodat het motief zichtbaar blijft. */
+html[data-skin="neonburcht"]:not([data-thema])[data-pagina][data-achter]:not([data-achter="leerling"]) body:not([data-wacht]):not(:has(#home:not(.hidden))) {
+  background: linear-gradient(rgb(var(--k-bg) / .38), rgb(var(--k-bg) / .66)), var(--achter) center / cover no-repeat fixed; }
+/* NB-ACHTER-EINDE */
