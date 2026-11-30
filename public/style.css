@@ -2801,3 +2801,9 @@ html[data-skin="neonburcht"] .brand img { width: 64px; height: 64px; box-shadow:
 /* Neonburcht: de zotte achtergrond mag schitteren; alleen achter de tegels wat donkerder zodat alles leesbaar blijft. */
 html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before {
   background: radial-gradient(ellipse 42% 60% at 50% 58%, rgb(var(--k-bg) / .62), rgb(var(--k-bg) / .12) 75%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
+/* Brede en ultrabrede schermen: een scherpere, bredere versie van het startscherm. */
+@media (min-width: 2200px), (min-aspect-ratio: 2/1) {
+  html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before {
+    background: radial-gradient(ellipse 42% 60% at 50% 58%, rgb(var(--k-bg) / .62), rgb(var(--k-bg) / .12) 75%), url('/skins/neonburcht/startscherm-breed.webp') center / cover no-repeat;
+  }
+}
