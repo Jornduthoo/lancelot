@@ -2572,7 +2572,7 @@ body.spel-loopt #open-netwerk, body.spel-loopt #open-settings { display: none; }
 .arena-chips .chip { padding: 7px 12px; font-size: .9rem; }
 .arena-chips .chip.verras { margin-left: 6px; }
 .arena-chips .chip.on { border-color: rgb(var(--k-goud)); color: rgb(var(--k-goud-l)); box-shadow: inset 0 0 0 1px rgb(var(--k-goud) / .7); }
-.module.weg { display: none; }
+.module.weg { display: none !important; }
 .arena-recent { margin: 0 0 22px; }
 .arena-recent-rij { display: flex; flex-wrap: wrap; gap: 10px; }
 .spel-klein { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; background: rgb(var(--k-panel) / .85); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }

@@ -102,7 +102,7 @@
 /* ---------- Het Lot ---------- */
 .lot-veld { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 34px; align-items: center; }
 .lot-kant { overflow-x: clip; display: flex; flex-direction: column; align-items: center; }
-.lot-rad { position: relative; width: min(100%, max(280px, calc(100vh - 450px))); aspect-ratio: 1; margin: 7% 0 13%; }
+.lot-rad { position: relative; width: min(100%, max(220px, calc((var(--wk-vrij, 600px) - 190px) / 1.2))); aspect-ratio: 1; margin: 7% 0 13%; }
 /* De houten bok waarop het rad van fortuin staat */
 .lot-bok { position: absolute; left: 10%; top: 50%; width: 80%; height: 63%; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .7)); }
 .lot-krans { position: absolute; inset: -5%; border-radius: 50%; background: radial-gradient(circle, rgb(255 180 90 / .22) 45%, rgb(94 231 255 / .1) 60%, rgb(0 0 0 / 0) 70%); }
@@ -170,16 +170,16 @@
 .zl-kant { overflow-x: clip; position: relative; display: flex; flex-direction: column; align-items: center; }
 .zl-kant::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(100%, 70vh); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgb(255 190 90 / .2) 20%, rgb(94 231 255 / .08) 45%, rgb(0 0 0 / 0) 65%); }
-.zl-glas { position: relative; width: 100%; height: max(240px, calc(100vh - 380px)); filter: drop-shadow(0 14px 18px rgb(0 0 0 / .7)); }
+.zl-glas { position: relative; width: 100%; height: max(220px, calc(var(--wk-vrij, 600px) - 120px)); filter: drop-shadow(0 14px 18px rgb(0 0 0 / .7)); }
 .zl-rand { fill: none; stroke: #d8f4ff; stroke-opacity: .75; stroke-width: 2.2; }
 .zl-glim { fill: none; stroke: #fff; stroke-opacity: .55; stroke-width: 3; stroke-linecap: round; }
 .zl-glim.dun { stroke-width: 2; stroke-opacity: .35; }
 .zl-zand { fill: url(#zl-zandkleur); }
 .zl-straal { stroke: #ffe7a0; stroke-width: 2.4; stroke-dasharray: 3 4; animation: zl-val .35s linear infinite; }
 @keyframes zl-val { to { stroke-dashoffset: -7; } }
-.zl-rechts { display: flex; flex-direction: column; gap: 18px; align-items: center; }
-.zl-plaat { padding: 18px 44px 22px; text-align: center; }
-.zl-tijd { font-family: var(--tech); font-weight: 800; font-size: clamp(4rem, 13vw, 10rem); line-height: 1; color: #eaf8ff; text-shadow: 0 0 30px rgb(94 231 255 / .75); font-variant-numeric: tabular-nums; }
+.zl-rechts { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.zl-plaat { padding: 12px 44px 14px; text-align: center; }
+.zl-tijd { font-family: var(--tech); font-weight: 800; font-size: clamp(3.4rem, min(13vw, calc(var(--wk-vrij, 600px) * .19)), 10rem); line-height: 1; color: #eaf8ff; text-shadow: 0 0 30px rgb(94 231 255 / .75); font-variant-numeric: tabular-nums; }
 .zl-tijd.bijna, .hr-klok.bijna { color: #ff8fa3; text-shadow: 0 0 34px rgb(255 77 109 / .9); animation: zl-puls 1s ease-in-out infinite; }
 @keyframes zl-puls { 50% { transform: scale(1.05); } }
 .zl-klaar { margin-top: 6px; font-family: var(--head); font-weight: 900; font-size: 2.2rem; color: #ffe08a; text-shadow: 0 0 22px rgb(255 201 74 / .8); animation: wk-pop .5s; }
@@ -224,7 +224,7 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
 .st-veld.bijna { --st: #ff8c42; }
 .st-veld.luid { --st: #ff4d6d; }
 .st-kant { display: flex; justify-content: center; }
-.st-banier { width: 100%; height: max(260px, calc(100vh - 300px)); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--st) 45%, transparent)) drop-shadow(0 14px 20px rgb(0 0 0 / .6)); transition: filter .3s; }
+.st-banier { width: 100%; height: max(220px, calc(var(--wk-vrij, 600px) - 140px)); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--st) 45%, transparent)) drop-shadow(0 14px 20px rgb(0 0 0 / .6)); transition: filter .3s; }
 .st-veld.luid .st-banier { animation: st-schud .25s linear infinite; }
 @keyframes st-schud { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
 .st-doek { fill: #141a2e; }
@@ -256,7 +256,7 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
     linear-gradient(90deg, rgb(0 0 0 / .3) 2px, rgb(0 0 0 / 0) 2px) 0 0 / 60px 60px,
     linear-gradient(90deg, rgb(0 0 0 / .3) 2px, rgb(0 0 0 / 0) 2px) 30px 30px / 60px 60px,
     linear-gradient(90deg, #2a3042, #485069 50%, #2a3042); }
-.wl-lamp { width: clamp(70px, calc((100vh - 420px) / 3), 160px); aspect-ratio: 1; padding: 0; border-radius: 50%; clip-path: none; border: 7px solid #c9962e;
+.wl-lamp { width: clamp(60px, calc((var(--wk-vrij, 600px) - 300px) / 3), 160px); aspect-ratio: 1; padding: 0; border-radius: 50%; clip-path: none; border: 7px solid #c9962e;
   box-shadow: 0 0 0 3px #1c1203, inset 0 0 24px rgb(0 0 0 / .8); filter: saturate(.35) brightness(.45); transition: filter .25s, box-shadow .25s; }
 .wl-lamp[data-licht="rood"] { background: radial-gradient(circle at 35% 30%, #ffd0d8, #ff4d6d 40%, #7a0c22); }
 .wl-lamp[data-licht="oranje"] { background: radial-gradient(circle at 35% 30%, #ffe9c8, #ff8c42 40%, #7a3305); }
@@ -278,7 +278,7 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
 .rs-van-tot { display: flex; gap: 6px; }
 .rs-van-tot input { width: 90px; }
 /* De bak: een eiken rand met gouden nagels in de hoeken, binnenin donker vilt met een runencirkel. */
-.rs-tafel { --rs-s: clamp(90px, 10vw, 150px); --rs-h: calc(var(--rs-s) / 2); align-self: center; width: min(100%, 1000px); padding: 22px; border-radius: 30px;
+.rs-tafel { --rs-s: clamp(64px, min(10vw, calc((var(--wk-vrij, 700px) - 440px) / 1.3)), 150px); --rs-h: calc(var(--rs-s) / 2); align-self: center; width: min(100%, 1000px); padding: 22px; border-radius: 30px;
   background:
     radial-gradient(circle at 16px 16px, #ffe9a8 0 3px, #c9962e 4px 7px, #4a3008 8px, transparent 9px),
     radial-gradient(circle at calc(100% - 16px) 16px, #ffe9a8 0 3px, #c9962e 4px 7px, #4a3008 8px, transparent 9px),
@@ -287,7 +287,7 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
     repeating-linear-gradient(92deg, rgb(0 0 0 / 0) 0 14px, rgb(0 0 0 / .14) 15px 17px, rgb(0 0 0 / 0) 18px 31px, rgb(255 220 160 / .06) 32px 34px),
     linear-gradient(180deg, #9a6438, #6e4223 40%, #4a2a14);
   box-shadow: 0 0 0 3px #1c1203, inset 0 2px 0 rgb(255 220 160 / .35), inset 0 -3px 0 rgb(0 0 0 / .4), 0 24px 44px rgb(0 0 0 / .7); }
-.rs-vilt { position: relative; min-height: 300px; display: grid; place-items: center; padding: 40px 30px 54px; border-radius: 16px; overflow: hidden;
+.rs-vilt { position: relative; min-height: calc(var(--rs-s) * 1.9); display: grid; place-items: center; padding: 30px 30px 40px; border-radius: 16px; overflow: hidden;
   background: radial-gradient(ellipse at 50% 42%, #1d3a4a, #10202c 55%, #070e15);
   box-shadow: inset 0 10px 22px rgb(0 0 0 / .8), inset 0 -4px 10px rgb(0 0 0 / .5), inset 0 0 0 2px rgb(0 0 0 / .5); }
 .rs-runen { position: absolute; left: 50%; top: 50%; height: 96%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none;
@@ -372,3 +372,12 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
 
 /* Onder de gewone naam staat de oude naam, klein. */
 .wk-titel span small { display: block; margin-top: 2px; font-size: .42em; letter-spacing: .18em; opacity: .75; }
+
+/* Lagere schermen (laptop, digibord met taakbalk): de kop wat compacter, zodat elke tool past zonder scrollen (Jorn 30 nov). */
+@media (max-height: 1000px) and (min-width: 901px) {
+  .wk-rek { margin: 0 0 2px; padding: 6px 28px 4px; }
+  .wk-rek img { width: 44px; height: 44px; }
+  .wk-titel { margin-top: 0; }
+  .wk-titel img { width: 48px; height: 48px; }
+  .wk-titel span { padding: 4px 30px 4px 38px; font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
+}

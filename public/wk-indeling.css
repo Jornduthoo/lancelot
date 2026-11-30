@@ -12,6 +12,8 @@
 .ki-wrap { min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .ki-printnaam { display: none; }
 .ki-zij { display: flex; flex-direction: column; gap: 12px; user-select: none; -webkit-user-select: none; }
+/* Naast het lokaal: nooit hoger dan het lokaal zelf, anders moet je scrollen (Jorn 30 nov). */
+@media (min-width: 901px) { .ki-veld { align-items: stretch; } .ki-zij { contain: size; overflow-y: auto; min-height: 280px; } }
 .ki-paneel { display: flex; flex-direction: column; align-items: stretch !important; gap: 10px; padding: 12px 14px; border-radius: 6px;
   background: rgb(var(--k-panel) / .92); border: 1px solid var(--line); box-shadow: 0 8px 20px rgb(var(--k-zwart) / .45); }
 .ki-paneel.wk-bediening { background: linear-gradient(180deg, rgb(var(--k-panel)), rgb(var(--k-bg2))); }

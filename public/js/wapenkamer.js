@@ -38,6 +38,7 @@ function laadKlas() {
     vakgroepen = res.vakgroepen || [];
     $('ban-vak').innerHTML = '<option value="">Algemeen</option>' + vakgroepen.map(g => `<option value="${g.id}">${esc(g.naam)}</option>`).join('');
     $('geen-klas').classList.toggle('hidden', klas.leerlingen.length > 0);
+    maat();
     toonAanwezig();
     Lot.klasNieuw();
     Banieren.klasNieuw();
@@ -84,7 +85,16 @@ function open() {
   bewaar('lancelot-wk-tool', tool);
   Klok.toonMini();
   Licht.toonMini();
+  maat();
 }
+// Hoeveel plaats er onder de kop nog is, zodat elke tool past zonder scrollen (Jorn 30 nov).
+function maat() {
+  const s = $(`t-${huidig}`);
+  if (!s) return;
+  const top = s.getBoundingClientRect().top + scrollY;
+  document.documentElement.style.setProperty('--wk-vrij', `${Math.max(320, Math.round(innerHeight - top - 56))}px`);
+}
+addEventListener('resize', maat);
 if (!location.hash) history.replaceState(null, '', `#${bewaarLees('lancelot-wk-tool', 'lot')}`);
 addEventListener('hashchange', () => { open(); sfx.tick(); });
 
