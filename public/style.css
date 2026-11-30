@@ -2803,12 +2803,6 @@ html[data-skin="neonburcht"] .brand img { width: 64px; height: 64px; box-shadow:
 /* Neonburcht: de zotte achtergrond mag schitteren; alleen achter de tegels wat donkerder zodat alles leesbaar blijft. */
 html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before {
   background: radial-gradient(ellipse 42% 60% at 50% 58%, rgb(var(--k-bg) / .62), rgb(var(--k-bg) / .12) 75%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
-/* Brede en ultrabrede schermen: een scherpere, bredere versie van het startscherm. */
-@media (min-width: 1921px), (min-aspect-ratio: 2/1), (min-width: 1300px) and (min-resolution: 1.4dppx) {
-  html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before {
-    background: radial-gradient(ellipse 42% 60% at 50% 58%, rgb(var(--k-bg) / .62), rgb(var(--k-bg) / .12) 75%), url('/skins/neonburcht/startscherm-breed.webp') center / cover no-repeat;
-  }
-}
 /* Neonburcht: de knoppen op het leerlingenscherm krijgen een geschilderd icoon (Jorn 30 nov). */
 html[data-skin="neonburcht"] .player #idle .rn-knop { justify-content: flex-start; gap: 14px; padding-left: 10px; text-align: left; }
 html[data-skin="neonburcht"] .player #idle .rn-knop::before { content: ''; flex: none; width: 46px; height: 46px; border-radius: 12px; background: var(--nb-ic) center / cover no-repeat; box-shadow: 0 0 0 2px rgb(var(--k-goud) / .7), 0 4px 10px rgb(0 0 0 / .45); }
@@ -2818,3 +2812,7 @@ html[data-skin="neonburcht"] .player #idle .hd-knop { --nb-ic: url('/skins/neonb
 html[data-skin="neonburcht"] .player #idle .od-knop-start { --nb-ic: url('/img/icons/ontdek.webp'); }
 html[data-skin="neonburcht"] .player #idle .lz-knop { --nb-ic: url('/skins/neonburcht/knoppen/leescheck.webp'); }
 html[data-skin="neonburcht"] .player #idle .tk-knop { --nb-ic: url('/skins/neonburcht/knoppen/taken.webp'); }
+/* Neonburcht (Jorn 30 nov, "less is more"): start en leerlingen op een rustige donkere sterrenhemel; de poort hoeft niet meer gedimd. */
+html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before { background: url('/img/startscherm.webp') center bottom / cover no-repeat; }
+html[data-skin="neonburcht"][data-achter="leerling"] body:not([data-wacht]) { --dim: .15; }
+html[data-skin="neonburcht"][data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { --dim: .7; }
