@@ -818,6 +818,9 @@
     const p = pad === 'host' ? '' : pad.replace(/\.html$/, '').replace(/[^a-z0-9-]/g, '');
     if (p) document.documentElement.dataset.pagina = p;
     else delete document.documentElement.dataset.pagina;
+    // Spelpagina: het eigen spelicoon, groot en wazig, wordt de sfeer achter de lobby (skin Neonburcht).
+    const gl = document.querySelector('#setup .game-logo');
+    if (gl) document.documentElement.style.setProperty('--spel-beeld', `url('${gl.getAttribute('src')}')`);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetAchter);
   else zetAchter();

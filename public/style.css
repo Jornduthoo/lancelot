@@ -2884,25 +2884,92 @@ html[data-skin="neonburcht"] .av-tile.weapon canvas { width: 60px; }
 }
 
 /* NB-ACHTER: elke pagina een eigen rustige ruimte-achtergrond (Jorn 30 nov). ui.js zet html[data-pagina]. */
+html[data-skin="neonburcht"][data-pagina="burcht"] { --achter: url('/skins/neonburcht/achter/burcht.webp'); }
 html[data-skin="neonburcht"][data-pagina="chromebooks"] { --achter: url('/skins/neonburcht/achter/chromebooks.webp'); }
+html[data-skin="neonburcht"][data-pagina="huisdier"] { --achter: url('/skins/neonburcht/achter/huisdier.webp'); }
+html[data-skin="neonburcht"][data-pagina="klas"] { --achter: url('/skins/neonburcht/achter/klas.webp'); }
+html[data-skin="neonburcht"][data-pagina="klaseiland"] { --achter: url('/skins/neonburcht/achter/klaseiland.webp'); }
 html[data-skin="neonburcht"][data-pagina="koppel"] { --achter: url('/skins/neonburcht/achter/koppel.webp'); }
 html[data-skin="neonburcht"][data-pagina="kringgesprek"] { --achter: url('/skins/neonburcht/achter/kringgesprek.webp'); }
 html[data-skin="neonburcht"][data-pagina="kronieken"] { --achter: url('/skins/neonburcht/achter/kronieken.webp'); }
 html[data-skin="neonburcht"][data-pagina="lezen"] { --achter: url('/skins/neonburcht/achter/lezen.webp'); }
 html[data-skin="neonburcht"][data-pagina="netwerk"] { --achter: url('/skins/neonburcht/achter/netwerk.webp'); }
 html[data-skin="neonburcht"][data-pagina="oefenblad"] { --achter: url('/skins/neonburcht/achter/oefenblad.webp'); }
+html[data-skin="neonburcht"][data-pagina="ontdek"] { --achter: url('/skins/neonburcht/achter/ontdek.webp'); }
 html[data-skin="neonburcht"][data-pagina="ontdek-beheer"] { --achter: url('/skins/neonburcht/achter/ontdek-beheer.webp'); }
+html[data-skin="neonburcht"][data-pagina="opvolgen"] { --achter: url('/skins/neonburcht/achter/opvolgen.webp'); }
 html[data-skin="neonburcht"][data-pagina="postduif"] { --achter: url('/skins/neonburcht/achter/postduif.webp'); }
 html[data-skin="neonburcht"][data-pagina="privacy"] { --achter: url('/skins/neonburcht/achter/privacy.webp'); }
 html[data-skin="neonburcht"][data-pagina="proef"] { --achter: url('/skins/neonburcht/achter/proef.webp'); }
 html[data-skin="neonburcht"][data-pagina="reeks"] { --achter: url('/skins/neonburcht/achter/reeks.webp'); }
 html[data-skin="neonburcht"][data-pagina="rondetafel"] { --achter: url('/skins/neonburcht/achter/rondetafel.webp'); }
+html[data-skin="neonburcht"][data-pagina="runen"] { --achter: url('/skins/neonburcht/achter/runen.webp'); }
 html[data-skin="neonburcht"][data-pagina="runenraadsel"] { --achter: url('/skins/neonburcht/achter/runenraadsel.webp'); }
+html[data-skin="neonburcht"][data-pagina="taken"] { --achter: url('/skins/neonburcht/achter/taken.webp'); }
 html[data-skin="neonburcht"][data-pagina="wapenkamer"] { --achter: url('/skins/neonburcht/achter/wapenkamer.webp'); }
+html[data-skin="neonburcht"][data-pagina="welkom"] { --achter: url('/skins/neonburcht/achter/welkom.webp'); }
 html[data-skin="neonburcht"][data-pagina="zegelrol"] { --achter: url('/skins/neonburcht/achter/zegelrol.webp'); }
 html[data-skin="neonburcht"][data-pagina="zonnewijzer"] { --achter: url('/skins/neonburcht/achter/zonnewijzer.webp'); }
 html[data-skin="neonburcht"][data-pagina="zorg"] { --achter: url('/skins/neonburcht/achter/zorg.webp'); }
 /* De beelden zijn al donker: minder overschilderen dan bij Klassiek, zodat het motief zichtbaar blijft. */
 html[data-skin="neonburcht"]:not([data-thema])[data-pagina][data-achter]:not([data-achter="leerling"]) body:not([data-wacht]):not(:has(#home:not(.hidden))) {
   background: linear-gradient(rgb(var(--k-bg) / .38), rgb(var(--k-bg) / .66)), var(--achter) center / cover no-repeat fixed; }
+/* Het rijk is een spel zonder eigen rijk-achtergrond: hier toch een ruimte zolang het spel niet loopt. */
+html[data-skin="neonburcht"]:not([data-thema])[data-pagina="rijk"] body:not(:has(#play:not(.hidden))) {
+  background: linear-gradient(rgb(var(--k-bg) / .3), rgb(var(--k-bg) / .6)), var(--achter) center / cover no-repeat fixed; }
 /* NB-ACHTER-EINDE */
+
+/* NB-SPELSETUP: de instelpagina van een spel als een game-lobby, geen hokjes (Jorn 30 nov). */
+html[data-skin="neonburcht"] #setup > .bar h2 { font-family: 'Lilita One', var(--head); font-size: clamp(1.8rem, 3vw, 2.6rem); color: rgb(var(--k-goud-l)); letter-spacing: .02em; text-shadow: 0 3px 0 rgb(var(--k-bg)), 0 0 24px rgb(var(--k-goud) / .35); }
+html[data-skin="neonburcht"] #setup > .panel.tw-intro { position: relative; overflow: hidden; gap: 28px; padding: 22px 28px; border: 0; border-radius: 28px;
+  background: radial-gradient(circle at 9% 50%, rgb(var(--k-cyan) / .28), transparent 26%), linear-gradient(100deg, rgb(var(--k-panel) / .92), rgb(var(--k-bg2) / .72) 60%, rgb(var(--k-bg2) / .35));
+  box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .14), inset 0 0 0 2px rgb(var(--k-goud) / .5), 0 10px 0 rgb(var(--k-bg) / .55), 0 18px 40px rgb(var(--k-zwart) / .45); }
+html[data-skin="neonburcht"] #setup > .panel.tw-intro .game-logo { width: clamp(120px, 11vw, 170px); height: auto; aspect-ratio: 1; border-radius: 30px; transform: rotate(-4deg);
+  box-shadow: 0 0 0 4px rgb(var(--k-goud) / .85), 0 12px 0 rgb(var(--k-bg) / .7), 0 0 40px rgb(var(--k-cyan) / .45); }
+html[data-skin="neonburcht"] #setup > .panel.tw-intro p { font-size: 1.05rem; line-height: 1.5; }
+/* Instellingen: losse glanzende kaartjes naast elkaar. */
+html[data-skin="neonburcht"] #setup > .panel.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; padding: 0; background: none; border: 0; box-shadow: none; }
+html[data-skin="neonburcht"] #setup > .panel.form > :not(label) { grid-column: 1 / -1; }
+html[data-skin="neonburcht"] #setup > .panel.form > label { margin: 0; padding: 14px 16px 16px; border-radius: 20px; font-family: 'Lilita One', var(--head); font-size: 1.05rem; letter-spacing: .03em; color: rgb(var(--k-goud-l));
+  background: linear-gradient(180deg, rgb(var(--k-panel) / .92), rgb(var(--k-bg2) / .88)); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .12), inset 0 0 0 2px rgb(var(--k-cyan) / .35), 0 6px 0 rgb(var(--k-bg) / .6); }
+html[data-skin="neonburcht"] #setup > .panel.form > label :is(select, input:not([type=checkbox]):not([type=radio])) { margin-top: 8px; border-radius: 14px; font-family: var(--body); font-weight: 700; font-size: 1rem; letter-spacing: 0; color: var(--text);
+  background: rgb(var(--k-bg) / .75); border: 2px solid rgb(var(--k-goud) / .45); }
+html[data-skin="neonburcht"] #setup > .panel.form > p.muted { margin: 2px 6px 0; }
+/* Quizzen: glanzende kaarten met een gouden speelknop. */
+html[data-skin="neonburcht"] .quiz-row .play { border-radius: 18px; background: linear-gradient(180deg, rgb(var(--k-panel) / .95), rgb(var(--k-bg2) / .92)); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .12), inset 0 0 0 2px rgb(var(--k-goud) / .3), 0 5px 0 rgb(var(--k-bg) / .6); }
+html[data-skin="neonburcht"] .quiz-row .play:hover { box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .12), inset 0 0 0 2px rgb(var(--k-cyan)), 0 5px 0 rgb(var(--k-bg) / .6), 0 0 22px rgb(var(--k-cyan) / .3); }
+html[data-skin="neonburcht"] .quiz-row .play .go { padding: 9px 18px; border-radius: 999px; font-family: 'Lilita One', var(--head); font-size: 1rem; letter-spacing: .06em; color: rgb(var(--k-op-goud));
+  background: linear-gradient(180deg, rgb(var(--k-goud-l)), var(--gold) 55%, rgb(var(--k-goud-d))); box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), 0 4px 0 rgb(var(--k-goud-d)), 0 0 18px rgb(var(--k-goud) / .35); }
+html[data-skin="neonburcht"] .quiz-row > button.secondary { border-radius: 16px; }
+/* NB-SPELSETUP-EINDE */
+/* Spelpagina's: het spelicoon zelf, groot en wazig, als rustige gloed achter de lobby. Zo is elke spelpagina anders. */
+html[data-skin="neonburcht"]:not([data-thema]) body:has(#setup:not(.hidden) .game-logo)::before { content: ''; position: fixed; inset: -80px; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent, rgb(var(--k-bg)) 75%), var(--spel-beeld) center / cover no-repeat; filter: blur(46px) saturate(1.3) brightness(.5); }
+html[data-skin="neonburcht"]:not([data-thema]) body:has(#setup:not(.hidden) .game-logo) > main { position: relative; z-index: 1; }
+
+/* NB-PODIUM: glanzende speelgoedsokkels met spotlicht (Jorn 30 nov: "maak het podium echt mooi"). */
+html[data-skin="neonburcht"] #podium > h2 { font-family: 'Lilita One', var(--head); font-size: clamp(2rem, 4vw, 3.2rem); color: rgb(var(--k-goud-l)); text-shadow: 0 4px 0 rgb(var(--k-bg)), 0 0 30px rgb(var(--k-goud) / .45); }
+html[data-skin="neonburcht"] .podium { position: relative; isolation: isolate; gap: 22px; min-height: 380px; padding-bottom: 18px; }
+html[data-skin="neonburcht"] .podium::before { content: ''; position: absolute; left: 50%; bottom: 0; width: min(760px, 92vw); height: 115%; transform: translateX(-50%); pointer-events: none; z-index: -1;
+  background: conic-gradient(from 155deg at 50% -6%, transparent 0deg, rgb(var(--k-cyan) / .14) 12deg, rgb(255 255 255 / .1) 25deg, rgb(var(--k-cyan) / .14) 38deg, transparent 50deg),
+    radial-gradient(ellipse 50% 14% at 50% 100%, rgb(var(--k-paars) / .55), transparent 70%); }
+html[data-skin="neonburcht"] .podium::after { content: ''; position: absolute; left: 50%; bottom: 4px; width: min(720px, 90vw); height: 26px; transform: translateX(-50%); border-radius: 50%; z-index: -1;
+  background: radial-gradient(ellipse, rgb(var(--k-zwart) / .6), transparent 70%); }
+html[data-skin="neonburcht"] .pillar { width: min(230px, 28vw); }
+html[data-skin="neonburcht"] .pillar .who { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.6rem; letter-spacing: .02em; text-shadow: 0 3px 0 rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .pillar .who .av-chip { width: 92px; margin-bottom: 6px; animation: nb-zweef 3.5s ease-in-out infinite; }
+html[data-skin="neonburcht"] .pillar.p1 .who .av-chip { width: 120px; }
+html[data-skin="neonburcht"] .pillar .pts { padding: 3px 12px; border-radius: 999px; color: rgb(var(--k-tekst)); background: rgb(var(--k-bg) / .7); box-shadow: inset 0 0 0 1px rgb(var(--k-cyan) / .5); }
+html[data-skin="neonburcht"] .pillar .block { position: relative; overflow: hidden; clip-path: none; border-radius: 22px 22px 10px 10px; padding-top: 16px;
+  font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 3.6rem; color: #fff; text-shadow: 0 4px 0 rgb(0 0 0 / .35);
+  background: linear-gradient(180deg, #c9d4f0, #7d89b0 55%, #4a5478); box-shadow: inset 0 4px 0 rgb(255 255 255 / .55), inset 0 -10px 0 rgb(0 0 0 / .18), 0 0 0 3px rgb(var(--k-bg)), 0 10px 0 rgb(var(--k-bg) / .75); }
+html[data-skin="neonburcht"] .pillar .block::before { content: ''; position: absolute; top: 10px; left: 12%; width: 18%; bottom: 14px; border-radius: 99px; background: linear-gradient(180deg, rgb(255 255 255 / .45), rgb(255 255 255 / 0)); }
+html[data-skin="neonburcht"] .pillar.p1 .block { color: #fff; background: linear-gradient(180deg, #ffe98a, var(--gold) 45%, #b8741a); box-shadow: inset 0 4px 0 rgb(255 255 255 / .65), inset 0 -10px 0 rgb(0 0 0 / .18), 0 0 0 3px rgb(var(--k-bg)), 0 10px 0 rgb(var(--k-bg) / .75), 0 0 50px rgb(var(--k-goud) / .55); }
+html[data-skin="neonburcht"] .pillar.p3 .block { background: linear-gradient(180deg, #f3b37a, #c46a2e 55%, #7c3a14); }
+html[data-skin="neonburcht"] .pillar.up.p1 .block { height: 250px; }
+html[data-skin="neonburcht"] .pillar.up.p2 .block { height: 185px; }
+html[data-skin="neonburcht"] .pillar.up.p3 .block { height: 135px; }
+html[data-skin="neonburcht"] .pillar .crown { width: 70px; height: 70px; }
+html[data-skin="neonburcht"] .ranking li { clip-path: none; border-radius: 16px; background: linear-gradient(180deg, rgb(var(--k-panel) / .95), rgb(var(--k-bg2) / .92)); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .1), inset 0 0 0 2px rgb(var(--k-goud) / .25), 0 4px 0 rgb(var(--k-bg) / .6); }
+html[data-skin="neonburcht"] .ranking .pos { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.3rem; }
+/* NB-PODIUM-EINDE */
