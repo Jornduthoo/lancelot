@@ -950,6 +950,13 @@ const Avatar = (() => {
     const cape = a.rug === 0 || a.rug === 4;
     g.save();
     g.scale(k, k);
+    // Skin Neonburcht: een chibi-ridder zoals de mascotte. Lichaam iets kleiner, hoofd groter (rond de hals).
+    const chibi = skinNu() === 'neonburcht';
+    const hoofd = fn => {
+      if (!chibi) return fn();
+      g.save(); g.translate(6, 8); g.scale(1.22, 1.22); g.translate(-6, -8); fn(); g.restore();
+    };
+    if (chibi) { g.translate(6, 17); g.scale(.86, .86); g.translate(-6, -17); }
     drawRunes(g, a.runen);
     if (opts.back) {
       // Van achteren: het wapen over de schouder, de cape (of het rugstuk) met het schild erop.
@@ -971,46 +978,86 @@ const Avatar = (() => {
       }
       if (a.rug === 1) drawBackItem(d, pal, a.rug, true);
       else drawShield(d, pal, a.patroon, 4.6, 9.3, .7);
-      if (a.helm !== 7) drawHairBack(d, pal, true);
+      if (a.helm !== 7) hoofd(() => drawHairBack(d, pal, true));
       drawPauldron(d, 2.9, pal.C, pal.V);
       drawPauldron(d, 9.1, pal.C, pal.V);
-      drawAccentBehind(d, pal, a.accent);
-      drawHelm(d, pal, a.helm, true);
-      drawAccentFront(d, pal, a.accent);
+      hoofd(() => { drawAccentBehind(d, pal, a.accent); drawHelm(d, pal, a.helm, true); drawAccentFront(d, pal, a.accent); });
       if (a.rug === 4) drawDrone(d, pal);
     } else {
       drawBackItem(d, pal, a.rug, false);
       if (cape) drawCapeBehind(d, pal.C);
-      if ((a.haar === 1 || a.haar === 3) && a.helm !== 7) drawHairBack(d, pal, false);
+      if ((a.haar === 1 || a.haar === 3) && a.helm !== 7) hoofd(() => drawHairBack(d, pal, false));
       drawLegs(d, pal, fem);
       drawArm(d, 1.9, pal, robot);
       drawArm(d, 8.7, pal, false);
       drawTorso(d, pal, fem);
-      if (a.haar === 2 && !(a.helm === 7)) drawBraid(d, pal);
+      if (a.haar === 2 && !(a.helm === 7)) hoofd(() => drawBraid(d, pal));
       drawWeapon(d, pal, a.wapen);
       drawGauntlet(d, 2.6, 11.8, pal, robot);
       drawPauldron(d, 2.9, pal.C, pal.V);
       drawShield(d, pal, a.patroon, 7.35, 9.1);
       drawPauldron(d, 9.1, pal.C, pal.V);
-      drawAccentBehind(d, pal, a.accent);
-      drawHelm(d, pal, a.helm, false);
-      drawAccentFront(d, pal, a.accent);
+      hoofd(() => { drawAccentBehind(d, pal, a.accent); drawHelm(d, pal, a.helm, false); drawAccentFront(d, pal, a.accent); });
       if (a.rug === 4) drawDrone(d, pal);
     }
     g.restore();
   }
 
   const cache = new Map();
+  const skinNu = () => (typeof document !== 'undefined' && document.documentElement.dataset.skin) || 'klassiek';
+
+  // Skin Neonburcht: de getekende ridder als glanzend vinyl speelgoed, zoals de geschilderde mascotte.
+  // Een glanslicht linksboven, wat schaduw onderaan en een dikke donkere contour rond het hele figuurtje.
+  function vinyl(c, k) {
+    const g = c.getContext('2d');
+    const w = c.width, h = c.height;
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    const glans = g.createRadialGradient(w * .32, h * .2, 0, w * .32, h * .2, w * .75);
+    glans.addColorStop(0, 'rgba(255,255,255,.28)');
+    glans.addColorStop(.45, 'rgba(255,255,255,.06)');
+    glans.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = glans;
+    g.fillRect(0, 0, w, h);
+    const voet = g.createLinearGradient(0, h * .55, 0, h);
+    voet.addColorStop(0, 'rgba(20,8,60,0)');
+    voet.addColorStop(1, 'rgba(20,8,60,.3)');
+    g.fillStyle = voet;
+    g.fillRect(0, 0, w, h);
+    g.restore();
+    // Contour: enkel rond wat echt getekend is, niet rond zachte gloed.
+    const data = g.getImageData(0, 0, w, h);
+    const px = data.data;
+    for (let i = 3; i < px.length; i += 4) {
+      const on = px[i] > 150;
+      px[i - 3] = 12; px[i - 2] = 8; px[i - 1] = 34; px[i] = on ? 255 : 0;
+    }
+    const m = document.createElement('canvas');
+    m.width = w; m.height = h;
+    m.getContext('2d').putImageData(data, 0, 0);
+    const o = document.createElement('canvas');
+    o.width = w; o.height = h;
+    const og = o.getContext('2d');
+    const r = Math.max(1, k * .3);
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16 * Math.PI * 2;
+      og.drawImage(m, Math.cos(t) * r, Math.sin(t) * r);
+    }
+    og.drawImage(c, 0, 0);
+    g.clearRect(0, 0, w, h);
+    g.drawImage(o, 0, 0);
+  }
   // Een canvas met de ridder, k pixels per eenheid (12 breed, 17 hoog).
   // opts.back: van achteren; opts.armor: harnaskleur opleggen (bijvoorbeeld de kleur van het team).
   function sprite(av, opts = {}) {
     const k = opts.k || 4;
-    const key = JSON.stringify([clean(av), opts.back || false, opts.armor || '', k]);
+    const key = JSON.stringify([clean(av), opts.back || false, opts.armor || '', k, skinNu()]);
     if (cache.has(key)) return cache.get(key);
     const c = document.createElement('canvas');
     c.width = 12 * k;
     c.height = 17 * k;
     drawKnight(c.getContext('2d'), k, av, opts);
+    if (skinNu() === 'neonburcht') vinyl(c, k);
     if (cache.size > 400) cache.clear();
     cache.set(key, c);
     return c;
@@ -1018,12 +1065,12 @@ const Avatar = (() => {
 
   // Enkel het hoofd (versiering en helm), bijvoorbeeld voor kleine plaatsen.
   function head(av, k = 4) {
-    const key = JSON.stringify(['hoofd', clean(av), k]);
+    const key = JSON.stringify(['hoofd', clean(av), k, skinNu()]);
     if (cache.has(key)) return cache.get(key);
     const full = sprite(av, { k });
     const c = document.createElement('canvas');
     c.width = full.width;
-    c.height = Math.round(8 * k);
+    c.height = Math.round((skinNu() === 'neonburcht' ? 9.6 : 8) * k);
     c.getContext('2d').drawImage(full, 0, 0);
     cache.set(key, c);
     return c;

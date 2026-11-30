@@ -2816,3 +2816,10 @@ html[data-skin="neonburcht"] .player #idle .tk-knop { --nb-ic: url('/skins/neonb
 html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before { background: url('/img/startscherm.webp') center bottom / cover no-repeat; }
 html[data-skin="neonburcht"][data-achter="leerling"] body:not([data-wacht]) { --dim: .15; }
 html[data-skin="neonburcht"][data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { --dim: .7; }
+/* Neonburcht: je ridder staat in de maker op een eigen zwevend eilandje, zoals Lancelot op het startscherm. */
+html[data-skin="neonburcht"] .av-stage { padding-bottom: 112px; background: radial-gradient(ellipse at 50% 70%, rgb(var(--k-paars) / .35), transparent 60%), linear-gradient(180deg, rgb(var(--k-bg)), rgb(var(--k-panel))); border-color: rgb(var(--k-goud) / .45); }
+html[data-skin="neonburcht"] .av-stage::before { display: none; }
+html[data-skin="neonburcht"] .av-platform { bottom: -40px; width: 280px; height: auto; aspect-ratio: 520 / 474; border-radius: 0; background: url('/skins/neonburcht/eiland.webp') center / contain no-repeat; box-shadow: none; animation: none; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .5)); }
+html[data-skin="neonburcht"] #av-preview { animation: none; }
+html[data-skin="neonburcht"] #av-preview.bump { animation: av-bump .35s ease-out; }
+html[data-skin="neonburcht"] .av-name { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; z-index: 1; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 4px #000; font-family: 'Lilita One', sans-serif; letter-spacing: .04em; }

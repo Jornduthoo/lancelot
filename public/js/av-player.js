@@ -161,7 +161,11 @@ function avTile(row, i) {
   if (row.hair && !Avatar.OPEN.includes(av.helm)) av.helm = 8;
   const src = Avatar.sprite(av, { k: 6, back: !!row.back });
   const c = document.createElement('canvas');
-  const crop = row.head ? [0, 0, 12, 8] : row.shield ? [7, 8.6, 5, 6.4] : row.weapon ? [0, 3.5, 7, 10] : row.arm ? [0, 7, 6, 7] : [0, 0, 12, 17];
+  // In de skin Neonburcht is de ridder een chibi (groter hoofd, kleiner lijf): dan liggen de stukken elders.
+  const chibi = document.documentElement.dataset.skin === 'neonburcht';
+  const crop = chibi
+    ? (row.head ? [0, .4, 12, 9.4] : row.shield ? [6.6, 9.6, 5, 6.2] : row.weapon ? [0, 4.6, 7, 9.4] : row.arm ? [0, 8, 6, 6.4] : [0, 0, 12, 17])
+    : (row.head ? [0, 0, 12, 8] : row.shield ? [7, 8.6, 5, 6.4] : row.weapon ? [0, 3.5, 7, 10] : row.arm ? [0, 7, 6, 7] : [0, 0, 12, 17]);
   c.width = crop[2] * 6;
   c.height = crop[3] * 6;
   c.getContext('2d').drawImage(src, crop[0] * 6, crop[1] * 6, c.width, c.height, 0, 0, c.width, c.height);
