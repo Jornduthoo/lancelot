@@ -2059,6 +2059,18 @@ const BuArt = (() => {
   // Een sterrenhemel met nevels, één keer gebakken.
   // planeet: waar de verre planeet staat, als deel van de breedte en hoogte, met zijn straal.
   let hemelGroot = null;
+  let hemelSkinImg = null;
+  function hemelSkin() {
+    if (typeof document === 'undefined' || document.documentElement.dataset.skin !== 'neonburcht') return false;
+    const p = location.pathname.replace(/^\/+|\.html$/g, '');
+    if (!['klaseiland', 'burcht', 'ontdek'].includes(p)) return false;
+    if (!hemelSkinImg) {
+      hemelSkinImg = new Image();
+      hemelSkinImg.onload = () => { ART.hemelSkin = hemelSkinImg; for (const k of [...cache.keys()]) if (k.startsWith('h|')) cache.delete(k); };
+      hemelSkinImg.src = `/skins/neonburcht/achter/${p}.webp`;
+    }
+    return true;
+  }
   function hemel(w, h, planeet = { x: 0.86, y: 0.2, r: 0.075 }) {
     const key = `h|${w}|${h}|${planeet.x}|${planeet.y}|${planeet.r}`;
     let c = cache.get(key);
@@ -2072,7 +2084,9 @@ const BuArt = (() => {
       hemelGroot.onload = () => { ART.hemelGroot = hemelGroot; for (const k of [...cache.keys()]) if (k.startsWith('h|')) cache.delete(k); };
       hemelGroot.src = '/img/burcht/hemel-groot.webp';
     }
-    const img = (w > 1800 && ART.hemelGroot) || ART.hemel;
+    // Skin Neonburcht: elke pagina (Klaseiland, Mijn burcht, Het rijk van Lancelot) haar eigen rustige ruimte.
+    const sk = hemelSkin();
+    const img = sk ? ART.hemelSkin : ((w > 1800 && ART.hemelGroot) || ART.hemel);
     if (img) {
       const sc = Math.max(w / img.width, h / img.height);
       g.imageSmoothingQuality = 'high';
