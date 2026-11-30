@@ -241,7 +241,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 @media (max-width: 640px) { .module.balk .tag { display: none; } .module.balk { grid-template-columns: auto 1fr; } }
 .module.soon { opacity: .55; cursor: default; }
 .module { position: relative; }
-.realm-panel > .modules + .groep-kop { margin-top: 26px; }
+.realm-panel > .modules + .groep-kop, .realm-panel > .niet-in-store + .groep-kop { margin-top: 26px; }
 .groep-kop { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .groep-kop h3 { color: var(--cyan); text-shadow: 0 0 14px var(--cyan-glow); }
 .module.soon .tag { color: var(--muted); }
