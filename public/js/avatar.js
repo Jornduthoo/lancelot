@@ -46,12 +46,13 @@ const Avatar = (() => {
   const PATTERNS = [
     { name: 'Effen' }, { name: 'Gedeeld' }, { name: 'Kruis' }, { name: 'Schuine band' }, { name: 'Dambord' }, { name: 'Punt' },
   ];
-  const WEAPONS = [{ name: 'Zwaard' }, { name: 'Lichtzwaard' }, { name: 'Bijl' }, { name: 'Strijdhamer' }, { name: 'Toverstaf' }, { name: 'Plasmablaster' }, { name: 'Energiespeer' }];
+  const WEAPONS = [{ name: 'Zwaard' }, { name: 'Lichtzwaard' }, { name: 'Bijl' }, { name: 'Strijdhamer' }, { name: 'Toverstaf' }, { name: 'Plasmablaster' }, { name: 'Energiespeer' },
+    { name: 'Vlammenzwaard' }, { name: 'Kristalzwaard' }, { name: 'Morgenster' }];
   const KEYS = {
     helm: HELMS.length, accent: ACCENTS.length, kleur: COLORS.length, vizier: VISORS.length,
     patroon: PATTERNS.length, schild: SHIELDS.length, wapen: WEAPONS.length, huid: SKINS.length,
     type: TYPES.length, haar: HAIRS.length, haarkleur: HAIR_COLORS.length, harnas: ARMORS.length, rug: BACKS.length, arm: ARMS.length, runen: RUNES.length,
-    // Skin Neonburcht: welke geschilderde figuur (0 = vanzelf, volgens helm en type). Ruimte voor meer figuren later.
+    // Vroeger: een geschilderde figuur in de skin (niet meer gebruikt, blijft voor oude ridders).
     figuur: 64,
   };
 
@@ -124,6 +125,11 @@ const Avatar = (() => {
       },
       // Gepolijst staal: licht links, donker rechts.
       style,
+      lak: null,
+      // Gelakt speelgoed: een helder kleurverloop met een witte glansstreep.
+      lakVerloop(x0, x1) {
+        return d.lin(x0, 0, x1, 0, [shade(d.lak, .55), shade(d.lak, .2), d.lak, shade(d.lak, -.25), shade(d.lak, -.5)]);
+      },
       steel(x0, x1, dark = false) {
         return d.lin(x0, 0, x1, 0, METALS[style][dark ? 1 : 0]);
       },
@@ -197,7 +203,11 @@ const Avatar = (() => {
     g.lineTo(4 + wx, 12);
     g.quadraticCurveTo(3.6 + wx, 11.2, 3.4, 10.2);
     g.closePath();
-    d.fill(d.steel(3.2, 8.8));
+    d.fill(d.lak ? d.lakVerloop(3.2, 8.8) : d.steel(3.2, 8.8));
+    if (d.lak) {
+      // Gouden rand rond de borstplaat.
+      g.lineWidth = .26; g.strokeStyle = d.lin(3.2, 7.4, 8.8, 12, ['#fff1b8', GOLD, '#a87410']); g.stroke();
+    }
     if (d.style === 1) {
       // Cyberharnas: neonlijnen.
       d.glow(pal.V, .7, () => {
@@ -242,9 +252,11 @@ const Avatar = (() => {
     g.quadraticCurveTo(x - 1.6 * b, 7.5 - (b - 1) * 2, x, 7.4 - (b - 1) * 2);
     g.quadraticCurveTo(x + 1.6 * b, 7.5 - (b - 1) * 2, x + 1.55 * b, 9.2);
     g.quadraticCurveTo(x, 8.7, x - 1.55 * b, 9.2);
-    d.fill(d.steel(x - 1.6 * b, x + 1.6 * b));
+    d.fill(d.lak ? d.lakVerloop(x - 1.6 * b, x + 1.6 * b) : d.steel(x - 1.6 * b, x + 1.6 * b));
     if (d.style === 1) d.glow(V, .6, () => d.line(x - 1.2, 8.75, x + 1.2, 8.75, V, .2));
-    else d.line(x - 1.2 * b, 8.75, x + 1.2 * b, 8.75, C, .32);
+    else d.line(x - 1.2 * b, 8.75, x + 1.2 * b, 8.75, d.lak ? GOLD : C, .32);
+    // Glanslichtje bovenop.
+    if (d.lak) { d.ellipse(x - .45 * b, 7.95, .55 * b, .22, -.25); d.fill('rgba(255,255,255,.75)', false); }
   }
 
   function drawArm(d, x, pal, robot) {
@@ -346,6 +358,47 @@ const Avatar = (() => {
       });
       d.path([0, -8, .25, -6.9, 0, -6.55, -.25, -6.9]);
       d.fill('#ffffff', false);
+    } else if (w === 7 || w === 8) {
+      if (w === 7) {
+        // Vlammenzwaard: een golvende kling met vuur eromheen.
+        d.glow('#ff7a1a', 1.6, () => {
+          d.path([-.55, -.7, .55, -.7, .7, -2.2, .4, -3.6, .75, -5, .3, -6.6, 0, -7.6, -.3, -6.6, -.75, -5, -.4, -3.6, -.7, -2.2]);
+          d.fill(d.lin(0, -.7, 0, -7.6, ['#ff3d1a', '#ff9a1a', '#ffe36a']), false);
+        });
+        d.path([-.3, -.6, .3, -.6, .28, -6.1, 0, -6.8, -.28, -6.1]);
+        d.fill(d.lin(-.3, 0, .3, 0, ['#fff4d6', '#ffc46a', '#c2571a']));
+      } else {
+        // Kristalzwaard: een brede kling van cyaan kristal met facetten.
+        d.glow('#7fe8ff', 1.2, () => {
+          d.path([-.5, -.6, .5, -.6, .62, -5.6, 0, -7.4, -.62, -5.6]);
+          d.fill(d.lin(-.6, 0, .6, 0, ['#e8fdff', '#7fe0ff', '#2f8fd0']));
+        });
+        d.path([0, -.8, .5, -5.6, 0, -7.1]);
+        d.fill('rgba(255,255,255,.45)', false);
+        d.line(0, -.9, 0, -7, 'rgba(20,70,120,.5)', .08);
+      }
+      d.rrect(-1.15, -.9, 2.3, .5, .25);
+      d.fill(d.lin(0, -.9, 0, -.4, ['#fff1b8', GOLD, '#a87410']), true, .15);
+      d.ellipse(0, -.65, .28, .28);
+      d.fill(w === 7 ? '#ff4d2e' : '#7fe8ff', true, .1);
+      d.rrect(-.2, -.45, .4, 1.4, .1);
+      d.fill('#3a2a1c', true, .12);
+      d.ellipse(0, 1.15, .32, .32);
+      d.fill(GOLD, true, .12);
+    } else if (w === 9) {
+      // Morgenster: een steel met een stalen bol vol pinnen en een gloeiende rune.
+      d.rrect(-.2, -4.6, .4, 6.4, .15);
+      d.fill(d.lin(-.2, 0, .2, 0, ['#9a6a40', '#5b3a20']), true, .14);
+      d.rrect(-.32, -4.9, .64, .5, .15);
+      d.fill(GOLD, true, .1);
+      for (let i = 0; i < 8; i++) {
+        const t = i / 8 * Math.PI * 2, cx = 0, cy = -6.1;
+        d.path([cx + Math.cos(t - .28) * .9, cy + Math.sin(t - .28) * .9, cx + Math.cos(t) * 1.75, cy + Math.sin(t) * 1.75, cx + Math.cos(t + .28) * .9, cy + Math.sin(t + .28) * .9]);
+        d.fill(d.lin(-1.7, cy - 1.7, 1.7, cy + 1.7, ['#ffffff', '#9aa6ba']), true, .1);
+      }
+      d.ellipse(0, -6.1, 1.15, 1.15);
+      d.fill(d.lin(-1.15, -7.25, 1.15, -4.95, ['#ffffff', '#b9c4d6', '#56627a']));
+      d.glow(pal.V, 1, () => { d.ellipse(0, -6.1, .38, .38); d.fill(pal.V, false); });
     } else {
       // Toverstaf met een zwevende bol.
       d.rrect(-.17, -6, .34, 9.6, .15);
@@ -959,7 +1012,16 @@ const Avatar = (() => {
       if (!chibi) return fn();
       g.save(); g.translate(6, 8); g.scale(1.4, 1.4); g.translate(-6, -8); fn(); g.restore();
     };
-    if (chibi) { g.translate(6, 17); g.scale(.82, .82); g.translate(-6, -17); }
+    if (chibi) {
+      g.translate(6, 17); g.scale(.82, .82); g.translate(-6, -17);
+      // Harnas Klassiek en Mecha in de gekozen kleur, als gelakt speelgoed met gouden randen.
+      d.lak = (a.harnas === 0 || a.harnas === 3) && !opts.armor ? pal.C : opts.armor && a.harnas !== 2 ? pal.C : null;
+      // Een zachte schaduw onder de voeten.
+      const sch = g.createRadialGradient(6, 16.7, 0, 6, 16.7, 4.6);
+      sch.addColorStop(0, 'rgba(10,4,30,.55)'); sch.addColorStop(1, 'rgba(10,4,30,0)');
+      g.fillStyle = sch; g.save(); g.translate(6, 16.7); g.scale(1, .22); g.translate(-6, -16.7);
+      g.beginPath(); g.arc(6, 16.7, 4.6, 0, Math.PI * 2); g.fill(); g.restore();
+    }
     drawRunes(g, a.runen);
     if (opts.back) {
       // Van achteren: het wapen over de schouder, de cape (of het rugstuk) met het schild erop.
@@ -995,11 +1057,20 @@ const Avatar = (() => {
       drawArm(d, 8.7, pal, false);
       drawTorso(d, pal, fem);
       if (a.haar === 2 && !(a.helm === 7)) hoofd(() => drawBraid(d, pal));
-      drawWeapon(d, pal, a.wapen);
-      drawGauntlet(d, 2.6, 11.8, pal, robot);
+      if (!chibi) {
+        drawWeapon(d, pal, a.wapen);
+        drawGauntlet(d, 2.6, 11.8, pal, robot);
+      }
       drawPauldron(d, 2.9, pal.C, pal.V);
       drawShield(d, pal, a.patroon, 7.35, 9.1);
       drawPauldron(d, 9.1, pal.C, pal.V);
+      if (chibi) {
+        // Chibi: een groot wapen vóór de ridder, stoer schuin in de vuist.
+        g.save(); g.translate(2.6, 11.8); g.scale(1.45, 1.45); g.rotate(.2); g.translate(-2.6, -11.8);
+        drawWeapon(d, pal, a.wapen);
+        g.restore();
+        drawGauntlet(d, 2.6, 11.8, pal, robot);
+      }
       hoofd(() => { drawAccentBehind(d, pal, a.accent); drawHelm(d, pal, a.helm, false); drawAccentFront(d, pal, a.accent); });
       if (a.rug === 4) drawDrone(d, pal);
     }
@@ -1065,112 +1136,6 @@ const Avatar = (() => {
     g.clearRect(0, 0, w, h);
     g.drawImage(o, 0, 0);
   }
-  // ---------- Skin Neonburcht: geschilderde chibi-ridders (Jorn 30 nov) ----------
-  // Tien geschilderde ridders, één per helm, in zilver met groene stof en een groen schild.
-  // Het groen krijgt de kleur die het kind koos, het gezicht zijn huidskleur. Het wapen komt in de hand.
-  const PAD = '/skins/neonburcht/ridders/';
-  // Alle geschilderde figuren. In de skin kiest een kind er één (av.figuur = plaats + 1); 0 = vanzelf volgens helm en type.
-  const FIGUREN = [
-    ...HELMS.map((h, i) => ({ name: h.name, bestand: `helm-${i}` })),
-    ...['Ridderes', 'Vlechtenridder', 'Spitsridderes', 'Neonridderes', 'Kapridderes', 'Zilverridderes'].map((name, i) => ({ name, bestand: `ridderes-${i}` })),
-    ...['Kroonprinses', 'Tiaraprinses', 'Sterrenprinses', 'Neonprinses', 'Gouden prinses', 'Bloemenprinses'].map((name, i) => ({ name, bestand: `prinses-${i}` })),
-    ...['Vikingridder', 'Koningsridder', 'Robotridder', 'Samoerairidder', 'Leeuwenridder', 'Tovenaarsridder'].map((name, i) => ({ name, bestand: `extra-${i}` })),
-  ];
-  const PRENT = { fig: [], wapen: [], klaar: false, bezig: false };
-  const HAND = { x: .075, y: .66 };
-  function laadPrenten() {
-    if (PRENT.bezig || typeof Image === 'undefined') return;
-    PRENT.bezig = true;
-    let open = FIGUREN.length + WEAPONS.length;
-    const klaar = () => {
-      if (--open > 0) return;
-      PRENT.klaar = HELMS.every((_, i) => PRENT.fig[i]);
-      cache.clear();
-      for (const fn of listeners) fn();
-    };
-    FIGUREN.forEach((f, i) => { const im = new Image(); im.onload = () => { PRENT.fig[i] = im; klaar(); }; im.onerror = klaar; im.src = `${PAD}${f.bestand}.webp`; });
-    WEAPONS.forEach((_, i) => { const im = new Image(); im.onload = () => { PRENT.wapen[i] = im; klaar(); }; im.onerror = klaar; im.src = `${PAD}wapen-${i}.webp`; });
-  }
-  const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
-  function hsv(r, g, b) {
-    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-    let h = 0;
-    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx / 255];
-  }
-  function uitHsv(h, s, v) {
-    const c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
-    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
-    return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
-  }
-  // De geschilderde ridder in de gekozen kleuren, op ware grootte (één keer per combinatie).
-  const gekleurd = new Map();
-  // Welke figuur: de gekozen, of vanzelf volgens helm (en ridderes als die er is).
-  function figuurVan(a) {
-    const f = a.figuur - 1;
-    if (f >= 0 && PRENT.fig[f]) return f;
-    if (a.type === 1 && PRENT.fig[HELMS.length + (a.helm % 6)]) return HELMS.length + (a.helm % 6);
-    return a.helm;
-  }
-  // Bij deze figuren zie je het gezicht: daar krijgt de huid de gekozen huidskleur.
-  const GEZICHT = new Set([2, 4, 5, 6, 7, 8]);
-  const HUID_BASIS = [245, 170, 82]; // de huid zoals ze geschilderd is
-  function prent(fig, kleur, huid) {
-    const key = `${fig}|${kleur}|${huid}`;
-    if (gekleurd.has(key)) return gekleurd.get(key);
-    const im = PRENT.fig[fig];
-    const helm = fig;
-    const c = document.createElement('canvas');
-    c.width = im.width; c.height = im.height;
-    const g = c.getContext('2d');
-    g.drawImage(im, 0, 0);
-    const data = g.getImageData(0, 0, c.width, c.height);
-    const px = data.data;
-    const [th, ts, tv] = hsv(...rgb(kleur));
-    const wit = ts < .12; // wit/zilver harnas: het groen wordt licht staal
-    const huidRgb = rgb(huid);
-    // Huid alleen kleuren bij helmen waar je het gezicht ziet; anders pakt het koperkleurige glans van het staal.
-    const hoofdTot = (helm >= HELMS.length && ![13, 24].includes(helm)) || GEZICHT.has(helm) ? c.height * .5 : 0;
-    for (let i = 0; i < px.length; i += 4) {
-      if (px[i + 3] < 8) continue;
-      const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
-      if (h > 85 && h < 170 && s > .28 && v > .12) {
-        const [r, gg, b] = wit ? uitHsv(220, .08, Math.min(1, v * 1.15)) : uitHsv(th, Math.min(1, ts * Math.min(1.1, s / .8)), Math.min(1, v * Math.max(.75, tv) / .8));
-        px[i] = r; px[i + 1] = gg; px[i + 2] = b;
-      } else if ((i / 4) / c.width < hoofdTot && h > 8 && h < 46 && s > .25 && v > .4) {
-        // Zachte overgang en vermenigvuldigen, zodat de schaduw op het gezicht blijft en er geen vlekken komen.
-        const cl = x => Math.max(0, Math.min(1, x));
-        const w = cl(1 - Math.abs(h - 27) / 19) * cl((s - .25) / .12) * cl((v - .4) / .15);
-        for (let j = 0; j < 3; j++) px[i + j] = Math.min(255, px[i + j] * (1 - w + w * huidRgb[j] / HUID_BASIS[j]));
-      }
-    }
-    g.putImageData(data, 0, 0);
-    if (gekleurd.size > 60) gekleurd.clear();
-    gekleurd.set(key, c);
-    return c;
-  }
-  function tekenPrent(c, k, av, opts) {
-    const a = clean(av) || random();
-    const pal = palette(a, opts);
-    const g = c.getContext('2d');
-    g.save(); g.scale(k, k); drawRunes(g, a.runen); g.restore();
-    const im = prent(figuurVan(a), pal.C, pal.F);
-    // Iets kleiner en naar rechts, zodat het wapen links in de hand nog binnen het beeld past.
-    const H = c.height * .9, W = im.width * H / im.height;
-    const x0 = Math.min(c.width - W, (c.width - W) / 2 + c.width * .09), y0 = c.height - H;
-    const r = Math.max(1, k * .22);
-    g.save();
-    g.filter = [[r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => `drop-shadow(${dx}px ${dy}px 0 #120a2e)`).join(' ');
-    const w = PRENT.wapen[a.wapen];
-    if (w) {
-      const wh = H * .56, ww = w.width * wh / w.height;
-      const hx = x0 + W * HAND.x, hy = y0 + H * HAND.y;
-      g.drawImage(w, hx - ww / 2, hy - wh * .8, ww, wh);
-    }
-    g.drawImage(im, x0, y0, W, H);
-    g.restore();
-  }
-
   // Een canvas met de ridder, k pixels per eenheid (12 breed, 17 hoog).
   // opts.back: van achteren; opts.armor: harnaskleur opleggen (bijvoorbeeld de kleur van het team).
   function sprite(av, opts = {}) {
@@ -1180,13 +1145,8 @@ const Avatar = (() => {
     const c = document.createElement('canvas');
     c.width = 12 * k;
     c.height = 17 * k;
-    const nb = skinNu() === 'neonburcht';
-    if (nb) laadPrenten();
-    if (nb && PRENT.klaar && !opts.back) tekenPrent(c, k, av, opts);
-    else {
-      drawKnight(c.getContext('2d'), k, av, opts);
-      if (nb) vinyl(c, k);
-    }
+    drawKnight(c.getContext('2d'), k, av, opts);
+    if (skinNu() === 'neonburcht') vinyl(c, k);
     if (cache.size > 400) cache.clear();
     cache.set(key, c);
     return c;
@@ -1201,6 +1161,24 @@ const Avatar = (() => {
     c.width = full.width;
     c.height = Math.round((skinNu() === 'neonburcht' ? 9.8 : 8) * k);
     c.getContext('2d').drawImage(full, 0, 0);
+    cache.set(key, c);
+    return c;
+  }
+
+  // Enkel het wapen, rechtop (voor de tegels in de maker): 6 breed en 11,4 hoog.
+  function wapenBeeld(av, k = 8) {
+    const a = clean(av) || random();
+    const key = JSON.stringify(['wapen', a.wapen, a.vizier, k, skinNu()]);
+    if (cache.has(key)) return cache.get(key);
+    const c = document.createElement('canvas');
+    c.width = 6 * k; c.height = 11.4 * k;
+    const g = c.getContext('2d');
+    g.save(); g.scale(k, k);
+    const d = make(g, k, 0);
+    g.translate(3, 8.8); g.rotate(.27); g.translate(-2.6, -11.8);
+    drawWeapon(d, palette(a, {}), a.wapen);
+    g.restore();
+    if (skinNu() === 'neonburcht') vinyl(c, k);
     cache.set(key, c);
     return c;
   }
@@ -1234,8 +1212,7 @@ const Avatar = (() => {
 
   return {
     COLORS, VISORS, SHIELDS, SKINS, HAIR_COLORS, TYPES, HAIRS, ARMORS, BACKS, ARMS, RUNES, OPEN, HELMS, ACCENTS, PATTERNS, WEAPONS, KEYS,
-    FIGUREN, geschilderd: () => PRENT.klaar && skinNu() === 'neonburcht', figuurKlaar: i => !!PRENT.fig[i], wapenPrent: i => PRENT.wapen[i] || null,
-    random, clean, sprite, head, chip, kFor, byName, setAll, setMine, mine: () => mine, all: () => all, onChange: fn => listeners.push(fn),
+    random, clean, sprite, head, wapenBeeld, chip, kFor, byName, setAll, setMine, mine: () => mine, all: () => all, onChange: fn => listeners.push(fn),
   };
 })();
 
