@@ -17,7 +17,7 @@ test('standaard klassiek: geen enkel beeld wordt vervangen', () => {
 test('Neonburcht vervangt zijn eigen beelden en laat de rest klassiek', () => {
   assert.ok(skin.zet('neonburcht'));
   assert.equal(skin.bestand('/img/startscherm.webp'), path.join(PUB, 'skins', 'neonburcht', 'img', 'startscherm.webp'));
-  assert.equal(skin.bestand('/img/logo.webp'), null, 'het logo blijft');
+  assert.equal(skin.bestand("/img/perkament.webp"), null, "wat de skin niet heeft, blijft klassiek");
   assert.equal(skin.bestand('/js/ui.js'), null);
   assert.ok(!skin.zet('bestaat-niet'));
   assert.ok(skin.zet('klassiek'));
