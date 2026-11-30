@@ -2823,3 +2823,13 @@ html[data-skin="neonburcht"] .av-platform { bottom: -40px; width: 280px; height:
 html[data-skin="neonburcht"] #av-preview { animation: none; }
 html[data-skin="neonburcht"] #av-preview.bump { animation: av-bump .35s ease-out; }
 html[data-skin="neonburcht"] .av-name { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; z-index: 1; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 4px #000; font-family: 'Lilita One', sans-serif; letter-spacing: .04em; }
+/* Neonburcht: alle tegels in de rijken (spellen, klastools, ...) als glanzende app-kaarten (Jorn 30 nov: "commercieler"). Groot icoon in het midden, korte uitleg. */
+html[data-skin="neonburcht"] .realm-panel .modules { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+html[data-skin="neonburcht"] .realm-panel .module { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px 16px 18px;
+  background: radial-gradient(ellipse 90% 60% at 50% 0%, rgb(var(--k-paars) / .45), transparent 70%), linear-gradient(180deg, rgb(var(--k-bg2)), rgb(var(--k-bg)));
+  transition: transform .15s ease, box-shadow .15s ease; }
+html[data-skin="neonburcht"] .realm-panel .module:hover { transform: translateY(-4px); box-shadow: 0 10px 0 rgb(var(--k-bg)), 0 16px 28px rgb(0 0 0 / .45), 0 0 0 2px rgb(var(--k-goud) / .8); }
+html[data-skin="neonburcht"] .realm-panel .module .tile-icon { width: 112px; height: 112px; margin: 0 0 4px; border-radius: 26px; box-shadow: 0 8px 18px rgb(0 0 0 / .5), 0 0 0 2px rgb(var(--k-goud) / .55); }
+html[data-skin="neonburcht"] .realm-panel .module strong { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: .02em; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 0 rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .realm-panel .module span { font-size: .88rem; line-height: 1.35; opacity: .85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+html[data-skin="neonburcht"] .realm-panel .module .tag { margin-top: auto; padding: 4px 12px; border-radius: 999px; background: rgb(var(--k-cyan) / .12); box-shadow: inset 0 0 0 1px rgb(var(--k-cyan) / .4); font-style: normal; }
