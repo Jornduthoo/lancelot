@@ -99,6 +99,7 @@ const toetsmail = require('./src/toetsmail');
 const { ProefLive } = require('./src/proef-live');
 const niveaus = require('./src/niveaus');
 const settings = require('./src/settings');
+const skin = require('./src/skin');
 const vastAdres = require('./src/vast-adres');
 const taal = require('./src/taal');
 const klas = require('./src/klas');
@@ -164,8 +165,10 @@ const SERVER_START = `${Date.now().toString(36)}-${Math.random().toString(36).sl
 // Beelden die een script zelf laadt (de spellen: new Image()), krijgen de stempel van hun map (?m=..., zie beeldVersies).
 const PUBLIC_MAP = path.join(__dirname, 'public');
 const stempelVan = st => `${Math.round(st.mtimeMs).toString(36)}${st.size.toString(36)}`;
+// Een beeld uit public/img kan door de gekozen skin vervangen zijn (src/skin.js): dan telt de stempel van dat beeld.
+const echtBestand = rel => skin.bestand(rel) || path.join(PUBLIC_MAP, rel);
 const bestandStempel = rel => {
-  try { return stempelVan(fs.statSync(path.join(PUBLIC_MAP, rel))); } catch { return ''; }
+  try { return stempelVan(fs.statSync(echtBestand(rel))); } catch { return ''; }
 };
 const BEWAAR = ['private', 'max-age=31536000', 'immutable'].join(', ');
 // De stempel van elke beeldmap (public/img/...): de namen, groottes en datums van de bestanden erin.
@@ -181,15 +184,16 @@ function beeldVersies() {
     let n = 0;
     for (const d of items.sort((a, b) => (a.name < b.name ? -1 : 1))) {
       if (d.isDirectory()) { loop(path.join(abs, d.name), `${rel}/${d.name}`); continue; }
-      try { const st = fs.statSync(path.join(abs, d.name)); h.update(`${d.name}|${stempelVan(st)}\n`); n++; } catch {}
+      try { const st = fs.statSync(skin.bestand(`/${rel}/${d.name}`) || path.join(abs, d.name)); h.update(`${d.name}|${stempelVan(st)}\n`); n++; } catch {}
     }
     if (n) mappen[rel] = h.digest('base64').replace(/[^\w]/g, '').slice(0, 8);
   };
   loop(path.join(PUBLIC_MAP, 'img'), 'img');
   const json = JSON.stringify(mappen);
+  const sk = skin.nu();
   // Vóór elk ander script: zet een script img.src = '/img/map/x.webp', dan komt de stempel van de map erbij.
-  const script = `<script>(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
-  beeldMemo = { t: Date.now(), mappen, sleutel: json, script };
+  const script = `<script>${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
+  beeldMemo = { t: Date.now(), mappen, sleutel: sk + json, script };
   return beeldMemo;
 }
 const cacheVoor = (req, st) => {
@@ -1547,6 +1551,18 @@ app.get(/^\/(?:[\w./-]*\.(?:js|css|html))?$/, (req, res, next) => {
 app.get('/js/ai-json.js', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'src', 'ai-json.js')); });
 // De lettertypes mogen ook in een html-presentatie (een afgeschermd venster met een eigen herkomst): daar is CORS voor nodig.
 app.use('/fonts', (req, res, next) => { res.set({ 'Access-Control-Allow-Origin': '*' }); next(); });
+// Beelden van de gekozen skin (src/skin.js) gaan voor op de klassieke met dezelfde naam.
+app.use('/img', (req, res, next) => {
+  let rel;
+  try { rel = '/img' + decodeURIComponent(req.path); } catch { return next(); }
+  const file = skin.bestand(rel);
+  if (!file) return next();
+  fs.stat(file, (err, st) => {
+    if (err || !st.isFile()) return next();
+    res.setHeader('Cache-Control', cacheVoor(req, st));
+    res.sendFile(file, { cacheControl: false });
+  });
+});
 app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html', setHeaders: (res, file, st) => res.setHeader('Cache-Control', cacheVoor(res.req, st)) }));
 
 // Virtuele netwerkkaarten (WSL, VirtualBox, VPN, hotspot, gsm via usb) komen achteraan, want leerlingen kunnen die meestal niet bereiken.
@@ -1693,6 +1709,7 @@ io.on('connection', socket => {
   if (pauze.stand().aan) socket.emit('pauze', pauze.stand());
   // Het thema dat de leerkracht koos (Instellingen > Uiterlijk), voor elk scherm.
   socket.emit('thema', settings.read().thema || 'nachtburcht');
+  socket.emit('skin', skin.nu());
   socket.on('klas-namen', (_, cb) => typeof cb === 'function' && cb(klas.names()));
   socket.on('klas-bezet', (playerId, cb) => typeof cb === 'function' && cb(bezetteNamen(playerId)));
   socket.on('klas-claim', (name, cb) => typeof cb === 'function' && cb({ id: oudeSpeler(name) }));
@@ -2063,6 +2080,13 @@ io.on('connection', socket => {
     socket.emit('storm-stand', vstorm.stand());
     socket.on('storm-start', (pad, cb) => { const res = vstorm.start(String(pad || '')); if (typeof cb === 'function') cb(res); });
     socket.on('storm-stop', () => vstorm.stop());
+    // Een skin kiezen (Instellingen > Uiterlijk): alle beelden wisselen, dus elk scherm laadt zich opnieuw.
+    socket.on('skin-zet', id => {
+      if (!skin.zet(String(id || ''))) return;
+      beeldMemo = null;
+      paginaCache.clear();
+      io.emit('skin', skin.nu());
+    });
     socket.on('thema-zet', id => {
       if (!THEMAS.includes(id)) return;
       settings.write({ thema: id });
