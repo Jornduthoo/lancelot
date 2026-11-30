@@ -2892,7 +2892,9 @@ html[data-skin="neonburcht"][data-pagina="klaseiland"] { --achter: url('/skins/n
 html[data-skin="neonburcht"][data-pagina="koppel"] { --achter: url('/skins/neonburcht/achter/koppel.webp'); }
 html[data-skin="neonburcht"][data-pagina="kringgesprek"] { --achter: url('/skins/neonburcht/achter/kringgesprek.webp'); }
 html[data-skin="neonburcht"][data-pagina="kronieken"] { --achter: url('/skins/neonburcht/achter/kronieken.webp'); }
+html[data-skin="neonburcht"][data-pagina="leescheck"] { --achter: url('/skins/neonburcht/achter/leescheck.webp'); }
 html[data-skin="neonburcht"][data-pagina="lezen"] { --achter: url('/skins/neonburcht/achter/lezen.webp'); }
+html[data-skin="neonburcht"][data-pagina="mijn-taken"] { --achter: url('/skins/neonburcht/achter/mijn-taken.webp'); }
 html[data-skin="neonburcht"][data-pagina="netwerk"] { --achter: url('/skins/neonburcht/achter/netwerk.webp'); }
 html[data-skin="neonburcht"][data-pagina="oefenblad"] { --achter: url('/skins/neonburcht/achter/oefenblad.webp'); }
 html[data-skin="neonburcht"][data-pagina="ontdek"] { --achter: url('/skins/neonburcht/achter/ontdek.webp'); }
@@ -2902,10 +2904,12 @@ html[data-skin="neonburcht"][data-pagina="postduif"] { --achter: url('/skins/neo
 html[data-skin="neonburcht"][data-pagina="privacy"] { --achter: url('/skins/neonburcht/achter/privacy.webp'); }
 html[data-skin="neonburcht"][data-pagina="proef"] { --achter: url('/skins/neonburcht/achter/proef.webp'); }
 html[data-skin="neonburcht"][data-pagina="reeks"] { --achter: url('/skins/neonburcht/achter/reeks.webp'); }
+html[data-skin="neonburcht"][data-pagina="rijk"] { --achter: url('/skins/neonburcht/achter/rijk.webp'); }
 html[data-skin="neonburcht"][data-pagina="rondetafel"] { --achter: url('/skins/neonburcht/achter/rondetafel.webp'); }
 html[data-skin="neonburcht"][data-pagina="runen"] { --achter: url('/skins/neonburcht/achter/runen.webp'); }
 html[data-skin="neonburcht"][data-pagina="runenraadsel"] { --achter: url('/skins/neonburcht/achter/runenraadsel.webp'); }
 html[data-skin="neonburcht"][data-pagina="taken"] { --achter: url('/skins/neonburcht/achter/taken.webp'); }
+html[data-skin="neonburcht"][data-pagina="toets"] { --achter: url('/skins/neonburcht/achter/toets.webp'); }
 html[data-skin="neonburcht"][data-pagina="wapenkamer"] { --achter: url('/skins/neonburcht/achter/wapenkamer.webp'); }
 html[data-skin="neonburcht"][data-pagina="welkom"] { --achter: url('/skins/neonburcht/achter/welkom.webp'); }
 html[data-skin="neonburcht"][data-pagina="zegelrol"] { --achter: url('/skins/neonburcht/achter/zegelrol.webp'); }
@@ -2943,7 +2947,7 @@ html[data-skin="neonburcht"] .quiz-row .play .go { padding: 9px 18px; border-rad
 html[data-skin="neonburcht"] .quiz-row > button.secondary { border-radius: 16px; }
 /* NB-SPELSETUP-EINDE */
 /* Spelpagina's: het spelicoon zelf, groot en wazig, als rustige gloed achter de lobby. Zo is elke spelpagina anders. */
-html[data-skin="neonburcht"]:not([data-thema]) body:has(#setup:not(.hidden) .game-logo)::before { content: ''; position: fixed; inset: -80px; z-index: 0; pointer-events: none;
+html[data-skin="neonburcht"]:not([data-thema]):not([data-pagina="rijk"]) body:has(#setup:not(.hidden) .game-logo)::before { content: ''; position: fixed; inset: -80px; z-index: 0; pointer-events: none;
   background: radial-gradient(ellipse at 50% 40%, transparent, rgb(var(--k-bg)) 75%), var(--spel-beeld) center / cover no-repeat; filter: blur(46px) saturate(1.3) brightness(.5); }
 html[data-skin="neonburcht"]:not([data-thema]) body:has(#setup:not(.hidden) .game-logo) > main { position: relative; z-index: 1; }
 

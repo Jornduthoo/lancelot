@@ -216,3 +216,56 @@
 .rnh-bewerk summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
 .rnh-bots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
 .rnh-bots button { padding: 6px 12px; }
+
+/* ---------- Skin Neonburcht: het Runenraadsel als glanzend speelgoed (Jorn 30 nov: "grondig herbouwen") ---------- */
+/* Runenstenen: dikke glanzende tegels met een gouden of paarse rand en een 3D-onderkant. */
+html[data-skin="neonburcht"] .rn-grid, html[data-skin="neonburcht"] .rn-rij { gap: 8px; }
+html[data-skin="neonburcht"] .rn-tegel { border-radius: 30%; font-family: 'Lilita One', var(--head); font-weight: 400; color: #fff; text-shadow: 0 3px 0 rgb(0 0 0 / .35);
+  background: radial-gradient(ellipse 70% 40% at 35% 18%, rgb(255 255 255 / .16), transparent 60%), linear-gradient(180deg, #3a3270, #221c4a 70%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .14), inset 0 -5px 0 rgb(0 0 0 / .35), 0 0 0 2px rgb(var(--k-paars, 140 90 255) / .35), 0 5px 0 rgb(var(--k-bg) / .8); }
+html[data-skin="neonburcht"] .rn-rij.actief .rn-tegel { box-shadow: inset 0 3px 0 rgb(255 255 255 / .14), inset 0 -5px 0 rgb(0 0 0 / .35), 0 0 0 2px rgb(var(--k-cyan) / .75), 0 5px 0 rgb(var(--k-bg) / .8), 0 0 16px rgb(var(--k-cyan) / .25); }
+html[data-skin="neonburcht"] .rn-tegel.vol { background: radial-gradient(ellipse 70% 40% at 35% 18%, rgb(255 255 255 / .3), transparent 60%), linear-gradient(180deg, #7b5cff, #4a2fc0 70%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .35), inset 0 -5px 0 rgb(0 0 0 / .3), 0 0 0 2px rgb(var(--k-goud) / .8), 0 5px 0 #2a1a70; text-shadow: 0 3px 0 rgb(0 0 0 / .35); }
+html[data-skin="neonburcht"] .rn-tegel.g { background: radial-gradient(ellipse 70% 40% at 35% 18%, rgb(255 255 255 / .45), transparent 60%), linear-gradient(180deg, #3cf0a8, #12a46e 70%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .5), inset 0 -5px 0 rgb(0 0 0 / .22), 0 0 0 2px #0b5e40, 0 5px 0 #0b5e40, 0 0 20px rgb(46 230 166 / .45); }
+html[data-skin="neonburcht"] .rn-tegel.o { background: radial-gradient(ellipse 70% 40% at 35% 18%, rgb(255 255 255 / .5), transparent 60%), linear-gradient(180deg, #ffd65a, #f09a00 70%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), inset 0 -5px 0 rgb(0 0 0 / .2), 0 0 0 2px #8a5200, 0 5px 0 #8a5200, 0 0 18px rgb(255 183 3 / .4); }
+html[data-skin="neonburcht"] .rn-tegel.x { color: #9aa3c4; text-shadow: none; background: linear-gradient(180deg, #2a2d45, #191b2e);
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / .45), 0 0 0 2px rgb(255 255 255 / .06), 0 3px 0 rgb(var(--k-bg) / .8); }
+/* Toetsenbord: dikke speelgoedtoetsen. */
+html[data-skin="neonburcht"] .rn-key { border-radius: 12px; font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.15rem; color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / .3);
+  background: linear-gradient(180deg, #4a4590, #2e2a66); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 4px 0 #17143a; }
+html[data-skin="neonburcht"] .rn-key:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 1px 0 #17143a; }
+html[data-skin="neonburcht"] .rn-key.g { background: linear-gradient(180deg, #3cf0a8, #12a46e); box-shadow: inset 0 2px 0 rgb(255 255 255 / .45), 0 4px 0 #0b5e40; }
+html[data-skin="neonburcht"] .rn-key.o { background: linear-gradient(180deg, #ffd65a, #f09a00); box-shadow: inset 0 2px 0 rgb(255 255 255 / .5), 0 4px 0 #8a5200; }
+html[data-skin="neonburcht"] .rn-key.x { color: #6d7394; text-shadow: none; background: #1a1c30; box-shadow: inset 0 2px 4px rgb(0 0 0 / .5); }
+html[data-skin="neonburcht"] .rn-mini { border-radius: 8px; font-family: 'Lilita One', var(--head); font-weight: 400; }
+html[data-skin="neonburcht"] .rn-mini.g { background: linear-gradient(180deg, #3cf0a8, #12a46e); }
+html[data-skin="neonburcht"] .rn-mini.o { background: linear-gradient(180deg, #ffd65a, #f09a00); }
+/* Niveaus: glanzende kaartjes; jouw niveau goud omrand. */
+html[data-skin="neonburcht"] .rn-niveau { border: 0; border-radius: 18px; background: linear-gradient(180deg, rgb(var(--k-panel) / .95), rgb(var(--k-bg2) / .92)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .12), inset 0 0 0 2px rgb(var(--k-goud) / .25), 0 5px 0 rgb(var(--k-bg) / .7); }
+html[data-skin="neonburcht"] .rn-niveau span { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.1rem; letter-spacing: .02em; }
+html[data-skin="neonburcht"] .rn-niveau b { border-radius: 50%; font-family: 'Lilita One', var(--head); font-weight: 400; color: #fff; background: linear-gradient(180deg, #4a4590, #2e2a66); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 3px 0 #17143a; }
+html[data-skin="neonburcht"] .rn-niveau.on { background: linear-gradient(180deg, #4b3aa8, #2a206a); box-shadow: inset 0 2px 0 rgb(255 255 255 / .2), inset 0 0 0 3px var(--gold), 0 5px 0 rgb(var(--k-bg) / .7), 0 0 24px rgb(var(--k-goud) / .3); }
+html[data-skin="neonburcht"] .rn-niveau.opgelost b { background: linear-gradient(180deg, #3cf0a8, #12a46e); box-shadow: inset 0 2px 0 rgb(255 255 255 / .45), 0 3px 0 #0b5e40; }
+/* Tellers: gouden en vurige munten. */
+html[data-skin="neonburcht"] .rn-teller { border: 0; border-radius: 16px; background: linear-gradient(180deg, #4a3aa0, #2a206a); box-shadow: inset 0 2px 0 rgb(255 255 255 / .2), inset 0 0 0 2px rgb(var(--k-goud) / .6), 0 4px 0 #17143a; }
+html[data-skin="neonburcht"] .rn-teller b { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.5rem; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 0 rgb(0 0 0 / .35); }
+html[data-skin="neonburcht"] .rn-teller.vuur { box-shadow: inset 0 2px 0 rgb(255 255 255 / .2), inset 0 0 0 2px #ff8c42, 0 4px 0 #17143a; }
+html[data-skin="neonburcht"] .rn-teller.vuur b { color: #ffb47a; }
+html[data-skin="neonburcht"] .rn-naam-spel { font-family: 'Lilita One', var(--head); font-weight: 400; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 0 rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .rn-kaart, html[data-skin="neonburcht"] .rn-klaar { border: 0; border-radius: 20px; background: linear-gradient(180deg, rgb(var(--k-panel) / .94), rgb(var(--k-bg2) / .92)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .12), inset 0 0 0 2px rgb(var(--k-goud) / .3), 0 6px 0 rgb(var(--k-bg) / .7); }
+html[data-skin="neonburcht"] .rn-kaart-kop { font-family: 'Lilita One', var(--head); font-size: .95rem; letter-spacing: .04em; text-transform: none; color: rgb(var(--k-goud-l)); }
+html[data-skin="neonburcht"] .rn-balk { border-radius: 99px; }
+/* Bord van de leerkracht. */
+html[data-skin="neonburcht"] .rnh-intro .title, html[data-skin="neonburcht"] .rnh-naam, html[data-skin="neonburcht"] .rnh-onder h3 { font-family: 'Lilita One', var(--head); font-weight: 400; letter-spacing: .02em; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 0 rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .rnh-intro .title { font-size: 2rem; }
+html[data-skin="neonburcht"] .rnh-qr { border-radius: 16px; box-shadow: 0 0 0 4px var(--gold), 0 8px 0 rgb(var(--k-bg) / .7); }
+html[data-skin="neonburcht"] .rnh-leeg { gap: 7px; }
+html[data-skin="neonburcht"] .rnh-leeg span { width: 38px; height: 38px; border-radius: 30%; background: radial-gradient(ellipse 70% 40% at 35% 18%, rgb(255 255 255 / .16), transparent 60%), linear-gradient(180deg, #3a3270, #221c4a 70%);
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .14), inset 0 -4px 0 rgb(0 0 0 / .35), 0 0 0 2px rgb(var(--k-cyan) / .35), 0 4px 0 rgb(var(--k-bg) / .8); }
+html[data-skin="neonburcht"] .rnh-speler { border-radius: 14px; background: rgb(255 255 255 / .05); }
+html[data-skin="neonburcht"] .rnh-mini i { border-radius: 3px; }
+html[data-skin="neonburcht"] .rnh-onthul-knop { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.4rem; letter-spacing: .03em; border-radius: 22px; }
+html[data-skin="neonburcht"] .rnh-onthul-kaart { border: 0; border-radius: 26px; background: linear-gradient(180deg, rgb(var(--k-panel) / .95), rgb(var(--k-bg2) / .95)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .14), inset 0 0 0 3px rgb(var(--k-goud) / .6), 0 8px 0 rgb(var(--k-bg) / .7), 0 0 40px rgb(var(--k-cyan) / .2); }
+html[data-skin="neonburcht"] .rnh-chip { border-radius: 99px; font-family: 'Lilita One', var(--head); background: rgb(var(--k-cyan) / .16); box-shadow: inset 0 0 0 1px rgb(var(--k-cyan) / .45); }
