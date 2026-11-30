@@ -12,11 +12,13 @@ Een skin geeft heel LANcelot een ander uiterlijk. De leerkracht kiest bij **Inst
 - De stempels in de links (`?v=`, `?m=`) rekenen met het beeld van de skin, dus na een wissel laadt elk toestel de juiste beelden.
 - De server zet `html[data-skin]` al in de pagina. Kaders, knoppen en letters van een skin staan onderaan `public/style.css`.
 - Wisselen stuurt `skin` naar alle schermen; die laden zich opnieuw.
-- Het logo (`logo.webp`) en de woordmerk-titel blijven in elke skin.
+- Een skin mag ook het logo vervangen (`img/logo.webp`, `img/mark.webp`). Klassiek houdt altijd het eigen logo.
+- Alle originelen in volle grootte staan buiten Canva in de projectmap `lancelot/skin-commercieel/originelen/`.
 
 ## Neonburcht (30 nov 2026)
 
 Glanzende 3D-speelgoedstijl, ridder Lancelot met robotdraakje, zwevende burchten, paars-blauw met goud en cyaan.
 Beelden gemaakt met Canva (stijlblad: Canva-beeld MAHcZ8LgvDs, startscherm-voorbeeld MAHcZ-2iF3g).
-Klaar: startscherm, 5 zalen, 8 tegels van het startscherm, mascotte (`public/skins/neonburcht/mascotte.webp`).
+Klaar: startscherm (kalm), 5 zalen, 8 tegels van het startscherm, mascotte (`public/skins/neonburcht/mascotte.webp`),
+eigen groot en klein logo, woordmerk als letters (Lilita One), zotte achtergrond op het wachtscherm van de leerlingen (`zalen/leerling.webp`).
 Nog te doen: de 43 games, Het rijk, Klaseiland, iconen van de spellen en alle andere beelden.

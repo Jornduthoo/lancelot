@@ -2789,3 +2789,15 @@ html[data-skin="neonburcht"] body:has(#home:not(.hidden):not(.in-rijk))::after {
 /* Keuze van de skin (Instellingen > Uiterlijk). */
 .skin-keuze img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
 @media (max-width: 760px) { html[data-skin="neonburcht"] .realm { border-radius: 20px; padding-bottom: 14px; } }
+/* Neonburcht: eigen logo (skinbeelden logo.webp en mark.webp) en het woordmerk als stoere letters in plaats van het geschilderde. */
+html[data-skin="neonburcht"] .brand::before { display: none; }
+html[data-skin="neonburcht"] :is(.brand, .player .mini) .wordmark { aspect-ratio: auto; height: auto; background: none; overflow: visible; filter: drop-shadow(0 3px 0 rgb(var(--k-bg))) drop-shadow(0 4px 8px rgb(0 0 0 / .5));
+  font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 2.3rem; letter-spacing: .01em; line-height: 1; color: rgb(var(--k-cyan-l)); -webkit-text-stroke: 1.5px rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .player .mini .wordmark { font-size: 1.8rem; }
+html[data-skin="neonburcht"] :is(.brand, .player .mini) .wordmark span { display: inline; color: var(--gold); text-shadow: none; }
+html[data-skin="neonburcht"] .brand .wordmark::after { display: none; }
+html[data-skin="neonburcht"] .hero img { filter: drop-shadow(0 10px 24px rgb(var(--k-zwart) / .55)); animation: float 6s ease-in-out infinite; }
+html[data-skin="neonburcht"] .brand img { width: 64px; height: 64px; box-shadow: none; animation: none; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .5)); }
+/* Neonburcht: de zotte achtergrond mag schitteren; alleen achter de tegels wat donkerder zodat alles leesbaar blijft. */
+html[data-skin="neonburcht"]:not([data-thema]) body:has(#home:not(.hidden):not(.in-rijk))::before {
+  background: radial-gradient(ellipse 42% 60% at 50% 58%, rgb(var(--k-bg) / .62), rgb(var(--k-bg) / .12) 75%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
