@@ -804,10 +804,10 @@
     lg.fillStyle = onder;
     lg.fillRect(0, 0, W, H);
     lg.restore();
-    const r = Math.max(1.2, h * .022).toFixed(1);
+    const r = Math.round(Math.max(1.2, h * .022) * 10) / 10;
     const c = '#0c0822';
     g.save();
-    g.filter = `drop-shadow(${r}px 0 0 ${c}) drop-shadow(-${r}px 0 0 ${c}) drop-shadow(0 ${r}px 0 ${c}) drop-shadow(0 -${r}px 0 ${c})`;
+    g.filter = [[r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => `drop-shadow(${dx}px ${dy}px 0 ${c})`).join(' ');
     g.drawImage(los, 0, 0, W, H, x - W / 2, y - (H - voet), W, H);
     g.restore();
   }
