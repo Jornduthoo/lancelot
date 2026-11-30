@@ -2743,3 +2743,49 @@ body:has(.kies-eerst) .panel.form > p.muted.small:last-child { display: none; }
 .cb-bord-lijst button { flex: none; padding: 6px 14px; font-size: 1.2rem; }
 .namen-cb { margin: 8px 0 0; }
 @media (prefers-reduced-motion: reduce) { .cb-bord { animation: none; } }
+
+/* ---------- Skin Neonburcht (Jorn 30 nov): glanzende 3D-speelgoedstijl, zwevende burchten ----------
+   De beelden komen vanzelf uit public/skins/neonburcht/img (src/skin.js). Hier enkel kleuren, letters, kaders en knoppen.
+   De skinkleuren gelden bij het standaardthema; kiest de leerkracht een ander thema, dan blijven diens kleuren. */
+@font-face { font-family: 'Lilita One'; font-weight: 400; font-display: swap; src: url(/fonts/lilita-one-latin-400-normal.woff2) format('woff2'); }
+html[data-skin="neonburcht"] { --head: 'Lilita One', 'Exo 2', system-ui, sans-serif; --cut: 0px; }
+html[data-skin="neonburcht"]:not([data-thema]) {
+  --k-bg: 12 9 38; --k-bg2: 22 16 60; --k-panel: 30 22 80; --k-rand: 74 60 150;
+  --k-tekst: 240 240 255; --k-muted: 176 170 222;
+  --k-cyan: 86 214 255; --k-cyan-l: 150 232 255; --k-blauw: 92 120 255;
+  --k-goud: 255 196 72; --k-goud-l: 255 226 140; --k-goud-d: 196 140 40; --k-paars: 168 112 255;
+}
+html[data-skin="neonburcht"] .panel { clip-path: none; border-radius: 20px; border: 2px solid rgb(var(--k-goud) / .35);
+  background: linear-gradient(180deg, rgb(var(--k-panel) / .86), rgb(var(--k-bg2) / .9)); box-shadow: 0 10px 30px rgb(var(--k-zwart) / .45), inset 0 1px 0 rgb(var(--k-wit) / .12); }
+/* Dikke ronde knoppen met een glanslaag en een 3D-onderrand: ze voelen of je ze echt indrukt. */
+:where(html[data-skin="neonburcht"]) button, :where(html[data-skin="neonburcht"]) a.button, :where(html[data-skin="neonburcht"]) label.button { clip-path: none; border-radius: 14px;
+  background: linear-gradient(180deg, rgb(var(--k-cyan-l)), var(--cyan) 55%, rgb(var(--k-blauw)));
+  box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .45), inset 0 -3px 0 rgb(var(--k-zwart) / .18), 0 4px 0 rgb(var(--k-bg) / .9), 0 6px 14px rgb(var(--k-zwart) / .35); }
+:where(html[data-skin="neonburcht"]) button:active:not(:disabled), :where(html[data-skin="neonburcht"]) a.button:active, :where(html[data-skin="neonburcht"]) label.button:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .35), 0 1px 0 rgb(var(--k-bg) / .9); }
+:where(html[data-skin="neonburcht"]) button.secondary, :where(html[data-skin="neonburcht"]) .button.secondary { background: linear-gradient(180deg, rgb(var(--k-panel)), rgb(var(--k-bg2)));
+  box-shadow: inset 0 0 0 2px rgb(var(--k-goud) / .45), inset 0 2px 0 rgb(var(--k-wit) / .12), 0 4px 0 rgb(var(--k-bg) / .9); }
+:where(html[data-skin="neonburcht"]) button.gold, :where(html[data-skin="neonburcht"]) .button.gold { background: linear-gradient(180deg, rgb(var(--k-goud-l)), var(--gold) 55%, rgb(var(--k-goud-d))); }
+/* De vijf rijken: tegels als glanzende schilden met een gouden rand, het icoon groot en rond. */
+html[data-skin="neonburcht"] .realm { clip-path: none; border-radius: 22px 22px 46% 46% / 22px 22px 18% 18%; border: 3px solid rgb(var(--k-goud) / .75);
+  background: radial-gradient(circle at 50% 0%, rgb(var(--k-paars) / .35), transparent 60%), linear-gradient(180deg, rgb(var(--k-panel) / .92), rgb(var(--k-bg2) / .95));
+  box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .2), inset 0 0 0 2px rgb(var(--k-bg) / .6), 0 8px 0 rgb(var(--k-bg) / .7), 0 14px 26px rgb(var(--k-zwart) / .45); padding-bottom: 30px; }
+html[data-skin="neonburcht"] .realm:hover { transform: translateY(-5px); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .25), 0 0 0 2px var(--gold), 0 12px 0 rgb(var(--k-bg) / .7), 0 0 36px rgb(var(--k-cyan) / .35); }
+html[data-skin="neonburcht"] .realm.on { border-color: var(--cyan); }
+html[data-skin="neonburcht"] .realm::before { border-radius: inherit; }
+html[data-skin="neonburcht"] .realm:not(.on)::after { display: none; }
+html[data-skin="neonburcht"] :is(.snelmenu, .vandaag) { border-radius: 18px; background: linear-gradient(180deg, rgb(var(--k-panel) / .9), rgb(var(--k-bg2) / .9)); box-shadow: inset 0 0 0 2px rgb(var(--k-goud) / .45), 0 6px 18px rgb(var(--k-zwart) / .35); }
+html[data-skin="neonburcht"] .topbar > .snelmenu { border-radius: 18px 0 0 18px; }
+html[data-skin="neonburcht"] .topbar > .snelmenu + .kop-vast-rij { border-radius: 0 18px 18px 0; }
+html[data-skin="neonburcht"] .realm .tile-icon, html[data-skin="neonburcht"] .rijk-kop-icoon { clip-path: none; border-radius: 26px; box-shadow: 0 6px 16px rgb(var(--k-zwart) / .45); }
+html[data-skin="neonburcht"] .realm strong { font-size: clamp(1.15rem, 1.6vw, 1.45rem); letter-spacing: .02em; color: rgb(var(--k-goud-l)); text-shadow: 0 2px 0 rgb(var(--k-bg)); }
+html[data-skin="neonburcht"] .realm .tag { color: rgb(var(--k-cyan-l)); }
+html[data-skin="neonburcht"] .module { clip-path: none; border-radius: 20px; border: 2px solid rgb(var(--k-goud) / .4); box-shadow: inset 0 2px 0 rgb(var(--k-wit) / .12), 0 6px 0 rgb(var(--k-bg) / .7); }
+html[data-skin="neonburcht"] .module .tile-icon { border-radius: 18px; }
+html[data-skin="neonburcht"] .kop-vast-rij { background: linear-gradient(180deg, rgb(var(--k-panel) / .9), rgb(var(--k-bg2) / .9)); box-shadow: inset 0 0 0 2px rgb(var(--k-goud) / .45), 0 6px 18px rgb(var(--k-zwart) / .35); }
+/* De mascotte (Lancelot en zijn robotdraakje) zwaait rechtsonder op het startscherm; enkel als er naast de tegels plaats is. */
+html[data-skin="neonburcht"] body:has(#home:not(.hidden):not(.in-rijk))::after { content: ''; position: fixed; right: 1.5vw; bottom: 0; z-index: 0; pointer-events: none;
+  width: clamp(160px, 17vw, 300px); aspect-ratio: 1; background: url('/skins/neonburcht/mascotte.webp') bottom / contain no-repeat; filter: drop-shadow(0 8px 18px rgb(var(--k-zwart) / .6)); }
+@media (max-width: 1699px) { html[data-skin="neonburcht"] body::after { display: none; } }
+/* Keuze van de skin (Instellingen > Uiterlijk). */
+.skin-keuze img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+@media (max-width: 760px) { html[data-skin="neonburcht"] .realm { border-radius: 20px; padding-bottom: 14px; } }

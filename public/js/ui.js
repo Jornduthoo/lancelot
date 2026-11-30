@@ -56,6 +56,35 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', themaKiezer);
   else themaKiezer();
 
+  // ---------- Skin ----------
+  // Een skin geeft héél LANcelot een ander uiterlijk: alle beelden, achtergronden en kaders (src/skin.js).
+  // Klassiek blijft altijd. De server zet html[data-skin] al in de pagina, zodat er niets verspringt.
+  const SKINS = [
+    { id: 'klassiek', naam: 'Klassiek', uitleg: 'LANcelot zoals je hem kent' },
+    { id: 'neonburcht', naam: 'Neonburcht', uitleg: 'Glanzende 3D-ridders en zwevende burchten' },
+  ];
+  const skinNu = () => document.documentElement.dataset.skin || 'klassiek';
+  function skinKiezer() {
+    const vak = document.getElementById('thema-kiezer');
+    if (!vak || vak.querySelector('.skin-raster')) return;
+    const kop = document.createElement('div');
+    kop.innerHTML = '<h3>Skin</h3><p class="muted small">Kies het uiterlijk van LANcelot: alle beelden, achtergronden en kaders. Geldt voor het bord en de schermen van de leerlingen.</p><div class="thema-raster skin-raster"></div>';
+    vak.prepend(...kop.childNodes);
+    const raster = vak.querySelector('.skin-raster');
+    for (const k of SKINS) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'secondary thema-keuze skin-keuze';
+      b.dataset.skin = k.id;
+      b.setAttribute('aria-pressed', String(k.id === skinNu()));
+      b.innerHTML = `<img src="/img/skins/${k.id}.webp" alt=""><strong>${k.naam}</strong><small>${k.uitleg}</small>`;
+      b.addEventListener('click', () => { if (window.Ui.hostSocket && k.id !== skinNu()) window.Ui.hostSocket.emit('skin-zet', k.id); });
+      raster.appendChild(b);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skinKiezer);
+  else skinKiezer();
+
   // ---------- Taal ----------
   // Vult een leeg <div id="taal-kiezer"> met de talen (alleen op het leerkrachtenscherm). De taal geldt voor alle schermen.
   const TALEN = [{ id: 'nl', naam: 'Nederlands', vlag: '<svg viewBox="0 0 3 2"><path fill="#000" d="M0 0h1v2H0z"/><path fill="#fdda24" d="M1 0h1v2H1z"/><path fill="#ef3340" d="M2 0h1v2H2z"/></svg>' }, { id: 'en', naam: 'English', vlag: '<svg viewBox="0 0 60 30"><clipPath id="vlag-uk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#vlag-uk)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>' }, { id: 'fr', naam: 'Français', vlag: '<svg viewBox="0 0 3 2"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce1126" d="M2 0h1v2H2z"/></svg>' }, { id: 'es', naam: 'Español', vlag: '<svg viewBox="0 0 3 2"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>' }, { id: 'de', naam: 'Deutsch', vlag: '<svg viewBox="0 0 5 3"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#d00" d="M0 1h5v1H0z"/><path fill="#ffce00" d="M0 2h5v1H0z"/></svg>' }];
@@ -391,6 +420,8 @@
       Pauze.volg(socket, isHost);
       socket.on('uitleg', u => u && toonUitleg(u));
       socket.on('thema', zetThema);
+      // Een andere skin gekozen: andere beelden, dus dit scherm opnieuw laden.
+      socket.on('skin', id => { if (id && id !== skinNu()) location.reload(); });
       // Een andere taal gekozen: dit scherm opnieuw laden, dan komt het woordenboek mee.
       socket.on('taal', id => { if (id && id !== taalNu) location.reload(); });
       // Na een update (de server startte opnieuw): dit scherm laadt zichzelf opnieuw met de nieuwe versie.
