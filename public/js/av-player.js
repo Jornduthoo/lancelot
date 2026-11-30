@@ -144,23 +144,58 @@ const AV_TABS = [
     { key: 'schild', label: 'Kleur van je schild', colors: Avatar.SHIELDS },
   ] },
 ];
+// Skin Neonburcht: geschilderde figuren. Dan kies je een figuur, je huidskleur, je kleur, je wapen en je runen.
+const AV_TABS_KLASSIEK = AV_TABS.slice();
+const AV_TABS_SKIN = [
+  { id: 'ridder', label: '🧑 Ridder', rows: [
+    { key: 'figuur', list: Avatar.FIGUREN, offset: 1, fig: true },
+    { key: 'huid', label: 'Huidskleur', colors: Avatar.SKINS },
+  ] },
+  { id: 'harnas', label: '🎨 Kleur', rows: [{ key: 'kleur', label: 'Kleur van je ridder', colors: Avatar.COLORS }] },
+  AV_TABS.find(t => t.id === 'wapen'),
+  AV_TABS.find(t => t.id === 'runen'),
+];
+function avTabsZet() {
+  const skin = Avatar.geschilderd();
+  AV_TABS.length = 0;
+  AV_TABS.push(...(skin ? AV_TABS_SKIN : AV_TABS_KLASSIEK));
+  if (!AV_TABS.some(t => t.id === avState.tab)) avState.tab = 'ridder';
+  $('av-tabs').innerHTML = AV_TABS.map(t => {
+    const [teken, ...rest] = t.label.split(' ');
+    return `<button type="button" class="av-tab" data-tab="${t.id}"><span class="av-teken">${teken}</span> <span class="av-tabnaam">${rest.join(' ')}</span></button>`;
+  }).join('');
+  for (const b of $('av-tabs').querySelectorAll('.av-tab')) {
+    b.addEventListener('click', () => { avState.tab = b.dataset.tab; avOptions(); });
+  }
+}
 avState.tab = 'ridder';
 // Hoeveel runenkrans je al verdiende in het Runenraadsel (de server weet het).
 avState.krans = { niveau: 0, drempels: [0, 5, 15, 30, 50] };
 avState.back = false;
 
 // Het teken (emoji) apart, zodat een skin er een geschilderd icoon van kan maken.
-$('av-tabs').innerHTML = AV_TABS.map(t => {
-  const [teken, ...rest] = t.label.split(' ');
-  return `<button type="button" class="av-tab" data-tab="${t.id}"><span class="av-teken">${teken}</span> <span class="av-tabnaam">${rest.join(' ')}</span></button>`;
-}).join('');
-for (const b of $('av-tabs').querySelectorAll('.av-tab')) {
-  b.addEventListener('click', () => { avState.tab = b.dataset.tab; avOptions(); });
-}
+avTabsZet();
+// Zodra de geschilderde figuren binnen zijn: de tabbladen van de skin, en de maker opnieuw tekenen als hij open staat.
+let avWasSkin = Avatar.geschilderd();
+Avatar.onChange(() => {
+  if (Avatar.geschilderd() === avWasSkin) return;
+  avWasSkin = Avatar.geschilderd();
+  avTabsZet();
+  if (!maker.classList.contains('hidden')) avRefresh();
+});
 
 // Een tegel: de ridder met die keuze, of enkel zijn hoofd of schild.
 function avTile(row, i) {
-  const av = { ...avState.draft, [row.key]: i };
+  // Skin Neonburcht: het geschilderde wapen zelf, groot op de tegel.
+  const wp = row.weapon && Avatar.geschilderd() && Avatar.wapenPrent(i);
+  if (wp) {
+    const c = document.createElement('canvas');
+    c.width = 60; c.height = 90;
+    const sc = Math.min(54 / wp.width, 84 / wp.height);
+    c.getContext('2d').drawImage(wp, (60 - wp.width * sc) / 2, (90 - wp.height * sc) / 2, wp.width * sc, wp.height * sc);
+    return c;
+  }
+  const av = { ...avState.draft, [row.key]: i + (row.offset || 0) };
   // Haar zie je niet onder een gesloten helm: toon het dan onder het holovizier.
   if (row.hair && !Avatar.OPEN.includes(av.helm)) av.helm = 8;
   const src = Avatar.sprite(av, { k: 6, back: !!row.back });
@@ -168,7 +203,7 @@ function avTile(row, i) {
   // In de skin Neonburcht is de ridder een chibi (groter hoofd, kleiner lijf): dan liggen de stukken elders.
   const chibi = document.documentElement.dataset.skin === 'neonburcht';
   const crop = chibi
-    ? (row.head ? [0, .3, 12, 9.8] : row.shield ? [6.7, 10.1, 4.6, 5.8] : row.weapon ? [.6, 5.4, 6.6, 8.8] : row.arm ? [.8, 8.6, 5.4, 6] : [0, 0, 12, 17])
+    ? (row.head ? [0, .3, 12, 9.8] : row.shield ? [6.7, 10.1, 4.6, 5.8] : row.weapon ? (Avatar.geschilderd() ? [0, 4.4, 6.6, 9.6] : [.6, 5.4, 6.6, 8.8]) : row.arm ? [.8, 8.6, 5.4, 6] : [0, 0, 12, 17])
     : (row.head ? [0, 0, 12, 8] : row.shield ? [7, 8.6, 5, 6.4] : row.weapon ? [0, 3.5, 7, 10] : row.arm ? [0, 7, 6, 7] : [0, 0, 12, 17]);
   c.width = crop[2] * 6;
   c.height = crop[3] * 6;
@@ -194,7 +229,9 @@ function avOptions() {
       uitleg.textContent = `Verdien runen met het Runenraadsel van elke dag. Jij hebt er ${avState.krans.runen || 0}.`;
       row.appendChild(uitleg);
     }
-    (r.colors || r.list).forEach((item, i) => {
+    (r.colors || r.list).forEach((item, i0) => {
+      if (r.fig && !Avatar.figuurKlaar(i0)) return;
+      const i = i0 + (r.offset || 0);
       const b = document.createElement('button');
       b.type = 'button';
       const locked = r.runes && i > avState.krans.niveau;
@@ -206,7 +243,7 @@ function avOptions() {
         b.setAttribute('aria-label', `${r.label} ${i + 1}`);
       } else {
         b.className = 'av-tile' + (d[r.key] === i ? ' on' : '') + (r.head ? ' head' : r.shield ? ' shield' : r.weapon || r.arm ? ' weapon' : '');
-        b.appendChild(avTile(r, i));
+        b.appendChild(avTile(r, i0));
         const name = document.createElement('span');
         name.textContent = locked ? `🔒 ${avState.krans.drempels[i]} runen` : item.name;
         b.appendChild(name);
@@ -273,6 +310,8 @@ $('av-turn').addEventListener('click', () => {
 });
 $('av-random').addEventListener('click', () => {
   avState.draft = { ...Avatar.random(), runen: avState.draft.runen };
+  // Skin: ook een willekeurige geschilderde figuur.
+  if (Avatar.geschilderd()) { const ok = Avatar.FIGUREN.map((_, i) => i).filter(Avatar.figuurKlaar); avState.draft.figuur = ok[Math.floor(Math.random() * ok.length)] + 1; }
   avRefresh(true);
   sfx.swoosh();
 });

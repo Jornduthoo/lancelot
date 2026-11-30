@@ -51,6 +51,8 @@ const Avatar = (() => {
     helm: HELMS.length, accent: ACCENTS.length, kleur: COLORS.length, vizier: VISORS.length,
     patroon: PATTERNS.length, schild: SHIELDS.length, wapen: WEAPONS.length, huid: SKINS.length,
     type: TYPES.length, haar: HAIRS.length, haarkleur: HAIR_COLORS.length, harnas: ARMORS.length, rug: BACKS.length, arm: ARMS.length, runen: RUNES.length,
+    // Skin Neonburcht: welke geschilderde figuur (0 = vanzelf, volgens helm en type). Ruimte voor meer figuren later.
+    figuur: 64,
   };
 
   const pick = n => Math.floor(Math.random() * n);
@@ -58,6 +60,7 @@ const Avatar = (() => {
     const av = {};
     for (const [k, n] of Object.entries(KEYS)) av[k] = pick(n);
     av.runen = 0;
+    av.figuur = 0;
     if (av.schild === av.kleur % SHIELDS.length) av.schild = (av.schild + 1) % SHIELDS.length;
     return av;
   }
@@ -1062,6 +1065,112 @@ const Avatar = (() => {
     g.clearRect(0, 0, w, h);
     g.drawImage(o, 0, 0);
   }
+  // ---------- Skin Neonburcht: geschilderde chibi-ridders (Jorn 30 nov) ----------
+  // Tien geschilderde ridders, één per helm, in zilver met groene stof en een groen schild.
+  // Het groen krijgt de kleur die het kind koos, het gezicht zijn huidskleur. Het wapen komt in de hand.
+  const PAD = '/skins/neonburcht/ridders/';
+  // Alle geschilderde figuren. In de skin kiest een kind er één (av.figuur = plaats + 1); 0 = vanzelf volgens helm en type.
+  const FIGUREN = [
+    ...HELMS.map((h, i) => ({ name: h.name, bestand: `helm-${i}` })),
+    ...['Ridderes', 'Vlechtenridder', 'Spitsridderes', 'Neonridderes', 'Kapridderes', 'Zilverridderes'].map((name, i) => ({ name, bestand: `ridderes-${i}` })),
+    ...['Kroonprinses', 'Tiaraprinses', 'Sterrenprinses', 'Neonprinses', 'Gouden prinses', 'Bloemenprinses'].map((name, i) => ({ name, bestand: `prinses-${i}` })),
+    ...['Vikingridder', 'Koningsridder', 'Robotridder', 'Samoerairidder', 'Leeuwenridder', 'Tovenaarsridder'].map((name, i) => ({ name, bestand: `extra-${i}` })),
+  ];
+  const PRENT = { fig: [], wapen: [], klaar: false, bezig: false };
+  const HAND = { x: .075, y: .66 };
+  function laadPrenten() {
+    if (PRENT.bezig || typeof Image === 'undefined') return;
+    PRENT.bezig = true;
+    let open = FIGUREN.length + WEAPONS.length;
+    const klaar = () => {
+      if (--open > 0) return;
+      PRENT.klaar = HELMS.every((_, i) => PRENT.fig[i]);
+      cache.clear();
+      for (const fn of listeners) fn();
+    };
+    FIGUREN.forEach((f, i) => { const im = new Image(); im.onload = () => { PRENT.fig[i] = im; klaar(); }; im.onerror = klaar; im.src = `${PAD}${f.bestand}.webp`; });
+    WEAPONS.forEach((_, i) => { const im = new Image(); im.onload = () => { PRENT.wapen[i] = im; klaar(); }; im.onerror = klaar; im.src = `${PAD}wapen-${i}.webp`; });
+  }
+  const rgb = hex => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  function hsv(r, g, b) {
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    let h = 0;
+    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(h * 60 + 360) % 360, mx ? d / mx : 0, mx / 255];
+  }
+  function uitHsv(h, s, v) {
+    const c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c;
+    const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+  }
+  // De geschilderde ridder in de gekozen kleuren, op ware grootte (één keer per combinatie).
+  const gekleurd = new Map();
+  // Welke figuur: de gekozen, of vanzelf volgens helm (en ridderes als die er is).
+  function figuurVan(a) {
+    const f = a.figuur - 1;
+    if (f >= 0 && PRENT.fig[f]) return f;
+    if (a.type === 1 && PRENT.fig[HELMS.length + (a.helm % 6)]) return HELMS.length + (a.helm % 6);
+    return a.helm;
+  }
+  // Bij deze figuren zie je het gezicht: daar krijgt de huid de gekozen huidskleur.
+  const GEZICHT = new Set([2, 4, 5, 6, 7, 8]);
+  const HUID_BASIS = [245, 170, 82]; // de huid zoals ze geschilderd is
+  function prent(fig, kleur, huid) {
+    const key = `${fig}|${kleur}|${huid}`;
+    if (gekleurd.has(key)) return gekleurd.get(key);
+    const im = PRENT.fig[fig];
+    const helm = fig;
+    const c = document.createElement('canvas');
+    c.width = im.width; c.height = im.height;
+    const g = c.getContext('2d');
+    g.drawImage(im, 0, 0);
+    const data = g.getImageData(0, 0, c.width, c.height);
+    const px = data.data;
+    const [th, ts, tv] = hsv(...rgb(kleur));
+    const wit = ts < .12; // wit/zilver harnas: het groen wordt licht staal
+    const huidRgb = rgb(huid);
+    // Huid alleen kleuren bij helmen waar je het gezicht ziet; anders pakt het koperkleurige glans van het staal.
+    const hoofdTot = (helm >= HELMS.length && ![13, 24].includes(helm)) || GEZICHT.has(helm) ? c.height * .5 : 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] < 8) continue;
+      const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
+      if (h > 85 && h < 170 && s > .28 && v > .12) {
+        const [r, gg, b] = wit ? uitHsv(220, .08, Math.min(1, v * 1.15)) : uitHsv(th, Math.min(1, ts * Math.min(1.1, s / .8)), Math.min(1, v * Math.max(.75, tv) / .8));
+        px[i] = r; px[i + 1] = gg; px[i + 2] = b;
+      } else if ((i / 4) / c.width < hoofdTot && h > 8 && h < 46 && s > .25 && v > .4) {
+        // Zachte overgang en vermenigvuldigen, zodat de schaduw op het gezicht blijft en er geen vlekken komen.
+        const cl = x => Math.max(0, Math.min(1, x));
+        const w = cl(1 - Math.abs(h - 27) / 19) * cl((s - .25) / .12) * cl((v - .4) / .15);
+        for (let j = 0; j < 3; j++) px[i + j] = Math.min(255, px[i + j] * (1 - w + w * huidRgb[j] / HUID_BASIS[j]));
+      }
+    }
+    g.putImageData(data, 0, 0);
+    if (gekleurd.size > 60) gekleurd.clear();
+    gekleurd.set(key, c);
+    return c;
+  }
+  function tekenPrent(c, k, av, opts) {
+    const a = clean(av) || random();
+    const pal = palette(a, opts);
+    const g = c.getContext('2d');
+    g.save(); g.scale(k, k); drawRunes(g, a.runen); g.restore();
+    const im = prent(figuurVan(a), pal.C, pal.F);
+    // Iets kleiner en naar rechts, zodat het wapen links in de hand nog binnen het beeld past.
+    const H = c.height * .9, W = im.width * H / im.height;
+    const x0 = Math.min(c.width - W, (c.width - W) / 2 + c.width * .09), y0 = c.height - H;
+    const r = Math.max(1, k * .22);
+    g.save();
+    g.filter = [[r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => `drop-shadow(${dx}px ${dy}px 0 #120a2e)`).join(' ');
+    const w = PRENT.wapen[a.wapen];
+    if (w) {
+      const wh = H * .56, ww = w.width * wh / w.height;
+      const hx = x0 + W * HAND.x, hy = y0 + H * HAND.y;
+      g.drawImage(w, hx - ww / 2, hy - wh * .8, ww, wh);
+    }
+    g.drawImage(im, x0, y0, W, H);
+    g.restore();
+  }
+
   // Een canvas met de ridder, k pixels per eenheid (12 breed, 17 hoog).
   // opts.back: van achteren; opts.armor: harnaskleur opleggen (bijvoorbeeld de kleur van het team).
   function sprite(av, opts = {}) {
@@ -1071,8 +1180,13 @@ const Avatar = (() => {
     const c = document.createElement('canvas');
     c.width = 12 * k;
     c.height = 17 * k;
-    drawKnight(c.getContext('2d'), k, av, opts);
-    if (skinNu() === 'neonburcht') vinyl(c, k);
+    const nb = skinNu() === 'neonburcht';
+    if (nb) laadPrenten();
+    if (nb && PRENT.klaar && !opts.back) tekenPrent(c, k, av, opts);
+    else {
+      drawKnight(c.getContext('2d'), k, av, opts);
+      if (nb) vinyl(c, k);
+    }
     if (cache.size > 400) cache.clear();
     cache.set(key, c);
     return c;
@@ -1120,6 +1234,7 @@ const Avatar = (() => {
 
   return {
     COLORS, VISORS, SHIELDS, SKINS, HAIR_COLORS, TYPES, HAIRS, ARMORS, BACKS, ARMS, RUNES, OPEN, HELMS, ACCENTS, PATTERNS, WEAPONS, KEYS,
+    FIGUREN, geschilderd: () => PRENT.klaar && skinNu() === 'neonburcht', figuurKlaar: i => !!PRENT.fig[i], wapenPrent: i => PRENT.wapen[i] || null,
     random, clean, sprite, head, chip, kFor, byName, setAll, setMine, mine: () => mine, all: () => all, onChange: fn => listeners.push(fn),
   };
 })();
