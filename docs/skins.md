@@ -22,3 +22,7 @@ Beelden gemaakt met Canva (stijlblad: Canva-beeld MAHcZ8LgvDs, startscherm-voorb
 Klaar: startscherm (kalm), 5 zalen, 8 tegels van het startscherm, mascotte (`public/skins/neonburcht/mascotte.webp`),
 eigen groot en klein logo, woordmerk als letters (Lilita One), zotte achtergrond op het wachtscherm van de leerlingen (`zalen/leerling.webp`).
 Nog te doen: de 43 games, Het rijk, Klaseiland, iconen van de spellen en alle andere beelden.
+
+Ridders in Neonburcht: getekend in code als chibi-speelgoed (groot hoofd, gelakt harnas in de kleur van het kind met gouden randen,
+groot wapen vóór de ridder, schaduw, dikke contour). Alle keuzes van Klassiek blijven, plus 3 extra wapens.
+De geschilderde figuren (#725) zijn weg: Jorn vond de maker zo te arm aan keuzes.
