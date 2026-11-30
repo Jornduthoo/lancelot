@@ -814,6 +814,10 @@
     else for (const [r, paden] of Object.entries(PAD_RIJK)) if (paden.includes(pad)) a = r === 'geen' ? 'start' : r;
     if (a) document.documentElement.dataset.achter = a;
     else delete document.documentElement.dataset.achter;
+    // Welke pagina: een skin kan zo elke pagina een eigen achtergrond geven (Neonburcht, style.css).
+    const p = pad === 'host' ? '' : pad.replace(/\.html$/, '').replace(/[^a-z0-9-]/g, '');
+    if (p) document.documentElement.dataset.pagina = p;
+    else delete document.documentElement.dataset.pagina;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zetAchter);
   else zetAchter();
