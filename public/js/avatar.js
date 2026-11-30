@@ -954,9 +954,9 @@ const Avatar = (() => {
     const chibi = skinNu() === 'neonburcht';
     const hoofd = fn => {
       if (!chibi) return fn();
-      g.save(); g.translate(6, 8); g.scale(1.22, 1.22); g.translate(-6, -8); fn(); g.restore();
+      g.save(); g.translate(6, 8); g.scale(1.4, 1.4); g.translate(-6, -8); fn(); g.restore();
     };
-    if (chibi) { g.translate(6, 17); g.scale(.86, .86); g.translate(-6, -17); }
+    if (chibi) { g.translate(6, 17); g.scale(.82, .82); g.translate(-6, -17); }
     drawRunes(g, a.runen);
     if (opts.back) {
       // Van achteren: het wapen over de schouder, de cape (of het rugstuk) met het schild erop.
@@ -1013,8 +1013,8 @@ const Avatar = (() => {
     const w = c.width, h = c.height;
     g.save();
     g.globalCompositeOperation = 'source-atop';
-    const glans = g.createRadialGradient(w * .32, h * .2, 0, w * .32, h * .2, w * .75);
-    glans.addColorStop(0, 'rgba(255,255,255,.28)');
+    const glans = g.createRadialGradient(w * .38, h * .16, 0, w * .38, h * .16, w * .7);
+    glans.addColorStop(0, 'rgba(255,255,255,.36)');
     glans.addColorStop(.45, 'rgba(255,255,255,.06)');
     glans.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = glans;
@@ -1035,10 +1035,25 @@ const Avatar = (() => {
     const m = document.createElement('canvas');
     m.width = w; m.height = h;
     m.getContext('2d').putImageData(data, 0, 0);
+    const r = Math.max(1, k * .3);
+    // Randlicht: een smalle cyaan rand rechtsboven, zoals bij de geschilderde figuren.
+    const rand = document.createElement('canvas');
+    rand.width = w; rand.height = h;
+    const rg = rand.getContext('2d');
+    rg.drawImage(m, 0, 0);
+    rg.globalCompositeOperation = 'source-in';
+    rg.fillStyle = 'rgb(120,230,255)';
+    rg.fillRect(0, 0, w, h);
+    rg.globalCompositeOperation = 'destination-out';
+    rg.drawImage(m, -r * 1.1, r * .7);
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    g.globalAlpha = .55;
+    g.drawImage(rand, 0, 0);
+    g.restore();
     const o = document.createElement('canvas');
     o.width = w; o.height = h;
     const og = o.getContext('2d');
-    const r = Math.max(1, k * .3);
     for (let i = 0; i < 16; i++) {
       const t = i / 16 * Math.PI * 2;
       og.drawImage(m, Math.cos(t) * r, Math.sin(t) * r);
@@ -1070,7 +1085,7 @@ const Avatar = (() => {
     const full = sprite(av, { k });
     const c = document.createElement('canvas');
     c.width = full.width;
-    c.height = Math.round((skinNu() === 'neonburcht' ? 9.6 : 8) * k);
+    c.height = Math.round((skinNu() === 'neonburcht' ? 9.8 : 8) * k);
     c.getContext('2d').drawImage(full, 0, 0);
     cache.set(key, c);
     return c;
