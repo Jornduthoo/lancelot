@@ -149,7 +149,11 @@ avState.tab = 'ridder';
 avState.krans = { niveau: 0, drempels: [0, 5, 15, 30, 50] };
 avState.back = false;
 
-$('av-tabs').innerHTML = AV_TABS.map(t => `<button type="button" class="av-tab" data-tab="${t.id}">${t.label}</button>`).join('');
+// Het teken (emoji) apart, zodat een skin er een geschilderd icoon van kan maken.
+$('av-tabs').innerHTML = AV_TABS.map(t => {
+  const [teken, ...rest] = t.label.split(' ');
+  return `<button type="button" class="av-tab" data-tab="${t.id}"><span class="av-teken">${teken}</span> <span class="av-tabnaam">${rest.join(' ')}</span></button>`;
+}).join('');
 for (const b of $('av-tabs').querySelectorAll('.av-tab')) {
   b.addEventListener('click', () => { avState.tab = b.dataset.tab; avOptions(); });
 }
@@ -164,7 +168,7 @@ function avTile(row, i) {
   // In de skin Neonburcht is de ridder een chibi (groter hoofd, kleiner lijf): dan liggen de stukken elders.
   const chibi = document.documentElement.dataset.skin === 'neonburcht';
   const crop = chibi
-    ? (row.head ? [0, .4, 12, 9.4] : row.shield ? [6.6, 9.6, 5, 6.2] : row.weapon ? [0, 4.6, 7, 9.4] : row.arm ? [0, 8, 6, 6.4] : [0, 0, 12, 17])
+    ? (row.head ? [0, .3, 12, 9.8] : row.shield ? [6.7, 10.1, 4.6, 5.8] : row.weapon ? [.6, 5.4, 6.6, 8.8] : row.arm ? [.8, 8.6, 5.4, 6] : [0, 0, 12, 17])
     : (row.head ? [0, 0, 12, 8] : row.shield ? [7, 8.6, 5, 6.4] : row.weapon ? [0, 3.5, 7, 10] : row.arm ? [0, 7, 6, 7] : [0, 0, 12, 17]);
   c.width = crop[2] * 6;
   c.height = crop[3] * 6;
