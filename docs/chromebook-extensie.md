@@ -80,6 +80,11 @@ Op school gaat dat rechtstreeks. Elders gaat het via het internetadres van de co
 - Chrome kwijt of gestolen? Klik op **Alle Chromes loskoppelen**: elke sleutel werkt dan meteen niet meer.
 - De Chromebooks van de leerlingen melden nog altijd alleen op school. Thuis zie je dus niemand (tenzij de leerlingen op school zijn).
 
+## Wie zit er niet bij jou, toegelaten sites
+
+- **Wie zit nu bij mij?** (Namen › Chromebooks › Nu): vink uit wie elders zit, bv. bij een andere leerkracht. Die Chromebook gaat niet op slot, niet op zwart en wordt niet teruggestuurd. Elke dag staat iedereen weer aangevinkt.
+- **Toegelaten als LANcelot vastzit**: sites die open mogen terwijl LANcelot vastzit, bv. `bingel.be, wikipedia.org` tijdens een toets. Ook subdomeinen mogen (www.bingel.be, leerling.bingel.be).
+
 ## Privacy
 
 - Alleen de site en de titel van elk tabblad, nooit het volledige adres, de inhoud of wat er getypt wordt.

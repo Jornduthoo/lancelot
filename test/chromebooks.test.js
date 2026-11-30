@@ -148,7 +148,7 @@ test('van overal bedienen: de routes vragen een sleutel en geven geen e-mailadre
   klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor'] });
   const app = express();
   const verstuurd = [];
-  const kanaal = { emit: (...a) => verstuurd.push(a), except: () => kanaal, to: () => kanaal, on: () => {} };
+  const kanaal = { emit: (...a) => verstuurd.push(a), except: () => kanaal, to: () => kanaal, on: () => {}, sockets: new Map([['s1', { id: 's1', data: {}, emit: (...a) => verstuurd.push(a) }]]) };
   const io = { of: () => kanaal, to: () => kanaal };
   let p = { aan: false, tekst: '' };
   const pauze = { stand: () => p, zet: (aan, tekst) => (p = { aan, tekst }), opWijziging: () => {} };
@@ -182,4 +182,30 @@ test('van overal bedienen: de routes vragen een sleutel en geven geen e-mailadre
     server.close();
     cb.schrijfNu();
   }
+});
+
+test('wie elders zit, wordt niet vastgezet; toegelaten sites mogen open terwijl LANcelot vastzit', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor', 'Mats'] });
+    cb.koppel('noor@school.be', 'Noor'); cb.koppel('mats@school.be', 'Mats');
+    const fout = f => { try { f(); return null; } catch (e) { return e.message; } };
+    cb.zet({ vast: true, sites: 'https://www.Bingel.be/les, wikipedia.org' });
+    const slecht = fout(() => cb.zet({ sites: 'niets' }));
+    cb.zet({ elders: { naam: 'noor', aan: true } });
+    const p = { aan: true, tekst: 'Kijk' };
+    const noor = cb.stand(p, 'noor@school.be'), mats = cb.stand(p, 'mats@school.be');
+    const lijst = (cb.meld('a', { email: 'noor@school.be', tabs: [] }), cb.toestellen().map(t => [t.naam, t.nietHier]));
+    cb.zet({ elders: { naam: 'Noor', aan: false } });
+    const terug = cb.stand(p, 'noor@school.be').vast;
+    const vreemd = fout(() => cb.zet({ elders: { naam: 'Iemand', aan: true } }));
+    return { noor, mats, slecht, lijst, terug, vreemd, elders: cb.instellingen().elders };
+  `);
+  assert.deepStrictEqual(r.noor, { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' } });
+  assert.deepStrictEqual(r.mats, { vast: true, toegestaan: ['bingel.be', 'wikipedia.org'], pauze: { aan: true, tekst: 'Kijk' } });
+  assert.match(r.slecht, /geen site/);
+  assert.deepStrictEqual(r.lijst, [['Noor', true]]);
+  assert.strictEqual(r.terug, true);
+  assert.match(r.vreemd, /klaslijst/);
+  assert.deepStrictEqual(r.elders, []);
 });
