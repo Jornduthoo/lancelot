@@ -777,8 +777,44 @@
 
   // ---------- Alles samen ----------
 
+  // Skin Neonburcht: het huisdier als glanzend vinyl speelgoed, zoals de ridder (avatar.js vinyl):
+  // eerst apart tekenen, dan een glanslicht erop en een donkere contour errond (Jorn 30 nov).
+  const skinNu = () => (typeof document !== 'undefined' && document.documentElement.dataset.skin) || 'klassiek';
+  let los = null;
+  function tekenVinyl(g, dier, x, y, h, opts) {
+    const W = Math.ceil(h * 2.2), H = Math.ceil(h * 2.8), voet = Math.round(h * .45);
+    if (!los) los = document.createElement('canvas');
+    if (los.width < W || los.height < H) { los.width = Math.max(los.width, W); los.height = Math.max(los.height, H); }
+    const lg = los.getContext('2d');
+    lg.setTransform(1, 0, 0, 1, 0, 0);
+    lg.clearRect(0, 0, los.width, los.height);
+    teken(lg, dier, W / 2, H - voet, h, { ...opts, _vinyl: true });
+    lg.save();
+    lg.globalCompositeOperation = 'source-atop';
+    const cx = W / 2 - h * .14, cy = H - voet - h * .78;
+    const glans = lg.createRadialGradient(cx, cy, 0, cx, cy, h * .75);
+    glans.addColorStop(0, 'rgba(255,255,255,.34)');
+    glans.addColorStop(.5, 'rgba(255,255,255,.07)');
+    glans.addColorStop(1, 'rgba(255,255,255,0)');
+    lg.fillStyle = glans;
+    lg.fillRect(0, 0, W, H);
+    const onder = lg.createLinearGradient(0, H - voet - h * .5, 0, H - voet);
+    onder.addColorStop(0, 'rgba(20,8,60,0)');
+    onder.addColorStop(1, 'rgba(20,8,60,.28)');
+    lg.fillStyle = onder;
+    lg.fillRect(0, 0, W, H);
+    lg.restore();
+    const r = Math.max(1.2, h * .022).toFixed(1);
+    const c = '#0c0822';
+    g.save();
+    g.filter = `drop-shadow(${r}px 0 0 ${c}) drop-shadow(-${r}px 0 0 ${c}) drop-shadow(0 ${r}px 0 ${c}) drop-shadow(0 -${r}px 0 ${c})`;
+    g.drawImage(los, 0, 0, W, H, x - W / 2, y - (H - voet), W, H);
+    g.restore();
+  }
+
   function teken(g, dier, x, y, h, opts = {}) {
     if (!dier) return;
+    if (!opts._vinyl && skinNu() === 'neonburcht') return tekenVinyl(g, dier, x, y, h, opts);
     const o = { t: 0, ...opts };
     const K = KLEUREN[dier.kleur] || KLEUREN[0];
     g.save();
@@ -831,7 +867,7 @@
   const cache = new Map();
   function sprite(dier, h = 48) {
     if (!dier) return null;
-    const sleutel = `${dier.soort}|${dier.kleur}|${dier.fase}|${dier.hoed || ''}|${h}`;
+    const sleutel = `${dier.soort}|${dier.kleur}|${dier.fase}|${dier.hoed || ''}|${h}|${skinNu()}`;
     let c = cache.get(sleutel);
     if (c) return c;
     c = document.createElement('canvas');
