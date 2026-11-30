@@ -18,7 +18,7 @@ function isTekst(s) {
   if (/^[a-z0-9_-]+$/.test(t) && /[-_]/.test(t)) return false; // id-met-streepjes
   if (/^[.#]?[a-z][\w-]*([ .#>:[][\w\-="'\]():.#> ]*)?$/.test(t) && !/[A-Z]/.test(t) && !/\b(de|het|een|en|is|van|je|niet|op|in|met|naar|tegen|door|voor|om|aan|bij|uit|over|te|nog|geen|als|of|maar|zijn|wordt|gaat|naast|tot|af|er|dan|ook|al|wat|wie|hoe|jij|jouw|we|wij|ze|zij|hij|klaar|juist|fout)\b/.test(t)) return false; // css-selector of klassen
   if (/^[\d\s.,:%+\-*/()px]*$/.test(t)) return false;
-  if (/^(rgba?|hsla?|url|var|calc|translate|rotate|scale|linear-gradient|radial-gradient)\(/.test(t)) return false;
+  if (/^(rgba?|hsla?|url|var|calc|translate|rotate|scale|linear-gradient|radial-gradient|drop-shadow|blur|brightness)\(/.test(t)) return false;
   if (/^(bold |italic |\d+px |\d+ )/.test(t) && /px|em|rem/.test(t) && /(sans|serif|mono|system|font|Cinzel|Arial|Inter|ui-)/i.test(t)) return false; // canvas-lettertype
   if (/[{};]\s*$/.test(t) && /:/.test(t)) return false;
   if (/^[A-Z_][A-Z0-9_]+$/.test(t)) return false; // CONSTANTE
