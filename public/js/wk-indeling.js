@@ -296,8 +296,9 @@ const Indeling = (() => {
     const wrap = $('ki-wrap');
     if (printen) cel = Math.floor(Math.min(980 / o.w, 560 / o.h));
     else {
-      // Zo hoog als het scherm (min. de kopbalk): even scrollen mag, kleine naamkaartjes niet.
-      const hoog = Math.max(320, innerHeight - 130);
+      // Past in wat er onder de kop nog vrij is, zodat je niet moet scrollen (Jorn 30 nov).
+      const boven = wrap.getBoundingClientRect().top + scrollY;
+      const hoog = Math.max(280, innerHeight - boven - 70);
       cel = Math.max(14, Math.min(84, Math.floor(Math.min((wrap.clientWidth - 8) / o.w, hoog / o.h))));
       if (!wrap.clientWidth) return;
     }

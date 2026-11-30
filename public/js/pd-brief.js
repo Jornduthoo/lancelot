@@ -11,11 +11,12 @@
   const woordjeVan = (b, l) => String(b.woordje[l.id] || '').replace(/\{naam\}/g, voornaam(l.naam));
   const paras = text => String(text || '').split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const kleur = p => (p >= 80 ? '#2e8b57' : p >= 60 ? '#c9a227' : '#d9822b');
-
   // Het zegel bovenaan: een postduif met een brief, getekend in SVG (geen extra afbeelding nodig).
+  // Zegel: een duidelijke envelop met een rood lakzegel (de oude duif was niet te herkennen, Jorn 30 nov).
   const ZEGEL = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1f4e8c"/><circle cx="32" cy="32" r="26" fill="none" stroke="#e8c45a" stroke-width="2" stroke-dasharray="3 3"/>
-    <path d="M14 36c6-1 10-6 16-6 4 0 6 2 10 2l8-6-2 8c2 2 2 6-2 9-5 4-14 4-20 1-4-2-7-5-10-8z" fill="#fff"/><path d="M30 30c-2-7 2-13 10-15-1 6-3 11-10 15z" fill="#dfe8f5"/>
-    <circle cx="44" cy="30" r="1.4" fill="#1f4e8c"/><path d="M48 31l5 1-5 2z" fill="#e8c45a"/><rect x="22" y="40" width="12" height="8" rx="1" fill="#e8c45a" transform="rotate(-8 28 44)"/><path d="M22.6 41.2l5.6 3.6 5.2-4.6" fill="none" stroke="#1f4e8c" stroke-width="1.2" transform="rotate(-8 28 44)"/></svg>`;
+    <rect x="15" y="21" width="34" height="23" rx="2.5" fill="#fff"/><path d="M15.8 22.2 32 34.5l16.2-12.3" fill="none" stroke="#1f4e8c" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M15.8 43 27 33.5M48.2 43 37 33.5" fill="none" stroke="#c9d6ea" stroke-width="1.5"/>
+    <circle cx="32" cy="35" r="5.2" fill="#c0283c"/><circle cx="32" cy="35" r="3.2" fill="none" stroke="#f2a3ad" stroke-width="1"/></svg>`;
 
   function toetsenHtml(b, l) {
     if (!b.toon.toetsen) return '';
