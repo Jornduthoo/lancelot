@@ -47,6 +47,11 @@
         <button class="secondary">🔗 Openen</button>
       </form>
     </div>
+    <form class="cb-link cb-sites" id="cb-sites-form">
+      <label for="cb-sites">✅ Toegelaten als LANcelot vastzit</label>
+      <input id="cb-sites" placeholder="bv. bingel.be, wikipedia.org" autocomplete="off">
+      <button class="secondary">Bewaren</button>
+    </form>
   </section>
 
   <nav class="cb-tabs" role="tablist">
@@ -56,6 +61,10 @@
   </nav>
 
   <section class="panel cb-tab" data-tab="nu">
+    <div class="cb-hier">
+      <p class="small"><b>Wie zit nu bij mij?</b> <span class="muted">Vink uit wie elders zit: die Chromebook gaat niet op slot en niet op zwart. Morgen staat iedereen weer aan.</span></p>
+      <div class="cb-namen" id="cb-namen"></div>
+    </div>
     <p class="muted" id="cb-leeg">Nog geen Chromebook verbonden. Zet de LANcelot-extensie op de Chromebooks (zie Installeren).</p>
     <div class="cb-raster" id="cb-raster"></div>
   </section>

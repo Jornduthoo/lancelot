@@ -22,7 +22,7 @@ const klas = require('./klas');
 const DIR = () => gegevens.pad('chromebooks');
 const KOPPEL = () => path.join(DIR(), 'koppel.json');
 const GESCH = () => path.join(DIR(), 'geschiedenis');
-const STANDAARD = { tonen: false, vast: false, geschiedenis: true, dagen: 30, leerkrachten: [] };
+const STANDAARD = { tonen: false, vast: false, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
 const DAGEN = [7, 30, 90, 365];
 // Twee meldingen van dezelfde site met meer dan 3 minuten ertussen: twee bezoeken (de Chromebook stond uit of dicht).
 const NIEUW_BEZOEK = 3 * 60000;
@@ -47,21 +47,51 @@ function instellingen() {
   const s = { ...STANDAARD, ...(settings.read().chromebooks || {}) };
   if (!DAGEN.includes(Number(s.dagen))) s.dagen = STANDAARD.dagen;
   const leerkrachten = (Array.isArray(s.leerkrachten) ? s.leerkrachten : []).map(sleutel).filter(e => /^[^@\s]+@[^@\s]+$/.test(e));
-  return { tonen: !!s.tonen, vast: !!s.vast, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten };
+  const sites = (Array.isArray(s.sites) ? s.sites : []).filter(h => typeof h === 'string' && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(h));
+  // Wie vandaag elders zit (bij een andere leerkracht): elke dag staat iedereen weer bij jou.
+  const e = s.elders && typeof s.elders === 'object' ? s.elders : {};
+  const elders = e.dag === dag() && Array.isArray(e.lijst) ? e.lijst.map(x => kort(x, 80)).filter(Boolean) : [];
+  return { tonen: !!s.tonen, vast: !!s.vast, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
 }
+// Toegelaten sites terwijl LANcelot vastzit (bv. bingel.be tijdens een toets): "bingel.be, https://www.wikipedia.org/x".
+function sitesUit(tekst) {
+  const l = (Array.isArray(tekst) ? tekst : String(tekst || '').split(/[\s,;]+/)).map(x => String(x || '').trim()).filter(Boolean);
+  const uit = [];
+  for (const x of l) {
+    const u = link(x);
+    if (!u) throw new Error(`"${kort(x, 60)}" is geen site.`);
+    uit.push(u.hostname.toLowerCase().replace(/^www\./, ''));
+  }
+  return [...new Set(uit)].slice(0, 30);
+}
+// Per naam van de klaslijst (Namen › Chromebooks: wie zit er nu niet bij mij).
+const zitElders = email => {
+  if (!email) return false;
+  const n = naamVan(email).naam;
+  return !!n && instellingen().elders.some(x => x.toLowerCase() === n.toLowerCase());
+};
 // Een leerkracht met de extensie: zijn Chrome wordt een bedieningspaneel en wordt zelf niet gevolgd of vastgezet.
 const isLeerkracht = email => !!email && instellingen().leerkrachten.includes(sleutel(email));
 function zet(wijz = {}) {
   const nu = instellingen();
   for (const k of ['tonen', 'vast', 'geschiedenis']) if (k in wijz) nu[k] = !!wijz[k];
   if ('dagen' in wijz && DAGEN.includes(Number(wijz.dagen))) nu.dagen = Number(wijz.dagen);
+  if ('sites' in wijz) nu.sites = sitesUit(wijz.sites);
+  // Eén leerling elders of weer bij mij: { elders: { naam, aan } }.
+  if (wijz.elders && typeof wijz.elders === 'object' && wijz.elders.naam) {
+    const m = klas.match(String(wijz.elders.naam));
+    if (!m) throw new Error('Die naam staat niet op de klaslijst.');
+    const l = nu.elders.filter(x => x.toLowerCase() !== m.naam.toLowerCase());
+    if (wijz.elders.aan) l.push(m.naam);
+    nu.elders = l.slice(-60);
+  }
   if ('leerkrachten' in wijz) {
     const l = (Array.isArray(wijz.leerkrachten) ? wijz.leerkrachten : String(wijz.leerkrachten || '').split(/[\s,;]+/)).map(sleutel).filter(Boolean);
     const fout = l.find(e => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
     if (fout) throw new Error(`"${fout}" is geen e-mailadres.`);
     nu.leerkrachten = [...new Set(l)].slice(0, 20);
   }
-  settings.write({ chromebooks: nu });
+  settings.write({ chromebooks: { ...nu, elders: { dag: dag(), lijst: nu.elders } } });
   // Losgemaakt: de links die tijdens het vastzetten mochten, vervallen.
   if (!nu.vast) toegestaan.clear();
   if ('dagen' in wijz) opruimen();
@@ -142,14 +172,14 @@ function toestellen() {
   return [...live.entries()].map(([sid, t]) => {
     const n = naamVan(t.email);
     const actief = t.tabs.find(x => x.actief) || null;
-    return { sid, email: t.email, ...n, ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), sinds: t.sinds };
+    return { sid, email: t.email, ...n, nietHier: zitElders(t.email), ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), sinds: t.sinds };
   }).sort((a, b) => (a.naam || a.email).localeCompare(b.naam || b.email, 'nl'));
 }
 
 // Op het bord (als "tonen" aanstaat): wie zit nu op een andere site dan LANcelot, met de sites die openstaan.
 function bord() {
   if (!instellingen().tonen) return [];
-  return toestellen().filter(t => t.elders).map(t => ({
+  return toestellen().filter(t => t.elders && !t.nietHier).map(t => ({
     sid: t.sid,
     naam: t.naam || t.email.split('@')[0] || 'Chromebook',
     actief: t.actief.host,
@@ -241,9 +271,11 @@ function wisGeschiedenis() {
 }
 
 // ---------- Wat de Chromebooks moeten doen ----------
-function stand(pauzeStand = { aan: false, tekst: '' }) {
+// Wat één Chromebook moet doen. Wie vandaag elders zit, wordt niet vastgezet en niet op het bord gezet.
+function stand(pauzeStand = { aan: false, tekst: '' }, email = '') {
   const s = instellingen();
-  return { vast: s.vast, toegestaan: s.vast ? [...toegestaan] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' } };
+  if (zitElders(email)) return { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' } };
+  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' } };
 }
 // Een link die de leerkracht stuurt: geldig http(s)-adres (zonder http ervoor mag ook).
 function link(url) {
@@ -321,11 +353,14 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     bordTimer = setTimeout(() => { bordTimer = null; io.to('host').emit('cb-bord', bord()); }, 600);
   };
   // Alleen naar de leerlingen: de Chromebook van de leerkracht gaat nooit op slot.
-  const leerlingen = () => ns.except('lk');
-  const naarChromebooks = () => leerlingen().emit('stand', stand(pauze.stand()));
+  // Wie vandaag elders zit, krijgt niets (geen slot, geen bordscherm, niet terug, geen links).
+  const emailVan = sid => (live.get(sid) || {}).email || '';
+  const leerlingen = () => [...(ns.sockets || new Map()).values()].filter(s => !s.data.leerkracht);
+  const bijMij = () => leerlingen().filter(s => !zitElders(emailVan(s.id)));
+  const naarChromebooks = () => { const p = pauze.stand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id))); };
   ns.on('connection', socket => {
     const ip = socket.handshake.address;
-    socket.emit('stand', stand(pauze.stand()));
+    // De stand komt na de eerste melding: dan weet LANcelot wie het is (en of die vandaag elders zit).
     socket.on('meld', data => {
       try {
         const { leerkracht } = meld(socket.id, data, ip, naamOpIp);
@@ -333,7 +368,7 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
           socket.data.leerkracht = leerkracht;
           if (leerkracht) socket.join('lk'); else socket.leave('lk');
           socket.emit('rol', { leerkracht });
-          if (!leerkracht) socket.emit('stand', stand(pauze.stand()));
+          if (!leerkracht) socket.emit('stand', stand(pauze.stand(), emailVan(socket.id)));
         }
       } catch (err) { console.error('Chromebook-melding:', err.message); }
       naarBord();
@@ -360,7 +395,7 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     },
     pauze: ({ aan, tekst }) => pauze.zet(!!aan, tekst || ''),
     terug: ({ sid }) => {
-      if (sid) ns.to(sid).emit('terug'); else leerlingen().emit('terug');
+      if (sid) ns.to(sid).emit('terug'); else for (const s of bijMij()) s.emit('terug');
       return { ok: true };
     },
     open: ({ url, sid }) => {
@@ -368,7 +403,7 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
       if (!u) throw new Error('Dat is geen geldig adres.');
       staToe(u.hostname);
       naarChromebooks();
-      if (sid) ns.to(sid).emit('open', { url: u.href }); else leerlingen().emit('open', { url: u.href });
+      if (sid) ns.to(sid).emit('open', { url: u.href }); else for (const s of bijMij()) s.emit('open', { url: u.href });
       return { ok: true };
     },
     sluit: ({ sid, tab }) => {
@@ -444,4 +479,4 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
   return { leerkracht, naarBord };
 }
 
-module.exports = { start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
+module.exports = { sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };

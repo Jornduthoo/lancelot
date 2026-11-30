@@ -22,6 +22,8 @@ function tekenSchakels() {
   $('cb-gesch-aan').checked = !!s.geschiedenis;
   if (s.dagen) $('cb-dagen').value = String(s.dagen);
   if (document.activeElement !== $('cb-lk')) $('cb-lk').value = (s.leerkrachten || []).join(', ');
+  if (document.activeElement !== $('cb-sites')) $('cb-sites').value = (s.sites || []).join(', ');
+  tekenNamen();
 }
 const zet = w => socket.emit('cb-zet', w, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); } });
 $('cb-tonen').addEventListener('click', () => zet({ tonen: !data.instellingen.tonen }));
@@ -42,6 +44,26 @@ $('cb-lk-form').addEventListener('submit', e => {
   socket.emit('cb-zet', { leerkrachten: $('cb-lk').value }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); Ui.melding('Bewaard.'); } });
 });
 
+$('cb-sites-form').addEventListener('submit', e => {
+  e.preventDefault();
+  socket.emit('cb-zet', { sites: $('cb-sites').value }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); Ui.melding('Bewaard.'); } });
+});
+// Wie zit nu bij mij: een vinkje per naam van de klaslijst.
+function tekenNamen() {
+  const elders = new Set((data.instellingen.elders || []).map(n => n.toLowerCase()));
+  $('cb-namen').replaceChildren(...(data.namen || []).map(n => {
+    const l = document.createElement('label');
+    const hier = !elders.has(n.toLowerCase());
+    l.className = 'cb-naam' + (hier ? '' : ' weg');
+    const v = document.createElement('input');
+    v.type = 'checkbox';
+    v.checked = hier;
+    v.addEventListener('change', () => socket.emit('cb-zet', { elders: { naam: n, aan: !v.checked } }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); laad(); } }));
+    l.append(v, document.createTextNode(n));
+    return l;
+  }));
+}
+
 $('cb-terug').addEventListener('click', () => socket.emit('cb-terug', {}, r => { if (!fout(r)) Ui.melding('Alle Chromebooks gaan naar LANcelot.'); }));
 $('cb-link').addEventListener('submit', e => {
   e.preventDefault();
@@ -53,7 +75,7 @@ $('cb-link').addEventListener('submit', e => {
 // ---------- Nu ----------
 function kaart(t) {
   const k = document.createElement('article');
-  k.className = 'cb-kaart' + (t.elders ? ' elders' : '');
+  k.className = 'cb-kaart' + (t.elders ? ' elders' : '') + (t.nietHier ? ' niet-hier' : '');
   const kop = document.createElement('div');
   kop.className = 'cb-kaart-kop';
   const naam = document.createElement('strong');
@@ -73,7 +95,7 @@ function kaart(t) {
   mail.textContent = t.email || '';
   const waar = document.createElement('div');
   waar.className = 'cb-waar';
-  waar.textContent = !t.actief ? '💤 Niet actief' : t.actief.soort === 'lancelot' ? '✅ In LANcelot' : t.actief.soort === 'web' ? `🌐 ${t.actief.host}` : '🗂 Nieuw tabblad';
+  waar.textContent = t.nietHier ? '🚪 Zit elders: niet vastgezet' : !t.actief ? '💤 Niet actief' : t.actief.soort === 'lancelot' ? '✅ In LANcelot' : t.actief.soort === 'web' ? `🌐 ${t.actief.host}` : '🗂 Nieuw tabblad';
   const ul = document.createElement('ul');
   for (const tab of t.tabs) {
     const li = document.createElement('li');

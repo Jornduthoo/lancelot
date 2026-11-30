@@ -74,5 +74,11 @@
  "De tunnel staat uit: van buitenaf werkt het nu niet.": "Le tunnel est coupé : de l’extérieur, cela ne fonctionne pas pour l’instant.",
  "Alle Chromes loskoppelen? Ze kunnen de Chromebooks dan niet meer van overal bedienen tot je opnieuw koppelt.": "Dissocier tous les Chrome ? Ils ne pourront plus piloter les Chromebooks de partout jusqu’à une nouvelle association.",
  "Die code klopt niet. Maak een nieuwe code in LANcelot: Namen › Chromebooks › Installeren.": "Ce code n’est pas correct. Crée un nouveau code dans LANcelot : Noms › Chromebooks › Installer.",
- "Deze Chrome is niet (meer) gekoppeld. Koppel opnieuw met een code van LANcelot.": "Ce Chrome n’est pas (ou plus) associé. Associe-le à nouveau avec un code de LANcelot."
+ "Deze Chrome is niet (meer) gekoppeld. Koppel opnieuw met een code van LANcelot.": "Ce Chrome n’est pas (ou plus) associé. Associe-le à nouveau avec un code de LANcelot.",
+ "bv. bingel.be, wikipedia.org": "p. ex. bingel.be, wikipedia.org",
+ "✅ Toegelaten als LANcelot vastzit": "✅ Autorisé quand LANcelot est verrouillé",
+ "Wie zit nu bij mij?": "Qui est avec moi maintenant ?",
+ "Vink uit wie elders zit: die Chromebook gaat niet op slot en niet op zwart. Morgen staat iedereen weer aan.": "Décoche qui est ailleurs : ce Chromebook n’est ni verrouillé ni noirci. Demain, tout le monde est de nouveau coché.",
+ "🚪 Zit elders: niet vastgezet": "🚪 Ailleurs : pas verrouillé",
+ "\"{0}\" is geen site.": "« {0} » n’est pas un site."
 }
