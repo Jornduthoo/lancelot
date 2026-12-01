@@ -1465,6 +1465,7 @@ app.post('/koppel', express.json({ limit: '2kb' }), (req, res) => {
 // De koppelcode zelf gaat alleen naar het digibord, nooit naar een gekoppeld scherm.
 // Bord en bureau-pc tonen hetzelfde (Instellingen › Bureau-pc), standaard aan.
 let gelijkAan = settings.read().gelijk !== false;
+let spLaatst = null; // de laatst gemelde pagina: { pad, toestel, tijd }
 function stuurSchermen(alleen) {
   const open = new Set();
   for (const s of io.sockets.sockets.values()) if (s.data.scherm) open.add(s.data.scherm);
@@ -1994,7 +1995,13 @@ io.on('connection', socket => {
     };
     socket.on('sp-pagina', d => {
       const pad = d && typeof d.pad === 'string' ? d.pad : '';
-      if (pad.length < 2000 && /^\/(?!\/)/.test(pad)) spDoor('sp-pagina', { pad });
+      if (pad.length >= 2000 || !/^\/(?!\/)/.test(pad)) return;
+      spLaatst = { pad, toestel: socket.data.toestel, tijd: Date.now() };
+      spDoor('sp-pagina', { pad });
+    });
+    // Een scherm dat net meeliep, vraagt of het andere scherm intussen al verder ging.
+    socket.on('sp-waar', () => {
+      if (gelijkAan && spLaatst && spLaatst.toestel !== socket.data.toestel && Date.now() - spLaatst.tijd < 10000) socket.emit('sp-pagina', { pad: spLaatst.pad });
     });
     socket.on('sp-doe', d => {
       if (!d || typeof d !== 'object' || typeof d.pad !== 'string' || !Array.isArray(d.weg)) return;
