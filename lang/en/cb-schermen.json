@@ -28,5 +28,8 @@
  "Alle Chromebooks van je klas tonen nu jouw scherm.": "All Chromebooks in your class now show your screen.",
  "🔴 LANcelot · Scherm wordt gestuurd": "🔴 LANcelot · Screen is being sent",
  "Je scherm sturen kan alleen op de pc waar LANcelot draait (het digibord).": "Sending your screen only works on the PC where LANcelot runs (the whiteboard).",
- "setInterval(() => postMessage(0), 500)": null
+ "setInterval(() => postMessage(0), 500)": null,
+ "✕ Sluiten": "✕ Close",
+ "Scherm bekijken": "View screen",
+ "🖥 Scherm": "🖥 Screen"
 }
