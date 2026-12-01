@@ -1284,14 +1284,17 @@ function werkVan(id, naam) {
   return { t, w };
 }
 
-// Mijn taken: wat nog open staat eerst, daarna wat klaar is (van de laatste twee weken).
+// Mijn taken: wat nog open staat eerst, daarna wat klaar is (van de laatste twee weken; de leerling klapt dat zelf open).
+// Een taak die dicht ging (afgesloten of einddatum voorbij) voor de leerling eraan begon, verdwijnt: er is niets om te bekijken.
 function mijn(naam) {
   const k = key(naam);
   if (!k) throw new Error('Vul je naam in.');
   const sinds = Date.now() - 14 * 86400000;
   const lijst = all().filter(t => voorLeerling(t, k)).filter(t => {
     const w = t.werk[k];
-    return (!t.dicht && w.status !== 'klaar') || Date.parse(w.klaar || t.gemaakt) > sinds;
+    if (!t.dicht && w.status !== 'klaar') return true;
+    if (t.dicht && w.status === 'nieuw') return false;
+    return Date.parse(w.klaar || t.dichtTijd || t.gemaakt) > sinds;
   }).map(t => {
     const w = t.werk[k];
     const open = !t.dicht && w.status !== 'klaar';

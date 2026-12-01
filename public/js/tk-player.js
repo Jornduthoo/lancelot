@@ -73,10 +73,16 @@ function tkStatus(t) {
 
 const tkIcoon = t => (t.spel ? t.spel.icoon : t.soort === 'quiz' ? 'toernooi' : t.soort === 'proef' ? 'proef' : 'oefenblad');
 
+// Open taken bovenaan; wat klaar is, zit dicht in "Klaar" (de leerling klapt het open om terug te kijken).
 function tkTekenLijst(taken) {
   const box = $('tk-taken');
+  const klaarBox = $('tk-klaar-lijst');
   box.innerHTML = '';
-  $('tk-leeg').classList.toggle('hidden', taken.some(t => t.status !== 'klaar'));
+  klaarBox.innerHTML = '';
+  const klaar = taken.filter(t => t.status === 'klaar');
+  $('tk-leeg').classList.toggle('hidden', klaar.length < taken.length);
+  $('tk-klaar').classList.toggle('hidden', !klaar.length);
+  $('tk-klaar-aantal').textContent = `(${klaar.length})`;
   for (const t of taken) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -94,7 +100,7 @@ function tkTekenLijst(taken) {
       if (t.soort === 'oefenblad' && t.tijd && t.status === 'nieuw' && !await Ui.vraag(`Je hebt ${t.tijd} minuten voor dit blad. De tijd start als je het opent.`, { ja: 'Beginnen', nee: 'Nog niet' })) return;
       tkOpen(t.id);
     });
-    box.appendChild(b);
+    (t.status === 'klaar' ? klaarBox : box).appendChild(b);
   }
 }
 

@@ -95,11 +95,12 @@ test('Mijn taken zegt per taak of ze dicht is; taken.staat zegt open, dicht of w
     const t = taken.maak({ soort: 'oefenblad', file: 'blad.json', namen: ['Lotte'] });
     const voor = [taken.staat(t.id), taken.mijn('Lotte').taken[0].dicht];
     taken.sluit(t.id);
-    const na = [taken.staat(t.id), taken.mijn('Lotte').taken[0].dicht];
+    // Lotte was nog niet begonnen: de gesloten taak verdwijnt uit haar lijst.
+    const na = [taken.staat(t.id), taken.mijn('Lotte').taken.length];
     taken.wis(t.id);
     return { voor, na, weg: taken.staat(t.id) };
   `);
-  assert.deepStrictEqual(r, { voor: ['open', false], na: ['dicht', true], weg: 'weg' });
+  assert.deepStrictEqual(r, { voor: ['open', false], na: ['dicht', 0], weg: 'weg' });
 });
 
 test('het leerlingscherm stopt meteen bij een gesloten of gewiste taak', () => {
