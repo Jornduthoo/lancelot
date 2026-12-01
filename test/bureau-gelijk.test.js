@@ -38,3 +38,17 @@ test('Terug en 📡 Live lopen ook mee', () => {
   assert.ok(ui.includes("'lancelot-van'"), 'ook met Terug (history.back) weet de pagina dat ze binnen LANcelot geopend werd');
   assert.ok(lees('server.js').includes("socket.on('sp-waar'"));
 });
+
+test('meer dan één pc koppelen: elke naam blijft herkenbaar', () => {
+  const os = require('os');
+  process.env.LANCELOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'schermen-'));
+  const schermen = require('../src/schermen');
+  const namen = [];
+  for (let i = 0; i < 3; i++) {
+    const { code } = schermen.nieuweCode();
+    namen.push(schermen.koppel(code, i < 2 ? 'Bureau-pc' : 'Laptop', '1.2.3.' + i).scherm.naam);
+  }
+  assert.deepStrictEqual(namen, ['Bureau-pc', 'Bureau-pc 2', 'Laptop']);
+  assert.strictEqual(schermen.lijst().length, 3);
+  assert.ok(!lees('server.js').includes("Een koppelcode maak je op het digibord zelf."), 'ook een gekoppelde pc mag een code tonen');
+});

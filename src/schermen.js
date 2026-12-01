@@ -60,9 +60,13 @@ function koppel(ingetikt, naam, ip) {
   code = null;
   const sleutel = crypto.randomBytes(32).toString('hex');
   const l = lees().slice(-(MAX_SCHERMEN - 1));
+  // Twee pc's met dezelfde naam: de tweede krijgt een nummer (Bureau-pc 2), zo zie je in de lijst welke welke is.
+  const basis = String(naam || '').trim().slice(0, 36) || 'Bureau-pc';
+  let uniek = basis;
+  for (let i = 2; l.some(s => s.naam === uniek); i++) uniek = `${basis} ${i}`;
   const scherm = {
     id: crypto.randomBytes(6).toString('hex'),
-    naam: String(naam || '').trim().slice(0, 40) || 'Bureau-pc',
+    naam: uniek,
     hash: hash(sleutel),
     ip: String(ip || '').replace(/^::ffff:/, ''),
     sinds: new Date().toISOString(),
