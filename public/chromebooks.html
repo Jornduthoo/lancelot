@@ -47,11 +47,14 @@
         <button class="secondary">🔗 Openen</button>
       </form>
     </div>
-    <form class="cb-link cb-sites" id="cb-sites-form">
-      <label for="cb-sites">✅ Toegelaten als LANcelot vastzit</label>
-      <input id="cb-sites" placeholder="bv. bingel.be, wikipedia.org" autocomplete="off">
-      <button class="secondary">Bewaren</button>
-    </form>
+    <div class="cb-sites">
+      <b>✅ Toegelaten als LANcelot vastzit</b>
+      <div class="cb-site-lijst" id="cb-site-lijst"></div>
+      <form class="cb-link" id="cb-sites-form">
+        <input id="cb-sites" placeholder="Site, bv. bingel.be" autocomplete="off">
+        <button class="secondary">＋ Toevoegen</button>
+      </form>
+    </div>
   </section>
 
   <nav class="cb-tabs" role="tablist">
