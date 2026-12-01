@@ -406,6 +406,134 @@
     else laad();
   }
 
+  // ---------- Bord en bureau-pc gelijk ----------
+  // Is er een bureau-pc gekoppeld, dan tonen beide leerkrachtenschermen hetzelfde: open je een pagina, klik je een knop,
+  // kies je iets in een lijst of typ je in een veld, dan doet het andere scherm meteen mee (in beide richtingen).
+  // Het andere scherm speelt alleen na wat je zag: wat het daarbij naar LANcelot zou sturen (een spel starten, iets bewaren,
+  // de AI vragen...) gaat niet nog eens, dat deed het eerste scherm al. Opvragen (lijsten, details) mag wel.
+  // Privé blijft privé: zorg, klaslijst, opvolgen, rapport, brieven en surfgeschiedenis komen nooit vanzelf op het bord.
+  // Aan of uit in Instellingen › Bureau-pc.
+  const SP_PRIVE = /^\/(zorg|zorg-fiche|opvolgen|klas|lezen|zegelrol|postduif|chromebooks|licentie|welkom|koppel)\/?$|print|proberen|weekrapport|bingel/;
+  const SP_LEES = /(-get|-view|-detail|-lijst|-inhoud|-voorbeeld|-bronnen|-laad|-lees|-overzicht|-status|-standen|-afnames|-boeken|-suggest)$|^(vandaag|addresses|adressen|klas-namen|klas-bezet|klassen-get|sessie-get|sessies-get|namen-lijst|hulp-lijst|rk-list|rk-peek|kr-lijst|zw-dagen|zw-roosters|zw-doelen|uitleg-spellen|in-gebruik|hier|toestel-stand|sp-[a-z]+)$/;
+  const sp = { socket: null, aan: true, bezig: false, tot: 0, weg: false };
+  const spHoofd = () => window.top === window && !window.opener;
+  const spPad = () => location.pathname + location.search;
+  const spPrive = () => SP_PRIVE.test(location.pathname);
+  // Wat het andere scherm naspeelt, stuurt het niet opnieuw naar LANcelot (behalve opvragen).
+  const spNaspel = () => Date.now() < sp.tot;
+  function spEmit(socket) {
+    const emit = socket.emit;
+    socket.emit = function (naam, ...rest) {
+      if (spNaspel() && !SP_LEES.test(String(naam))) return socket;
+      return emit.call(this, naam, ...rest);
+    };
+  }
+  if (typeof window.fetch === 'function') {
+    const f = window.fetch;
+    window.fetch = function (bron, opt) {
+      const m = String((opt && opt.method) || (bron && bron.method) || 'GET').toUpperCase();
+      if (spNaspel() && m !== 'GET' && m !== 'HEAD') return new Promise(() => {});
+      return f.apply(this, arguments);
+    };
+  }
+  // Een element terugvinden op het andere scherm: vanaf het dichtste id, dan per stap het hoeveelste kind met dezelfde tag en klassen.
+  function spSoort(el) { return el.tagName.toLowerCase() + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).sort().join('.') : ''); }
+  function spWeg(el) {
+    const stap = [];
+    while (el && el !== document.body) {
+      if (el.id && document.querySelectorAll(`[id="${CSS.escape(el.id)}"]`).length === 1) return ['#' + el.id, ...stap];
+      const p = el.parentElement;
+      if (!p) return null;
+      const soort = spSoort(el);
+      stap.unshift([soort, [...p.children].filter(c => spSoort(c) === soort).indexOf(el)]);
+      el = p;
+    }
+    return el ? ['body', ...stap] : null;
+  }
+  function spVind(weg) {
+    if (!Array.isArray(weg) || !weg.length) return null;
+    let el = weg[0] === 'body' ? document.body : document.getElementById(String(weg[0]).slice(1));
+    for (const s of weg.slice(1)) {
+      if (!el || !Array.isArray(s)) return null;
+      el = [...el.children].filter(c => spSoort(c) === s[0])[s[1]];
+    }
+    return el || null;
+  }
+  const spTekst = el => ((el.closest && el.closest('button, a, [role=button], summary, .tile, .realm')) || el).textContent.replace(/\s+/g, ' ').trim().slice(0, 60);
+  const spVeld = el => el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName);
+  const spMarkeer = () => { try { sessionStorage.setItem('lancelot-gevolgd', String(Date.now())); } catch { /* geen opslag */ } };
+  function spDoe(d) {
+    if (!sp.aan || !spHoofd() || sp.weg || !d || d.pad !== spPad()) return;
+    const el = spVind(d.weg);
+    if (!el || !el.isConnected) return;
+    sp.bezig = true;
+    sp.tot = Date.now() + 1500;
+    spMarkeer();
+    try {
+      if (d.soort === 'klik') {
+        if (spTekst(el) !== d.tekst) return;
+        el.click();
+      } else if (spVeld(el)) {
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d.aan;
+        else el.value = String(d.waarde == null ? '' : d.waarde);
+        el.dispatchEvent(new Event(d.soort === 'input' ? 'input' : 'change', { bubbles: true }));
+      }
+    } finally {
+      sp.bezig = false;
+    }
+  }
+  function spStuur(d) {
+    if (!sp.socket || !sp.aan || sp.bezig || !spHoofd() || spPrive()) return;
+    sp.socket.emit('sp-doe', { pad: spPad(), ...d });
+  }
+  function gelijkLopen(socket) {
+    if (sp.socket || !spHoofd()) return;
+    sp.socket = socket;
+    let gemeld = false;
+    addEventListener('beforeunload', () => { sp.weg = true; });
+    addEventListener('pageshow', e => { if (e.persisted) sp.weg = false; });
+    // Een echte klik of toets op dit scherm: dan is het niet meer aan het naspelen.
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, ev => { if (ev.isTrusted) sp.tot = 0; }, true);
+    socket.on('sp-aan', aan => { sp.aan = aan !== false; });
+    socket.on('connect', () => {
+      socket.emit('sp-mee');
+      if (gemeld) return;
+      gemeld = true;
+      // Deze pagina melden, tenzij ze opnieuw geladen werd, zelf meeliep, of zonder klik binnen LANcelot geopend werd.
+      let gevolgd = 0;
+      try { gevolgd = +sessionStorage.getItem('lancelot-gevolgd') || 0; sessionStorage.removeItem('lancelot-gevolgd'); } catch { /* geen opslag */ }
+      const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const binnen = document.referrer && document.referrer.startsWith(location.origin);
+      if (Date.now() - gevolgd < 8000 || (nav && nav.type === 'reload') || !binnen || spPrive()) return;
+      if (sp.aan) socket.emit('sp-pagina', { pad: spPad() + location.hash });
+    });
+    socket.on('sp-pagina', d => {
+      const pad = d && String(d.pad || '');
+      if (!sp.aan || sp.weg || !/^\/(?!\/)/.test(pad)) return;
+      const zonderHash = pad.replace(/#.*$/, '');
+      if (zonderHash === spPad()) return;
+      spMarkeer();
+      sp.weg = true;
+      location.href = pad;
+    });
+    socket.on('sp-doe', spDoe);
+    document.addEventListener('click', e => {
+      const t = e.target;
+      if (!t || !t.closest || (!e.isTrusted && spNaspel()) || t.tagName === 'CANVAS' || spVeld(t) || t.closest('label, .scherm-merk, [data-niet-gelijk]')) return;
+      const a = t.closest('a[href]');
+      if (a && (a.hasAttribute('download') || a.target === '_blank' || !/^#/.test(a.getAttribute('href')))) return;
+      const weg = spWeg(t);
+      if (weg) spStuur({ soort: 'klik', weg, tekst: spTekst(t) });
+    }, true);
+    for (const soort of ['input', 'change']) document.addEventListener(soort, e => {
+      const t = e.target;
+      if (!spVeld(t) || !e.isTrusted || t.type === 'password' || t.type === 'file' || t.closest('[data-niet-gelijk]')) return;
+      if (soort === 'input' && (t.type === 'checkbox' || t.type === 'radio' || t.tagName === 'SELECT')) return;
+      const weg = spWeg(t);
+      if (weg) spStuur({ soort, weg, waarde: t.value, aan: t.checked });
+    }, true);
+  }
+
   if (typeof window.io === 'function') {
     const io = window.io;
     window.io = Object.assign(function (...args) {
@@ -435,7 +563,7 @@
         if (veld && /^(INPUT|TEXTAREA)$/.test(veld.tagName) && veld.value) veld.addEventListener('blur', herlaad, { once: true });
         else herlaad();
       });
-      if (isHost) { namenKnop(socket); schermInfo(socket); meldGebruik(socket); }
+      if (isHost) { spEmit(socket); namenKnop(socket); schermInfo(socket); meldGebruik(socket); gelijkLopen(socket); }
       // Vragenstorm: de leerkracht drukt op het bord, en elke leerling in het spel krijgt meteen een paar vragen.
       else {
         socket.on('storm', st => vragenstorm(socket, st));
