@@ -559,5 +559,173 @@ window.WEKEN = [
   }
   ]
 }
+,
+{
+  week: "2026-12-07",
+  label: "Week van 7 december",
+  toetsen: [
+  {
+    id: "spelling-t4-les10",
+    vak: "Spelling",
+    titel: "Thema 4 les 10: werkwoorden schrijven",
+    datum: "maandag 7 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Welke vorm is juist? Hij … de punten a en b.", k: ["verbind", "verbindt", "verbint"], a: 1, u: "Bij hij, zij en het komt er een t achter de stam: verbindt." },
+          { t: "mc", v: "Het feest … morgen plaats.", k: ["vind", "vindt", "vint"], a: 1, u: "Het feest vindt plaats: stam vind + t." },
+          { t: "invul", exact: true, v: "Het meisje (pakken) de baby voorzichtig op. Schrijf de juiste vorm: …", a: ["pakt"], u: "Stam pak + t = pakt." },
+          { t: "invul", exact: true, v: "Hij (zitten) naast mij. Schrijf de juiste vorm: …", a: ["zit"], u: "De stam zit eindigt al op t: geen tweede t." },
+          { t: "invul", exact: true, v: "Gisteren (zuchten) zij drie keer. Schrijf de onvoltooid verleden tijd: …", a: ["zuchtte"], u: "Stam zucht: ch zit in 't kofschip, dus -te." },
+          { t: "invul", exact: true, v: "Wij (werken) de hele dag. Schrijf de onvoltooid verleden tijd: …", a: ["werkten"], u: "Stam werk: k zit in 't kofschip, dus -ten." },
+          { t: "invul", exact: true, v: "Ik (landen) veilig. Schrijf de onvoltooid verleden tijd: …", a: ["landde"], u: "Stam land: d zit niet in 't kofschip, dus -de." },
+          { t: "mc", v: "Ik … de bal naar haar gegooid.", k: ["had", "hat", "hadt"], a: 0, u: "Hebben – had." },
+          { t: "mc", v: "Het geheim werd door de meester …", k: ["ontdekt", "ontdeckt", "gedekt"], a: 0, u: "Ont- krijgt geen ge-: ontdekt." },
+          { t: "mc", v: "Hij heeft de bal …", k: ["gegooit", "gegooid", "gegooidt"], a: 1, u: "Stam gooi: ge + gooi + d." },
+          { t: "invul", exact: true, v: "Het konijn wordt voor papa (verstoppen). Schrijf het voltooid deelwoord: …", a: ["verstopt"], u: "Ver- krijgt geen ge-: stam verstop + t." },
+          { t: "mc", v: "Wat is de onvoltooid verleden tijd van ik sta?", k: ["staan", "stond", "stoond"], a: 1, u: "Staan – stond." },
+          { t: "mc", v: "Wat is de onvoltooid verleden tijd van ik houd van?", k: ["hield van", "houdde van", "hielt van"], a: 0, u: "Houden – hield." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Hij … de punten.", k: ["verbind", "verbindt"], a: 1, u: "Bij hij komt er een t: verbindt." },
+          { t: "mc", v: "Het feest … morgen plaats.", k: ["vind", "vindt"], a: 1, u: "Bij het komt er een t: vindt." },
+          { t: "mc", v: "Zij … de jas.", k: ["pakt", "pak"], a: 0, u: "Bij zij komt er een t: pakt." },
+          { t: "mc", v: "Ik … tien jaar.", k: ["word", "wordt"], a: 0, u: "Bij ik schrijf je geen t: word." },
+          { t: "mc", v: "Hij … tien jaar.", k: ["word", "wordt"], a: 1, u: "Bij hij komt er een t: wordt." },
+          { t: "mc", v: "Gisteren … ik ziek. (zijn)", k: ["was", "is"], a: 0, u: "Gisteren: was." },
+          { t: "mc", v: "Ik doe → gisteren …", k: ["deed", "doet"], a: 0, u: "Doen – deed." },
+          { t: "mc", v: "Ik heb → gisteren …", k: ["had", "heeft"], a: 0, u: "Hebben – had." }
+        ]
+      }
+    }
+  },
+  {
+    id: "wisk-bewerkingen-b4",
+    vak: "Wiskunde",
+    titel: "Bewerkingen blok 4: kommagetallen",
+    datum: "dinsdag 8 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "invul", v: "0,1 × 47,5 =", a: ["4,75"], u: "× 0,1 is hetzelfde als : 10." },
+          { t: "invul", v: "36,2 × 0,01 =", a: ["0,362"], u: "× 0,01 is hetzelfde als : 100." },
+          { t: "invul", v: "5,25 × 1 000 =", a: ["5250", "5 250"], u: "De komma schuift 3 plaatsen naar rechts." },
+          { t: "invul", v: "830,5 : 100 =", a: ["8,305"], u: "De komma schuift 2 plaatsen naar links." },
+          { t: "invul", v: "4,6 : 0,1 =", a: ["46"], u: ": 0,1 is hetzelfde als × 10." },
+          { t: "invul", v: "0,356 : 0,01 =", a: ["35,6"], u: ": 0,01 is hetzelfde als × 100." },
+          { t: "invul", v: "604 × 0,5 =", a: ["302"], u: "× 0,5 = de helft nemen." },
+          { t: "invul", v: "12 × 0,6 =", a: ["7,2"], u: "12 × 6 = 72, dan : 10 = 7,2." },
+          { t: "invul", v: "15 × 3,2 =", a: ["48"], u: "15 × 3 = 45 en 15 × 0,2 = 3: samen 48." },
+          { t: "invul", v: "Hoeveel liter sap bevatten 15 flessen van 1,5 liter?", a: ["22,5", "22,5 liter"], u: "15 × 1,5 = 22,5." },
+          { t: "invul", v: "Een kraam verkocht 98 ballonnen voor 2,50 euro per stuk. Hoeveel euro is dat?", a: ["245", "245 euro", "€ 245"], u: "98 × 2,5 = 245." },
+          { t: "invul", v: "Cijfer: 22 × 14,75 = (in euro)", a: ["324,5", "324,50"], u: "22 × 1475 = 32 450, twee cijfers na de komma: 324,50." },
+          { t: "mc", v: "Welke schatting past bij 73,86 × 380?", k: ["ongeveer 2 800", "ongeveer 28 000", "ongeveer 280 000"], a: 1, u: "70 × 400 = 28 000." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "invul", v: "2,5 × 10 =", a: ["25"], u: "De komma schuift 1 plaats naar rechts." },
+          { t: "invul", v: "4,3 × 10 =", a: ["43"], u: "De komma schuift 1 plaats naar rechts." },
+          { t: "invul", v: "1,25 × 100 =", a: ["125"], u: "De komma schuift 2 plaatsen naar rechts." },
+          { t: "invul", v: "35 : 10 =", a: ["3,5"], u: "De komma schuift 1 plaats naar links." },
+          { t: "invul", v: "250 : 100 =", a: ["2,5"], u: "De komma schuift 2 plaatsen naar links." },
+          { t: "invul", v: "8 × 0,5 =", a: ["4"], u: "× 0,5 = de helft." },
+          { t: "invul", v: "3 × 1,2 =", a: ["3,6"], u: "3 × 1 = 3 en 3 × 0,2 = 0,6." },
+          { t: "invul", v: "Een schrift kost € 1,20. De juf koopt er 5. Hoeveel euro betaalt ze?", a: ["6", "6 euro", "€ 6"], u: "5 × 1,20 = 6." }
+        ]
+      }
+    }
+  },
+  {
+    id: "frans-mission16-futur",
+    vak: "Frans",
+    titel: "Mission 16: le futur proche",
+    datum: "donderdag 10 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Je … jouer au foot.", k: ["vais", "vas", "va"], a: 0, u: "Je vais." },
+          { t: "mc", v: "Tu … manger une glace.", k: ["vais", "vas", "va"], a: 1, u: "Tu vas." },
+          { t: "mc", v: "Elle … regarder un film.", k: ["vais", "va", "vont"], a: 1, u: "Elle va." },
+          { t: "mc", v: "Nous … nager.", k: ["allons", "allez", "vont"], a: 0, u: "Nous allons." },
+          { t: "mc", v: "Vous … danser.", k: ["allons", "allez", "vont"], a: 1, u: "Vous allez." },
+          { t: "mc", v: "Ils … jouer au tennis.", k: ["va", "allons", "vont"], a: 2, u: "Ils vont." },
+          { t: "invul", v: "Il pleut. → Il va …", a: ["pleuvoir"], u: "Futur proche: aller + infinitif." },
+          { t: "invul", exact: true, v: "Maak negatief: Je vais manger. → Je ne vais … manger.", a: ["pas"], u: "Ne … pas rond aller." },
+          { t: "mc", v: "Hoe zeg je 'Morgen gaat het regenen' in het Frans?", k: ["Demain, il va pleuvoir.", "Demain, il pleut.", "Demain, il vont pleuvoir."], a: 0, u: "Demain, il va pleuvoir." },
+          { t: "mc", v: "Hoe zeg je 'Wij gaan zwemmen'?", k: ["Nous allons nager.", "Nous vont nager.", "Nous allez nager."], a: 0, u: "Nous allons nager." }
+        ]
+      }
+    }
+  },
+  {
+    id: "wisk-meetkunde-b4",
+    vak: "Wiskunde",
+    titel: "Meetkunde blok 4: diagonalen en cirkel",
+    datum: "donderdag 10 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Hoeveel diagonalen heeft een vierhoek?", k: ["2", "4", "1"], a: 0, u: "Een vierhoek heeft 2 diagonalen." },
+          { t: "mc", v: "Welke vierhoek heeft diagonalen die even lang zijn en elkaar middendoor snijden, maar niet loodrecht staan?", k: ["ruit", "rechthoek", "parallellogram"], a: 1, u: "Rechthoek." },
+          { t: "mc", v: "Welke vierhoek heeft diagonalen die elkaar loodrecht middendoor snijden, maar niet even lang zijn?", k: ["ruit", "rechthoek", "parallellogram"], a: 0, u: "Ruit." },
+          { t: "mc", v: "Welke vierhoek heeft diagonalen die enkel elkaar middendoor snijden?", k: ["vierkant", "parallellogram", "rechthoek"], a: 1, u: "Parallellogram." },
+          { t: "mc", v: "Welke vierhoek heeft diagonalen die even lang zijn, loodrecht staan en elkaar middendoor snijden?", k: ["vierkant", "ruit", "parallellogram"], a: 0, u: "Vierkant." },
+          { t: "jf", v: "Een diagonaal verbindt twee hoekpunten die naast elkaar liggen.", a: false, u: "Een diagonaal verbindt hoekpunten die NIET naast elkaar liggen." },
+          { t: "jf", v: "De diameter is twee keer de straal.", a: true, u: "Diameter = 2 × straal." },
+          { t: "invul", v: "De straal is 4 cm. Hoeveel cm is de diameter?", a: ["8", "8 cm"], u: "2 × 4 = 8." },
+          { t: "invul", v: "De diameter is 11 cm. Hoeveel cm is de straal?", a: ["5,5", "5,5 cm"], u: "11 : 2 = 5,5." },
+          { t: "mc", v: "Je tekent een cirkel met diameter 6 cm. Op hoeveel cm open je je passer?", k: ["6 cm", "3 cm", "12 cm"], a: 1, u: "Je opent je passer op de straal: 3 cm." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Hoeveel diagonalen heeft een vierhoek?", k: ["2", "4"], a: 0, u: "Een vierhoek heeft 2 diagonalen." },
+          { t: "jf", v: "De diagonalen van een rechthoek zijn even lang.", a: true, u: "Bij een rechthoek zijn de diagonalen even lang." },
+          { t: "invul", v: "De straal is 3 cm. Hoeveel cm is de diameter?", a: ["6", "6 cm"], u: "2 × 3 = 6." },
+          { t: "invul", v: "De diameter is 10 cm. Hoeveel cm is de straal?", a: ["5", "5 cm"], u: "10 : 2 = 5." },
+          { t: "mc", v: "Welke lijn gaat door het middelpunt van rand tot rand?", k: ["de straal", "de diameter"], a: 1, u: "De diameter." },
+          { t: "mc", v: "Welke lijn gaat van het middelpunt naar de rand?", k: ["de straal", "de diameter"], a: 0, u: "De straal." }
+        ]
+      }
+    }
+  },
+  {
+    id: "taal-taaldenken-t4",
+    vak: "Taal",
+    titel: "Thema 4: taaldenken en betekenissen",
+    datum: "vrijdag 11 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Welk woord is een eigennaam?", k: ["hond", "Bobby", "zaterdag", "boek"], a: 1, u: "Bobby is de naam van een hond: een eigennaam met hoofdletter." },
+          { t: "mc", v: "Welk voornaamwoord past? De vrouw leest. … zit in de zetel.", k: ["Hij", "Zij", "Het"], a: 1, u: "Vrouw is vrouwelijk: zij." },
+          { t: "mc", v: "Welk voornaamwoord past? Het paard loopt. … heeft dorst.", k: ["Hij", "Zij", "Het"], a: 2, u: "Paard is onzijdig: het." },
+          { t: "invul", exact: true, v: "Schrijf het verkleinwoord van 'de boom': het …", a: ["boompje"], u: "Na een lange klank + m: -pje." },
+          { t: "invul", exact: true, v: "Schrijf het verkleinwoord van 'de bal': het …", a: ["balletje"], u: "Korte klank + l: -etje." },
+          { t: "invul", exact: true, v: "Schrijf het verkleinwoord van 'de stoel': het …", a: ["stoeltje"], u: "Na een lange klank + l: -tje." },
+          { t: "mc", v: "Welk woord is het bijvoeglijk naamwoord? De lieve juf geeft een cadeau.", k: ["juf", "lieve", "geeft", "cadeau"], a: 1, u: "Lieve zegt hoe de juf is." },
+          { t: "invul", exact: true, v: "hoog – … – hoogst. Vul de vergrotende trap in.", a: ["hoger"], u: "Hoog – hoger – hoogst." },
+          { t: "invul", exact: true, v: "goed – … – best. Vul de vergrotende trap in.", a: ["beter"], u: "Goed – beter – best." },
+          { t: "mc", v: "Welk woord betekent hetzelfde als 'snel'?", k: ["vlug", "traag", "boos"], a: 0, u: "Vlug is een synoniem van snel." },
+          { t: "mc", v: "Wat is het tegenovergestelde van 'het begin'?", k: ["het einde", "later", "meteen"], a: 0, u: "Begin ↔ einde." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Welk woord is een eigennaam?", k: ["hond", "Bobby"], a: 1, u: "Bobby is een naam: hoofdletter." },
+          { t: "invul", exact: true, v: "Het verkleinwoord van 'de koek': het …", a: ["koekje"], u: "Koek + je = koekje." },
+          { t: "invul", exact: true, v: "Het verkleinwoord van 'het huis': het …", a: ["huisje"], u: "Huis + je = huisje." },
+          { t: "mc", v: "Welk woord is een bijvoeglijk naamwoord? Het koude water is helder.", k: ["water", "koude"], a: 1, u: "Koude zegt hoe het water is." },
+          { t: "mc", v: "hoog – hoger – …", k: ["hoogst", "hoogt"], a: 0, u: "Hoog – hoger – hoogst." },
+          { t: "mc", v: "Wat is het tegenovergestelde van 'het begin'?", k: ["het einde", "meteen"], a: 0, u: "Begin ↔ einde." }
+        ]
+      }
+    }
+  }
+  ]
+}
 
 ];
