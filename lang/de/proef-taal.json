@@ -763,5 +763,6 @@
  "{0} vragen · {1} punten": "{0} Fragen · {1} Punkte",
  "✏️ Je duidt nu aan voor deze vraag.": "✏️ Du markierst jetzt für diese Frage.",
  "Duid aan": "Markieren",
- "Je duidt aan voor vraag {0}.": "Du markierst für Frage {0}."
+ "Je duidt aan voor vraag {0}.": "Du markierst für Frage {0}.",
+ "{0} werkt op {1}. Daar gaat het weer open zodra die pc bijwerkt (meestal binnen een minuut).": "{0} arbeitet an {1}. Dort öffnet es sich wieder, sobald dieser PC aktualisiert (meist innerhalb einer Minute)."
 }

@@ -1023,14 +1023,20 @@ $('d-voorlees').addEventListener('click', () => {
 });
 $('d-heropen').addEventListener('click', () => {
   const d = tk.detail;
-  socket.emit('tk-heropen', { id: d.id, naam: d.naam }, uit);
+  socket.emit('tk-heropen', { id: d.id, naam: d.naam }, res => heropenKlaar(d, res));
 });
+// Werkt de leerling op een andere pc: daar staat zijn werk, en daar gaat het weer open zodra die pc bijwerkt (via Mijn lesmap).
+function heropenKlaar(d, res) {
+  if (res && res.error) return Ui.melding(res.error);
+  if (res && res.elders) Ui.melding(`${d.naam} werkt op ${res.elders}. Daar gaat het weer open zodra die pc bijwerkt (meestal binnen een minuut).`);
+  toonDetail(d.id, d.naam, true);
+}
 // Opnieuw beginnen: alles wat de leerling invulde, gaat weg (eerst bevestigen).
 $('d-opnieuw').addEventListener('click', async () => {
   const d = tk.detail;
   const toets = d.soort === 'proef';
   if (!await Ui.vraag(`${d.naam} opnieuw laten beginnen? Alle antwoorden van ${d.naam} worden gewist${toets ? ', ook bij de Resultaten in De Proef' : ''}. De leerling begint met een leeg blad.`, { ja: 'Opnieuw beginnen', gevaar: true })) return;
-  socket.emit('tk-heropen', { id: d.id, naam: d.naam, opnieuw: true }, uit);
+  socket.emit('tk-heropen', { id: d.id, naam: d.naam, opnieuw: true }, res => heropenKlaar(d, res));
 });
 $('d-afwezig').addEventListener('click', () => {
   const d = tk.detail;
