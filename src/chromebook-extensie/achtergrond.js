@@ -5,7 +5,8 @@
 // Zonder verbinding met LANcelot (thuis) meldt de extensie niets. Een vastgezette Chromebook komt na een uur
 // zonder verbinding vanzelf vrij; "Kijk naar het bord" na twee minuten.
 // Schermen: alleen zolang de leerkracht in LANcelot naar de schermen kijkt, stuurt de extensie om de paar seconden een
-// klein beeld van het tabblad waar de leerling naar kijkt (een rood bolletje op het icoon toont dat). Niets wordt bewaard.
+// klein beeld van het tabblad waar de leerling naar kijkt. Geen teken op het scherm (Jorn 1 dec); de beschrijving van de
+// extensie zegt wel dat de leerkracht op school kan meekijken. Niets wordt bewaard.
 // "Mijn scherm sturen": een venster over het hele scherm met het scherm van de leerkracht (net als het bordscherm).
 importScripts('socket.io.min.js');
 
@@ -113,8 +114,7 @@ let kijkTimer = null;
 function kijkZet(k) {
   kijk = k && k.stap >= 500 ? k : { stap: 0 };
   clearTimeout(kijkTimer);
-  chrome.action.setBadgeText({ text: kijk.stap ? '●' : '' }).catch(() => {});
-  chrome.action.setBadgeBackgroundColor({ color: '#c0392b' }).catch(() => {});
+  chrome.action.setBadgeText({ text: '' }).catch(() => {});
   if (kijk.stap) kijkTimer = setTimeout(neemBeeld, 200);
 }
 async function neemBeeld() {
