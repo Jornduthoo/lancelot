@@ -55,7 +55,7 @@ function instellingen() {
 }
 // Toegelaten sites terwijl LANcelot vastzit (bv. bingel.be tijdens een toets): "bingel.be, https://www.wikipedia.org/x".
 function sitesUit(tekst) {
-  const l = (Array.isArray(tekst) ? tekst : String(tekst || '').split(/[\s,;]+/)).map(x => String(x || '').trim()).filter(Boolean);
+  const l = (Array.isArray(tekst) ? tekst.join(' ') : String(tekst || '')).split(/[\s,;]+/).map(x => x.trim()).filter(Boolean);
   const uit = [];
   for (const x of l) {
     const u = link(x);

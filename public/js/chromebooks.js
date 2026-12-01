@@ -22,7 +22,7 @@ function tekenSchakels() {
   $('cb-gesch-aan').checked = !!s.geschiedenis;
   if (s.dagen) $('cb-dagen').value = String(s.dagen);
   if (document.activeElement !== $('cb-lk')) $('cb-lk').value = (s.leerkrachten || []).join(', ');
-  if (document.activeElement !== $('cb-sites')) $('cb-sites').value = (s.sites || []).join(', ');
+  tekenSites();
   tekenNamen();
 }
 const zet = w => socket.emit('cb-zet', w, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); } });
@@ -44,9 +44,26 @@ $('cb-lk-form').addEventListener('submit', e => {
   socket.emit('cb-zet', { leerkrachten: $('cb-lk').value }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); Ui.melding('Bewaard.'); } });
 });
 
+// Toegelaten sites: elk een blokje met ✕; Toevoegen zet er één bij zonder de rest te wissen.
+const zetSites = (sites, klaar) => socket.emit('cb-zet', { sites }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); if (klaar) klaar(); } });
+function tekenSites() {
+  const l = data.instellingen.sites || [];
+  $('cb-site-lijst').replaceChildren(...(l.length ? l.map(h => {
+    const c = document.createElement('span');
+    c.className = 'cb-site';
+    const x = document.createElement('button');
+    x.type = 'button';
+    x.textContent = '✕';
+    x.title = 'Weghalen';
+    x.addEventListener('click', () => zetSites(l.filter(y => y !== h)));
+    c.append(h, x);
+    return c;
+  }) : [Object.assign(document.createElement('span'), { className: 'muted small', textContent: 'Nog geen: alleen LANcelot mag open.' })]));
+}
 $('cb-sites-form').addEventListener('submit', e => {
   e.preventDefault();
-  socket.emit('cb-zet', { sites: $('cb-sites').value }, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); Ui.melding('Bewaard.'); } });
+  const nieuw = $('cb-sites').value.trim();
+  if (nieuw) zetSites([...(data.instellingen.sites || []), nieuw], () => { $('cb-sites').value = ''; });
 });
 // Wie zit nu bij mij: een vinkje per naam van de klaslijst.
 function tekenNamen() {

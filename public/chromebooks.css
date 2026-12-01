@@ -50,10 +50,13 @@ body.cb-klein .cb-raster { grid-template-columns: 1fr; }
 @media (max-width: 600px) { .cb-tabel th:last-child, .cb-tabel td:last-child { display: none; } }
 .cb-afstand { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .cb-code { font: 900 28px/1 Cinzel, Georgia, serif; letter-spacing: .12em; padding: 8px 14px; border-radius: 10px; color: rgb(var(--k-goud, 240 196 90)); background: rgb(var(--k-zwart) / .35); }
-.cb-sites { margin-top: 10px; align-items: center; flex-wrap: wrap; }
-.cb-sites label { font-weight: 700; white-space: nowrap; }
+.cb-sites { margin-top: 12px; }
 .cb-hier { margin-bottom: 14px; }
 .cb-namen { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .cb-naam { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; cursor: pointer; background: rgb(var(--k-zwart) / .3); border: 1px solid rgb(var(--k-goud) / .45); font-weight: 600; }
 .cb-naam.weg { opacity: .55; border-color: rgb(255 255 255 / .2); text-decoration: line-through; }
 .cb-kaart.niet-hier { opacity: .6; }
+.cb-sites { display: flex; flex-direction: column; gap: 8px; }
+.cb-site-lijst { display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-site { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 999px; font-weight: 600; background: rgb(var(--k-goud) / .15); border: 1px solid rgb(var(--k-goud) / .6); }
+.cb-site button { padding: 2px 8px; min-height: 0; border-radius: 999px; background: transparent; border: 0; color: inherit; cursor: pointer; }

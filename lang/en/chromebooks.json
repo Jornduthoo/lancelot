@@ -80,5 +80,8 @@
  "Wie zit nu bij mij?": "Who is with me now?",
  "Vink uit wie elders zit: die Chromebook gaat niet op slot en niet op zwart. Morgen staat iedereen weer aan.": "Untick whoever is elsewhere: that Chromebook is not locked and not blanked. Tomorrow everyone is ticked again.",
  "🚪 Zit elders: niet vastgezet": "🚪 Elsewhere: not locked",
- "\"{0}\" is geen site.": "\"{0}\" is not a site."
+ "\"{0}\" is geen site.": "\"{0}\" is not a site.",
+ "Site, bv. bingel.be": "Site, e.g. bingel.be",
+ "＋ Toevoegen": "＋ Add",
+ "Nog geen: alleen LANcelot mag open.": "None yet: only LANcelot can open."
 }
