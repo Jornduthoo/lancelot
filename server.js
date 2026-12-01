@@ -1463,6 +1463,8 @@ app.post('/koppel', express.json({ limit: '2kb' }), (req, res) => {
 });
 // Wie gekoppeld is, en of dat scherm nu open staat.
 // De koppelcode zelf gaat alleen naar het digibord, nooit naar een gekoppeld scherm.
+// Bord en bureau-pc tonen hetzelfde (Instellingen › Bureau-pc), standaard aan.
+let gelijkAan = settings.read().gelijk !== false;
 function stuurSchermen(alleen) {
   const open = new Set();
   for (const s of io.sockets.sockets.values()) if (s.data.scherm) open.add(s.data.scherm);
@@ -1979,6 +1981,31 @@ io.on('connection', socket => {
     stuurSchermen(socket);
     if (scherm) stuurSchermen();
     socket.on('disconnect', () => { if (scherm) setTimeout(() => stuurSchermen(), 100); });
+    // Bord en bureau-pc gelijk (zie public/js/ui.js): een pagina of klik van het ene scherm gaat naar de leerkrachtenschermen
+    // op de andere toestellen. Niet naar andere vensters op hetzelfde toestel. Aan of uit in Instellingen › Bureau-pc.
+    socket.data.toestel = scherm ? scherm.id : 'bord';
+    socket.emit('sp-aan', gelijkAan);
+    socket.on('sp-mee', () => { socket.data.sp = true; });
+    const spDoor = (ev, d) => {
+      if (!gelijkAan || !socket.data.sp) return;
+      for (const s of io.sockets.sockets.values()) {
+        if (s !== socket && s.data.host && s.data.sp && s.data.toestel !== socket.data.toestel) s.emit(ev, d);
+      }
+    };
+    socket.on('sp-pagina', d => {
+      const pad = d && typeof d.pad === 'string' ? d.pad : '';
+      if (pad.length < 2000 && /^\/(?!\/)/.test(pad)) spDoor('sp-pagina', { pad });
+    });
+    socket.on('sp-doe', d => {
+      if (!d || typeof d !== 'object' || typeof d.pad !== 'string' || !Array.isArray(d.weg)) return;
+      const uit = { pad: d.pad, weg: d.weg, soort: String(d.soort || ''), tekst: String(d.tekst || ''), waarde: d.waarde == null ? '' : String(d.waarde), aan: !!d.aan };
+      if (JSON.stringify(uit).length < 50000) spDoor('sp-doe', uit);
+    });
+    socket.on('sp-zet', aan => {
+      gelijkAan = !!aan;
+      settings.write({ gelijk: gelijkAan });
+      io.to('host').emit('sp-aan', gelijkAan);
+    });
     socket.on('schermen-code', (aan, cb) => {
       if (scherm) return cb && cb({ error: 'Een koppelcode maak je op het digibord zelf.' });
       if (aan === false) schermen.stopCode();

@@ -298,6 +298,8 @@
     $('sc-error').textContent = res.error || '';
   });
   $('sc-stop').addEventListener('click', () => ask('schermen-code', false));
+  socket.on('sp-aan', aan => { $('sc-gelijk').checked = aan !== false; });
+  $('sc-gelijk').addEventListener('change', e => socket.emit('sp-zet', e.target.checked));
 
   $('open-settings').addEventListener('click', async () => {
     toonPosters(await ask('posters-get'));

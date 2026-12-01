@@ -1,0 +1,31 @@
+'use strict';
+// Bord en bureau-pc gelijk (1 dec): pagina's, klikken en keuzes lopen mee tussen de gekoppelde leerkrachtenschermen.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const lees = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+
+test('ui.js: privé pagina\'s komen nooit vanzelf op het bord', () => {
+  const ui = lees('public/js/ui.js');
+  const m = /const SP_PRIVE = (\/.*\/);/.exec(ui);
+  assert.ok(m, 'SP_PRIVE bestaat');
+  const re = eval(m[1]); // eslint-disable-line no-eval
+  for (const p of ['/zorg', '/zorg-fiche', '/opvolgen', '/klas', '/zegelrol', '/postduif', '/chromebooks', '/proef-print']) assert.ok(re.test(p), p);
+  for (const p of ['/host', '/toren', '/proef', '/taken', '/wapenkamer', '/kronieken']) assert.ok(!re.test(p), p);
+});
+
+test('ui.js: het naspelende scherm stuurt acties niet opnieuw, opvragen mag', () => {
+  const ui = lees('public/js/ui.js');
+  const re = eval(/const SP_LEES = (\/.*\/);/.exec(ui)[1]); // eslint-disable-line no-eval
+  for (const e of ['tk-detail', 'pf-afnames', 'klas-get', 'namen-lijst', 'vandaag']) assert.ok(re.test(e), e);
+  for (const e of ['tw-start', 'tw-load', 'pf-generate', 'tk-maak', 'next', 'stop', 'save', 'pauze-zet', 'pf-save']) assert.ok(!re.test(e), e);
+  assert.ok(ui.includes('spEmit(socket)') && ui.includes('gelijkLopen(socket)'));
+});
+
+test('server: alleen naar leerkrachtenschermen op een ander toestel, en uit te zetten', () => {
+  const s = lees('server.js');
+  assert.ok(s.includes("s.data.toestel !== socket.data.toestel"));
+  assert.ok(s.includes("socket.on('sp-zet'"));
+  assert.ok(lees('public/host.html').includes('id="sc-gelijk"'));
+});
