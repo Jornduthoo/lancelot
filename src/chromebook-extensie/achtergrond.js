@@ -4,6 +4,9 @@
 // Het adres van LANcelot komt uit Google Admin (beleid "server"), of uit het venstertje van de extensie.
 // Zonder verbinding met LANcelot (thuis) meldt de extensie niets. Een vastgezette Chromebook komt na een uur
 // zonder verbinding vanzelf vrij; "Kijk naar het bord" na twee minuten.
+// Schermen: alleen zolang de leerkracht in LANcelot naar de schermen kijkt, stuurt de extensie om de paar seconden een
+// klein beeld van het tabblad waar de leerling naar kijkt (een rood bolletje op het icoon toont dat). Niets wordt bewaard.
+// "Mijn scherm sturen": een venster over het hele scherm met het scherm van de leerkracht (net als het bordscherm).
 importScripts('socket.io.min.js');
 
 const VERSIE = chrome.runtime.getManifest().version;
@@ -49,6 +52,9 @@ function soort(url) {
   if (/^https?:\/\//i.test(url || '')) return 'web';
   return 'intern';
 }
+function padVan(url) {
+  try { return new URL(url).pathname.slice(0, 60); } catch { return ''; }
+}
 function hostVan(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 }
@@ -59,7 +65,8 @@ async function meld() {
   const [tabs, raam] = await Promise.all([chrome.tabs.query({}), chrome.windows.getLastFocused().catch(() => null)]);
   const lijst = tabs.filter(t => !eigen(t.url || t.pendingUrl)).slice(0, 40).map(t => {
     const url = t.url || t.pendingUrl || '';
-    return { id: t.id, host: soort(url) === 'web' ? hostVan(url) : '', titel: String(t.title || '').slice(0, 150), soort: soort(url), actief: !!(t.active && raam && t.windowId === raam.id) };
+    const s = soort(url);
+    return { id: t.id, host: s === 'web' ? hostVan(url) : '', titel: String(t.title || '').slice(0, 150), soort: s, actief: !!(t.active && raam && t.windowId === raam.id), pad: s === 'lancelot' ? padVan(url) : '' };
   });
   socket.emit('meld', { email: await wieBenIk(), versie: VERSIE, tabs: lijst });
 }
@@ -80,7 +87,8 @@ async function verbind() {
     await chrome.storage.local.set({ contact: Date.now(), verbonden: true });
     meld();
   });
-  socket.on('disconnect', () => chrome.storage.local.set({ contact: Date.now(), verbonden: false }));
+  socket.on('disconnect', () => { kijkZet({ stap: 0 }); chrome.storage.local.set({ contact: Date.now(), verbonden: false }); });
+  socket.on('kijk', k => kijkZet(k));
   socket.on('stand', s => pasToe(s || {}));
   // De leerkracht zelf: geen slot en geen bordscherm, wel het bedieningspaneel in het venstertje.
   socket.on('rol', async ({ leerkracht } = {}) => {
@@ -99,6 +107,37 @@ async function verbind() {
   socket.on('sluit', ({ tab } = {}) => { if (Number.isInteger(tab)) chrome.tabs.remove(tab).catch(() => {}); });
 }
 
+// ---------- Schermen: een beeld voor de leerkracht ----------
+let kijk = { stap: 0 };
+let kijkTimer = null;
+function kijkZet(k) {
+  kijk = k && k.stap >= 500 ? k : { stap: 0 };
+  clearTimeout(kijkTimer);
+  chrome.action.setBadgeText({ text: kijk.stap ? '●' : '' }).catch(() => {});
+  chrome.action.setBadgeBackgroundColor({ color: '#c0392b' }).catch(() => {});
+  if (kijk.stap) kijkTimer = setTimeout(neemBeeld, 200);
+}
+async function neemBeeld() {
+  if (!kijk.stap || !socket || !socket.connected) return;
+  const stap = kijk.stap;
+  try {
+    const raam = await chrome.windows.getLastFocused().catch(() => null);
+    if (!raam || raam.state === 'minimized') throw new Error('dicht');
+    const data = await chrome.tabs.captureVisibleTab(raam.id, { format: 'jpeg', quality: 70 });
+    const bm = await createImageBitmap(await (await fetch(data)).blob());
+    const f = Math.min(1, (kijk.breedte || 400) / bm.width);
+    const c = new OffscreenCanvas(Math.max(1, Math.round(bm.width * f)), Math.max(1, Math.round(bm.height * f)));
+    c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height);
+    bm.close();
+    const blob = await c.convertToBlob({ type: 'image/jpeg', quality: kijk.kwaliteit || 0.5 });
+    if (kijk.stap) socket.emit('beeld', await blob.arrayBuffer());
+  } catch (err) {
+    // Een interne pagina (instellingen, bestanden) of een dichtgeklapte Chromebook: geen beeld.
+    if (kijk.stap && socket) socket.emit('beeld', { fout: /dicht/.test(err.message) ? 'dicht' : 'intern' });
+  }
+  if (kijk.stap === stap) kijkTimer = setTimeout(neemBeeld, stap);
+}
+
 async function naarLancelot() {
   if (!serverUrl) return;
   const tabs = await chrome.tabs.query({});
@@ -115,7 +154,7 @@ async function pasToe(s) {
   if (leerkracht) s = {};
   const vast = !!s.vast;
   const bord = !!(s.pauze && s.pauze.aan);
-  await chrome.storage.local.set({ vast, toegestaan: Array.isArray(s.toegestaan) ? s.toegestaan : [], bord, bordTekst: (s.pauze && s.pauze.tekst) || '', contact: Date.now() });
+  await chrome.storage.local.set({ vast, toegestaan: Array.isArray(s.toegestaan) ? s.toegestaan : [], bord, scherm: !!s.scherm, bordTekst: (s.pauze && s.pauze.tekst) || '', contact: Date.now() });
   // Pas vastgezet: meteen naar LANcelot. Daarna niet telkens opnieuw (een gestuurde link blijft dan vooraan).
   await regels(vast && !wasVast);
   await naElkaar(bordSchermNu);
@@ -142,6 +181,10 @@ async function regelsNu(terugNaarLancelot) {
   if (terugNaarLancelot) naarLancelot();
 }
 
+// Instellingen, bestanden en andere interne pagina's (ook als ze al openstonden voor het vastzetten). Een nieuw tabblad mag.
+const intern = url => /^(chrome|file|view-source|chrome-untrusted|os-settings):/i.test(url || '') && !/^chrome:\/\/(newtab|new-tab-page)\b/i.test(url);
+// Achter het slot; lukt dat niet (een systeemvenster zoals de instellingen van ChromeOS), dan gaat het dicht.
+const achterSlot = id => chrome.tabs.update(id, { url: chrome.runtime.getURL('vast.html') }).catch(() => chrome.tabs.remove(id).catch(() => {}));
 // Mag deze site open terwijl LANcelot vastzit? LANcelot, de extensie zelf en de toegelaten sites (ook subdomeinen).
 function mag(url, toegestaan) {
   if (isLancelot(url) || eigen(url)) return true;
@@ -156,22 +199,30 @@ async function sluitVerboden(alleen = null) {
   const tabs = alleen ? [alleen] : await chrome.tabs.query({});
   for (const t of tabs) {
     const url = t.url || t.pendingUrl || '';
-    if (/^https?:\/\//i.test(url) && !mag(url, toegestaan)) chrome.tabs.update(t.id, { url: chrome.runtime.getURL('vast.html') }).catch(() => {});
+    if ((/^https?:\/\//i.test(url) && !mag(url, toegestaan)) || intern(url)) achterSlot(t.id);
   }
 }
 
-// "Kijk naar het bord": één venster over het hele scherm, dat terugkomt als je het wegklikt.
+// "Kijk naar het bord" of "Mijn scherm sturen": één venster over het hele scherm, dat terugkomt als je het wegklikt.
+// Het bordscherm gaat voor; het scherm van de leerkracht is een pagina van LANcelot zelf (/meekijken).
 function bordScherm() { return naElkaar(bordSchermNu); }
 async function bordSchermNu() {
-  const { bord, bordRaam } = await chrome.storage.local.get(['bord', 'bordRaam']);
+  const { bord, scherm, bordRaam, bordSoort } = await chrome.storage.local.get(['bord', 'scherm', 'bordRaam', 'bordSoort']);
+  const soort = bord ? 'bord' : scherm && serverUrl ? 'scherm' : '';
   let raam = null;
   if (bordRaam) raam = await chrome.windows.get(bordRaam).catch(() => null);
-  if (bord) {
+  if (raam && soort !== bordSoort) {
+    await chrome.storage.local.remove(['bordRaam', 'bordSoort']);
+    await chrome.windows.remove(raam.id).catch(() => {});
+    raam = null;
+  }
+  if (soort) {
     if (raam) return chrome.windows.update(raam.id, { focused: true, state: 'fullscreen' }).catch(() => {});
-    const w = await chrome.windows.create({ url: chrome.runtime.getURL('bord.html'), type: 'popup', state: 'fullscreen', focused: true }).catch(() => null);
-    if (w) await chrome.storage.local.set({ bordRaam: w.id });
+    const url = soort === 'bord' ? chrome.runtime.getURL('bord.html') : serverUrl + '/meekijken';
+    const w = await chrome.windows.create({ url, type: 'popup', state: 'fullscreen', focused: true }).catch(() => null);
+    if (w) await chrome.storage.local.set({ bordRaam: w.id, bordSoort: soort });
   } else if (raam) {
-    await chrome.storage.local.remove('bordRaam');
+    await chrome.storage.local.remove(['bordRaam', 'bordSoort']);
     chrome.windows.remove(raam.id).catch(() => {});
   }
 }
@@ -181,7 +232,8 @@ async function verloop() {
   const { contact = 0, vast, bord } = await chrome.storage.local.get(['contact', 'vast', 'bord']);
   if (socket && socket.connected) return chrome.storage.local.set({ contact: Date.now() });
   const stil = Date.now() - contact;
-  if (bord && stil > BORD_ZONDER_VERBINDING) { await chrome.storage.local.set({ bord: false }); await bordScherm(); }
+  const { scherm } = await chrome.storage.local.get('scherm');
+  if ((bord || scherm) && stil > BORD_ZONDER_VERBINDING) { await chrome.storage.local.set({ bord: false, scherm: false }); await bordScherm(); }
   if (vast && stil > VAST_ZONDER_VERBINDING) { await chrome.storage.local.set({ vast: false }); await regels(); }
 }
 
@@ -194,20 +246,16 @@ chrome.tabs.onUpdated.addListener(async (id, info, tab) => {
   if (info.url || info.title || info.status === 'complete') straks();
   // Vastgezet: elk nieuw adres meteen nakijken (ook in een app-venster van de taakbalk).
   if (info.url || info.status === 'loading') sluitVerboden(tab);
-  // Vastgezet: ook de instellingen, bestanden en andere interne pagina's gaan achter het slot (een nieuw tabblad mag).
-  if (info.url && /^(chrome|file|view-source|chrome-untrusted):/i.test(info.url) && !/^chrome:\/\/(newtab|new-tab-page)\b/i.test(info.url)) {
-    const { vast } = await chrome.storage.local.get('vast');
-    if (vast) chrome.tabs.update(id, { url: chrome.runtime.getURL('vast.html') }).catch(() => {});
-  }
+  // Vastgezet: ook de instellingen, bestanden en andere interne pagina's gaan achter het slot (sluitVerboden hierboven).
 });
 chrome.windows.onFocusChanged.addListener(async id => {
   straks();
-  const { bord, bordRaam } = await chrome.storage.local.get(['bord', 'bordRaam']);
-  if (bord && bordRaam && id !== bordRaam) chrome.windows.update(bordRaam, { focused: true }).catch(() => {});
+  const { bord, scherm, bordRaam } = await chrome.storage.local.get(['bord', 'scherm', 'bordRaam']);
+  if ((bord || scherm) && bordRaam && id !== bordRaam) chrome.windows.update(bordRaam, { focused: true }).catch(() => {});
 });
 chrome.windows.onRemoved.addListener(async id => {
-  const { bord, bordRaam } = await chrome.storage.local.get(['bord', 'bordRaam']);
-  if (id === bordRaam) { await chrome.storage.local.remove('bordRaam'); if (bord) bordScherm(); }
+  const { bord, scherm, bordRaam } = await chrome.storage.local.get(['bord', 'scherm', 'bordRaam']);
+  if (id === bordRaam) { await chrome.storage.local.remove(['bordRaam', 'bordSoort']); if (bord || scherm) bordScherm(); }
 });
 chrome.storage.onChanged.addListener((wijz, gebied) => {
   if ((gebied === 'managed' || gebied === 'local') && wijz.server) verbind();

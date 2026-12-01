@@ -19,6 +19,8 @@ function tekenSchakels() {
   schakel('cb-tonen', s.tonen);
   schakel('cb-vast', s.vast);
   schakel('cb-bord', data.pauze && data.pauze.aan);
+  schakel('cb-wazig', s.wazig !== false);
+  schakel('cb-sturen', !!data.scherm);
   $('cb-gesch-aan').checked = !!s.geschiedenis;
   if (s.dagen) $('cb-dagen').value = String(s.dagen);
   if (document.activeElement !== $('cb-lk')) $('cb-lk').value = (s.leerkrachten || []).join(', ');
@@ -156,6 +158,7 @@ function laad() {
     data = r;
     tekenSchakels();
     tekenNu();
+    if (tab === 'schermen') tekenSchermen();
     $('cb-beleid').textContent = JSON.stringify({ server: { Value: r.adres } });
     tekenAfstand(r.afstand);
     const wie = $('cb-wie');
@@ -166,8 +169,113 @@ function laad() {
   });
 }
 socket.on('connect', laad);
-socket.on('cb-bord', () => { if (tab === 'nu') laad(); });
-setInterval(() => { if (tab === 'nu' && !document.hidden) laad(); }, 5000);
+socket.on('cb-bord', () => { if (tab === 'nu' || tab === 'schermen') laad(); });
+setInterval(() => { if ((tab === 'nu' || tab === 'schermen') && !document.hidden) laad(); }, 5000);
+
+// ---------- Schermen ----------
+// Zolang dit tabblad openstaat, sturen de Chromebooks om de paar seconden een klein beeld (src/chromebooks.js).
+const beelden = new Map(); // sid -> { url, fout }
+const kaarten = new Map(); // sid -> element
+const onthuld = new Set(); // wazig, maar de leerkracht klikte op 👁
+let groot = '';
+const wazig = t => data.instellingen.wazig !== false && t.toets && !onthuld.has(t.sid);
+const waarZin = t => t.toets ? '📝 Toets' : !t.actief ? '💤 Niet actief' : t.actief.soort === 'lancelot' ? '✅ LANcelot' : t.actief.soort === 'web' ? `🌐 ${t.actief.host}` : '🗂 Nieuw tabblad';
+const FOUT = { intern: 'Een pagina van Chrome zelf (geen beeld).', dicht: 'Chromebook dicht of geen venster open.' };
+function zetBeeld(img, leeg, b) {
+  if (b && b.url) { if (img.getAttribute('src') !== b.url) img.src = b.url; img.classList.remove('hidden'); leeg.textContent = ''; }
+  else { img.removeAttribute('src'); img.classList.add('hidden'); leeg.textContent = b && b.fout ? (FOUT[b.fout] || '') : 'Beeld komt eraan…'; }
+}
+function schermKaart(t) {
+  let k = kaarten.get(t.sid);
+  if (!k) {
+    k = document.createElement('article');
+    k.className = 'cb-scherm';
+    k.innerHTML = '<div class="cb-scherm-kop"><strong></strong><span></span><button type="button" class="secondary hidden" title="Toch kijken">👁</button></div><div class="cb-scherm-beeld"><img alt="" class="hidden"><p></p></div>';
+    k.querySelector('button').addEventListener('click', e => { e.stopPropagation(); if (onthuld.has(t.sid)) onthuld.delete(t.sid); else onthuld.add(t.sid); tekenSchermen(); });
+    k.addEventListener('dblclick', () => openGroot(k.dataset.sid));
+    k.dataset.sid = t.sid;
+    kaarten.set(t.sid, k);
+  }
+  k.classList.toggle('elders', !!t.elders);
+  k.querySelector('strong').textContent = t.naam || t.email.split('@')[0] || 'Chromebook';
+  const zin = k.querySelector('span');
+  zin.textContent = waarZin(t);
+  zin.title = t.actief ? t.actief.titel || '' : '';
+  const oog = k.querySelector('button');
+  oog.classList.toggle('hidden', !(data.instellingen.wazig !== false && t.toets));
+  k.querySelector('.cb-scherm-beeld').classList.toggle('cb-wazig', wazig(t));
+  zetBeeld(k.querySelector('img'), k.querySelector('p'), beelden.get(t.sid));
+  return k;
+}
+function tekenSchermen() {
+  const l = (data.toestellen || []).filter(t => !t.nietHier);
+  $('cb-schermen-leeg').classList.toggle('hidden', l.length > 0);
+  const rij = l.slice().sort((a, b) => (a.naam || a.email).localeCompare(b.naam || b.email, 'nl'));
+  for (const sid of kaarten.keys()) if (!rij.some(t => t.sid === sid)) { kaarten.delete(sid); const b = beelden.get(sid); if (b && b.url) URL.revokeObjectURL(b.url); beelden.delete(sid); }
+  $('cb-schermen').replaceChildren(...rij.map(schermKaart));
+  if (groot) tekenGroot();
+}
+socket.on('cb-beeld', ({ sid, beeld, fout: f } = {}) => {
+  if (!sid) return;
+  const oud = beelden.get(sid);
+  const b = { url: beeld ? URL.createObjectURL(new Blob([beeld], { type: 'image/jpeg' })) : '', fout: f || '' };
+  beelden.set(sid, b);
+  const k = kaarten.get(sid);
+  if (k) zetBeeld(k.querySelector('img'), k.querySelector('p'), b);
+  if (sid === groot) zetBeeld($('cb-groot-img'), $('cb-groot-leeg'), b);
+  // Het oude beeld pas vrijgeven als het nieuwe getekend is (anders flikkert het).
+  if (oud && oud.url) setTimeout(() => URL.revokeObjectURL(oud.url), 2000);
+});
+// Laten weten dat er gekeken wordt (en naar wie groot); zonder dit bericht stoppen de Chromebooks vanzelf.
+function meldKijken() {
+  const aan = tab === 'schermen' && !document.hidden;
+  socket.emit('cb-kijk', { aan, groot }, () => {});
+}
+setInterval(() => { if (tab === 'schermen') meldKijken(); }, 4000);
+document.addEventListener('visibilitychange', meldKijken);
+socket.on('connect', () => { if (tab === 'schermen') meldKijken(); });
+
+function grootToestel() { return (data.toestellen || []).find(t => t.sid === groot); }
+function tekenGroot() {
+  const t = grootToestel();
+  if (!t) return sluitGroot();
+  $('cb-groot-naam').textContent = t.naam || t.email.split('@')[0] || 'Chromebook';
+  $('cb-groot-waar').textContent = waarZin(t) + (t.actief && t.actief.titel ? ` · ${t.actief.titel}` : '');
+  $('cb-groot-oog').classList.toggle('hidden', !(data.instellingen.wazig !== false && t.toets));
+  $('cb-groot-oog').textContent = onthuld.has(t.sid) ? '🌫 Wazig' : '👁 Toon';
+  $('cb-groot-sluit').classList.toggle('hidden', !(t.actief && t.actief.soort !== 'lancelot'));
+  document.querySelector('.cb-groot-beeld').classList.toggle('cb-wazig', wazig(t));
+  zetBeeld($('cb-groot-img'), $('cb-groot-leeg'), beelden.get(t.sid));
+}
+function openGroot(sid) {
+  groot = sid;
+  $('cb-groot').classList.remove('hidden');
+  tekenGroot();
+  meldKijken();
+}
+function sluitGroot() {
+  groot = '';
+  $('cb-groot').classList.add('hidden');
+  meldKijken();
+}
+$('cb-groot-dicht').addEventListener('click', sluitGroot);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && groot) sluitGroot(); });
+$('cb-groot-oog').addEventListener('click', () => { if (onthuld.has(groot)) onthuld.delete(groot); else onthuld.add(groot); tekenSchermen(); });
+$('cb-groot-terug').addEventListener('click', () => socket.emit('cb-terug', { sid: groot }, r => { if (!fout(r)) Ui.melding('Deze Chromebook gaat naar LANcelot.'); }));
+$('cb-groot-sluit').addEventListener('click', () => {
+  const t = grootToestel();
+  if (t && t.actief) socket.emit('cb-sluit', { sid: t.sid, tab: t.actief.id }, r => { if (!fout(r)) setTimeout(laad, 800); });
+});
+$('cb-wazig').addEventListener('click', () => zet({ wazig: data.instellingen.wazig === false }));
+$('cb-naar-schermen').addEventListener('click', () => toonTab('schermen'));
+
+// Mijn scherm sturen: een klein venster neemt het scherm op en stuurt het (public/js/scherm-sturen.js).
+$('cb-sturen').addEventListener('click', () => {
+  if (data.scherm) return socket.emit('cb-scherm', { aan: false }, r => { if (!fout(r)) { data.scherm = r.aan; tekenSchakels(); } });
+  const w = window.open('/scherm-sturen', 'lancelot-scherm-sturen', 'width=460,height=360');
+  if (!w) Ui.melding('Je browser hield het venster tegen. Sta pop-ups toe voor LANcelot.');
+});
+socket.on('cb-scherm', ({ aan } = {}) => { data.scherm = !!aan; tekenSchakels(); });
 
 // ---------- Geschiedenis ----------
 function laadDagen() {
@@ -243,8 +351,10 @@ function toonTab(t) {
   for (const b of document.querySelectorAll('.cb-tabs button')) b.classList.toggle('on', b.dataset.tab === t);
   for (const s of document.querySelectorAll('section.cb-tab')) s.classList.toggle('hidden', s.dataset.tab !== t);
   if (t === 'geschiedenis') laadDagen();
-  if (t === 'nu') laad();
+  if (t === 'nu' || t === 'schermen') laad();
+  if (t !== 'schermen' && groot) sluitGroot();
+  meldKijken();
   if (!klein) history.replaceState(null, '', t === 'nu' ? location.pathname : `#${t}`);
 }
 for (const b of document.querySelectorAll('.cb-tabs button')) b.addEventListener('click', () => toonTab(b.dataset.tab));
-if (['geschiedenis', 'installeren'].includes(location.hash.slice(1))) toonTab(location.hash.slice(1));
+if (['schermen', 'geschiedenis', 'installeren'].includes(location.hash.slice(1))) toonTab(location.hash.slice(1));

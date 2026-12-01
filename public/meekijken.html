@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <script src="/taal.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANcelot · Scherm van de leerkracht</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #05070d; color: #e8ecf6; font-family: system-ui, sans-serif; overflow: hidden; }
+    img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    p { position: fixed; inset: 0; display: grid; place-items: center; margin: 0; font-size: 1.4rem; opacity: .8; text-align: center; padding: 16px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<img id="beeld" class="hidden" alt="">
+<p id="wacht">📺 Het scherm van de leerkracht komt eraan…</p>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/meekijken.js"></script>
+</body>
+</html>
