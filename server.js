@@ -1997,7 +1997,7 @@ io.on('connection', socket => {
       const pad = d && typeof d.pad === 'string' ? d.pad : '';
       if (pad.length >= 2000 || !/^\/(?!\/)/.test(pad)) return;
       spLaatst = { pad, toestel: socket.data.toestel, tijd: Date.now() };
-      spDoor('sp-pagina', { pad });
+      spDoor('sp-pagina', { pad, hash: !!(d && d.hash) });
     });
     // Een scherm dat net meeliep, vraagt of het andere scherm intussen al verder ging.
     socket.on('sp-waar', () => {

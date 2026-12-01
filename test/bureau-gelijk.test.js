@@ -52,3 +52,10 @@ test('meer dan één pc koppelen: elke naam blijft herkenbaar', () => {
   assert.strictEqual(schermen.lijst().length, 3);
   assert.ok(!lees('server.js').includes("Een koppelcode maak je op het digibord zelf."), 'ook een gekoppelde pc mag een code tonen');
 });
+
+test('browser-terug (ook uit het browsergeheugen) en terug binnen de pagina lopen mee', () => {
+  const ui = lees('public/js/ui.js');
+  assert.ok(ui.includes("addEventListener('pageshow'") && ui.includes('meldHier(false)'));
+  assert.ok(ui.includes("addEventListener('popstate', () => meldHier(true))"));
+  assert.ok(lees('server.js').includes('hash: !!(d && d.hash)'));
+});
