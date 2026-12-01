@@ -59,3 +59,9 @@ test('browser-terug (ook uit het browsergeheugen) en terug binnen de pagina lope
   assert.ok(ui.includes("addEventListener('popstate', () => meldHier(true))"));
   assert.ok(lees('server.js').includes('hash: !!(d && d.hash)'));
 });
+
+test('scrollen loopt mee tussen bord en bureau-pc', () => {
+  const ui = lees('public/js/ui.js');
+  assert.ok(ui.includes("socket.emit('sp-scroll'") && ui.includes("socket.on('sp-scroll'"));
+  assert.ok(lees('server.js').includes("socket.on('sp-scroll'"));
+});
