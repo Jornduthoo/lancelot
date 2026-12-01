@@ -23,11 +23,11 @@
 .cb-kaart-kop strong { font-size: 1.15rem; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .cb-kaart-kop select { max-width: 150px; }
 .cb-waar { font-size: .95rem; }
-.cb-kaart ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
-.cb-kaart li { display: flex; gap: 6px; align-items: center; font-size: .9rem; }
+.cb-kaart ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; min-width: 0; }
+.cb-kaart li { display: flex; gap: 6px; align-items: center; font-size: .9rem; min-width: 0; }
 .cb-kaart li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cb-kaart li.actief span { font-weight: 800; }
-.cb-kaart li button { padding: 1px 8px; font-size: .8rem; }
+.cb-kaart li button { flex: none; padding: 1px 8px; font-size: .8rem; }
 .cb-kaart .cb-kaart-knoppen { display: flex; gap: 6px; flex-wrap: wrap; }
 .cb-kaart .cb-kaart-knoppen button { padding: 4px 10px; font-size: .9rem; }
 .cb-mail { font-size: .8rem; opacity: .7; overflow-wrap: anywhere; }
