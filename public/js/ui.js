@@ -464,8 +464,15 @@
   const spMarkeer = () => { try { sessionStorage.setItem('lancelot-gevolgd', String(Date.now())); } catch { /* geen opslag */ } };
   function spDoe(d) {
     if (!sp.aan || !spHoofd() || sp.weg || !d || d.pad !== spPad()) return;
-    const el = spVind(d.weg);
+    const el = d.weg && d.weg[0] === 'venster' ? document.body : spVind(d.weg);
     if (!el || !el.isConnected) return;
+    if (d.soort === 'scroll') {
+      // Scrollen: naar dezelfde plek in verhouding (de schermen zijn niet even groot). Daarvoor hoeft niets stil te liggen.
+      const doel = d.weg[0] === 'venster' ? document.scrollingElement || document.documentElement : el;
+      sp.scrollTot = Date.now() + 500;
+      doel.scrollTop = Math.round(Math.max(0, Math.min(1, +d.waarde || 0)) * (doel.scrollHeight - doel.clientHeight));
+      return;
+    }
     sp.bezig = true;
     sp.tot = Date.now() + 1500;
     spMarkeer();
@@ -510,6 +517,27 @@
     // Terug binnen dezelfde pagina (bv. van een rijk naar Start): het adres verandert alleen achter het #.
     addEventListener('popstate', () => meldHier(true));
     // Een echte klik of toets op dit scherm: dan is het niet meer aan het naspelen.
+    // Scrollen loopt mee, maar alleen als hier iemand scrolde (wiel, vinger, toetsen, schuifbalk), niet als dit scherm zelf meeschoof.
+    let echtScrol = 0;
+    for (const e of ['wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(e, ev => { if (ev.isTrusted) echtScrol = Date.now(); }, { capture: true, passive: true });
+    const scrolWacht = new Map();
+    document.addEventListener('scroll', e => {
+      if (Date.now() - echtScrol > 1500 || Date.now() < (sp.scrollTot || 0)) return;
+      const t = e.target;
+      const venster = t === document || t === document.documentElement || t === document.body || t === document.scrollingElement;
+      const doel = venster ? (document.scrollingElement || document.documentElement) : t;
+      if (!doel || doel.nodeType !== 1 || (!venster && doel.closest('[data-niet-gelijk]'))) return;
+      const sleutel = venster ? 'venster' : doel;
+      if (scrolWacht.has(sleutel)) return;
+      // Hooguit vijf keer per seconde: licht voor het netwerk, en toch vlot genoeg om mee te lezen.
+      scrolWacht.set(sleutel, echt.st(() => {
+        scrolWacht.delete(sleutel);
+        const ruimte = doel.scrollHeight - doel.clientHeight;
+        if (ruimte <= 0) return;
+        const weg = venster ? ['venster'] : spWeg(doel);
+        if (weg) spStuur({ soort: 'scroll', weg, waarde: String(doel.scrollTop / ruimte) });
+      }, 200));
+    }, { capture: true, passive: true });
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, ev => {
       if (!ev.isTrusted) return;
       sp.tot = 0;

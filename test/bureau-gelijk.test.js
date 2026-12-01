@@ -59,3 +59,10 @@ test('browser-terug (ook uit het browsergeheugen) en terug binnen de pagina lope
   assert.ok(ui.includes("addEventListener('popstate', () => meldHier(true))"));
   assert.ok(lees('server.js').includes('hash: !!(d && d.hash)'));
 });
+
+test('scrollen loopt mee, in verhouding en gesmoord', () => {
+  const ui = lees('public/js/ui.js');
+  assert.ok(ui.includes("soort: 'scroll'") && ui.includes("d.soort === 'scroll'"));
+  assert.ok(ui.includes('sp.scrollTot'), 'meeschuiven stuurt zelf niets terug');
+  assert.ok(/echt\.st\(\(\) => \{\s*scrolWacht\.delete/.test(ui), 'hooguit vijf keer per seconde');
+});
