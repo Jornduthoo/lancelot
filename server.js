@@ -2008,6 +2008,12 @@ io.on('connection', socket => {
       const uit = { pad: d.pad, weg: d.weg, soort: String(d.soort || ''), tekst: String(d.tekst || ''), waarde: d.waarde == null ? '' : String(d.waarde), aan: !!d.aan };
       if (JSON.stringify(uit).length < 50000) spDoor('sp-doe', uit);
     });
+    socket.on('sp-scroll', d => {
+      if (!d || typeof d !== 'object' || typeof d.pad !== 'string' || typeof d.deel !== 'number' || !isFinite(d.deel)) return;
+      if (d.weg != null && !Array.isArray(d.weg)) return;
+      const uit = { pad: d.pad, weg: d.weg || null, deel: d.deel };
+      if (JSON.stringify(uit).length < 50000) spDoor('sp-scroll', uit);
+    });
     socket.on('sp-zet', aan => {
       gelijkAan = !!aan;
       settings.write({ gelijk: gelijkAan });

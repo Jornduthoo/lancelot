@@ -554,6 +554,37 @@
       location.href = pad;
     });
     socket.on('sp-doe', spDoe);
+    // Scrollen loopt mee (bv. een toets samen overlopen): het andere scherm schuift naar hetzelfde stuk, ook in een lijst of venster
+    // binnen de pagina. Per deel van de pagina, als verhouding, want de schermen zijn niet even groot.
+    let scrollLokaal = 0;
+    let scrollOntvangen = 0;
+    let scrollWacht = null;
+    const scrollGrens = el => Math.max(0, el.scrollHeight - el.clientHeight);
+    document.addEventListener('scroll', e => {
+      if (!sp.aan || !spHoofd() || spPrive()) return;
+      const nu = Date.now();
+      if (nu - scrollOntvangen < 400) return;
+      scrollLokaal = nu;
+      const t = e.target;
+      const doc = t === document || t === document.documentElement || t === document.body;
+      const el = doc ? (document.scrollingElement || document.documentElement) : t;
+      if (!el || !el.clientHeight) return;
+      const weg = doc ? null : spWeg(el);
+      if (!doc && !weg) return;
+      clearTimeout(scrollWacht);
+      scrollWacht = setTimeout(() => {
+        const g = scrollGrens(el);
+        socket.emit('sp-scroll', { pad: spPad(), weg, deel: g ? el.scrollTop / g : 0 });
+      }, 60);
+    }, true);
+    socket.on('sp-scroll', d => {
+      if (!sp.aan || !spHoofd() || sp.weg || !d || d.pad !== spPad() || typeof d.deel !== 'number') return;
+      if (Date.now() - scrollLokaal < 600) return; // wie hier zelf scrolt, wint
+      const el = d.weg ? spVind(d.weg) : (document.scrollingElement || document.documentElement);
+      if (!el || !el.isConnected) return;
+      scrollOntvangen = Date.now();
+      el.scrollTop = Math.min(1, Math.max(0, d.deel)) * scrollGrens(el);
+    });
     document.addEventListener('click', e => {
       const t = e.target;
       // Terug (#to-home) loopt mee als pagina, niet als klik: elk scherm heeft zijn eigen vorige pagina.
