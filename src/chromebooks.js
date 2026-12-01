@@ -153,9 +153,12 @@ function schoonTabs(tabs) {
 }
 
 // Een Chromebook meldt zich (bij elke wissel van tabblad en elke halve minuut).
-function meld(sid, data = {}, ip = '', naamOpIp = () => '') {
+// Nooit op slot (Jorn 1 dec, het bord zat vast): een leerkracht-account, een Chrome zonder schoolaccount (geen
+// leerling-Chromebook: die is altijd aangemeld), de pc van LANcelot zelf en een gekoppelde bureau-pc (leerkrachtIp).
+function meld(sid, data = {}, ip = '', naamOpIp = () => '', leerkrachtIp = () => false) {
   const email = kort(data.email, 120);
-  if (isLeerkracht(email)) { live.delete(sid); return { leerkracht: true }; }
+  const adres = String(ip || '').replace(/^::ffff:/, '');
+  if (isLeerkracht(email) || !email || leerkrachtIp(adres)) { live.delete(sid); return { leerkracht: true }; }
   const tabs = schoonTabs(data.tabs);
   const nu = Date.now();
   const oud = live.get(sid);
@@ -380,7 +383,7 @@ function reset() { live.clear(); open.clear(); dagCache.clear(); vuil.clear(); t
 // pauze: src/pauze.js (de pauzeknop is ook "Kijk naar het bord"). adres(): het adres van deze pc voor de Chromebooks.
 // afstandAdres(): het internetadres van de tunnel (leeg als die uit staat). app/tunnel: waar de routes voor
 // "van overal bedienen" komen (de gewone server en de kleine server achter de tunnel).
-function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null, tunnel = null, express = null }) {
+function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstandAdres = () => '', app = null, tunnel = null, express = null }) {
   const ns = io.of('/cb');
   let bordTimer = null;
   const naarBord = () => {
@@ -454,7 +457,7 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     // De stand komt na de eerste melding: dan weet LANcelot wie het is (en of die vandaag elders zit).
     socket.on('meld', data => {
       try {
-        const { leerkracht } = meld(socket.id, data, ip, naamOpIp);
+        const { leerkracht } = meld(socket.id, data, ip, naamOpIp, leerkrachtIp);
         if (leerkracht !== socket.data.leerkracht) {
           socket.data.leerkracht = leerkracht;
           if (leerkracht) socket.join('lk'); else socket.leave('lk');

@@ -294,3 +294,18 @@ test('zoeken in de surfgeschiedenis: op site en titel, over alle dagen, per leer
   assert.strictEqual(r.kort, 0);
   assert.strictEqual(r.niets, 0);
 });
+
+test('nooit op slot: Chrome zonder schoolaccount, de pc van LANcelot en een bureau-pc', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor'] });
+    const lk = ip => ip === '192.168.1.109';
+    return [
+      cb.meld('a', { email: '', tabs: [] }, '10.0.0.5').leerkracht,
+      cb.meld('b', { email: 'noor@s.be', tabs: [] }, '::ffff:192.168.1.109', () => '', lk).leerkracht,
+      cb.meld('c', { email: 'noor@s.be', tabs: [] }, '10.0.0.6', () => '', lk).leerkracht,
+      cb.toestellen().length,
+    ];
+  `);
+  assert.deepStrictEqual(r, [true, true, false, 1]);
+});
