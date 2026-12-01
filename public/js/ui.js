@@ -495,7 +495,20 @@
       sp.weg = true;
       try { sessionStorage.setItem('lancelot-van', String(Date.now())); } catch { /* geen opslag */ }
     });
-    addEventListener('pageshow', e => { if (e.persisted) sp.weg = false; });
+    // Terug of Vooruit in de browser (of het pijltje terug): de pagina komt vaak uit het geheugen van de browser, zonder
+    // opnieuw te laden. Ook dan melden waar je nu bent, zodat het andere scherm mee teruggaat.
+    const meldHier = hash => { if (sp.aan && !spPrive()) socket.emit('sp-pagina', { pad: spPad() + location.hash, hash }); };
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      sp.weg = false;
+      let gevolgd = 0;
+      try { gevolgd = +sessionStorage.getItem('lancelot-gevolgd') || 0; sessionStorage.removeItem('lancelot-gevolgd'); } catch { /* geen opslag */ }
+      if (Date.now() - gevolgd < 8000) return void socket.emit('sp-waar');
+      if (socket.connected) meldHier(false);
+      else socket.once('connect', () => meldHier(false));
+    });
+    // Terug binnen dezelfde pagina (bv. van een rijk naar Start): het adres verandert alleen achter het #.
+    addEventListener('popstate', () => meldHier(true));
     // Een echte klik of toets op dit scherm: dan is het niet meer aan het naspelen.
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, ev => {
       if (!ev.isTrusted) return;
@@ -527,7 +540,15 @@
       const pad = d && String(d.pad || '');
       if (!sp.aan || sp.weg || !/^\/(?!\/)/.test(pad)) return;
       const zonderHash = pad.replace(/#.*$/, '');
-      if (zonderHash === spPad()) return;
+      if (zonderHash === spPad()) {
+        // Zelfde pagina, ander deel (Terug binnen de pagina): alleen het # aanpassen, de pagina luistert daarnaar.
+        const hash = pad.slice(zonderHash.length);
+        if (d.hash && hash !== location.hash) {
+          history.pushState(null, '', pad);
+          dispatchEvent(new HashChangeEvent('hashchange'));
+        }
+        return;
+      }
       spMarkeer();
       sp.weg = true;
       location.href = pad;
