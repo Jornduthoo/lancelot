@@ -306,26 +306,44 @@ function laadDagen() {
     laadGeschiedenis();
   });
 }
+// Zoeken: over alle dagen; de lijst toont dan ook de datum.
+const datumKort = ms => new Date(ms).toLocaleDateString('nl-BE', { weekday: 'short', day: 'numeric', month: 'short' });
+let zoekTimer = null;
+$('cb-zoek').addEventListener('input', () => { clearTimeout(zoekTimer); zoekTimer = setTimeout(laadGeschiedenis, 250); });
 function laadGeschiedenis() {
+  const zoek = $('cb-zoek').value.trim();
+  $('cb-dag-label').classList.toggle('hidden', !!zoek);
+  if (zoek) {
+    socket.emit('cb-zoek', { tekst: zoek, wie: $('cb-wie').value }, r => {
+      if (!r || fout(r) || zoek !== $('cb-zoek').value.trim()) return;
+      const zonder = $('cb-zonder-lancelot').checked;
+      toonBezoeken(r.bezoeken.filter(b => !zonder || b.host !== 'LANcelot'), true);
+      $('cb-gesch-leeg').textContent = zoek.length < 2 ? 'Typ minstens 2 letters.' : !r.bezoeken.length ? 'Niets gevonden.' : r.meer ? 'Alleen de 300 nieuwste bezoeken.' : '';
+    });
+    return;
+  }
   const datum = $('cb-dag').value;
   if (!datum) { $('cb-gesch').innerHTML = ''; $('cb-gesch-leeg').textContent = 'Nog geen geschiedenis.'; return; }
   socket.emit('cb-geschiedenis', { datum, wie: $('cb-wie').value }, r => {
     if (!r || fout(r)) return;
     const zonder = $('cb-zonder-lancelot').checked;
     const rij = r.bezoeken.filter(b => !zonder || b.host !== 'LANcelot');
-    $('cb-gesch').replaceChildren(...rij.map(b => {
-      const tr = document.createElement('tr');
-      if (b.host === 'LANcelot') tr.className = 'lancelot';
-      const d = duur(b.van, b.tot);
-      for (const tekst of [`${tijd(b.van)}${d ? ` · ${d}` : ''}`, b.naam, b.host, b.titel]) {
-        const td = document.createElement('td');
-        td.textContent = tekst;
-        tr.append(td);
-      }
-      return tr;
-    }));
+    toonBezoeken(rij, false);
     $('cb-gesch-leeg').textContent = rij.length ? '' : 'Niets op deze dag.';
   });
+}
+function toonBezoeken(rij, metDatum) {
+  $('cb-gesch').replaceChildren(...rij.map(b => {
+    const tr = document.createElement('tr');
+    if (b.host === 'LANcelot') tr.className = 'lancelot';
+    const d = duur(b.van, b.tot);
+    for (const tekst of [`${metDatum ? datumKort(b.van) + ' ' : ''}${tijd(b.van)}${d ? ` · ${d}` : ''}`, b.naam, b.host, b.titel]) {
+      const td = document.createElement('td');
+      td.textContent = tekst;
+      tr.append(td);
+    }
+    return tr;
+  }));
 }
 $('cb-dag').addEventListener('change', laadGeschiedenis);
 $('cb-wie').addEventListener('change', laadGeschiedenis);
