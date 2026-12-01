@@ -1689,6 +1689,9 @@ function naamOpIp(ip) {
 }
 const cbServer = chromebooks.start({
   io, pauze, naamOpIp, app, express, tunnel: connector.extraTunnel,
+  // Het bord zelf en een gekoppelde bureau-pc gaan nooit op slot.
+  leerkrachtIp: ip => isLocal(ip) || ip === '127.0.0.1' || lanAddresses().includes(ip)
+    || [...io.sockets.sockets.values()].some(s => s.data.host && !!s.data.scherm && String(s.handshake.address || '').replace(/^::ffff:/, '') === ip),
   // Van overal bedienen gaat via de tunnel van de connector (Instellingen › Connector).
   afstandAdres: () => { const t = connector.tunnelView(); return t.adres || (t.vast && t.vastAdres ? `https://${t.vastAdres}` : ''); },
   adres: () => {
