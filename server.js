@@ -1472,7 +1472,7 @@ function stuurSchermen(alleen) {
   const lijst = schermen.lijst().map(s => ({ ...s, open: open.has(s.id) }));
   const code = schermen.codeView();
   for (const s of alleen ? [alleen] : io.sockets.sockets.values()) {
-    if (s.data.host) s.emit('schermen', { lijst, code: s.data.scherm ? null : code, extern: !!s.data.scherm });
+    if (s.data.host) s.emit('schermen', { lijst, code, extern: !!s.data.scherm });
   }
 }
 // Zo herkent een tweede start dat LANcelot al draait.
@@ -2014,7 +2014,6 @@ io.on('connection', socket => {
       io.to('host').emit('sp-aan', gelijkAan);
     });
     socket.on('schermen-code', (aan, cb) => {
-      if (scherm) return cb && cb({ error: 'Een koppelcode maak je op het digibord zelf.' });
       if (aan === false) schermen.stopCode();
       else schermen.nieuweCode();
       stuurSchermen();

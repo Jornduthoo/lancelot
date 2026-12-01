@@ -259,10 +259,10 @@
   socket.on('schermen', v => { sc = v || sc; toonSchermen(); });
   socket.on('scherm-gekoppeld', naam => Ui.melding(`${naam} is gekoppeld. Wat je daar doet, zie je ook hier.`));
   function toonSchermen() {
-    $('sc-maak').classList.toggle('hidden', !!sc.extern);
     $('sc-extern').classList.toggle('hidden', !sc.extern);
     $('sc-toon').classList.toggle('hidden', !sc.code);
     $('sc-code').classList.toggle('hidden', !!sc.code);
+    $('sc-code').textContent = sc.lijst.length ? 'Nog een pc koppelen' : 'Koppelcode tonen';
     clearInterval(scKlok);
     if (sc.code) {
       $('sc-adres').textContent = `${adres || 'het adres van LANcelot'}/koppel`;
