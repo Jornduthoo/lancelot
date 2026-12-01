@@ -85,6 +85,13 @@ Op school gaat dat rechtstreeks. Elders gaat het via het internetadres van de co
 - **Wie zit nu bij mij?** (Namen › Chromebooks › Nu): vink uit wie elders zit, bv. bij een andere leerkracht. Die Chromebook gaat niet op slot, niet op zwart en wordt niet teruggestuurd. Elke dag staat iedereen weer aangevinkt.
 - **Toegelaten als LANcelot vastzit**: sites die open mogen terwijl LANcelot vastzit, bv. `bingel.be, wikipedia.org` tijdens een toets. Ook subdomeinen mogen (www.bingel.be, leerling.bingel.be).
 
+## Schermen, wazig tijdens een toets, mijn scherm sturen (versie 1.3.0)
+- **Namen › Chromebooks › Schermen** (of de knop "🖥 Alle schermen"): een klein live beeld van elke Chromebook, om de 3 seconden. Dubbelklik = groot, elke seconde, met "Naar LANcelot" en "Dit tabblad sluiten". De Chromebooks sturen alleen een beeld zolang dit scherm openstaat; niets wordt bewaard. De leerling ziet een rood bolletje op het LANcelot-icoon zolang er gekeken wordt.
+- Overnemen (muis en toetsenbord van de leerling) kan een extensie niet. Wat wel kan vanuit het grote beeld: terug naar LANcelot, tabblad sluiten, en bovenaan vastzetten of een link sturen.
+- **Wazig tijdens een toets** (standaard aan): wie op de toetspagina van LANcelot zit, staat wazig in het overzicht; 👁 toont toch.
+- **Mijn scherm sturen**: opent een klein venster op het digibord; Start, kies het scherm. Alle Chromebooks (behalve wie elders zit) tonen dat scherm over het hele scherm, tot Stoppen. Alleen op de pc waar LANcelot draait (de browser vraagt een veilige pagina: localhost). Een beeld per halve seconde, alleen als er iets verandert.
+- Vastgezet: ook instellingenpagina's (chrome://, os-settings) die al openstonden gaan achter het slot of dicht.
+
 ## Privacy
 
 - Alleen de site en de titel van elk tabblad, nooit het volledige adres, de inhoud of wat er getypt wordt.

@@ -42,6 +42,7 @@
 
     <div class="cb-acties">
       <button type="button" class="gold" id="cb-terug">↩ Iedereen terug naar LANcelot</button>
+      <button type="button" class="secondary" id="cb-naar-schermen">🖥 Alle schermen</button>
       <form id="cb-link" class="cb-link">
         <input id="cb-url" placeholder="Link naar alle Chromebooks, bv. bingel.be" autocomplete="off">
         <button class="secondary">🔗 Openen</button>
@@ -59,6 +60,7 @@
 
   <nav class="cb-tabs" role="tablist">
     <button type="button" data-tab="nu" class="on">Nu</button>
+    <button type="button" data-tab="schermen">Schermen</button>
     <button type="button" data-tab="geschiedenis">Geschiedenis</button>
     <button type="button" data-tab="installeren">Installeren</button>
   </nav>
@@ -71,6 +73,32 @@
     <p class="muted" id="cb-leeg">Nog geen Chromebook verbonden. Zet de LANcelot-extensie op de Chromebooks (zie Installeren).</p>
     <div class="cb-raster" id="cb-raster"></div>
   </section>
+
+  <section class="panel cb-tab hidden" data-tab="schermen">
+    <div class="cb-schakels">
+      <button type="button" class="cb-schakel" id="cb-sturen" aria-pressed="false">
+        <span class="cb-ic">📺</span><b>Mijn scherm sturen</b><small>Alle Chromebooks tonen jouw scherm, tot je stopt</small>
+      </button>
+      <button type="button" class="cb-schakel" id="cb-wazig" aria-pressed="false">
+        <span class="cb-ic">🌫</span><b>Wazig tijdens een toets</b><small>Wie een toets maakt, staat hier wazig. Klik op 👁 om te kijken.</small>
+      </button>
+    </div>
+    <p class="muted small">Dubbelklik op een scherm om het groot te zien. De leerlingen zien een rood bolletje op het LANcelot-icoon zolang je kijkt. Niets wordt bewaard.</p>
+    <p class="muted hidden" id="cb-schermen-leeg">Nog geen Chromebook verbonden.</p>
+    <div class="cb-schermen" id="cb-schermen"></div>
+  </section>
+
+  <div class="cb-groot hidden" id="cb-groot" role="dialog" aria-modal="true">
+    <div class="cb-groot-kop">
+      <strong id="cb-groot-naam"></strong>
+      <span class="muted" id="cb-groot-waar"></span>
+      <button type="button" class="secondary" id="cb-groot-oog">👁 Toon</button>
+      <button type="button" class="secondary" id="cb-groot-terug">↩ Naar LANcelot</button>
+      <button type="button" class="secondary" id="cb-groot-sluit">✕ Dit tabblad sluiten</button>
+      <button type="button" class="gold" id="cb-groot-dicht">Klaar</button>
+    </div>
+    <div class="cb-groot-beeld"><img id="cb-groot-img" alt=""><p class="muted" id="cb-groot-leeg"></p></div>
+  </div>
 
   <section class="panel cb-tab hidden" data-tab="geschiedenis">
     <div class="cb-filter">

@@ -60,3 +60,21 @@ body.cb-klein .cb-raster { grid-template-columns: 1fr; }
 .cb-site-lijst { display: flex; flex-wrap: wrap; gap: 6px; }
 .cb-site { display: inline-flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 999px; font-weight: 600; background: rgb(var(--k-goud) / .15); border: 1px solid rgb(var(--k-goud) / .6); }
 .cb-site button { padding: 2px 8px; min-height: 0; border-radius: 999px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+/* Schermen: live miniaturen van de Chromebooks, dubbelklik voor groot. */
+.cb-schermen { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.cb-scherm { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 12px; border: 2px solid rgb(var(--k-groen) / .5); background: rgb(var(--k-zwart) / .25); cursor: zoom-in; min-width: 0; user-select: none; }
+.cb-scherm.elders { border-color: rgb(var(--k-rood) / .8); }
+.cb-scherm-kop { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cb-scherm-kop strong { flex: none; }
+.cb-scherm-kop span { flex: 1; min-width: 0; font-size: .85rem; opacity: .8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-scherm-kop button { flex: none; padding: 1px 8px; font-size: .85rem; }
+.cb-scherm-beeld { position: relative; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; background: #05070d; display: grid; place-items: center; }
+.cb-scherm-beeld img, .cb-groot-beeld img { width: 100%; height: 100%; object-fit: contain; }
+.cb-scherm-beeld p { position: absolute; margin: 0; padding: 8px; text-align: center; font-size: .85rem; opacity: .7; }
+.cb-wazig img { filter: blur(14px); transform: scale(1.08); }
+.cb-groot { position: fixed; inset: 0; z-index: 80; background: #05070d; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+.cb-groot-kop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cb-groot-kop strong { font-size: 1.3rem; }
+.cb-groot-kop span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-groot-beeld { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 10px; }
+.cb-groot-beeld p { position: absolute; }

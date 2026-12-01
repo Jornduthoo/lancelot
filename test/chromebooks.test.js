@@ -87,7 +87,7 @@ test('oude dagen gaan weg, de leerkracht wordt nooit gevolgd, vastzetten laat ge
   assert.match(r.slecht, /geen e-mailadres/);
   assert.deepStrictEqual(r.lk, { leerkracht: true });
   assert.strictEqual(r.toestellen, 0);
-  assert.deepStrictEqual(r.vast, { vast: true, toegestaan: ['bingel.be'], pauze: { aan: true, tekst: 'Kijk' } });
+  assert.deepStrictEqual(r.vast, { vast: true, toegestaan: ['bingel.be'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false });
   assert.deepStrictEqual(r.los, []);
   assert.deepStrictEqual(r.links, [false, false, true]);
 });
@@ -201,11 +201,77 @@ test('wie elders zit, wordt niet vastgezet; toegelaten sites mogen open terwijl 
     const vreemd = fout(() => cb.zet({ elders: { naam: 'Iemand', aan: true } }));
     return { noor, mats, slecht, lijst, terug, vreemd, elders: cb.instellingen().elders };
   `);
-  assert.deepStrictEqual(r.noor, { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' } });
-  assert.deepStrictEqual(r.mats, { vast: true, toegestaan: ['bingel.be', 'wikipedia.org'], pauze: { aan: true, tekst: 'Kijk' } });
+  assert.deepStrictEqual(r.noor, { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' }, scherm: false });
+  assert.deepStrictEqual(r.mats, { vast: true, toegestaan: ['bingel.be', 'wikipedia.org'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false });
   assert.match(r.slecht, /geen site/);
   assert.deepStrictEqual(r.lijst, [['Noor', true]]);
   assert.strictEqual(r.terug, true);
   assert.match(r.vreemd, /klaslijst/);
   assert.deepStrictEqual(r.elders, []);
+});
+
+test('schermen: wie in een toets zit, een beeld alleen als de leerkracht kijkt, mijn scherm sturen naar wie bij mij zit', async () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const uit = execFileSync(process.execPath, ['-e', `
+    const http = require('http'), { Server } = require('socket.io'), { io: client } = require('socket.io-client');
+    const klas = require('./src/klas'), cb = require('./src/chromebooks');
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor', 'Mats'] });
+    const srv = http.createServer(), io = new Server(srv);
+    const pauze = { stand: () => ({ aan: false, tekst: '' }), opWijziging: () => {}, zet: () => {} };
+    const s = cb.start({ io, pauze, naamOpIp: () => '', adres: () => '' });
+    io.on('connection', sock => { sock.join('host'); s.leerkracht(sock); });
+    const wacht = ms => new Promise(r => setTimeout(r, ms));
+    srv.listen(0, async () => {
+      const url = 'http://127.0.0.1:' + srv.address().port;
+      const r = {};
+      const toets = cb.inToets({ soort: 'lancelot', pad: '/toets' }) && cb.inToets({ soort: 'lancelot', titel: 'LANcelot · Toets' }) && !cb.inToets({ soort: 'lancelot', pad: '/proef' }) && !cb.inToets({ soort: 'web', pad: '/toets' });
+      r.toets = toets;
+      const noor = client(url + '/cb'), mats = client(url + '/cb'), lk = client(url);
+      const kijk = { noor: [], mats: [] }, stand = { noor: [], mats: [] };
+      noor.on('kijk', k => kijk.noor.push(k.stap)); mats.on('kijk', k => kijk.mats.push(k.stap));
+      noor.on('stand', x => stand.noor.push(x.scherm)); mats.on('stand', x => stand.mats.push(x.scherm));
+      const beelden = [];
+      lk.on('cb-beeld', b => beelden.push([b.sid === noor.id ? 'noor' : 'mats', b.beeld ? b.beeld.byteLength : 0, b.fout, b.groot]));
+      await wacht(300);
+      cb.koppel('noor@s.be', 'Noor'); cb.koppel('mats@s.be', 'Mats');
+      noor.emit('meld', { email: 'noor@s.be', tabs: [{ id: 1, soort: 'lancelot', pad: '/toets', titel: 'x', actief: true }] });
+      mats.emit('meld', { email: 'mats@s.be', tabs: [] });
+      await wacht(300);
+      noor.emit('beeld', Buffer.from('vroeg'));
+      await wacht(200);
+      r.voorKijken = beelden.length;
+      r.lijstToets = cb.toestellen().map(t => [t.naam, t.toets]);
+      const ack = (ev, d) => new Promise(res => lk.emit(ev, d, res));
+      await ack('cb-kijk', { aan: true, groot: noor.id });
+      await wacht(200);
+      noor.emit('beeld', Buffer.alloc(1000)); mats.emit('beeld', { fout: 'intern' });
+      await wacht(200);
+      r.beelden = beelden.slice();
+      await ack('cb-zet', { elders: { naam: 'Mats', aan: true } });
+      await ack('cb-scherm', { aan: true });
+      lk.emit('cb-scherm-beeld', Buffer.alloc(500));
+      await wacht(200);
+      const kijker = client(url + '/scherm');
+      const gekregen = await new Promise(res => kijker.on('beeld', b => res(b.byteLength)));
+      r.kijker = gekregen;
+      await ack('cb-scherm', { aan: false });
+      await ack('cb-kijk', { aan: false });
+      await wacht(300);
+      r.kijk = kijk; r.stand = stand;
+      process.stdout.write('\\n@@' + JSON.stringify(r));
+      process.exit(0);
+    });
+  `], { cwd: ROOT, env: { ...process.env, LANCELOT_DATA: A }, encoding: 'utf8', timeout: 20000 });
+  const r = JSON.parse(uit.split('\n@@').pop());
+  assert.strictEqual(r.toets, true);
+  assert.strictEqual(r.voorKijken, 0, 'geen beeld zolang niemand kijkt');
+  assert.deepStrictEqual(r.lijstToets.sort(), [['Mats', false], ['Noor', true]]);
+  assert.deepStrictEqual(r.beelden.sort(), [['mats', 0, 'intern', false], ['noor', 1000, '', true]]);
+  assert.strictEqual(r.kijker, 500);
+  // Noor: groot (1 s), dan uit. Mats: klein, dan uit zodra hij elders zit.
+  assert.deepStrictEqual(r.kijk.noor, [1000, 0]);
+  assert.deepStrictEqual(r.kijk.mats, [3000, 0]);
+  // Mijn scherm sturen: aan en weer uit voor Noor; Mats zit elders en krijgt het niet.
+  assert.ok(r.stand.noor.includes(true) && r.stand.noor.at(-1) === false);
+  assert.ok(!r.stand.mats.includes(true));
 });

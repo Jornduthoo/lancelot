@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <script src="/taal.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANcelot · Mijn scherm sturen</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; text-align: center; padding: 16px; box-sizing: border-box; }
+    .ss { display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 380px; }
+    .ss .groot { font-size: 3rem; line-height: 1; }
+    .ss button { font-size: 1.1rem; padding: 10px 18px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="klas-host">
+<div class="ss">
+  <div class="groot">📺</div>
+  <h2 id="ss-kop">Mijn scherm sturen</h2>
+  <p id="ss-zin">Klik op Start en kies je scherm. Alle Chromebooks tonen het dan.</p>
+  <button type="button" class="gold" id="ss-start">▶ Start</button>
+  <button type="button" class="secondary hidden" id="ss-stop">■ Stoppen</button>
+  <p class="muted small">Laat dit venster openstaan zolang je stuurt. Je mag het klein maken.</p>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/scherm-sturen.js"></script>
+</body>
+</html>

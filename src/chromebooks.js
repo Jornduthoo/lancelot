@@ -12,6 +12,10 @@
 // Van overal bedienen (Jorn 27 nov): de Chrome van de leerkracht koppelt zich één keer met een code van het bord en
 // krijgt een eigen sleutel. Daarmee bedient de extensie de Chromebooks ook van thuis, via de tunnel van de connector.
 // De Chromebooks zelf melden nog altijd alleen op school (over het schoolnetwerk).
+// Schermen (Jorn 1 dec): zolang een leerkracht Namen › Chromebooks › Schermen openheeft, stuurt elke Chromebook om de
+// paar seconden een klein beeld van het tabblad waar de leerling naar kijkt (dubbelklik: groot, elke seconde). Niets
+// wordt bewaard. Wie in een toets zit, staat standaard wazig. "Mijn scherm sturen" toont het scherm van de leerkracht
+// op alle Chromebooks (een venster over het hele scherm, net als "Kijk naar het bord").
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -22,7 +26,7 @@ const klas = require('./klas');
 const DIR = () => gegevens.pad('chromebooks');
 const KOPPEL = () => path.join(DIR(), 'koppel.json');
 const GESCH = () => path.join(DIR(), 'geschiedenis');
-const STANDAARD = { tonen: false, vast: false, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
+const STANDAARD = { tonen: false, vast: false, wazig: true, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
 const DAGEN = [7, 30, 90, 365];
 // Twee meldingen van dezelfde site met meer dan 3 minuten ertussen: twee bezoeken (de Chromebook stond uit of dicht).
 const NIEUW_BEZOEK = 3 * 60000;
@@ -51,7 +55,7 @@ function instellingen() {
   // Wie vandaag elders zit (bij een andere leerkracht): elke dag staat iedereen weer bij jou.
   const e = s.elders && typeof s.elders === 'object' ? s.elders : {};
   const elders = e.dag === dag() && Array.isArray(e.lijst) ? e.lijst.map(x => kort(x, 80)).filter(Boolean) : [];
-  return { tonen: !!s.tonen, vast: !!s.vast, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
+  return { tonen: !!s.tonen, vast: !!s.vast, wazig: s.wazig !== false, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
 }
 // Toegelaten sites terwijl LANcelot vastzit (bv. bingel.be tijdens een toets): "bingel.be, https://www.wikipedia.org/x".
 function sitesUit(tekst) {
@@ -74,7 +78,7 @@ const zitElders = email => {
 const isLeerkracht = email => !!email && instellingen().leerkrachten.includes(sleutel(email));
 function zet(wijz = {}) {
   const nu = instellingen();
-  for (const k of ['tonen', 'vast', 'geschiedenis']) if (k in wijz) nu[k] = !!wijz[k];
+  for (const k of ['tonen', 'vast', 'wazig', 'geschiedenis']) if (k in wijz) nu[k] = !!wijz[k];
   if ('dagen' in wijz && DAGEN.includes(Number(wijz.dagen))) nu.dagen = Number(wijz.dagen);
   if ('sites' in wijz) nu.sites = sitesUit(wijz.sites);
   // Eén leerling elders of weer bij mij: { elders: { naam, aan } }.
@@ -143,6 +147,8 @@ function schoonTabs(tabs) {
     titel: kort(t.titel, 150),
     soort: ['lancelot', 'web', 'intern'].includes(t.soort) ? t.soort : 'intern',
     actief: !!t.actief,
+    // Alleen voor LANcelot zelf: welke pagina (om te zien wie in een toets zit).
+    pad: t.soort === 'lancelot' && /^\/[\w\-/.]*$/.test(String(t.pad || '')) ? String(t.pad).slice(0, 60) : '',
   }));
 }
 
@@ -168,11 +174,13 @@ function weg(sid) {
   if (t) bewaarBezoek(t.email, null, Date.now());
 }
 
+// Zit de leerling in een toets? De toetspagina van LANcelot (/toets), of bij een oudere extensie de titel.
+const inToets = tab => !!tab && tab.soort === 'lancelot' && (/^\/toets(\/|$|\.)/.test(tab.pad || '') || /·\s*Toets$/.test(tab.titel || ''));
 function toestellen() {
   return [...live.entries()].map(([sid, t]) => {
     const n = naamVan(t.email);
     const actief = t.tabs.find(x => x.actief) || null;
-    return { sid, email: t.email, ...n, nietHier: zitElders(t.email), ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), sinds: t.sinds };
+    return { sid, email: t.email, ...n, nietHier: zitElders(t.email), ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), toets: inToets(actief), sinds: t.sinds };
   }).sort((a, b) => (a.naam || a.email).localeCompare(b.naam || b.email, 'nl'));
 }
 
@@ -272,10 +280,10 @@ function wisGeschiedenis() {
 
 // ---------- Wat de Chromebooks moeten doen ----------
 // Wat één Chromebook moet doen. Wie vandaag elders zit, wordt niet vastgezet en niet op het bord gezet.
-function stand(pauzeStand = { aan: false, tekst: '' }, email = '') {
+function stand(pauzeStand = { aan: false, tekst: '' }, email = '', scherm = false) {
   const s = instellingen();
-  if (zitElders(email)) return { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' } };
-  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' } };
+  if (zitElders(email)) return { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' }, scherm: false };
+  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' }, scherm: !!scherm };
 }
 // Een link die de leerkracht stuurt: geldig http(s)-adres (zonder http ervoor mag ook).
 function link(url) {
@@ -338,6 +346,17 @@ function afstandView() {
   return { gekoppeld: afstandSleutels().length, code };
 }
 
+// ---------- Schermen ----------
+// Hoe vaak en hoe groot een Chromebook een beeld stuurt: klein voor het overzicht, groot voor wie dubbelgeklikt is.
+const KIJK = {
+  uit: { stap: 0 },
+  klein: { stap: 3000, breedte: 400, kwaliteit: 0.5 },
+  groot: { stap: 1000, breedte: 1280, kwaliteit: 0.6 },
+};
+const KIJK_GELDIG = 12000; // een leerkrachtenscherm meldt zich elke 4 s; daarna stopt het kijken vanzelf
+const BEELD_MAX = 600e3;
+const SCHERM_STIL = 9000; // "Mijn scherm sturen" stopt vanzelf als er zo lang geen beeld kwam (venster dicht)
+
 function reset() { live.clear(); open.clear(); dagCache.clear(); vuil.clear(); toegestaan.clear(); koppelCache = null; afstandCode = null; clearTimeout(schrijfTimer); schrijfTimer = null; }
 
 // ---------- Aan de server hangen ----------
@@ -357,9 +376,63 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
   const emailVan = sid => (live.get(sid) || {}).email || '';
   const leerlingen = () => [...(ns.sockets || new Map()).values()].filter(s => !s.data.leerkracht);
   const bijMij = () => leerlingen().filter(s => !zitElders(emailVan(s.id)));
-  const naarChromebooks = () => { const p = pauze.stand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id))); };
+  const naarChromebooks = () => { const p = pauze.stand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id), !!scherm)); };
+
+  // Schermen bekijken: wie kijkt (leerkrachtenschermen) en naar wie groot.
+  const kijkers = new Map(); // host-socket-id -> { groot: sid, tot }
+  let kijkTimer = null;
+  function kijkStand() {
+    const nu = Date.now();
+    for (const [id, k] of kijkers) if (k.tot < nu) kijkers.delete(id);
+    const groot = new Set([...kijkers.values()].map(k => k.groot).filter(Boolean));
+    for (const s of leerlingen()) {
+      const soort = !kijkers.size || zitElders(emailVan(s.id)) ? 'uit' : groot.has(s.id) ? 'groot' : 'klein';
+      if (s.data.kijk === soort) continue;
+      s.data.kijk = soort;
+      s.emit('kijk', KIJK[soort]);
+    }
+    if (kijkers.size && !kijkTimer) { kijkTimer = setInterval(kijkStand, 4000); kijkTimer.unref(); }
+    if (!kijkers.size && kijkTimer) { clearInterval(kijkTimer); kijkTimer = null; }
+  }
+  function kijk(socket, { aan, groot } = {}) {
+    if (aan) {
+      kijkers.set(socket.id, { groot: typeof groot === 'string' ? groot : '', tot: Date.now() + KIJK_GELDIG });
+      socket.join('cb-kijk');
+    } else {
+      kijkers.delete(socket.id);
+      socket.leave('cb-kijk');
+    }
+    kijkStand();
+    return { ok: true };
+  }
+
+  // Mijn scherm sturen: het laatste beeld van de leerkracht, voor wie net binnenkomt.
+  const meekijk = io.of('/scherm');
+  let scherm = null; // { beeld, laatst }
+  let schermTimer = null;
+  function schermZet(aan) {
+    const was = !!scherm;
+    if (aan && !scherm) scherm = { beeld: null, laatst: Date.now() };
+    if (!aan) { scherm = null; meekijk.emit('stop'); }
+    clearInterval(schermTimer);
+    schermTimer = null;
+    if (scherm) {
+      schermTimer = setInterval(() => { if (scherm && Date.now() - scherm.laatst > SCHERM_STIL) schermZet(false); }, 3000);
+      schermTimer.unref();
+    }
+    if (was !== !!scherm) { naarChromebooks(); io.to('host').emit('cb-scherm', { aan: !!scherm }); }
+    return { aan: !!scherm };
+  }
+  function schermBeeld(buf) {
+    if (!scherm || !Buffer.isBuffer(buf) || buf.length > BEELD_MAX * 2) return;
+    scherm.beeld = buf;
+    scherm.laatst = Date.now();
+    meekijk.volatile.emit('beeld', buf);
+  }
+  meekijk.on('connection', s => { if (scherm && scherm.beeld) s.emit('beeld', scherm.beeld); else if (!scherm) s.emit('stop'); });
   ns.on('connection', socket => {
     const ip = socket.handshake.address;
+    socket.data.kijk = 'uit';
     // De stand komt na de eerste melding: dan weet LANcelot wie het is (en of die vandaag elders zit).
     socket.on('meld', data => {
       try {
@@ -368,10 +441,18 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
           socket.data.leerkracht = leerkracht;
           if (leerkracht) socket.join('lk'); else socket.leave('lk');
           socket.emit('rol', { leerkracht });
-          if (!leerkracht) socket.emit('stand', stand(pauze.stand(), emailVan(socket.id)));
+          if (!leerkracht) socket.emit('stand', stand(pauze.stand(), emailVan(socket.id), !!scherm));
+          kijkStand();
         }
       } catch (err) { console.error('Chromebook-melding:', err.message); }
       naarBord();
+    });
+    // Een beeld van het scherm: alleen als de leerkracht kijkt, alleen naar de leerkrachtenschermen die kijken.
+    socket.on('beeld', buf => {
+      if (socket.data.leerkracht || !socket.data.kijk || socket.data.kijk === 'uit') return;
+      const fout = buf && !Buffer.isBuffer(buf) && typeof buf.fout === 'string' ? buf.fout.slice(0, 20) : '';
+      if (!fout && (!Buffer.isBuffer(buf) || buf.length > BEELD_MAX)) return;
+      io.to('cb-kijk').volatile.emit('cb-beeld', { sid: socket.id, beeld: fout ? null : buf, fout, groot: socket.data.kijk === 'groot' });
     });
     // Eigen kanaal /cb: dit is de enige disconnect-listener op deze socket (de spellen gebruiken weg(socket)).
     socket.once('disconnect', () => { weg(socket.id); naarBord(); });
@@ -385,10 +466,11 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
   // Wat de leerkracht kan doen: vanaf een leerkrachtenscherm (socket) en van overal (de extensie met een sleutel).
   const afstand = () => ({ ...afstandView(), adres: afstandAdres() || '' });
   const doe = {
-    lijst: () => ({ instellingen: instellingen(), toestellen: toestellen(), namen: klas.names(), adres: adres(), pauze: pauze.stand(), afstand: afstand() }),
+    lijst: () => ({ instellingen: instellingen(), toestellen: toestellen(), namen: klas.names(), adres: adres(), pauze: pauze.stand(), afstand: afstand(), scherm: !!scherm }),
     zet: w => {
       const r = zet(w);
       naarChromebooks();
+      kijkStand();
       naarBord();
       io.to('host').emit('cb-instellingen', r);
       return r;
@@ -431,6 +513,10 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     socket.on('cb-wis', cb(() => { wisGeschiedenis(); return { ok: true }; }));
     socket.on('cb-afstand-code', cb(() => { nieuweAfstandCode(); return afstand(); }));
     socket.on('cb-afstand-los', cb(() => { afstandIntrekken(); return afstand(); }));
+    socket.on('cb-kijk', cb(w => kijk(socket, w)));
+    socket.on('cb-scherm', cb(({ aan }) => schermZet(!!aan)));
+    socket.on('cb-scherm-stand', cb(() => ({ aan: !!scherm })));
+    socket.on('cb-scherm-beeld', buf => schermBeeld(buf));
   }
 
   // Van overal bedienen: de extensie in de Chrome van de leerkracht, met haar eigen sleutel.
@@ -466,6 +552,8 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     };
     if (app) {
       bediening(app);
+      // De pagina die de Chromebooks openen bij "Mijn scherm sturen".
+      app.get('/meekijken', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, '..', 'public', 'meekijken.html')); });
       app.post('/cb-afstand/koppel', json, (req, res) => {
         res.setHeader('Cache-Control', 'no-store');
         try { res.json({ sleutel: afstandKoppel((req.body || {}).code, (req.body || {}).email), adres: afstandAdres() || '' }); } catch (err) { res.status(400).json({ error: err.message }); }
@@ -479,4 +567,4 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
   return { leerkracht, naarBord };
 }
 
-module.exports = { sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
+module.exports = { inToets, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
