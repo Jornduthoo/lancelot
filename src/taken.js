@@ -732,6 +732,8 @@ function planBewaar(t) {
       tot: t.tot || null, tijd: t.tijd || null, tijdPer: t.tijdPer || null,
       // Aantal pogingen (25 nov, punt 1): ook een keuze. null = één poging (zoals vroeger).
       pogingen: t.pogingen || null,
+      // Leerlingen die weer opengezet werden (1 dec): de pc waar ze werkten, zet ze ook daar open.
+      heropen: t.heropen || null,
       namen: Object.values(t.werk).map(w => w.naam), inhoud: t.inhoud,
     };
     fs.writeFileSync(path.join(PLAN(), `${t.id}.json`), JSON.stringify(plan) + '\n');
@@ -912,7 +914,11 @@ function uitLesmap() {
         veranderd = true;
       }
     }
+    // Een leerling die op een andere pc weer opengezet werd, terwijl hij hier werkt: hier ook weer open.
+    const hp = heropenUitPlan(t, p);
+    if (hp.veranderd) veranderd = true;
     if (onzeNamen) { planBewaar(t); continue; }
+    if (hp.planMist) planBewaar(t);
     // Wie er aan de andere kant bij kwam, komt er hier ook bij (alleen wie op deze klaslijst staat).
     for (const n of p.namen.map(clean).filter(Boolean)) {
       if (t.werk[key(n)] || !klas.match(n)) continue;
@@ -1012,28 +1018,69 @@ function ruimOp({ dagen = 7 } = {}) {
 
 // Weer openzetten: voor één leerling (die werkt verder met wat er al stond) of de hele taak.
 // Met opnieuw begint die leerling met een leeg blad; bij een toets gaat zijn vorige inzending uit de afname.
+// Werkt die leerling op een andere pc (bv. het bord, terwijl je op de bureau-pc klikt), dan staat zijn werk daar:
+// de vraag gaat via het plan in Mijn lesmap mee (t.heropen), en die pc zet hem weer open (1 dec).
 function heropen({ id, naam, opnieuw } = {}) {
   const t = find(id);
   if (t.dicht) zetDicht(t, false);
+  let elders = null;
   if (naam) {
-    const w = t.werk[key(naam)];
+    const k = key(naam);
+    const w = t.werk[k];
     if (!w) throw new Error('Die leerling heeft deze taak niet.');
-    if (opnieuw === true) {
-      const nw = nieuwWerk(t, w.naam, w.niveau);
-      // Een oefenblad staat al in het logboek: niet nog eens.
-      if (w.gelogd) nw.gelogd = true;
-      nw.poging = (w.poging || 0) + 1;
-      t.werk[key(naam)] = nw;
-      if (t.soort === 'proef') uitAfname(t, w.naam);
-    } else if (w.status === 'klaar') {
-      w.status = 'bezig';
-      w.klaar = null;
-      // Zijn tijd was om: wie je weer openzet, werkt verder zonder tijdslimiet.
-      if (eindeVan(t, w) !== null && eindeVan(t, w) <= Date.now()) w.geenLimiet = true;
-      delete w.tijdOp;
+    const ergens = w.status === 'nieuw' && heeftPlan(t) ? werkOveral(t, standen()).find(x => key(x.naam) === k) : null;
+    if (ergens && ergens.elders) elders = ergens.elders.pc;
+    const tijd = new Date().toISOString();
+    heropenWerk(t, k, opnieuw === true, tijd);
+    if (heeftPlan(t)) {
+      t.heropen = { ...(t.heropen || {}), [k]: { tijd, opnieuw: opnieuw === true } };
+      planBewaar(t);
     }
   }
   save();
+  return elders ? { elders } : {};
+}
+function heropenWerk(t, k, opnieuw, tijd) {
+  const w = t.werk[k];
+  if (opnieuw) {
+    const nw = nieuwWerk(t, w.naam, w.niveau);
+    // Een oefenblad staat al in het logboek: niet nog eens.
+    if (w.gelogd) nw.gelogd = true;
+    nw.poging = (w.poging || 0) + 1;
+    nw.heropenTijd = tijd;
+    t.werk[k] = nw;
+    if (t.soort === 'proef') uitAfname(t, w.naam);
+  } else if (w.status === 'klaar') {
+    w.status = 'bezig';
+    w.klaar = null;
+    w.heropenTijd = tijd;
+    // Zijn tijd was om: wie je weer openzet, werkt verder zonder tijdslimiet.
+    if (eindeVan(t, w) !== null && eindeVan(t, w) <= Date.now()) w.geenLimiet = true;
+    delete w.tijdOp;
+  }
+}
+// Uit het plan van een andere pc: welke leerlingen daar weer opengezet werden. Geeft terug of er hier iets veranderde,
+// en of ons plan iets mist (dan schrijven we het terug, zodat het niet verloren gaat).
+function heropenUitPlan(t, p) {
+  let veranderd = false, planMist = false;
+  const inPlan = p.heropen && typeof p.heropen === 'object' && !Array.isArray(p.heropen) ? p.heropen : {};
+  const samen = { ...(t.heropen || {}) };
+  for (const [k, h] of Object.entries(inPlan)) {
+    if (!h || typeof h.tijd !== 'string' || !Date.parse(h.tijd) || k === '__proto__' || k !== key(k)) continue;
+    if (!samen[k] || Date.parse(h.tijd) > Date.parse(samen[k].tijd)) { samen[k] = { tijd: h.tijd, opnieuw: h.opnieuw === true }; veranderd = true; }
+  }
+  for (const [k, h] of Object.entries(samen)) {
+    if (!inPlan[k] || inPlan[k].tijd !== h.tijd) planMist = true;
+    const w = Object.prototype.hasOwnProperty.call(t.werk, k) ? t.werk[k] : null;
+    // Alleen werk van vóór de vraag, en elke vraag maar één keer: wat de leerling daarna deed, blijft staan.
+    if (!w || w.status === 'nieuw' || (w.heropenTijd && Date.parse(w.heropenTijd) >= Date.parse(h.tijd))) continue;
+    if (w.begin && Date.parse(w.begin) > Date.parse(h.tijd)) continue;
+    if (!h.opnieuw && w.status !== 'klaar') continue;
+    heropenWerk(t, k, h.opnieuw, h.tijd);
+    veranderd = true;
+  }
+  if (veranderd) t.heropen = samen;
+  return { veranderd, planMist };
 }
 
 // Een leerling uit de afname van een taak halen (hij begint opnieuw).

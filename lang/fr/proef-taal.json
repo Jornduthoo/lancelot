@@ -763,5 +763,6 @@
  "{0} vragen · {1} punten": "{0} questions · {1} points",
  "✏️ Je duidt nu aan voor deze vraag.": "✏️ Tu surlignes maintenant pour cette question.",
  "Duid aan": "Surligner",
- "Je duidt aan voor vraag {0}.": "Tu surlignes pour la question {0}."
+ "Je duidt aan voor vraag {0}.": "Tu surlignes pour la question {0}.",
+ "{0} werkt op {1}. Daar gaat het weer open zodra die pc bijwerkt (meestal binnen een minuut).": "{0} travaille sur {1}. Cela se rouvre là-bas dès que ce pc se met à jour (généralement en moins d’une minute)."
 }
