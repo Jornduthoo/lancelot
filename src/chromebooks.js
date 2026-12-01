@@ -262,6 +262,22 @@ function geschiedenis(d, wie = '') {
   rij.sort((a, b) => a.van - b.van);
   return { datum: d, bezoeken: rij };
 }
+// Zoeken naar een site of titel over alle bewaarde dagen (en eventueel één leerling). Nieuwste eerst, max. 300.
+function zoek(tekst, wie = '') {
+  const z = kort(tekst, 80).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
+  if (z.length < 2) return { tekst: z, bezoeken: [], meer: false };
+  const rij = [];
+  for (const d of dagen()) {
+    for (const b of geschiedenis(d, wie).bezoeken) {
+      if (String(b.host).toLowerCase().includes(z) || String(b.titel).toLowerCase().includes(z)) rij.push(b);
+    }
+    if (rij.length > 300) break;
+  }
+  rij.sort((a, b) => b.van - a.van);
+  // Alleen vandaag in het geheugen houden.
+  for (const d of dagCache.keys()) if (d !== dag() && !vuil.has(d)) dagCache.delete(d);
+  return { tekst: z, bezoeken: rij.slice(0, 300), meer: rij.length > 300 };
+}
 function opruimen() {
   const grens = dag(Date.now() - instellingen().dagen * 864e5);
   let n = 0;
@@ -512,6 +528,7 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     socket.on('cb-koppel', cb(({ email, naam }) => { const r = koppel(email, naam); naarBord(); return { ok: true, koppeling: r }; }));
     socket.on('cb-dagen', cb(() => dagen()));
     socket.on('cb-geschiedenis', cb(({ datum, wie }) => geschiedenis(datum, wie)));
+    socket.on('cb-zoek', cb(({ tekst, wie }) => zoek(tekst, wie)));
     socket.on('cb-wis', cb(() => { wisGeschiedenis(); return { ok: true }; }));
     socket.on('cb-afstand-code', cb(() => { nieuweAfstandCode(); return afstand(); }));
     socket.on('cb-afstand-los', cb(() => { afstandIntrekken(); return afstand(); }));
@@ -569,4 +586,4 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
   return { leerkracht, naarBord };
 }
 
-module.exports = { inToets, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
+module.exports = { zoek, inToets, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };

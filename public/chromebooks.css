@@ -80,3 +80,4 @@ body.cb-klein .cb-raster { grid-template-columns: 1fr; }
 .cb-groot-beeld p { position: absolute; }
 .cb-naam-knop { cursor: zoom-in; }
 .cb-groot-beeld { cursor: zoom-out; }
+.cb-zoek { flex: 1; min-width: 200px; max-width: 360px; }

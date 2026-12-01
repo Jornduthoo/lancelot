@@ -275,3 +275,22 @@ test('schermen: wie in een toets zit, een beeld alleen als de leerkracht kijkt, 
   assert.ok(r.stand.noor.includes(true) && r.stand.noor.at(-1) === false);
   assert.ok(!r.stand.mats.includes(true));
 });
+
+test('zoeken in de surfgeschiedenis: op site en titel, over alle dagen, per leerling', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const dir = path.join(A, 'chromebooks', 'geschiedenis');
+  fs.mkdirSync(dir, { recursive: true });
+  const t = d => new Date(d + 'T10:00').getTime();
+  const vandaag = new Date(); const d1 = `${vandaag.getFullYear()}-${String(vandaag.getMonth() + 1).padStart(2, '0')}-${String(vandaag.getDate()).padStart(2, '0')}`;
+  const gister = new Date(Date.now() - 864e5); const d0 = `${gister.getFullYear()}-${String(gister.getMonth() + 1).padStart(2, '0')}-${String(gister.getDate()).padStart(2, '0')}`;
+  fs.writeFileSync(path.join(dir, d0 + '.json'), JSON.stringify({ 'noor@s.be': [{ van: t(d0), tot: t(d0), host: 'youtube.com', titel: 'Minecraft', naam: 'Noor' }] }));
+  fs.writeFileSync(path.join(dir, d1 + '.json'), JSON.stringify({ 'mats@s.be': [{ van: t(d1), tot: t(d1), host: 'bingel.be', titel: 'Oefenen', naam: 'Mats' }, { van: t(d1) + 1, tot: t(d1) + 1, host: 'www.google.com', titel: 'youtube - Zoeken', naam: 'Mats' }] }));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor', 'Mats'] });
+    return { yt: cb.zoek('https://www.YouTube').bezoeken.map(b => [b.naam, b.host]), noor: cb.zoek('youtube', 'Noor').bezoeken.length, kort: cb.zoek('y').bezoeken.length, niets: cb.zoek('tiktok').bezoeken.length };
+  `);
+  assert.deepStrictEqual(r.yt, [['Mats', 'www.google.com'], ['Noor', 'youtube.com']]);
+  assert.strictEqual(r.noor, 1);
+  assert.strictEqual(r.kort, 0);
+  assert.strictEqual(r.niets, 0);
+});
