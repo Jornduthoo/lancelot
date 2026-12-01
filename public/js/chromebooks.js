@@ -99,6 +99,15 @@ function kaart(t) {
   kop.className = 'cb-kaart-kop';
   const naam = document.createElement('strong');
   naam.textContent = t.naam || t.email.split('@')[0] || 'Chromebook';
+  // Klik op de naam (of 🖥): het scherm van dit kind groot.
+  naam.className = 'cb-naam-knop';
+  naam.title = 'Scherm bekijken';
+  naam.addEventListener('click', () => openGroot(t.sid));
+  const kijkKnop = document.createElement('button');
+  kijkKnop.type = 'button';
+  kijkKnop.className = 'secondary';
+  kijkKnop.textContent = '🖥 Scherm';
+  kijkKnop.addEventListener('click', () => openGroot(t.sid));
   kop.append(naam);
   // Nog niet (zeker) gekoppeld: kies de leerling.
   if (!t.gekoppeld) {
@@ -141,6 +150,7 @@ function kaart(t) {
   terug.className = 'secondary';
   terug.textContent = '↩ Naar LANcelot';
   terug.addEventListener('click', () => socket.emit('cb-terug', { sid: t.sid }, fout));
+  if (!t.nietHier) knoppen.append(kijkKnop);
   knoppen.append(terug);
   k.append(kop, mail, waar, ul, knoppen);
   return k;
@@ -228,10 +238,10 @@ socket.on('cb-beeld', ({ sid, beeld, fout: f } = {}) => {
 });
 // Laten weten dat er gekeken wordt (en naar wie groot); zonder dit bericht stoppen de Chromebooks vanzelf.
 function meldKijken() {
-  const aan = tab === 'schermen' && !document.hidden;
-  socket.emit('cb-kijk', { aan, groot }, () => {});
+  const aan = (tab === 'schermen' || !!groot) && !document.hidden;
+  socket.emit('cb-kijk', { aan, groot, alleen: tab !== 'schermen' }, () => {});
 }
-setInterval(() => { if (tab === 'schermen') meldKijken(); }, 4000);
+setInterval(() => { if (tab === 'schermen' || groot) meldKijken(); }, 4000);
 document.addEventListener('visibilitychange', meldKijken);
 socket.on('connect', () => { if (tab === 'schermen') meldKijken(); });
 
@@ -259,6 +269,8 @@ function sluitGroot() {
   meldKijken();
 }
 $('cb-groot-dicht').addEventListener('click', sluitGroot);
+// Wegklikken: Klaar, Escape, of gewoon op het beeld of de rand klikken.
+$('cb-groot').addEventListener('click', e => { if (e.target === $('cb-groot') || e.target.closest('.cb-groot-beeld')) sluitGroot(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && groot) sluitGroot(); });
 $('cb-groot-oog').addEventListener('click', () => { if (onthuld.has(groot)) onthuld.delete(groot); else onthuld.add(groot); tekenSchermen(); });
 $('cb-groot-terug').addEventListener('click', () => socket.emit('cb-terug', { sid: groot }, r => { if (!fout(r)) Ui.melding('Deze Chromebook gaat naar LANcelot.'); }));

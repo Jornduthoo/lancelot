@@ -385,8 +385,10 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     const nu = Date.now();
     for (const [id, k] of kijkers) if (k.tot < nu) kijkers.delete(id);
     const groot = new Set([...kijkers.values()].map(k => k.groot).filter(Boolean));
+    // Alleen één kind groot (vanuit Nu): de andere Chromebooks hoeven niets te sturen.
+    const overzicht = [...kijkers.values()].some(k => !k.alleen);
     for (const s of leerlingen()) {
-      const soort = !kijkers.size || zitElders(emailVan(s.id)) ? 'uit' : groot.has(s.id) ? 'groot' : 'klein';
+      const soort = !kijkers.size || zitElders(emailVan(s.id)) ? 'uit' : groot.has(s.id) ? 'groot' : overzicht ? 'klein' : 'uit';
       if (s.data.kijk === soort) continue;
       s.data.kijk = soort;
       s.emit('kijk', KIJK[soort]);
@@ -394,9 +396,9 @@ function start({ io, naamOpIp, pauze, adres, afstandAdres = () => '', app = null
     if (kijkers.size && !kijkTimer) { kijkTimer = setInterval(kijkStand, 4000); kijkTimer.unref(); }
     if (!kijkers.size && kijkTimer) { clearInterval(kijkTimer); kijkTimer = null; }
   }
-  function kijk(socket, { aan, groot } = {}) {
+  function kijk(socket, { aan, groot, alleen } = {}) {
     if (aan) {
-      kijkers.set(socket.id, { groot: typeof groot === 'string' ? groot : '', tot: Date.now() + KIJK_GELDIG });
+      kijkers.set(socket.id, { groot: typeof groot === 'string' ? groot : '', alleen: !!alleen && !!groot, tot: Date.now() + KIJK_GELDIG });
       socket.join('cb-kijk');
     } else {
       kijkers.delete(socket.id);
