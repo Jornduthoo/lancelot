@@ -138,12 +138,26 @@ async function regelsNu(terugNaarLancelot) {
   try { await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: oud, addRules: nieuw }); } catch (err) { console.error('LANcelot-regels:', err.message); }
   if (!vast) return;
   // Wat al openstond en niet mag, gaat dicht achter het slot; LANcelot komt vooraan.
-  const mag = url => isLancelot(url) || eigen(url) || toegestaan.includes(hostVan(url)) || toegestaan.some(h => hostVan(url).endsWith('.' + h));
-  for (const t of await chrome.tabs.query({})) {
-    const url = t.url || t.pendingUrl || '';
-    if (/^https?:\/\//i.test(url) && !mag(url)) chrome.tabs.update(t.id, { url: chrome.runtime.getURL('vast.html') }).catch(() => {});
-  }
+  await sluitVerboden();
   if (terugNaarLancelot) naarLancelot();
+}
+
+// Mag deze site open terwijl LANcelot vastzit? LANcelot, de extensie zelf en de toegelaten sites (ook subdomeinen).
+function mag(url, toegestaan) {
+  if (isLancelot(url) || eigen(url)) return true;
+  const h = hostVan(url);
+  return toegestaan.includes(h) || toegestaan.some(x => h.endsWith('.' + x));
+}
+// Elk tabblad en app-venster nakijken. De regels houden niet alles tegen: een app op de taakbalk (een geïnstalleerde
+// webapp zoals Pinterest) laadt soms uit zijn eigen opslag zonder dat de regels het zien. Dit vangt ook die op.
+async function sluitVerboden(alleen = null) {
+  const { vast, toegestaan = [] } = await chrome.storage.local.get(['vast', 'toegestaan']);
+  if (!vast || !serverUrl) return;
+  const tabs = alleen ? [alleen] : await chrome.tabs.query({});
+  for (const t of tabs) {
+    const url = t.url || t.pendingUrl || '';
+    if (/^https?:\/\//i.test(url) && !mag(url, toegestaan)) chrome.tabs.update(t.id, { url: chrome.runtime.getURL('vast.html') }).catch(() => {});
+  }
 }
 
 // "Kijk naar het bord": één venster over het hele scherm, dat terugkomt als je het wegklikt.
@@ -175,8 +189,11 @@ async function verloop() {
 chrome.tabs.onActivated.addListener(straks);
 chrome.tabs.onRemoved.addListener(straks);
 chrome.tabs.onCreated.addListener(straks);
-chrome.tabs.onUpdated.addListener(async (id, info) => {
+chrome.tabs.onCreated.addListener(t => sluitVerboden(t));
+chrome.tabs.onUpdated.addListener(async (id, info, tab) => {
   if (info.url || info.title || info.status === 'complete') straks();
+  // Vastgezet: elk nieuw adres meteen nakijken (ook in een app-venster van de taakbalk).
+  if (info.url || info.status === 'loading') sluitVerboden(tab);
   // Vastgezet: ook de instellingen, bestanden en andere interne pagina's gaan achter het slot (een nieuw tabblad mag).
   if (info.url && /^(chrome|file|view-source|chrome-untrusted):/i.test(info.url) && !/^chrome:\/\/(newtab|new-tab-page)\b/i.test(info.url)) {
     const { vast } = await chrome.storage.local.get('vast');
@@ -195,7 +212,7 @@ chrome.windows.onRemoved.addListener(async id => {
 chrome.storage.onChanged.addListener((wijz, gebied) => {
   if ((gebied === 'managed' || gebied === 'local') && wijz.server) verbind();
 });
-chrome.alarms.onAlarm.addListener(async () => { await verbind(); await verloop(); meld(); });
+chrome.alarms.onAlarm.addListener(async () => { await verbind(); await verloop(); await sluitVerboden(); meld(); });
 chrome.runtime.onStartup.addListener(() => verbind());
 chrome.runtime.onInstalled.addListener(() => verbind());
 chrome.runtime.onMessage.addListener((bericht, _, antwoord) => {
