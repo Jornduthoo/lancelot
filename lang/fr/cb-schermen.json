@@ -5,7 +5,6 @@
  "Alle Chromebooks tonen jouw scherm, tot je stopt": "Tous les Chromebooks affichent ton écran jusqu'à ce que tu arrêtes",
  "Wazig tijdens een toets": "Flou pendant un test",
  "Wie een toets maakt, staat hier wazig. Klik op 👁 om te kijken.": "Celui qui fait un test est flou ici. Clique sur 👁 pour regarder.",
- "Dubbelklik op een scherm om het groot te zien. De leerlingen zien een rood bolletje op het LANcelot-icoon zolang je kijkt. Niets wordt bewaard.": "Double-clique sur un écran pour l'agrandir. Les élèves voient un point rouge sur l'icône LANcelot tant que tu regardes. Rien n'est enregistré.",
  "Nog geen Chromebook verbonden.": "Aucun Chromebook connecté pour l'instant.",
  "👁 Toon": "👁 Montrer",
  "✕ Dit tabblad sluiten": "✕ Fermer cet onglet",
@@ -31,5 +30,6 @@
  "setInterval(() => postMessage(0), 500)": null,
  "✕ Sluiten": "✕ Fermer",
  "Scherm bekijken": "Voir l'écran",
- "🖥 Scherm": "🖥 Écran"
+ "🖥 Scherm": "🖥 Écran",
+ "Dubbelklik op een scherm om het groot te zien. Alleen zolang je kijkt, niets wordt bewaard.": "Double-clique sur un écran pour l'agrandir. Seulement pendant que tu regardes, rien n'est enregistré."
 }

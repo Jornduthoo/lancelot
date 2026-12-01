@@ -5,7 +5,6 @@
  "Alle Chromebooks tonen jouw scherm, tot je stopt": "All Chromebooks show your screen until you stop",
  "Wazig tijdens een toets": "Blurred during a test",
  "Wie een toets maakt, staat hier wazig. Klik op 👁 om te kijken.": "Anyone taking a test is blurred here. Click 👁 to look.",
- "Dubbelklik op een scherm om het groot te zien. De leerlingen zien een rood bolletje op het LANcelot-icoon zolang je kijkt. Niets wordt bewaard.": "Double-click a screen to see it large. Pupils see a red dot on the LANcelot icon while you are watching. Nothing is stored.",
  "Nog geen Chromebook verbonden.": "No Chromebook connected yet.",
  "👁 Toon": "👁 Show",
  "✕ Dit tabblad sluiten": "✕ Close this tab",
@@ -31,5 +30,6 @@
  "setInterval(() => postMessage(0), 500)": null,
  "✕ Sluiten": "✕ Close",
  "Scherm bekijken": "View screen",
- "🖥 Scherm": "🖥 Screen"
+ "🖥 Scherm": "🖥 Screen",
+ "Dubbelklik op een scherm om het groot te zien. Alleen zolang je kijkt, niets wordt bewaard.": "Double-click a screen to see it large. Only while you are watching, nothing is stored."
 }
