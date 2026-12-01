@@ -414,7 +414,7 @@
   // Privé blijft privé: zorg, klaslijst, opvolgen, rapport, brieven en surfgeschiedenis komen nooit vanzelf op het bord.
   // Aan of uit in Instellingen › Bureau-pc.
   const SP_PRIVE = /^\/(zorg|zorg-fiche|opvolgen|klas|lezen|zegelrol|postduif|chromebooks|licentie|welkom|koppel)\/?$|print|proberen|weekrapport|bingel/;
-  const SP_LEES = /(-get|-view|-detail|-lijst|-inhoud|-voorbeeld|-bronnen|-laad|-lees|-overzicht|-status|-standen|-afnames|-boeken|-suggest)$|^(vandaag|addresses|adressen|klas-namen|klas-bezet|klassen-get|sessie-get|sessies-get|namen-lijst|hulp-lijst|rk-list|rk-peek|kr-lijst|zw-dagen|zw-roosters|zw-doelen|uitleg-spellen|in-gebruik|hier|toestel-stand|sp-[a-z]+)$/;
+  const SP_LEES = /(-get|-view|-detail|-lijst|-inhoud|-voorbeeld|-bronnen|-laad|-lees|-overzicht|-status|-standen|-afnames|-boeken|-suggest)$|^(vandaag|addresses|adressen|klas-namen|klas-bezet|klassen-get|sessie-get|sessies-get|namen-lijst|hulp-lijst|rk-list|rk-peek|kr-lijst|zw-dagen|zw-roosters|zw-doelen|uitleg-spellen|in-gebruik|hier|toestel-stand|tk-live|sp-[a-z]+)$/;
   const sp = { socket: null, aan: true, bezig: false, tot: 0, weg: false };
   const spHoofd = () => window.top === window && !window.opener;
   const spPad = () => location.pathname + location.search;
@@ -490,10 +490,18 @@
     if (sp.socket || !spHoofd()) return;
     sp.socket = socket;
     let gemeld = false;
-    addEventListener('beforeunload', () => { sp.weg = true; });
+    // Weg van deze pagina: onthouden, zodat de volgende pagina weet dat ze binnen LANcelot geopend werd (ook met Terug).
+    addEventListener('beforeunload', () => {
+      sp.weg = true;
+      try { sessionStorage.setItem('lancelot-van', String(Date.now())); } catch { /* geen opslag */ }
+    });
     addEventListener('pageshow', e => { if (e.persisted) sp.weg = false; });
     // Een echte klik of toets op dit scherm: dan is het niet meer aan het naspelen.
-    for (const e of ['pointerdown', 'keydown']) addEventListener(e, ev => { if (ev.isTrusted) sp.tot = 0; }, true);
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, ev => {
+      if (!ev.isTrusted) return;
+      sp.tot = 0;
+      try { sessionStorage.removeItem('lancelot-gevolgd'); } catch { /* geen opslag */ }
+    }, true);
     socket.on('sp-aan', aan => { sp.aan = aan !== false; });
     socket.on('connect', () => {
       socket.emit('sp-mee');
@@ -501,10 +509,18 @@
       gemeld = true;
       // Deze pagina melden, tenzij ze opnieuw geladen werd, zelf meeliep, of zonder klik binnen LANcelot geopend werd.
       let gevolgd = 0;
-      try { gevolgd = +sessionStorage.getItem('lancelot-gevolgd') || 0; sessionStorage.removeItem('lancelot-gevolgd'); } catch { /* geen opslag */ }
+      let van = 0;
+      try {
+        gevolgd = +sessionStorage.getItem('lancelot-gevolgd') || 0;
+        van = +sessionStorage.getItem('lancelot-van') || 0;
+        sessionStorage.removeItem('lancelot-gevolgd');
+        sessionStorage.removeItem('lancelot-van');
+      } catch { /* geen opslag */ }
       const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      const binnen = document.referrer && document.referrer.startsWith(location.origin);
-      if (Date.now() - gevolgd < 8000 || (nav && nav.type === 'reload') || !binnen || spPrive()) return;
+      const binnen = Date.now() - van < 15000 || (document.referrer && document.referrer.startsWith(location.origin));
+      // Liep dit scherm mee: kijken of het andere scherm intussen nog verder ging (bv. Terug naar een andere pagina).
+      if (Date.now() - gevolgd < 8000) return void socket.emit('sp-waar');
+      if ((nav && nav.type === 'reload') || !binnen || spPrive()) return;
       if (sp.aan) socket.emit('sp-pagina', { pad: spPad() + location.hash });
     });
     socket.on('sp-pagina', d => {
@@ -519,9 +535,10 @@
     socket.on('sp-doe', spDoe);
     document.addEventListener('click', e => {
       const t = e.target;
-      if (!t || !t.closest || (!e.isTrusted && spNaspel()) || t.tagName === 'CANVAS' || spVeld(t) || t.closest('label, .scherm-merk, [data-niet-gelijk]')) return;
+      // Terug (#to-home) loopt mee als pagina, niet als klik: elk scherm heeft zijn eigen vorige pagina.
+      if (!t || !t.closest || (!e.isTrusted && spNaspel()) || t.tagName === 'CANVAS' || spVeld(t) || t.closest('label, .scherm-merk, #to-home, [data-niet-gelijk]')) return;
       const a = t.closest('a[href]');
-      if (a && (a.hasAttribute('download') || a.target === '_blank' || !/^#/.test(a.getAttribute('href')))) return;
+      if (a && (a.hasAttribute('download') || a.target === '_blank')) return;
       const weg = spWeg(t);
       if (weg) spStuur({ soort: 'klik', weg, tekst: spTekst(t) });
     }, true);

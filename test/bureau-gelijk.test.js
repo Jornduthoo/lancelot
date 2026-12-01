@@ -29,3 +29,12 @@ test('server: alleen naar leerkrachtenschermen op een ander toestel, en uit te z
   assert.ok(s.includes("socket.on('sp-zet'"));
   assert.ok(lees('public/host.html').includes('id="sc-gelijk"'));
 });
+
+test('Terug en 📡 Live lopen ook mee', () => {
+  const ui = lees('public/js/ui.js');
+  const re = eval(/const SP_LEES = (\/.*\/);/.exec(ui)[1]); // eslint-disable-line no-eval
+  assert.ok(re.test('tk-live'), 'het Live-kader mag zijn leerlingen opvragen');
+  assert.ok(!/a\.target === '_blank' \|\| !\/\^#\//.test(ui), 'links (zoals 📡 Live ▶) lopen mee als klik');
+  assert.ok(ui.includes("'lancelot-van'"), 'ook met Terug (history.back) weet de pagina dat ze binnen LANcelot geopend werd');
+  assert.ok(lees('server.js').includes("socket.on('sp-waar'"));
+});
