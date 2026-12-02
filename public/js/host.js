@@ -624,6 +624,7 @@ if (window.LiveKaders && $('toets-banier')) {
     v.classList.remove('hidden');
     zetDicht(!d.leeg && isDicht());
     const tel = [];
+    if ((d.openNu || []).length) tel.push(`${d.openNu.length} open`);
     if (d.verschijnt.length) tel.push(`${d.verschijnt.length} gepland`);
     if ((d.bezig || []).length) tel.push(`${d.bezig.length} bezig`);
     if (d.verbeteren.length) tel.push(`${d.verbeteren.length} ${d.verbeteren.length === 1 ? 'toets' : 'toetsen'}`);
@@ -655,6 +656,18 @@ if (window.LiveKaders && $('toets-banier')) {
       } else li.append(maak('span', '', `📽 ${p.titel}`));
       const k = maak('a', 'button', 'Openen ▶');
       k.href = p.link;
+      li.append(k);
+      return li;
+    });
+    // Open nu (Jorn 2 dec): de toetsen van vandaag die nog openstaan, met Live en Bekijk.
+    blok('vandaag-opennu', d.openNu || [], t => {
+      const li = maak('li');
+      const s = maak('span');
+      s.append(`📝 ${t.titel} · `, maak('b', '', `${t.klaar} van ${t.n} klaar`), ' · ', maak('em', '', `${t.bezig} bezig`));
+      if (t.open) s.append(' · ', maak('em', '', `${t.open} ${t.open === 1 ? 'antwoord' : 'antwoorden'} te verbeteren`));
+      li.append(s, liveKnop(t.id, t.titel));
+      const k = maak('a', 'button secondary', 'Bekijk ▶');
+      k.href = t.afname ? `/proef?verbeter=${encodeURIComponent(t.afname)}` : `/taken?taak=${encodeURIComponent(t.id)}`;
       li.append(k);
       return li;
     });

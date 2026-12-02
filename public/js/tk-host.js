@@ -687,7 +687,7 @@ function tekenTaken() {
     }
     top.appendChild(p);
   }
-  // In groepen, volgens de dag voor de leerlingen: Vandaag, Deze week, Gepland later, Afgelopen (nog open), Afgesloten.
+  // In groepen: Vandaag (ook wat eerder gegeven is en nog openstaat), Gepland later, Afgesloten.
   const per = {};
   for (const t of lijst) (per[groepVan(t)] = per[groepVan(t)] || []).push(t);
   let dicht = {};
@@ -695,7 +695,7 @@ function tekenTaken() {
   for (const [id, naam] of GROEPEN) {
     const taken = per[id];
     if (!taken) continue;
-    taken.sort((a, b) => (id === 'later' ? 1 : -1) * String(a.dag).localeCompare(String(b.dag)));
+    taken.sort((a, b) => (id === 'vandaag' && vanVandaag(a) !== vanVandaag(b) ? (vanVandaag(a) ? -1 : 1) : (id === 'later' ? 1 : -1) * String(a.dag).localeCompare(String(b.dag))));
     const g = el('details', `tk-groep tk-groep-${id}`);
     g.open = dicht[id] === undefined ? id !== 'dicht' : !dicht[id];
     g.append(el('summary', '', `${naam} (${taken.length})`));
@@ -703,7 +703,15 @@ function tekenTaken() {
       try { const d = JSON.parse(localStorage.getItem(TK_GROEPEN) || '{}'); d[id] = !g.open; localStorage.setItem(TK_GROEPEN, JSON.stringify(d)); } catch {}
     });
     // Afgesloten: de kaarten pas tekenen als je de groep openklikt (snel, ook met veel oude taken).
-    const vul = () => { if (!g.dataset.vol) { g.dataset.vol = '1'; for (const t of taken) g.appendChild(kaartVan(t, vorige)); } };
+    const vul = () => {
+      if (g.dataset.vol) return;
+      g.dataset.vol = '1';
+      for (const t of taken) {
+        // Bij Vandaag: eerst wat vandaag gegeven is, daaronder wat eerder gegeven is en nog openstaat (Jorn 2 dec).
+        if (id === 'vandaag' && !vanVandaag(t) && !g.querySelector('.tk-eerder')) g.appendChild(el('h4', 'tk-eerder muted', 'Eerder gegeven, nog open'));
+        g.appendChild(kaartVan(t, vorige));
+      }
+    };
     if (g.open) vul(); else g.addEventListener('toggle', vul, { once: true });
     box.appendChild(g);
   }
@@ -719,16 +727,13 @@ function kaartVan(t, vorige) {
 }
 
 const TK_GROEPEN = 'lancelot-tk-groepen';
-const GROEPEN = [['vandaag', 'Vandaag'], ['week', 'Deze week'], ['later', 'Gepland later'], ['open', 'Afgelopen (nog open)'], ['dicht', 'Afgesloten']];
+// Vandaag toont alles wat nu openstaat voor de leerlingen, ook wat gisteren of eerder gegeven is (Jorn 2 dec).
+const GROEPEN = [['vandaag', 'Vandaag'], ['later', 'Gepland later'], ['dicht', 'Afgesloten']];
+const vanVandaag = t => new Date(t.dag).toDateString() === new Date().toDateString();
 function groepVan(t) {
   if (t.dicht) return 'dicht';
   if (t.vanaf) return 'later';
-  const dag = new Date(t.dag), nu = new Date();
-  if (dag.toDateString() === nu.toDateString()) return 'vandaag';
-  const maandag = new Date(nu);
-  maandag.setHours(0, 0, 0, 0);
-  maandag.setDate(maandag.getDate() - ((maandag.getDay() + 6) % 7));
-  return dag >= maandag ? 'week' : 'open';
+  return 'vandaag';
 }
 // Een kaart is compact: één regel met de tellers; de namen klappen open met ▾ (één plek per vraag, 3).
 // Wie je openklapte, blijft open (onthouden op deze pc).
