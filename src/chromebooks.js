@@ -26,7 +26,8 @@ const klas = require('./klas');
 const DIR = () => gegevens.pad('chromebooks');
 const KOPPEL = () => path.join(DIR(), 'koppel.json');
 const GESCH = () => path.join(DIR(), 'geschiedenis');
-const STANDAARD = { tonen: false, vast: false, wazig: true, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
+const STIJLEN = ['a', 'b', 'c', 'd', 'e', 'f']; // wat de leerling ziet: zoals altijd, ander logo, zwart, hackerconsole, burcht, eigen zin
+const STANDAARD = { slotScherm: 'a', bordScherm: 'a', slotZin: '', tonen: false, vast: false, wazig: true, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
 const DAGEN = [7, 30, 90, 365];
 // Twee meldingen van dezelfde site met meer dan 3 minuten ertussen: twee bezoeken (de Chromebook stond uit of dicht).
 const NIEUW_BEZOEK = 3 * 60000;
@@ -55,7 +56,7 @@ function instellingen() {
   // Wie vandaag elders zit (bij een andere leerkracht): elke dag staat iedereen weer bij jou.
   const e = s.elders && typeof s.elders === 'object' ? s.elders : {};
   const elders = e.dag === dag() && Array.isArray(e.lijst) ? e.lijst.map(x => kort(x, 80)).filter(Boolean) : [];
-  return { tonen: !!s.tonen, vast: !!s.vast, wazig: s.wazig !== false, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
+  return { slotScherm: STIJLEN.includes(s.slotScherm) ? s.slotScherm : 'a', bordScherm: STIJLEN.includes(s.bordScherm) ? s.bordScherm : 'a', slotZin: kort(s.slotZin, 160), tonen: !!s.tonen, vast: !!s.vast, wazig: s.wazig !== false, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
 }
 // Toegelaten sites terwijl LANcelot vastzit (bv. bingel.be tijdens een toets): "bingel.be, https://www.wikipedia.org/x".
 function sitesUit(tekst) {
@@ -80,6 +81,8 @@ function zet(wijz = {}) {
   const nu = instellingen();
   for (const k of ['tonen', 'vast', 'wazig', 'geschiedenis']) if (k in wijz) nu[k] = !!wijz[k];
   if ('dagen' in wijz && DAGEN.includes(Number(wijz.dagen))) nu.dagen = Number(wijz.dagen);
+  for (const k of ['slotScherm', 'bordScherm']) if (k in wijz && STIJLEN.includes(wijz[k])) nu[k] = wijz[k];
+  if ('slotZin' in wijz) nu.slotZin = kort(wijz.slotZin, 160);
   if ('sites' in wijz) nu.sites = sitesUit(wijz.sites);
   // Eén leerling elders of weer bij mij: { elders: { naam, aan } }.
   if (wijz.elders && typeof wijz.elders === 'object' && wijz.elders.naam) {
@@ -302,7 +305,7 @@ function wisGeschiedenis() {
 function stand(pauzeStand = { aan: false, tekst: '' }, email = '', scherm = false) {
   const s = instellingen();
   if (zitElders(email)) return { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' }, scherm: false };
-  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' }, scherm: !!scherm };
+  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' }, scherm: !!scherm, stijl: { slot: s.slotScherm, bord: s.bordScherm }, slotZin: s.slotZin };
 }
 // Een link die de leerkracht stuurt: geldig http(s)-adres (zonder http ervoor mag ook).
 function link(url) {

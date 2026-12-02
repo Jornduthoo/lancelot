@@ -97,5 +97,41 @@
  },
  "terugEen": {
   "message": "Volver a LANcelot"
+ },
+ "sBKop": {
+  "message": "Solo LANcelot por ahora"
+ },
+ "sBZin": {
+  "message": "Tu docente lo ha preparado."
+ },
+ "sD1": {
+  "message": "red del aula"
+ },
+ "sD2": {
+  "message": "cortafuegos del docente"
+ },
+ "sDKop": {
+  "message": "ACCESO DENEGADO"
+ },
+ "sD3": {
+  "message": "solo se permite LANcelot"
+ },
+ "sD4": {
+  "message": "¿volver a LANcelot? pulsa ENTER"
+ },
+ "dBordKop": {
+  "message": "PANTALLA BLOQUEADA"
+ },
+ "sEKop": {
+  "message": "La puerta está cerrada"
+ },
+ "sEZin": {
+  "message": "Solo el castillo de LANcelot está abierto."
+ },
+ "fStandaard": {
+  "message": "Sigue trabajando en LANcelot"
+ },
+ "fVan": {
+  "message": "Mensaje de tu docente"
  }
 }

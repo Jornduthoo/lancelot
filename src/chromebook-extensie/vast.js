@@ -1,21 +1,23 @@
-// Het slot: hier komt elke site die niet mag zolang LANcelot vastgezet is.
+// Het slot: hier komt elke site die niet mag zolang LANcelot vastgezet is. Hoe het eruitziet, kiest de leerkracht
+// (schermstijl.js); A is deze pagina zoals ze is.
 const t = k => chrome.i18n.getMessage(k);
-async function toon() {
-  const { vast } = await chrome.storage.local.get('vast');
+function gewoon(vast) {
+  const teken = document.getElementById('teken');
+  if (!teken) return;
   document.body.classList.toggle('vrij', !vast);
-  document.getElementById('teken').textContent = vast ? '🔒' : '🔓';
+  teken.textContent = vast ? '🔒' : '🔓';
   document.getElementById('kop').textContent = t(vast ? 'vastKop' : 'vrijKop');
   document.getElementById('zin').textContent = t(vast ? 'vastZin' : 'vrijZin');
+  const knop = document.getElementById('terug');
+  knop.textContent = t('vastKnop');
+  knop.onclick = naarLancelot;
 }
-document.getElementById('terug').addEventListener('click', async () => {
-  let s = '';
-  try { s = (await chrome.storage.managed.get('server')).server || ''; } catch {}
-  if (!s) s = (await chrome.storage.local.get('server')).server || '';
-  if (!s) return;
-  if (!/^https?:\/\//i.test(s)) s = 'http://' + s;
-  const u = new URL(s);
-  if (!u.port && u.protocol === 'http:') u.port = '3000';
-  location.href = u.origin + '/';
-});
+async function toon() {
+  const { vast, stijl = {}, slotZin = '' } = await chrome.storage.local.get(['vast', 'stijl', 'slotZin']);
+  document.body.dataset.soort = vast ? 'slot' : '';
+  // Losgemaakt: altijd de gewone pagina ("LANcelot staat niet meer vast").
+  if (toonStijl('slot', vast ? stijl.slot : 'a', slotZin) === true) return;
+  gewoon(!!vast);
+}
 chrome.storage.onChanged.addListener(toon);
 toon();

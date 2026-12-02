@@ -20,6 +20,10 @@ function tekenSchakels() {
   schakel('cb-vast', s.vast);
   schakel('cb-bord', data.pauze && data.pauze.aan);
   schakel('cb-wazig', s.wazig !== false);
+  $('cb-slot-stijl').value = s.slotScherm || 'a';
+  $('cb-bord-stijl').value = s.bordScherm || 'a';
+  $('cb-slot-zin').classList.toggle('hidden', s.slotScherm !== 'f');
+  if (document.activeElement !== $('cb-slot-zin')) $('cb-slot-zin').value = s.slotZin || '';
   schakel('cb-sturen', !!data.scherm);
   $('cb-gesch-aan').checked = !!s.geschiedenis;
   if (s.dagen) $('cb-dagen').value = String(s.dagen);
@@ -28,6 +32,11 @@ function tekenSchakels() {
   tekenNamen();
 }
 const zet = w => socket.emit('cb-zet', w, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); } });
+// Wat de leerlingen zien (A tot F): apart bij vastzetten en bij Kijk naar het bord.
+$('cb-slot-stijl').addEventListener('change', e => zet({ slotScherm: e.target.value }));
+$('cb-bord-stijl').addEventListener('change', e => zet({ bordScherm: e.target.value }));
+$('cb-slot-zin').addEventListener('change', e => zet({ slotZin: e.target.value.trim() }));
+$('cb-stijl-voorbeeld').addEventListener('click', e => { e.preventDefault(); window.open('/img/chromebook-schermen.webp', '_blank'); });
 $('cb-tonen').addEventListener('click', () => zet({ tonen: !data.instellingen.tonen }));
 $('cb-vast').addEventListener('click', () => zet({ vast: !data.instellingen.vast }));
 // "Kijk naar het bord": alleen de Chromebooks, met een eigen zin als je die typt. Jouw scherm blijft werken.

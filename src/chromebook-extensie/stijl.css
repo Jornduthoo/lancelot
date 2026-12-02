@@ -82,3 +82,22 @@ button.klein { flex: none; padding: 6px 12px; border-radius: 10px; border: 1px s
 .melding:empty { display: none; }
 .melding { color: rgb(255 150 150); }
 button.link { display: block; margin: 12px auto 0; background: none; border: 0; color: inherit; opacity: .55; font: 600 12px 'Exo 2', system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+
+/* De andere slot- en bordschermen (schermstijl.js). */
+body.stijl { height: 100vh; display: grid; grid-template-rows: 100%; grid-template-columns: 100%; place-items: center; text-align: center; overflow: hidden; }
+.stijl-inhoud { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px; max-width: 1100px; }
+.stijl-b { background: radial-gradient(ellipse at 50% 40%, #16305a, #070b1a 65%); }
+.stijl-schild { width: min(230px, 30vh); filter: drop-shadow(0 0 30px rgb(var(--cyan))); }
+.stijl-woord { width: min(520px, 80vw); filter: drop-shadow(0 0 16px rgb(var(--goud) / .4)); }
+body.stijl-c { background: #000; place-items: end center; }
+.stijl-klein { color: #555; font-size: 18px; margin: 0 0 28px; }
+body.stijl-d { background: #020a02; place-items: start; }
+.stijl-d .stijl-inhoud { align-items: flex-start; text-align: left; gap: 2px; padding: 48px 64px; color: #33ff66; font: 22px/1.55 'DejaVu Sans Mono', Consolas, monospace; text-shadow: 0 0 6px #33ff66; }
+.stijl-d::after { content: ''; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / .35) 3px 4px); }
+.stijl-rood { color: #ff4d5e; text-shadow: 0 0 8px #ff4d5e; font-size: 44px; font-weight: bold; margin: 18px 0; }
+.stijl-d .cursor::after { content: '█'; animation: knipper 1s steps(1) infinite; }
+@keyframes knipper { 50% { opacity: 0; } }
+.stijl-e { background: linear-gradient(rgb(5 8 20 / .55), rgb(5 8 20 / .8)), url(icons/burcht.webp) center / cover; }
+.stijl-f { background: #0d1a33; }
+.stijl-zin { font-size: clamp(36px, 6vw, 80px); line-height: 1.15; color: #fff; overflow-wrap: anywhere; }
+.stijl-f small { opacity: .6; font-size: 22px; margin-top: 16px; }
