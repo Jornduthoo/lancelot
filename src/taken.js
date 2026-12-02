@@ -191,6 +191,8 @@ function toetsKeuzes(t, p) {
   if (p.vragenVast === true) t.vragenVast = true;
   if (p.keuzesVast === true) t.keuzesVast = true;
   if (p.uitslag === true) t.uitslag = true;
+  // Meteen nakijken (wens 2 dec): na elke vraag ziet de leerling of ze juist is; daarna ligt dat antwoord vast.
+  if (p.direct === true) t.direct = true;
   if (p.beveiligd === true) t.beveiligd = true;
   // Op slot bij verlaten (wens 27 nov): wie de beveiligde toets verlaat, kan pas verder als de leerkracht hem opent.
   if (p.slot === true && t.beveiligd) t.slot = true;
@@ -337,7 +339,7 @@ function rest({ id, naam } = {}) {
 // houdt wat gold toen hij begon: zo verandert er niets aan zijn werk of zijn punten. Wie nog niet begon, krijgt het nieuwe.
 function vastVan(t, w) {
   if (w && w.vast) return w.vast;
-  return { feedback: t.feedback, vragenVast: !!t.vragenVast, keuzesVast: !!t.keuzesVast };
+  return { feedback: t.feedback, vragenVast: !!t.vragenVast, keuzesVast: !!t.keuzesVast, direct: !!t.direct };
 }
 function zetVast(t, w) {
   if (!w.vast) w.vast = vastVan(t, null);
@@ -366,6 +368,7 @@ function keuzesNaarTaak(t, p, absoluut) {
     vlag('keuzesVast', p.keuzesVast);
   }
   vlag('uitslag', p.uitslag);
+  vlag('direct', p.direct);
   if (typeof p.reflectie === 'boolean') vlag('geenReflectie', !p.reflectie);
   if (absoluut) vlag('beveiligd', p.beveiligd);
   vlag('slot', p.slot);
@@ -391,7 +394,7 @@ function keuzesVan(t) {
     id: t.id, soort: t.soort, feedback: t.feedback, uitslag: puntenZien(t), bezig, tot: t.tot || null, tijd: t.tijd || null, tijdPer: t.tijdPer || null, pogingen: pogingenVan(t),
     voorlees: t.voorlees || (t.soort === 'oefenblad' ? 'iedereen' : 'uit'),
     volgorde: t.soort === 'proef' ? (t.keuzesVast ? 'alles' : t.vragenVast ? 'vragen' : 'schud') : 'alles',
-    ...(t.soort === 'proef' ? { reflectie: !t.geenReflectie, slot: !!t.slot, beveiligd: !!t.beveiligd } : {}),
+    ...(t.soort === 'proef' ? { reflectie: !t.geenReflectie, slot: !!t.slot, beveiligd: !!t.beveiligd, direct: !!t.direct } : {}),
   };
 }
 // Beveiligd (volledig scherm, wegklikken gemeld): ook achteraf aan of uit te zetten, voor wie nog werkt.
@@ -633,7 +636,7 @@ function schoonLes(l) {
 // Voor de leerling: alleen het doel en de criteria.
 const lesVoorLeerling = t => (t.les && (t.les.doel || t.les.criteria.length) ? { doel: t.les.doel, criteria: t.les.criteria } : null);
 
-function maak({ soort, file, namen, feedback, spel, minuten, niveau, per, na, les, vanaf, voorlees, vragenVast, keuzesVast, uitslag, beveiligd, slot, reflectie, tot, tijd, tijdPer, pogingen } = {}) {
+function maak({ soort, file, namen, feedback, spel, minuten, niveau, per, na, les, vanaf, voorlees, vragenVast, keuzesVast, uitslag, direct, beveiligd, slot, reflectie, tot, tijd, tijdPer, pogingen } = {}) {
   controleerTot(tot, schoonVanaf(vanaf));
   const inhoud = laad(soort, file);
   const lijst = [...new Set((Array.isArray(namen) ? namen : []).map(clean).filter(Boolean))];
@@ -644,7 +647,7 @@ function maak({ soort, file, namen, feedback, spel, minuten, niveau, per, na, le
     feedback: feedback === 'inleveren' ? 'inleveren' : 'direct', gemaakt: new Date().toISOString(), dicht: false, inhoud, werk: {},
   };
   if (soort === 'quiz' && SOLO[spel]) Object.assign(t, { spel, minuten: MINUTEN.includes(Number(minuten)) ? Number(minuten) : 5 });
-  toetsKeuzes(t, { voorlees, vragenVast, keuzesVast, uitslag, beveiligd, slot, reflectie });
+  toetsKeuzes(t, { voorlees, vragenVast, keuzesVast, uitslag, direct, beveiligd, slot, reflectie });
   tijdKeuzes(t, { tot: tot || undefined, tijd: tijd || undefined, tijdPer: tijdPer || undefined, pogingen: pogingen || undefined });
   t.keuzesTijd = t.gemaakt;
   const uitLes = lesVan(les);
@@ -724,7 +727,7 @@ function planBewaar(t) {
       namenTijd: t.namenTijd || null,
       // Afgesloten of open, met wanneer: zo sluit een taak op al je pc's (de laatste wijziging wint).
       dicht: !!t.dicht, dichtTijd: t.dichtTijd || null,
-      voorlees: t.voorlees || null, vragenVast: !!t.vragenVast, keuzesVast: !!t.keuzesVast, uitslag: puntenZien(t), beveiligd: !!t.beveiligd, slot: !!t.slot, reflectie: !t.geenReflectie,
+      voorlees: t.voorlees || null, vragenVast: !!t.vragenVast, keuzesVast: !!t.keuzesVast, uitslag: puntenZien(t), direct: !!t.direct, beveiligd: !!t.beveiligd, slot: !!t.slot, reflectie: !t.geenReflectie,
       // Wanneer de keuzes (voorlezen, punten tonen…) voor het laatst veranderden. Een plan zonder dit is van vroeger:
       // dan krijgt een oefenblad de keuzes van vroeger (altijd voorlezen, punten tonen).
       keuzesTijd: t.keuzesTijd || null,
@@ -1329,7 +1332,7 @@ function open({ id, naam } = {}) {
     // De toets staat open op zijn scherm: de volgorde ligt vast voor hem, ook als de leerkracht ze nu verandert.
     if (!w.vast) { zetVast(t, w); save(); }
     const { lijst, order, perms } = toets(t, w);
-    return { ...base, intro: t.inhoud.intro || '', voorlees: voorleesVoor(t, w), beveiligd: !!t.beveiligd, slot: !!t.slot, opSlot: opSlot(t, w), bezig: w.status === 'bezig', totaal: K.totaal(lijst), view: K.studentView(t.inhoud, lijst, { order, perms, img: d => d }), answers: w.ruw, pos: w.pos || 0 };
+    return { ...base, intro: t.inhoud.intro || '', voorlees: voorleesVoor(t, w), direct: !!vastVan(t, w).direct, nagekeken: nagekekenVan(t, w), beveiligd: !!t.beveiligd, slot: !!t.slot, opSlot: opSlot(t, w), bezig: w.status === 'bezig', totaal: K.totaal(lijst), view: K.studentView(t.inhoud, lijst, { order, perms, img: d => d }), answers: w.ruw, pos: w.pos || 0 };
   }
   if (t.soort === 'quiz') return { ...base, vraag: klaar ? null : vraagVoor(t, w), terug: klaar ? terugblik(t, w) : null };
   const b = blad(t, w.niveau);
@@ -1416,6 +1419,7 @@ function toetsAntwoord({ id, naam, vraag, waarde, pos } = {}) {
   if (vraag === undefined) { if (pos !== undefined && w.status === 'nieuw') { begin(t, w); save(); } else if (anders) save(); return { ok: true }; }
   const v = K.vragenVan(lijst).find(x => x.id === vraag);
   if (!v) throw new Error('Onbekende vraag.');
+  if (w.nagekeken && w.nagekeken[vraag]) throw new Error('Die vraag is al nagekeken. Je kan ze niet meer veranderen.');
   begin(t, w);
   const ruw = K.schoon(v.q, waarde);
   if (ruw === null || ruw === '') {
@@ -1431,6 +1435,32 @@ function toetsAntwoord({ id, naam, vraag, waarde, pos } = {}) {
   }
   save();
   return { ok: true, ...voortgang(t, w) };
+}
+
+// Meteen nakijken (wens 2 dec): de leerling drukt op Nakijken en ziet zijn punten op die vraag (of bron).
+// Daarna ligt dat antwoord vast. Wat de leerkracht met de hand verbetert, toont "?".
+function nagekekenVan(t, w) {
+  const r = {};
+  if (!w.nagekeken) return r;
+  for (const { id, q } of K.vragenVan(toets(t, w).lijst)) {
+    if (!w.nagekeken[id]) continue;
+    const max = K.maxVan(q);
+    r[id] = [w.auto[id] !== undefined ? Number(w.auto[id]) || 0 : K.handPunten(q) ? null : 0, max];
+  }
+  return r;
+}
+function toetsNakijken({ id, naam, vragen } = {}) {
+  const { t, w } = werkVan(id, naam);
+  nogOpen(t, w);
+  if (t.soort !== 'proef' || !vastVan(t, w).direct) throw new Error('Bij deze toets zie je pas later wat juist is.');
+  if (opSlot(t, w)) throw new Error('Je toets staat op slot. Wacht tot je leerkracht hem weer opent.');
+  const ids = new Set(K.vragenVan(toets(t, w).lijst).map(v => v.id));
+  begin(t, w);
+  w.nagekeken = w.nagekeken || {};
+  for (const v of [].concat(vragen || [])) if (ids.has(v)) w.nagekeken[v] = true;
+  w.actief = new Date().toISOString();
+  save();
+  return { ok: true, nagekeken: nagekekenVan(t, w), ...voortgang(t, w) };
 }
 
 // Een ingeleverde toets komt bij de afname van deze taak in De Proef (Resultaten): daar verbetert de leerkracht
@@ -1613,4 +1643,4 @@ function voorleesBronnen() {
   return uit;
 }
 
-module.exports = { reflectie, nogEens, MAX_POGINGEN, tik, zetTijd, rest, MAX_MINUTEN, openIds, staat, voorleesBronnen, zetKeuzes, keuzesVoor: id => keuzesVan(find(id)), zetBeveiligd, verlaat, terugIn, ontgrendel, toetsenGegeven, ruimOp, toetsLeerlingen, standen, standPerPc, toetsAntwoord, zetVoorlees, zetAfwezig, naarLesmapStand, standGeldig, get STAND() { return STAND(); }, PC, set bijAfname(fn) { bijAfname = fn; }, lesVan, gestartSinds, startNu, zetVanaf, get PLAN() { return PLAN(); }, planGeldig, uitLesmap, SOLO, MINUTEN, soloRonde, soloAntwoord, voorbeeld, inhoud, maak, voegToe, haalWeg, zetNiveau, sluit, heropen, wis, lijst, detail, mijn, aantal, open, antwoord, inleveren, quizAntwoord, flush, get DIR() { return DIR(); } };
+module.exports = { toetsNakijken, reflectie, nogEens, MAX_POGINGEN, tik, zetTijd, rest, MAX_MINUTEN, openIds, staat, voorleesBronnen, zetKeuzes, keuzesVoor: id => keuzesVan(find(id)), zetBeveiligd, verlaat, terugIn, ontgrendel, toetsenGegeven, ruimOp, toetsLeerlingen, standen, standPerPc, toetsAntwoord, zetVoorlees, zetAfwezig, naarLesmapStand, standGeldig, get STAND() { return STAND(); }, PC, set bijAfname(fn) { bijAfname = fn; }, lesVan, gestartSinds, startNu, zetVanaf, get PLAN() { return PLAN(); }, planGeldig, uitLesmap, SOLO, MINUTEN, soloRonde, soloAntwoord, voorbeeld, inhoud, maak, voegToe, haalWeg, zetNiveau, sluit, heropen, wis, lijst, detail, mijn, aantal, open, antwoord, inleveren, quizAntwoord, flush, get DIR() { return DIR(); } };

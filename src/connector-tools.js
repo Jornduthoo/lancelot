@@ -207,7 +207,7 @@ function takenLijst({ open, soort, file } = {}) {
       return {
         id: t.id, soort: t.soort, titel: t.titel, file: t.file || t.bron, vak: t.vak, status: t.dicht ? 'afgesloten' : t.vanaf ? 'gepland' : 'open',
         gemaakt: t.gemaakt, vanaf: t.vanaf || null, einddatum: t.tot || null, tijdslimiet: t.tijd || null, max_pogingen: t.pogingen || 1, ...(t.vanzelfDicht ? { vanzelf_gesloten: true } : {}),
-        afname: t.afname || null, keuzes: t.soort === 'quiz' ? undefined : taken.keuzesVoor(t.id),
+        afname: t.afname || null, keuzes: t.soort === 'quiz' ? undefined : keuzesMetFeedback(t.id),
         aantal: tel, ...(t.leerlingen.some(l => l.opSlot) ? { op_slot: t.leerlingen.filter(l => l.opSlot).map(l => l.naam) } : {}),
         leerlingen: t.leerlingen.map(l => ({ naam: l.naam, niveau: l.niveau, status: l.status, gedaan: l.gedaan, totaal: l.totaal, ...(l.klaar ? { ingeleverd: l.klaar } : {}), ...(l.afwezig ? { afwezig: true } : {}), ...(l.niet ? { volgt_vak_niet: true } : {}), ...(l.elders ? { op_pc: l.elders } : {}), ...(l.tijd && l.tijd !== t.tijd ? { tijdslimiet: l.tijd } : {}), ...(l.rest !== undefined ? { tijd_over_minuten: Math.ceil(l.rest / 60000) } : {}), ...(l.tijdOp ? { tijd_was_om: true } : {}), ...(l.poging ? { poging: l.poging } : {}), ...(l.weg ? { toets_verlaten: l.weg } : {}), ...(l.opSlot ? { op_slot: true } : {}) })),
       };
@@ -459,6 +459,25 @@ function tijdPerUit(per) {
   return uit;
 }
 
+// Feedback van een toets of oefenblad (wens 2 dec): bij_inleveren (punten na het inleveren), direct (na elke vraag
+// nakijken) of later (niets tonen; later aanzetten met taak_keuzes). Toets: velden direct + uitslag; oefenblad: verbeteren + uitslag.
+const FEEDBACK = ['bij_inleveren', 'direct', 'later'];
+function feedbackUit(f, soort) {
+  if (f === undefined || f === null || f === '') return null;
+  if (!FEEDBACK.includes(f)) fout('"feedback" is bij_inleveren, direct of later.');
+  if (soort === 'quiz') fout('Een quiz heeft geen keuze voor feedback.');
+  return soort === 'proef' ? { direct: f === 'direct', uitslag: f !== 'later' } : { feedback: f === 'direct' ? 'direct' : 'inleveren', uitslag: f !== 'later' };
+}
+// Voorlezen: ook gewoon aan of uit (aan = iedereen).
+const voorleesUit = v => (v === true || v === 'aan' ? 'iedereen' : v === false ? 'uit' : v);
+// De keuzes van een taak, met de feedback in woorden.
+function keuzesMetFeedback(id) {
+  const k = taken.keuzesVoor(id);
+  if (k.soort === 'proef') k.feedback = k.direct ? 'direct' : k.uitslag ? 'bij_inleveren' : 'later';
+  else if (k.soort === 'oefenblad') k.feedback = k.feedback === 'direct' ? 'direct' : k.uitslag ? 'bij_inleveren' : 'later';
+  return k;
+}
+
 function taakGeven(arg = {}) {
   const soort = arg.soort || 'proef';
   if (!['proef', 'oefenblad', 'quiz'].includes(soort)) fout('"soort" is proef (toets), oefenblad of quiz.');
@@ -481,13 +500,18 @@ function taakGeven(arg = {}) {
   }
   const std = takenstandaard.voor(soort === 'proef' ? proeven.vakVan(proeven.load(path.basename(arg.file))) : '');
   const volgorde = VOLGORDE[arg.volgorde] ? arg.volgorde : std.volgorde;
-  const voorlees = ['uit', 'page', 'iedereen'].includes(arg.voorlezen) ? arg.voorlezen : std.voorlees;
+  const vl = voorleesUit(arg.voorlezen);
+  const voorlees = ['uit', 'page', 'iedereen'].includes(vl) ? vl : std.voorlees;
+  // Een toets zonder keuze voor feedback (en zonder punten_tonen): bij het inleveren (wens 2 dec).
+  const fb = feedbackUit(arg.feedback, soort) || (soort === 'proef' && typeof arg.punten_tonen !== 'boolean' ? { direct: false, uitslag: true } : null);
+  const scherm = typeof arg.volledig_scherm === 'boolean' ? arg.volledig_scherm : arg.beveiligd;
   const p = {
     soort, file: arg.file, namen, vanaf,
-    feedback: arg.verbeteren === 'inleveren' ? 'inleveren' : arg.verbeteren === 'direct' ? 'direct' : std.feedback,
+    feedback: fb && fb.feedback ? fb.feedback : arg.verbeteren === 'inleveren' ? 'inleveren' : arg.verbeteren === 'direct' ? 'direct' : std.feedback,
     voorlees, vragenVast: VOLGORDE[volgorde][0], keuzesVast: VOLGORDE[volgorde][1],
-    uitslag: typeof arg.punten_tonen === 'boolean' ? arg.punten_tonen : std.uitslag,
-    beveiligd: arg.op_slot === true || (typeof arg.beveiligd === 'boolean' ? arg.beveiligd : std.beveiligd),
+    uitslag: fb ? fb.uitslag : typeof arg.punten_tonen === 'boolean' ? arg.punten_tonen : std.uitslag,
+    direct: !!(fb && fb.direct),
+    beveiligd: arg.op_slot === true || (typeof scherm === 'boolean' ? scherm : std.beveiligd),
     slot: typeof arg.op_slot === 'boolean' ? arg.op_slot : !!std.slot,
     niveau: arg.niveau, per: arg.niveau_per_leerling,
     tot: tot || undefined, tijd: tijd || undefined, pogingen: pogingen > 1 ? pogingen : undefined,
@@ -501,7 +525,7 @@ function taakGeven(arg = {}) {
   const item = taken.lijst().find(x => x.id === t.id);
   return {
     taak_id: t.id, titel: t.titel, status: item && item.vanaf ? 'gepland' : 'open', vanaf: (item && item.vanaf) || null,
-    keuzes: soort === 'quiz' ? undefined : taken.keuzesVoor(t.id),
+    keuzes: soort === 'quiz' ? undefined : keuzesMetFeedback(t.id),
     einddatum: (item && item.tot) || null, tijdslimiet: (item && item.tijd) || null, max_pogingen: (item && item.pogingen) || 1,
     leerlingen: item ? item.leerlingen.map(l => ({ naam: l.naam, niveau: l.niveau, ...(l.tijd && l.tijd !== item.tijd ? { tijdslimiet: l.tijd } : {}) })) : namen,
   };
@@ -573,7 +597,7 @@ function taakVerplaatsen({ taak_id, vanaf, ...arg } = {}) {
   return { taak_id: t.id, titel: t.titel, status: v ? 'gepland' : 'open', vanaf: v, ...(k ? { keuzes: k } : {}) };
 }
 
-function taakKeuzes({ taak_id, voorlezen, punten_tonen, volgorde, verbeteren, op_slot, einddatum, tijdslimiet, tijd_per_leerling, max_pogingen } = {}) {
+function taakKeuzes({ taak_id, feedback, voorlezen, punten_tonen, volgorde, verbeteren, op_slot, volledig_scherm, einddatum, tijdslimiet, tijd_per_leerling, max_pogingen } = {}) {
   const t = bestaandeTaak(taak_id);
   const p = { id: t.id };
   const tot = totUit(einddatum === (t.tot || '') ? undefined : einddatum);
@@ -584,20 +608,30 @@ function taakKeuzes({ taak_id, voorlezen, punten_tonen, volgorde, verbeteren, op
   if (pog !== undefined) p.pogingen = pog;
   const tijdPer = tijdPerUit(tijd_per_leerling);
   if (t.soort === 'quiz' && (tijd !== undefined || tijdPer)) fout('Een quiz heeft geen tijdslimiet (wel een einddatum).');
-  if (voorlezen !== undefined) p.voorlees = voorlezen;
+  if (voorlezen !== undefined) p.voorlees = voorleesUit(voorlezen);
   if (typeof punten_tonen === 'boolean') p.uitslag = punten_tonen;
   if (volgorde !== undefined) p.volgorde = volgorde;
   if (verbeteren !== undefined) p.feedback = verbeteren;
+  const fb = feedbackUit(feedback, t.soort);
+  if (fb) Object.assign(p, fb);
   if (typeof op_slot === 'boolean') {
     if (t.soort !== 'proef') fout('Op slot bij verlaten kan alleen bij een toets.');
     p.slot = op_slot;
   }
+  if (typeof volledig_scherm === 'boolean') {
+    if (t.soort !== 'proef') fout('Volledig scherm kan alleen bij een toets.');
+  }
+  // Op slot gaat altijd samen met volledig scherm.
+  if (op_slot === true) volledig_scherm = true;
   const bvVoor = t.soort === 'proef' ? taken.keuzesVoor(t.id).beveiligd : true;
-  const r = Object.keys(p).length > 1 || t.soort !== 'quiz' ? taken.zetKeuzes(p) : taken.keuzesVoor(t.id);
+  // Eerst volledig scherm (uit = ook geen slot meer), daarna de rest.
+  if (typeof volledig_scherm === 'boolean') taken.zetBeveiligd({ id: t.id, aan: volledig_scherm });
+  if (Object.keys(p).length > 1 || t.soort !== 'quiz') taken.zetKeuzes(p);
+  const r = keuzesMetFeedback(t.id);
   if (r.beveiligd && !bvVoor) hooks.naTaken({ beveiligd: t.id });
   for (const [naam, m] of Object.entries(tijdPer || {})) taken.zetTijd({ id: t.id, naam, minuten: m });
   hooks.naTaken({ keuzes: t.id });
-  return { taak_id: t.id, titel: t.titel, keuzes: tijdPer ? taken.keuzesVoor(t.id) : r };
+  return { taak_id: t.id, titel: t.titel, keuzes: tijdPer ? keuzesMetFeedback(t.id) : r };
 }
 
 // Een grote presentatie in stukken: eerst plaatsen, daarna met "vervolg" telkens meer dia's achteraan erbij.
@@ -741,7 +775,9 @@ const obj = (props, required = []) => ({ type: 'object', properties: props, ...(
 const S = (description, extra = {}) => ({ type: 'string', description, ...extra });
 const B = description => ({ type: 'boolean', description });
 const NAMEN = { type: 'array', items: { type: 'string' }, description: 'Namen zoals op de klaslijst (tool "klas").' };
-const VOORLEES = S('uit, page (enkel wie op Page werkt) of iedereen.', { enum: ['uit', 'page', 'iedereen'] });
+const VOORLEES = S('uit, aan (= iedereen), page (enkel wie op Page werkt) of iedereen.', { enum: ['uit', 'aan', 'page', 'iedereen'] });
+const FEEDBACK_S = S('Wat de leerling ziet. bij_inleveren: zijn punten na het inleveren (standaard bij een toets). direct: na elke vraag drukt hij op Nakijken en ziet hij of ze juist is (daarna ligt dat antwoord vast; bij een oefenblad: meteen verbeteren). later: niets, tot je het met taak_keuzes aanzet. Gaat voor op punten_tonen.', { enum: FEEDBACK });
+const SCHERM = B('Toets: volledig scherm; wegklikken wordt gemeld. Uit = ook geen slot.');
 const VOLG = S('schud (vragen en keuzes door elkaar), vragen (vragen in volgorde, keuzes geschud) of alles (alles in volgorde).', { enum: ['schud', 'vragen', 'alles'] });
 const POGINGEN = { type: 'integer', minimum: 1, maximum: 5, description: 'Hoe vaak de leerling de taak mag maken: na het inleveren begint hij zelf opnieuw met een leeg blad, zolang de taak open is (zijn laatste poging telt; bij een toets gaat zijn vorige inzending uit de afname). 1 of leeg = één keer (standaard, zoals altijd).' };
 const TIJD_PER = { type: 'object', additionalProperties: { type: ['integer', 'null'] }, description: 'Een eigen tijdslimiet per leerling, bv. {"Lotte": 40} voor een zorgleerling. 0 = geen limiet, null = zoals de taak.' };
@@ -771,7 +807,7 @@ const TOOLS = [
   { name: 'toets_bewaren', schrijft: true, title: 'Toets bewaren', description: 'Een toets aanmaken of bijwerken uit JSON (hetzelfde formaat als "toets" teruggeeft: title, vak, vragen, en eventueel page/ridder voor de niveaus). Zonder file: nieuwe toets (fout als de titel al bestaat). Met file: bijwerken; werd die toets al gegeven, dan komt er een nieuwe versie en blijft het werk van de leerlingen staan.', inputSchema: obj({ toets: { type: ['object', 'string'], description: 'De toets als JSON.' }, file: S('Bestaande toets om bij te werken (optioneel).'), map: S('Map, bv. "Wiskunde/Blok 3". Bestaat ze niet, dan maakt LANcelot ze.'), dubbel_mag: B('Toch een nieuwe toets als de titel al bestaat.') }, ['toets']), fn: toetsBewaren, log: (a, r) => ({ titel: r.titel, file: r.file }) },
   { name: 'toets_kopieren', schrijft: true, title: 'Toets kopiëren', description: 'Een kopie van een toets maken (bv. een versie 6+), eventueel met een nieuwe titel en in een map.', inputSchema: obj({ file: S('De toets om te kopiëren.'), titel: S('Titel van de kopie.'), map: S('Map van de kopie.') }, ['file']), fn: toetsKopieren, log: (a, r) => ({ titel: r.titel, file: r.file }) },
   { name: 'toets_naar_map', schrijft: true, title: 'Toets naar een map', description: 'Een toets in een map zetten (bv. "Archief/Wiskunde/2026-11"). Lege map = bovenaan.', inputSchema: obj({ file: S('De toets.'), map: S('De map.') }, ['file']), fn: toetsNaarMap, log: (a, r) => ({ file: r.file, map: r.map }) },
-  { name: 'taak_geven', schrijft: true, title: 'Taak geven', description: 'Een toets (soort proef, standaard), oefenblad of quiz toewijzen aan leerlingen of de hele klas, meteen of gepland (vanaf, bv. een quiz op een werkdag om 18.05). Keuzes die je niet meegeeft, komen uit Instellingen › Taken. Einddatum en tijdslimiet staan standaard uit. Fout als dezelfde taak al open staat voor die leerlingen.', inputSchema: obj({ file: S('Bestandsnaam van de toets, het oefenblad of de quiz.'), soort: S('proef, oefenblad of quiz.', { enum: ['proef', 'oefenblad', 'quiz'] }), namen: NAMEN, hele_klas: B('Iedereen van de klas (zonder gasten).'), vanaf: S('Pas zichtbaar vanaf "JJJJ-MM-DDTHH:MM" (tijd van de klas-pc). Leeg = meteen.'), voorlezen: VOORLEES, volgorde: VOLG, punten_tonen: B('De leerling ziet zijn punten na het inleveren.'), beveiligd: B('Volledig scherm; wegklikken wordt gemeld.'), op_slot: B('Toets: wie de toets verlaat, staat op slot tot de leerkracht hem weer opent (zet ook volledig scherm aan). Standaard uit.'), verbeteren: S('Oefenblad: direct of inleveren.', { enum: ['direct', 'inleveren'] }), niveau: S('Iedereen op dit niveau (page, schildknaap, ridder). Leeg = ieder zijn eigen niveau.'), niveau_per_leerling: { type: 'object', additionalProperties: { type: 'string' }, description: 'Per naam een niveau, bv. {"Lotte": "ridder"}.' }, opnieuw: B('Toch geven, ook als dezelfde taak al open staat (herkansing).'), spel: S('Quiz: de leerling speelt ze alleen in dit spel (zonder spel: vraag per vraag).', { enum: Object.keys(taken.SOLO) }), minuten: { type: 'integer', enum: taken.MINUTEN, description: 'Quiz in een spel: hoe lang (minuten).' }, einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM" (tijd van de klas-pc), zoals taak_intrekken: wie bezig is, levert in. Leeg = de leerkracht sluit zelf.'), tijdslimiet: { type: 'integer', minimum: 0, maximum: taken.MAX_MINUTEN, description: 'Toets of oefenblad: minuten vanaf het moment dat de leerling begint; daarna levert hij vanzelf in. 0 of leeg = geen (standaard).' }, tijd_per_leerling: TIJD_PER, max_pogingen: POGINGEN }, ['file']), fn: taakGeven, log: (a, r) => ({ titel: r.titel, n: (r.leerlingen || []).length, vanaf: r.vanaf }) },
+  { name: 'taak_geven', schrijft: true, title: 'Taak geven', description: 'Een toets (soort proef, standaard), oefenblad of quiz toewijzen aan leerlingen of de hele klas, meteen of gepland (vanaf, bv. een quiz op een werkdag om 18.05). Keuzes die je niet meegeeft, komen uit Instellingen › Taken; feedback van een toets is standaard bij_inleveren. Alles (feedback, voorlezen, volledig scherm, op slot) stel je hier meteen in. Einddatum en tijdslimiet staan standaard uit. Fout als dezelfde taak al open staat voor die leerlingen.', inputSchema: obj({ file: S('Bestandsnaam van de toets, het oefenblad of de quiz.'), soort: S('proef, oefenblad of quiz.', { enum: ['proef', 'oefenblad', 'quiz'] }), namen: NAMEN, hele_klas: B('Iedereen van de klas (zonder gasten).'), vanaf: S('Pas zichtbaar vanaf "JJJJ-MM-DDTHH:MM" (tijd van de klas-pc). Leeg = meteen.'), voorlezen: VOORLEES, volgorde: VOLG, feedback: FEEDBACK_S, punten_tonen: B('De leerling ziet zijn punten na het inleveren.'), volledig_scherm: SCHERM, beveiligd: B('Hetzelfde als volledig_scherm (oude naam).'), op_slot: B('Toets: wie de toets verlaat, staat op slot tot de leerkracht hem weer opent (zet ook volledig scherm aan). Standaard uit.'), verbeteren: S('Oefenblad: direct of inleveren.', { enum: ['direct', 'inleveren'] }), niveau: S('Iedereen op dit niveau (page, schildknaap, ridder). Leeg = ieder zijn eigen niveau.'), niveau_per_leerling: { type: 'object', additionalProperties: { type: 'string' }, description: 'Per naam een niveau, bv. {"Lotte": "ridder"}.' }, opnieuw: B('Toch geven, ook als dezelfde taak al open staat (herkansing).'), spel: S('Quiz: de leerling speelt ze alleen in dit spel (zonder spel: vraag per vraag).', { enum: Object.keys(taken.SOLO) }), minuten: { type: 'integer', enum: taken.MINUTEN, description: 'Quiz in een spel: hoe lang (minuten).' }, einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM" (tijd van de klas-pc), zoals taak_intrekken: wie bezig is, levert in. Leeg = de leerkracht sluit zelf.'), tijdslimiet: { type: 'integer', minimum: 0, maximum: taken.MAX_MINUTEN, description: 'Toets of oefenblad: minuten vanaf het moment dat de leerling begint; daarna levert hij vanzelf in. 0 of leeg = geen (standaard).' }, tijd_per_leerling: TIJD_PER, max_pogingen: POGINGEN }, ['file']), fn: taakGeven, log: (a, r) => ({ titel: r.titel, n: (r.leerlingen || []).length, vanaf: r.vanaf }) },
   { name: 'taak_leerlingen_toevoegen', schrijft: true, title: 'Leerlingen toevoegen', description: 'Leerlingen bij een gegeven taak zetten.', inputSchema: obj({ taak_id: S('Id van de taak.'), namen: NAMEN }, ['taak_id', 'namen']), fn: taakToevoegen, log: (a, r) => ({ titel: r.titel, n: r.toegevoegd }) },
   { name: 'remediering', schrijft: true, title: 'Remediëring na een toets', description: 'Na een toets per leerling een oefenblad met de vragen waarop hij minder dan de grens haalde (standaard minder dan de helft), uit zijn eigen versie (6, 6+ of zijn niveau), per doel gegroepeerd, en dat als taak klaarzetten (direct verbeteren, punten tonen). Leerlingen met dezelfde fouten krijgen samen één blad. Open vragen die nog niet verbeterd zijn, tellen niet mee. "droge_run": true toont eerst wie wat krijgt.', inputSchema: obj({ taak_id: S('Id van de toets-taak (tool "taken").'), afname: S('Of: de afname (tool "afnames").'), grens_procent: { type: 'number', minimum: 1, maximum: 100, description: 'Een vraag is fout onder dit percentage van zijn punten (standaard 50).' }, namen: NAMEN, droge_run: B('Alleen tonen wie wat krijgt, niets bewaren.'), vanaf: S('Pas zichtbaar vanaf "JJJJ-MM-DDTHH:MM".'), einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM".'), max_pogingen: POGINGEN }), fn: remedieringTool, log: (a, r) => ({ titel: r.titel, n: (r.bladen || r.groepen || []).length }) },
   { name: 'herkansing_geven', schrijft: true, title: 'Herkansing met één klik', description: 'Na een toets een herkansing geven aan alleen de leerlingen onder de grens (standaard 50 %, gerekend zoals Opvolgen › Punten, met wat telt bij eerdere herkansingen). Standaard een kopie van de toets ("<titel> · herkansing", dezelfde map; een bestaande kopie wordt opnieuw gebruikt) met dezelfde keuzes als de eerste keer; ze telt als herkansing bij de punten. Wie nog niet verbeterd is of de toets niet maakte, krijgt niets. "droge_run": true toont eerst wie.', inputSchema: obj({ taak_id: S('Id van de toets-taak (tool "taken"); een eerdere herkansing mag ook.'), afname: S('Of: de afname (tool "afnames").'), grens_procent: { type: 'number', minimum: 1, maximum: 100, description: 'Wie minder dan dit percentage haalde, krijgt de herkansing (standaard 50).' }, namen: { ...NAMEN, description: 'Zelf kiezen wie (in plaats van de grens); alleen leerlingen die de toets maakten.' }, kopie: B('Standaard true: een kopie van de toets. false = dezelfde toets nog eens.'), droge_run: B('Alleen tonen wie de herkansing zou krijgen.'), vanaf: S('Pas zichtbaar vanaf "JJJJ-MM-DDTHH:MM".'), einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM".'), max_pogingen: POGINGEN }), fn: herkansingTool, log: (a, r) => ({ titel: r.titel, n: (r.namen || []).length }) },
@@ -779,7 +815,7 @@ const TOOLS = [
   { name: 'weekrapport', title: 'Weekrapport per leerling', description: 'Per leerling de toetsen van de week (punten, procent, op 10), de taken (af of niet), de doelen (behaald vanaf 70 % juist in het logboek, anders nog oefenen) en een korte feedback, plus de link om af te drukken of als pdf te bewaren voor de ouders.', inputSchema: obj({ van: S('Maandag JJJJ-MM-DD (standaard deze week).'), tot: S('JJJJ-MM-DD (standaard zondag erna).'), naam: S('Eén leerling (optioneel).') }), fn: weekrapportTool },
   { name: 'weekrapport_feedback', schrijft: true, title: 'Feedback in het weekrapport', description: 'De feedback van één leerling in het weekrapport van die week zetten (leeg = het voorstel van LANcelot). Kort en vriendelijk, voor de ouders.', inputSchema: obj({ van: S('Een dag van die week, JJJJ-MM-DD.'), naam: S('De leerling.'), tekst: S('De feedback (hooguit 1200 tekens).') }, ['naam']), fn: weekrapportFeedback, log: (a, r) => ({ naam: r.naam }) },
   { name: 'taak_verplaatsen', schrijft: true, title: 'Taak verplaatsen', description: 'Het startmoment van een geplande taak veranderen (vanaf), of leeg om ze meteen te laten verschijnen. Kan alleen zolang de taak gepland is of niemand begon.', inputSchema: obj({ taak_id: S('Id van de taak.'), vanaf: S('JJJJ-MM-DDTHH:MM of leeg.'), ...TIJD_SCHEMA }, ['taak_id']), fn: taakVerplaatsen, log: (a, r) => ({ titel: r.titel, vanaf: r.vanaf }) },
-  { name: 'taak_keuzes', schrijft: true, title: 'Keuzes van een taak', description: 'Voorlezen, punten tonen, einddatum en tijdslimiet veranderen (geldt meteen voor iedereen, ook wie bezig is), en de volgorde of het verbeteren (voor wie nog niet begon). Ook een eigen tijd per leerling. Bij een quiz alleen de einddatum.', inputSchema: obj({ taak_id: S('Id van de taak.'), voorlezen: VOORLEES, punten_tonen: B('Punten tonen na het inleveren.'), volgorde: VOLG, verbeteren: S('Oefenblad: direct of inleveren.', { enum: ['direct', 'inleveren'] }), op_slot: B('Toets: wie de toets verlaat, staat op slot tot de leerkracht hem weer opent (zet ook volledig scherm aan).'), einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM"; leeg ("") = geen einddatum meer. Ook bij een quiz.'), tijdslimiet: { type: 'integer', minimum: 0, maximum: taken.MAX_MINUTEN, description: 'Minuten per leerling (0 = geen). Geldt meteen, ook voor wie bezig is.' }, tijd_per_leerling: TIJD_PER, max_pogingen: POGINGEN }, ['taak_id']), fn: taakKeuzes, log: (a, r) => ({ titel: r.titel }) },
+  { name: 'taak_keuzes', schrijft: true, title: 'Keuzes van een taak', description: 'Voorlezen, punten tonen, volledig scherm, op slot, einddatum en tijdslimiet veranderen (geldt meteen voor iedereen, ook wie bezig is), en de feedback (direct nakijken), de volgorde of het verbeteren (voor wie nog niet begon). feedback later -> bij_inleveren = de punten alsnog tonen. Ook een eigen tijd per leerling. Bij een quiz alleen de einddatum.', inputSchema: obj({ taak_id: S('Id van de taak.'), feedback: FEEDBACK_S, voorlezen: VOORLEES, punten_tonen: B('Punten tonen na het inleveren.'), volgorde: VOLG, verbeteren: S('Oefenblad: direct of inleveren.', { enum: ['direct', 'inleveren'] }), volledig_scherm: SCHERM, op_slot: B('Toets: wie de toets verlaat, staat op slot tot de leerkracht hem weer opent (zet ook volledig scherm aan).'), einddatum: S('Sluit vanzelf op "JJJJ-MM-DDTHH:MM"; leeg ("") = geen einddatum meer. Ook bij een quiz.'), tijdslimiet: { type: 'integer', minimum: 0, maximum: taken.MAX_MINUTEN, description: 'Minuten per leerling (0 = geen). Geldt meteen, ook voor wie bezig is.' }, tijd_per_leerling: TIJD_PER, max_pogingen: POGINGEN }, ['taak_id']), fn: taakKeuzes, log: (a, r) => ({ titel: r.titel }) },
   { name: 'taak_intrekken', schrijft: true, title: 'Taak intrekken', description: 'Een taak afsluiten (intrekken). Wie bezig is, levert in wat er staat; niets van de leerlingen gaat verloren. Heropenen kan.', inputSchema: obj({ taak_id: S('Id van de taak.') }, ['taak_id']), fn: taakSluiten, log: (a, r) => ({ titel: r.titel }) },
   { name: 'toets_openen', schrijft: true, title: 'Toets weer openen (op slot)', description: 'Bij een toets met "op slot bij verlaten": de toets weer openen voor een leerling die hem verliet, of zonder naam voor iedereen die op slot staat. Wie op slot staat, zie je in "taken" (op_slot). De antwoorden blijven altijd bewaard.', inputSchema: obj({ taak_id: S('Id van de taak (toets).'), naam: S('Naam van de leerling. Leeg = iedereen die op slot staat.') }, ['taak_id']), fn: toetsOpenen, log: (a, r) => ({ titel: r.titel, n: r.geopend.length }) },
   { name: 'taak_heropenen', schrijft: true, title: 'Taak heropenen', description: 'Een afgesloten taak weer openzetten, eventueel meteen met een nieuwe einddatum, tijdslimiet of aantal pogingen.', inputSchema: obj({ taak_id: S('Id van de taak.'), ...TIJD_SCHEMA }, ['taak_id']), fn: taakHeropenen, log: (a, r) => ({ titel: r.titel }) },
