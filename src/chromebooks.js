@@ -370,7 +370,7 @@ function afstandView() {
 const KIJK = {
   uit: { stap: 0 },
   klein: { stap: 3000, breedte: 400, kwaliteit: 0.5 },
-  groot: { stap: 1000, breedte: 1280, kwaliteit: 0.6 },
+  groot: { stap: 1000, breedte: 1920, kwaliteit: 0.85 }, // scherp genoeg om groot op het bord te lezen
 };
 const KIJK_GELDIG = 12000; // een leerkrachtenscherm meldt zich elke 4 s; daarna stopt het kijken vanzelf
 const BEELD_MAX = 600e3;

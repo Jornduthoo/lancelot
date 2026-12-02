@@ -125,7 +125,8 @@ async function neemBeeld() {
   try {
     const raam = await chrome.windows.getLastFocused().catch(() => null);
     if (!raam || raam.state === 'minimized') throw new Error('dicht');
-    const data = await chrome.tabs.captureVisibleTab(raam.id, { format: 'jpeg', quality: 70 });
+    // Groot: zonder verlies opnemen (anders wordt het beeld twee keer samengedrukt en vaag).
+    const data = await chrome.tabs.captureVisibleTab(raam.id, (kijk.breedte || 400) > 800 ? { format: 'png' } : { format: 'jpeg', quality: 70 });
     const bm = await createImageBitmap(await (await fetch(data)).blob());
     const f = Math.min(1, (kijk.breedte || 400) / bm.width);
     const c = new OffscreenCanvas(Math.max(1, Math.round(bm.width * f)), Math.max(1, Math.round(bm.height * f)));
