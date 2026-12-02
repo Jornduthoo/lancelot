@@ -334,7 +334,7 @@ function maak(ctx) {
         'Meerdere juiste schrijfwijzen: "antwoord": "30000|30 000". Bij een getal in een blad-vakje: marge, margeProcent of van/tot.',
         'Punten per vraag: "punten". Uitleg bij een fout antwoord bestaat niet per vraag in een toets (wel in een quiz).',
         'Niveaus: "page" en "ridder" zijn lijsten naast "vragen" (schildknaap). "niveau_maken" maakt er een kopie van om aan te passen.',
-        'Voorlezen, volgorde en punten tonen kies je per taak (taak_geven, taak_keuzes); "vasteVolgorde" per toets met "toets_instellen".',
+        'Voorlezen, volgorde, feedback (bij_inleveren, direct, later), volledig scherm en op slot kies je per taak (taak_geven, taak_keuzes); "vasteVolgorde" per toets met "toets_instellen".',
         'Einddatum, tijdslimiet en aantal pogingen kies je per taak (taak_geven, taak_keuzes, taak_verplaatsen, taak_heropenen).',
       ],
     };

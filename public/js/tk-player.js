@@ -368,6 +368,7 @@ function tkToets(t) {
       t.tijd ? `Je hebt ${t.tijd} minuten. De tijd start als je op Start drukt. Is ze om, dan wordt je toets vanzelf ingeleverd.` : 'Neem je tijd. Je mag terug naar vorige vragen.',
       ...(t.tijd ? ['Je mag terug naar vorige vragen.'] : []),
       ...(t.tot ? [`De toets sluit ${tkWanneer(t.tot)}.`] : []),
+      ...(t.direct ? ['Druk na elke vraag op Nakijken: je ziet meteen of je antwoord juist is. Daarna kan je dat antwoord niet meer veranderen.'] : []),
       'Lever in als je klaar bent. Je leerkracht verbetert je toets.',
       ...(t.beveiligd ? [t.slot ? 'De toets opent op het volledige scherm. Verlaat je de toets (ander tabblad, venster of volledig scherm uit), dan gaat je toets op slot tot je leerkracht hem weer opent.' : 'De toets opent op het volledige scherm. Verlaat je de toets (ander tabblad, venster of volledig scherm uit), dan ziet je leerkracht dat.'] : []),
     ].map(r => `<li>${tkEsc(r)}</li>`).join('');
@@ -409,11 +410,14 @@ function tkToetsPagina() {
   const t = tk.taak;
   const pages = t.view.pages;
   t.pos = Math.max(0, Math.min(pages.length - 1, t.pos || 0));
-  PfPaper.render($('tk-toets-paper'), [pages[t.pos]], { mode: 'live', answers: t.answers, start: t.pos, nummer: true, voorlees: !!t.voorlees, onAnswer: tkToetsStuur, luisterSleutel: `taak|${t.id}|${tk.naam}|${t.poging || 0}` });
+  // Meteen nakijken: een nagekeken vraag staat vast, met de punten erbij (groen of rood).
+  const af = tkNagekeken(t, pages[t.pos]);
+  PfPaper.render($('tk-toets-paper'), [pages[t.pos]], { mode: af ? 'view' : 'live', answers: t.answers, start: t.pos, nummer: true, voorlees: !!t.voorlees, onAnswer: tkToetsStuur, luisterSleutel: `taak|${t.id}|${tk.naam}|${t.poging || 0}`, ...(af ? { punten: t.nagekeken, kleur: true } : {}) });
   $('tk-toets-vorige').classList.toggle('hidden', t.pos === 0);
   const laatste = t.pos === pages.length - 1;
-  $('tk-toets-volgende').textContent = laatste ? 'Inleveren ✔' : 'Volgende ▶';
-  $('tk-toets-volgende').classList.toggle('gold', laatste);
+  const nakijken = t.direct && !af;
+  $('tk-toets-volgende').textContent = nakijken ? 'Nakijken ✓' : laatste ? 'Inleveren ✔' : 'Volgende ▶';
+  $('tk-toets-volgende').classList.toggle('gold', laatste && !nakijken);
   $('tk-toets-fout').textContent = '';
   tkToetsBol();
   window.scrollTo(0, 0);
@@ -430,6 +434,8 @@ function tkToetsStuur(vraag, waarde) {
 }
 
 const tkIds = p => (p.type === 'bron' ? p.vragen.map(q => q.id) : [p.id]);
+// Is deze pagina al nagekeken (meteen nakijken)? Een vraag op papier telt niet mee.
+const tkNagekeken = (t, p) => !!t.direct && !!p && (p.type === 'bron' ? p.vragen : [p]).filter(q => q.type !== 'papier').every(q => t.nagekeken && t.nagekeken[q.id]);
 function tkToetsBol() {
   const t = tk.taak;
   $('tk-toets-bol').innerHTML = t.view.pages.map((p, i) => {
@@ -453,6 +459,7 @@ $('tk-toets-bol').addEventListener('click', e => {
 $('tk-toets-vorige').addEventListener('click', () => tkToetsGa(tk.taak.pos - 1));
 $('tk-toets-volgende').addEventListener('click', async () => {
   const t = tk.taak;
+  if (t.direct && !tkNagekeken(t, t.view.pages[t.pos])) return tkToetsNakijken();
   if (t.pos < t.view.pages.length - 1) return tkToetsGa(t.pos + 1);
   if ($('tk-toets-paper').pfFlush) $('tk-toets-paper').pfFlush();
   const leeg = t.view.pages.flatMap(p => (p.type === 'bron' ? p.vragen : [p])).filter(q => q.type !== 'papier' && !PfPaper.beantwoord(t.answers[q.id])).length;
@@ -467,6 +474,24 @@ $('tk-toets-volgende').addEventListener('click', async () => {
     sfx.good();
   }), 150);
 });
+
+// Meteen nakijken: de antwoorden op deze pagina gaan vast, de leerling ziet zijn punten.
+async function tkToetsNakijken() {
+  const t = tk.taak;
+  const p = t.view.pages[t.pos];
+  if ($('tk-toets-paper').pfFlush) $('tk-toets-paper').pfFlush();
+  const leeg = (p.type === 'bron' ? p.vragen : [p]).filter(q => q.type !== 'papier' && !PfPaper.beantwoord(t.answers[q.id])).length;
+  if (leeg && !await Ui.vraag('Je vulde nog niet alles in. Toch nakijken? Daarna kan je niets meer veranderen.', { ja: 'Nakijken' })) return;
+  // Even wachten zodat het laatste antwoord zeker eerst aankomt.
+  setTimeout(() => socket.emit('tk-toets-nakijken', { id: t.id, naam: tk.naam, vragen: tkIds(p) }, res => {
+    if (!res || res.error) { $('tk-toets-fout').textContent = (res && res.error) || 'Nakijken lukte niet.'; return tkNogOpen(); }
+    if (tk.taak !== t) return;
+    t.nagekeken = res.nagekeken || {};
+    tkToetsPagina();
+    const pt = tkIds(p).map(id => t.nagekeken[id]).filter(Boolean);
+    if (pt.length && pt.every(x => x[0] !== null && x[0] >= x[1])) sfx.good();
+  }), 150);
+}
 
 // ---------- Beveiligd: volledig scherm, en wie de toets verlaat, wordt gemeld ----------
 // Een browser kan een Chromebook niet echt op slot zetten. Wel: het volledige scherm vragen, merken wanneer de

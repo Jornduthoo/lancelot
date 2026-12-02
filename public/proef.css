@@ -940,3 +940,12 @@ p.pf-kort.pf-vakjes { flex-wrap: wrap; }
 .pf-refl-overzicht details { margin-top: 4px; }
 .pf-refl-overzicht ul { margin: 4px 0 0; padding-left: 20px; }
 .pf-resultaten td.pf-refl { font-size: .85rem; max-width: 260px; }
+
+/* Meteen nakijken (toets als taak): de nagekeken vraag kleurt groen, oranje of rood. */
+.pf-q.pf-juist, .pf-q.pf-deels, .pf-q.pf-mis { border-left: 5px solid; padding-left: 10px; border-radius: 4px; }
+.pf-q.pf-juist { border-color: #2e9e5b; background: rgba(46, 158, 91, .08); }
+.pf-q.pf-deels { border-color: #d99a1e; background: rgba(217, 154, 30, .08); }
+.pf-q.pf-mis { border-color: #d0453a; background: rgba(208, 69, 58, .08); }
+.pf-q.pf-juist .pf-ptn b { color: #2e9e5b; }
+.pf-q.pf-deels .pf-ptn b { color: #b57d0e; }
+.pf-q.pf-mis .pf-ptn b { color: #d0453a; }

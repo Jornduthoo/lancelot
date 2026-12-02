@@ -71,7 +71,9 @@ const PfPaper = (() => {
     // Een tekst om voor te lezen: de leerling hoort ze (🎧, of trager met 🐢) maar ziet ze niet. Op papier leest de leerkracht voor.
     const zeg = q.voorlees && !print ? zegKnoppen(o.said.push(q.voorlees) - 1, telVan(q.id, q.luisterMax, o)) : '';
     const got = o.punten && o.punten[q.id];
-    let h = `<div class="pf-q pf-${q.type}" data-id="${esc(q.id)}" data-type="${q.type}">
+    // kleur: meteen nakijken bij een toets als taak (groen juist, oranje deels, rood fout; ? = de leerkracht verbetert).
+    const kleur = o.kleur && got && got[0] !== null && got[0] !== undefined ? (got[0] >= got[1] ? ' pf-juist' : got[0] > 0 ? ' pf-deels' : ' pf-mis') : '';
+    let h = `<div class="pf-q pf-${q.type}${kleur}" data-id="${esc(q.id)}" data-type="${q.type}">
       <h3><span class="pf-nr">${esc(nr)}</span>${say}${luister}${zeg}<span class="pf-vraag">${tekstHtml(q.vraag || '')}</span>
       <small class="pf-ptn">${got ? `<b>${nl(got[0] ?? '?')}</b> / ${nl(got[1])}` : `/ ${nl(q.punten)}`}</small></h3>`;
     if (q.type === 'blad') return `${h}${bladHtml(q, a, o)}</div>`;
