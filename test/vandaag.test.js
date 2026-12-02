@@ -69,3 +69,18 @@ test('Vandaag is inklapbaar en onthoudt dat (Jorn 24 nov)', () => {
   assert.match(js, /lancelot-vandaag-dicht/);
   assert.match(css, /\.vandaag\.dicht \.vandaag-blok/);
 });
+
+test('open nu: toetsen van vandaag die openstaan, met klaar/bezig en te verbeteren; niet dubbel bij Toetsen', () => {
+  const taken = [
+    { id: 't1', titel: 'Toets Frans', soort: 'proef', afname: 'f.json', dag: iso(20, 8), leerlingen: ll(['Mo', 'klaar'], ['Lien', 'bezig'], ['Sam', 'nieuw'], ['Gast', 'nieuw', { niet: true }]) },
+    { id: 't2', titel: 'Gisteren', soort: 'proef', afname: 'g.json', dag: iso(19), leerlingen: ll(['Mo', 'bezig']) },
+    { id: 't3', titel: 'Dicht', soort: 'proef', dag: iso(20, 8), dicht: true, leerlingen: ll(['Mo', 'klaar']) },
+    { id: 't4', titel: 'Oefenblad', soort: 'oefenblad', dag: iso(20, 8), leerlingen: ll(['Mo', 'bezig']) },
+    { id: 't5', titel: 'Straks', soort: 'proef', vanaf: '2026-11-20T13:00', dag: '2026-11-20T13:00', leerlingen: ll(['Mo', 'nieuw']) },
+  ];
+  const afnames = [{ file: 'f.json', title: 'Toets Frans', datum: iso(20, 8), open: 4, bezig: 1, taak: 't1' }, { file: 'g.json', title: 'Gisteren', datum: iso(19), bezig: 1, taak: 't2' }];
+  const v = samenvatting(taken, afnames, NU);
+  assert.deepStrictEqual(v.openNu, [{ id: 't1', titel: 'Toets Frans', klaar: 1, bezig: 1, n: 3, afname: 'f.json', open: 4 }]);
+  assert.deepStrictEqual(v.verbeteren.map(a => a.file), ['g.json']);
+  assert.strictEqual(v.leeg, false);
+});

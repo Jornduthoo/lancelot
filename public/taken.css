@@ -177,6 +177,7 @@
 .tk-groep { margin: 0 0 12px; }
 .tk-groep > summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; padding: 6px 2px; color: var(--gold); }
 .tk-groep-dicht > summary, .tk-groep-open > summary { color: var(--muted); }
+.tk-eerder { margin: 14px 2px 6px; font-size: .95rem; font-weight: 600; }
 .tk-klap { background: none; box-shadow: none; padding: 2px 6px; font-size: 1.1rem; color: var(--muted); transition: transform .15s; }
 .tk-taak.ingeklapt .tk-klap { transform: rotate(-90deg); }
 .tk-taak.ingeklapt .tk-leerlingen { display: none; }

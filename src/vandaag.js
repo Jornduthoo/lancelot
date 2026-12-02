@@ -25,6 +25,8 @@ function samenvatting(takenLijst, afnames, nu = Date.now()) {
   // Quizzen en oefenbladen waar nu iemand aan werkt: met 📡 Live (toetsen staan al bij Toetsen).
   const bezig = [];
   const nuActief = new Map(); // toets-taak → hoeveel leerlingen er nu aan werken
+  // Open nu (Jorn 2 dec): de toetsen die vandaag gegeven zijn en nog openstaan, met hoeveel klaar en bezig.
+  const openNu = [];
   for (const t of takenLijst || []) {
     if (t.dicht) continue;
     const ll = (t.leerlingen || []).filter(telt);
@@ -40,19 +42,28 @@ function samenvatting(takenLijst, afnames, nu = Date.now()) {
       if (dagVan(t.vanaf) === vandaag) verschijnt.push({ id: t.id, titel: t.titel, soort: t.soort, uur: uurVan(t.vanaf), n: ll.length });
       continue;
     }
-    // Van een vorige schooldag (de laatste twee weken): wie is nog niet klaar?
     const dag = dagVan(t.dag);
+    if (t.soort === 'proef' && dag === vandaag) {
+      openNu.push({ id: t.id, titel: t.titel, klaar: ll.filter(l => l.status === 'klaar').length, bezig: ll.filter(l => l.status === 'bezig').length, n: ll.length, ...(t.afname ? { afname: t.afname } : {}), dag: t.dag });
+    }
+    // Van een vorige schooldag (de laatste twee weken): wie is nog niet klaar?
     if (!dag || dag >= vandaag || nu - Date.parse(t.dag) > TWEE_WEKEN) continue;
     const namen = ll.filter(l => l.status !== 'klaar').map(l => ({ naam: l.naam, ...(l.afwezig ? { afwezig: true } : {}), ...(l.status === 'bezig' ? { bezig: true } : {}) }));
     if (namen.length) nietAf.push({ id: t.id, titel: t.titel, soort: t.soort, dag: t.dag, namen });
   }
   verschijnt.sort((a, b) => a.uur.localeCompare(b.uur));
   nietAf.sort((a, b) => (a.dag < b.dag ? 1 : -1));
+  openNu.sort((a, b) => (a.dag < b.dag ? 1 : -1));
+  const inOpenNu = new Set(openNu.map(t => t.afname).filter(Boolean));
+  for (const a of afnames || []) if (inOpenNu.has(a.file) && a.open) for (const o of openNu) if (o.afname === a.file) o.open = a.open;
   // Toetsen: wie nu bezig is en wat nog te verbeteren is (vroeger de gouden balk), in één regel per toets.
   const verbeteren = (afnames || [])
     .filter(a => a.bezig || (a.open && nu - Date.parse(a.datum) < TWEE_WEKEN))
+    // Staat de toets al bij Open nu: daar staat hij één keer, met wat er te verbeteren valt.
+    .filter(a => !inOpenNu.has(a.file))
     .map(a => ({ file: a.file, titel: a.title, open: a.open || 0, bezig: a.bezig || 0, datum: a.datum, ...(a.taak ? { taak: a.taak } : {}), ...(a.taak && nuActief.has(a.taak) ? { nu: nuActief.get(a.taak) } : {}) }));
-  return { verschijnt, bezig, verbeteren, nietAf, leeg: !verschijnt.length && !bezig.length && !verbeteren.length && !nietAf.length };
+  for (const o of openNu) delete o.dag;
+  return { openNu, verschijnt, bezig, verbeteren, nietAf, leeg: !openNu.length && !verschijnt.length && !bezig.length && !verbeteren.length && !nietAf.length };
 }
 
 module.exports = { samenvatting, dagVan, nuBezig, ACTIEF_MIN };
