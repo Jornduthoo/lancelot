@@ -69,7 +69,9 @@ async function meld() {
     const s = soort(url);
     return { id: t.id, host: s === 'web' ? hostVan(url) : '', titel: String(t.title || '').slice(0, 150), soort: s, actief: !!(t.active && raam && t.windowId === raam.id), pad: s === 'lancelot' ? padVan(url) : '' };
   });
-  socket.emit('meld', { email: await wieBenIk(), versie: VERSIE, tabs: lijst });
+  // Een Chrome die als bedieningspaneel gekoppeld is (met een sleutel), is van de leerkracht.
+  const { afstand } = await chrome.storage.local.get('afstand');
+  socket.emit('meld', { email: await wieBenIk(), versie: VERSIE, tabs: lijst, bediening: !!(afstand && afstand.sleutel) });
 }
 function straks() {
   clearTimeout(meldTimer);
@@ -150,8 +152,9 @@ async function naarLancelot() {
 
 // ---------- Wat de leerkracht aanzette ----------
 async function pasToe(s) {
-  const { leerkracht, vast: wasVast } = await chrome.storage.local.get(['leerkracht', 'vast']);
-  if (leerkracht) s = {};
+  const { leerkracht, afstand, vast: wasVast } = await chrome.storage.local.get(['leerkracht', 'afstand', 'vast']);
+  // De leerkracht (of een Chrome die als bedieningspaneel gekoppeld is) gaat nooit op slot.
+  if (leerkracht || (afstand && afstand.sleutel)) s = {};
   const vast = !!s.vast;
   const bord = !!(s.pauze && s.pauze.aan);
   await chrome.storage.local.set({ vast, toegestaan: Array.isArray(s.toegestaan) ? s.toegestaan : [], bord, scherm: !!s.scherm, bordTekst: (s.pauze && s.pauze.tekst) || '', contact: Date.now() });

@@ -148,7 +148,7 @@ test('van overal bedienen: de routes vragen een sleutel en geven geen e-mailadre
   klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor'] });
   const app = express();
   const verstuurd = [];
-  const kanaal = { emit: (...a) => verstuurd.push(a), except: () => kanaal, to: () => kanaal, on: () => {}, sockets: new Map([['s1', { id: 's1', data: {}, emit: (...a) => verstuurd.push(a) }]]) };
+  const kanaal = { emit: (...a) => verstuurd.push(a), except: () => kanaal, to: () => kanaal, on: () => {}, sockets: new Map([['s1', { id: 's1', data: { leerkracht: false }, emit: (...a) => verstuurd.push(a) }]]) };
   const io = { of: () => kanaal, to: () => kanaal };
   let p = { aan: false, tekst: '' };
   const pauze = { stand: () => p, zet: (aan, tekst) => (p = { aan, tekst }), opWijziging: () => {} };
@@ -308,4 +308,13 @@ test('nooit op slot: Chrome zonder schoolaccount, de pc van LANcelot en een bure
     ];
   `);
   assert.deepStrictEqual(r, [true, true, false, 1]);
+});
+
+test('een Chrome met een bedieningssleutel is van de leerkracht', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor'] });
+    return [cb.meld('a', { email: 'jorn@s.be', bediening: true, tabs: [] }, '10.0.0.9').leerkracht, cb.meld('b', { email: 'noor@s.be', bediening: 'ja', tabs: [] }, '10.0.0.5').leerkracht];
+  `);
+  assert.deepStrictEqual(r, [true, false]);
 });

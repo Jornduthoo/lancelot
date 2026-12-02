@@ -158,7 +158,7 @@ function schoonTabs(tabs) {
 function meld(sid, data = {}, ip = '', naamOpIp = () => '', leerkrachtIp = () => false) {
   const email = kort(data.email, 120);
   const adres = String(ip || '').replace(/^::ffff:/, '');
-  if (isLeerkracht(email) || !email || leerkrachtIp(adres)) { live.delete(sid); return { leerkracht: true }; }
+  if (isLeerkracht(email) || !email || data.bediening === true || leerkrachtIp(adres)) { live.delete(sid); return { leerkracht: true }; }
   const tabs = schoonTabs(data.tabs);
   const nu = Date.now();
   const oud = live.get(sid);
@@ -393,7 +393,8 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
   // Alleen naar de leerlingen: de Chromebook van de leerkracht gaat nooit op slot.
   // Wie vandaag elders zit, krijgt niets (geen slot, geen bordscherm, niet terug, geen links).
   const emailVan = sid => (live.get(sid) || {}).email || '';
-  const leerlingen = () => [...(ns.sockets || new Map()).values()].filter(s => !s.data.leerkracht);
+  // Alleen wie zich al meldde en geen leerkracht is (een Chrome die net verbindt, krijgt nog niets: misschien is het het bord).
+  const leerlingen = () => [...(ns.sockets || new Map()).values()].filter(s => s.data.leerkracht === false);
   const bijMij = () => leerlingen().filter(s => !zitElders(emailVan(s.id)));
   const naarChromebooks = () => { const p = pauze.stand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id), !!scherm)); };
 
