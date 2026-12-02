@@ -419,6 +419,12 @@
   const spHoofd = () => window.top === window && !window.opener;
   const spPad = () => location.pathname + location.search;
   const spPrive = () => SP_PRIVE.test(location.pathname);
+  // Een link naar een privé pagina (bv. 🌐 Chromebooks in Namen) loopt niet mee als klik: die pagina blijft op dit scherm.
+  const spPriveLink = el => {
+    const a = el && el.closest && el.closest('a[href]');
+    if (!a) return false;
+    try { return SP_PRIVE.test(new URL(a.getAttribute('href'), location.href).pathname); } catch { return false; }
+  };
   // Wat het andere scherm naspeelt, stuurt het niet opnieuw naar LANcelot (behalve opvragen).
   const spNaspel = () => Date.now() < sp.tot;
   function spEmit(socket) {
@@ -478,7 +484,7 @@
     spMarkeer();
     try {
       if (d.soort === 'klik') {
-        if (spTekst(el) !== d.tekst) return;
+        if (spTekst(el) !== d.tekst || spPriveLink(el)) return;
         el.click();
       } else if (spVeld(el)) {
         if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d.aan;
@@ -587,7 +593,7 @@
       // Terug (#to-home) loopt mee als pagina, niet als klik: elk scherm heeft zijn eigen vorige pagina.
       if (!t || !t.closest || (!e.isTrusted && spNaspel()) || t.tagName === 'CANVAS' || spVeld(t) || t.closest('label, .scherm-merk, #to-home, [data-niet-gelijk]')) return;
       const a = t.closest('a[href]');
-      if (a && (a.hasAttribute('download') || a.target === '_blank')) return;
+      if (a && (a.hasAttribute('download') || a.target === '_blank' || spPriveLink(a))) return;
       const weg = spWeg(t);
       if (weg) spStuur({ soort: 'klik', weg, tekst: spTekst(t) });
     }, true);
