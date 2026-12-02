@@ -347,6 +347,40 @@
   cbBord.setAttribute('aria-live', 'polite');
   cbBord.innerHTML = '<div class="cb-bord-kop"><span>🌐 Niet in LANcelot</span><span class="cb-bord-knoppen"><button type="button" class="secondary cb-bord-alle" title="Iedereen terug naar LANcelot">↩ Iedereen</button><a class="button secondary" href="/chromebooks" title="Alle Chromebooks">Meer</a></span></div><ol class="cb-bord-lijst"></ol>';
   if (pad !== '/chromebooks') document.body.append(cbBord);
+  // Verslepen aan de kop en groter of kleiner maken aan de hoek rechtsonder (Jorn 2 dec); de plek blijft onthouden.
+  const LS_CB = 'lancelot-cb-bord-plek';
+  const cbPlek = p => {
+    if (!p) return;
+    const w = Math.min(Math.max(240, p.w), innerWidth - 8), h = Math.min(Math.max(120, p.h), innerHeight - 8);
+    Object.assign(cbBord.style, { width: w + 'px', height: h + 'px', maxHeight: 'none', left: Math.min(Math.max(0, p.x), innerWidth - 80) + 'px', top: Math.min(Math.max(0, p.y), innerHeight - 40) + 'px', bottom: 'auto' });
+  };
+  try { cbPlek(JSON.parse(localStorage.getItem(LS_CB) || 'null')); } catch {}
+  const cbBewaar = () => { if (cbBord.classList.contains('hidden')) return; const r = cbBord.getBoundingClientRect(); try { localStorage.setItem(LS_CB, JSON.stringify({ x: r.left, y: r.top, w: r.width, h: r.height })); } catch {} };
+  let cbSleep = null;
+  const cbKop = cbBord.querySelector('.cb-bord-kop');
+  cbKop.addEventListener('pointerdown', e => {
+    if (e.target.closest('button, a')) return;
+    e.preventDefault(); // anders begint de browser een sleepactie en stopt het verslepen meteen
+    const r = cbBord.getBoundingClientRect();
+    cbSleep = { dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+    cbKop.setPointerCapture(e.pointerId);
+  });
+  cbKop.addEventListener('pointermove', e => { if (cbSleep) cbPlek({ x: e.clientX - cbSleep.dx, y: e.clientY - cbSleep.dy, w: cbSleep.w, h: cbSleep.h }); });
+  cbKop.addEventListener('pointerup', () => { if (cbSleep) { cbSleep = null; cbBewaar(); } });
+  // Groter of kleiner: het greepje rechtsonder (werkt ook met een vinger op het digibord).
+  const cbGreep = document.createElement('span');
+  cbGreep.className = 'cb-bord-greep';
+  cbGreep.title = 'Sleep om groter of kleiner te maken';
+  cbBord.append(cbGreep);
+  let cbRek = null;
+  cbGreep.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const r = cbBord.getBoundingClientRect();
+    cbRek = { x: e.clientX, y: e.clientY, r };
+    cbGreep.setPointerCapture(e.pointerId);
+  });
+  cbGreep.addEventListener('pointermove', e => { if (cbRek) cbPlek({ x: cbRek.r.left, y: cbRek.r.top, w: cbRek.r.width + e.clientX - cbRek.x, h: cbRek.r.height + e.clientY - cbRek.y }); });
+  cbGreep.addEventListener('pointerup', () => { if (cbRek) { cbRek = null; cbBewaar(); } });
   cbBord.querySelector('.cb-bord-alle').addEventListener('click', () => socket.emit('cb-terug', {}, () => {}));
   const cbTeken = lijst => {
     lijst = Array.isArray(lijst) ? lijst : [];

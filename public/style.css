@@ -2985,3 +2985,10 @@ html[data-skin="neonburcht"] .av-turn { display: none; }
 .cb-stand-knop { position: fixed; left: 16px; bottom: 16px; z-index: 59; display: flex; flex-wrap: wrap; gap: 6px; }
 .cb-stand-knop button { padding: 6px 12px; font-size: .9rem; font-weight: 800; border-radius: 999px; clip-path: none; background: rgb(var(--k-panel) / .95); color: rgb(var(--k-tekst)); border: 2px solid rgb(var(--k-goud) / .8); box-shadow: 0 4px 14px rgb(var(--k-zwart) / .4); cursor: pointer; }
 .cb-stand-knop button.hidden { display: none; }
+/* Het blok "Niet in LANcelot": verslepen aan de kop, groter of kleiner aan de hoek (resize). */
+.cb-bord { min-width: 240px; min-height: 120px; }
+.cb-bord-greep { position: absolute; right: 3px; bottom: 3px; width: 26px; height: 26px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, rgb(var(--k-rood) / .8) 50%, rgb(var(--k-rood) / .8) 58%, transparent 58%, transparent 70%, rgb(var(--k-rood) / .8) 70%, rgb(var(--k-rood) / .8) 78%, transparent 78%); }
+.cb-bord { display: flex; flex-direction: column; overflow: hidden !important; }
+.cb-bord .cb-bord-lijst { flex: 1; min-height: 0; overflow: auto; padding-bottom: 14px; align-content: start; }
+.cb-bord-kop { cursor: move; user-select: none; touch-action: none; }
+.cb-bord-kop button, .cb-bord-kop a { cursor: pointer; }
