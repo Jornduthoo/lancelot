@@ -66,3 +66,11 @@ test('scrollen loopt mee, in verhouding en gesmoord', () => {
   assert.ok(ui.includes('sp.scrollTot'), 'meeschuiven stuurt zelf niets terug');
   assert.ok(/echt\.st\(\(\) => \{\s*scrolWacht\.delete/.test(ui), 'hooguit vijf keer per seconde');
 });
+
+test('de Chromebooks-pagina (ook Alle schermen) gaat nooit mee naar het andere scherm', () => {
+  const ui = lees('public/js/ui.js');
+  const re = eval(/const SP_PRIVE = (\/.*\/);/.exec(ui)[1]); // eslint-disable-line no-eval
+  assert.ok(re.test('/chromebooks'));
+  assert.ok(ui.includes('spPriveLink(a)'), 'een link naar Chromebooks loopt niet mee als klik');
+  assert.ok(ui.includes('|| spPriveLink(el)) return;'), 'en het andere scherm volgt zo een klik ook nooit');
+});
