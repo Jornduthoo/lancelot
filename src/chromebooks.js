@@ -396,7 +396,12 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
   // Alleen wie zich al meldde en geen leerkracht is (een Chrome die net verbindt, krijgt nog niets: misschien is het het bord).
   const leerlingen = () => [...(ns.sockets || new Map()).values()].filter(s => s.data.leerkracht === false);
   const bijMij = () => leerlingen().filter(s => !zitElders(emailVan(s.id)));
-  const naarChromebooks = () => { const p = pauze.stand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id), !!scherm)); };
+  // "Kijk naar het bord" (Jorn 2 dec): alleen de Chromebooks, niet de pauzeknop van LANcelot (die zette ook het bord
+  // stil, zodat de leerkracht niet verder kon werken). De pauzeknop zelf zet de Chromebooks wel nog op het bordscherm.
+  let kijkBord = { aan: false, tekst: '' };
+  const bordStand = () => { const p = pauze.stand(); return kijkBord.aan ? kijkBord : p.aan ? { aan: true, tekst: p.tekst || '' } : { aan: false, tekst: '' }; };
+  const naarLeerkrachten = () => io.to('host').emit('cb-stand', { vast: instellingen().vast, bord: kijkBord });
+  const naarChromebooks = () => { const p = bordStand(); for (const s of leerlingen()) s.emit('stand', stand(p, emailVan(s.id), !!scherm)); };
 
   // Schermen bekijken: wie kijkt (leerkrachtenschermen) en naar wie groot.
   const kijkers = new Map(); // host-socket-id -> { groot: sid, tot }
@@ -463,7 +468,7 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
           socket.data.leerkracht = leerkracht;
           if (leerkracht) socket.join('lk'); else socket.leave('lk');
           socket.emit('rol', { leerkracht });
-          if (!leerkracht) socket.emit('stand', stand(pauze.stand(), emailVan(socket.id), !!scherm));
+          if (!leerkracht) socket.emit('stand', stand(bordStand(), emailVan(socket.id), !!scherm));
           kijkStand();
         }
       } catch (err) { console.error('Chromebook-melding:', err.message); }
@@ -488,16 +493,22 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
   // Wat de leerkracht kan doen: vanaf een leerkrachtenscherm (socket) en van overal (de extensie met een sleutel).
   const afstand = () => ({ ...afstandView(), adres: afstandAdres() || '' });
   const doe = {
-    lijst: () => ({ instellingen: instellingen(), toestellen: toestellen(), namen: klas.names(), adres: adres(), pauze: pauze.stand(), afstand: afstand(), scherm: !!scherm }),
+    lijst: () => ({ instellingen: instellingen(), toestellen: toestellen(), namen: klas.names(), adres: adres(), pauze: kijkBord, afstand: afstand(), scherm: !!scherm }),
     zet: w => {
       const r = zet(w);
       naarChromebooks();
       kijkStand();
       naarBord();
       io.to('host').emit('cb-instellingen', r);
+      naarLeerkrachten();
       return r;
     },
-    pauze: ({ aan, tekst }) => pauze.zet(!!aan, tekst || ''),
+    pauze: ({ aan, tekst }) => {
+      kijkBord = { aan: !!aan, tekst: kort(tekst, 120) };
+      naarChromebooks();
+      naarLeerkrachten();
+      return kijkBord;
+    },
     terug: ({ sid }) => {
       if (sid) ns.to(sid).emit('terug'); else for (const s of bijMij()) s.emit('terug');
       return { ok: true };
@@ -537,6 +548,9 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
     socket.on('cb-afstand-code', cb(() => { nieuweAfstandCode(); return afstand(); }));
     socket.on('cb-afstand-los', cb(() => { afstandIntrekken(); return afstand(); }));
     socket.on('cb-kijk', cb(w => kijk(socket, w)));
+    // Het kleine knopje op de leerkrachtenschermen: vast en/of kijk naar het bord.
+    socket.on('cb-stand-view', cb(() => ({ vast: instellingen().vast, bord: kijkBord })));
+    socket.on('cb-kijkbord', cb(w => doe.pauze(w)));
     socket.on('cb-scherm', cb(({ aan }) => schermZet(!!aan)));
     socket.on('cb-scherm-stand', cb(() => ({ aan: !!scherm })));
     socket.on('cb-scherm-beeld', buf => schermBeeld(buf));
@@ -555,7 +569,7 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
     // Alleen wat het venstertje nodig heeft: geen e-mailadressen, geen geschiedenis.
     const overzicht = () => ({
       instellingen: (({ tonen, vast }) => ({ tonen, vast }))(instellingen()),
-      pauze: { aan: !!pauze.stand().aan },
+      pauze: { aan: !!kijkBord.aan },
       toestellen: toestellen().map(t => ({ sid: t.sid, naam: t.naam || t.email.split('@')[0] || 'Chromebook', elders: t.elders, host: t.actief ? (t.actief.soort === 'lancelot' ? 'LANcelot' : t.actief.host) : '', titel: t.actief ? t.actief.titel : '' })),
     });
     const ACTIES = {

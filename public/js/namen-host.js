@@ -372,6 +372,25 @@
     }));
   };
   socket.on('cb-bord', cbTeken);
+  // Klein knopje (Jorn 2 dec): de Chromebooks zitten vast of kijken naar het bord, maar jij werkt gewoon verder.
+  // Eén tik maakt ze weer los.
+  const cbKnop = document.createElement('div');
+  cbKnop.className = 'cb-stand-knop hidden';
+  cbKnop.innerHTML = '<button type="button" class="cb-sk-vast" title="Tik om de Chromebooks los te maken">🔒 Chromebooks vast</button><button type="button" class="cb-sk-bord" title="Tik om de Chromebooks vrij te geven">👀 Chromebooks: kijk naar het bord</button>';
+  document.body.append(cbKnop);
+  cbKnop.querySelector('.cb-sk-vast').addEventListener('click', () => socket.emit('cb-zet', { vast: false }, () => {}));
+  cbKnop.querySelector('.cb-sk-bord').addEventListener('click', () => socket.emit('cb-kijkbord', { aan: false }, () => {}));
+  const cbStand = s => {
+    if (!s) return;
+    const vast = !!s.vast, bord = !!(s.bord && s.bord.aan);
+    cbKnop.querySelector('.cb-sk-vast').classList.toggle('hidden', !vast);
+    cbKnop.querySelector('.cb-sk-bord').classList.toggle('hidden', !bord);
+    cbKnop.classList.toggle('hidden', !vast && !bord);
+  };
+  socket.on('cb-stand', cbStand);
+  const cbStandLaad = () => socket.emit('cb-stand-view', {}, cbStand);
+  socket.on('connect', cbStandLaad);
+  cbStandLaad();
   const cbLaad = () => socket.emit('cb-bord', {}, cbTeken);
   socket.on('connect', cbLaad);
   cbLaad();

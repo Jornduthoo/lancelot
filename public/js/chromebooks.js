@@ -30,14 +30,16 @@ function tekenSchakels() {
 const zet = w => socket.emit('cb-zet', w, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); } });
 $('cb-tonen').addEventListener('click', () => zet({ tonen: !data.instellingen.tonen }));
 $('cb-vast').addEventListener('click', () => zet({ vast: !data.instellingen.vast }));
-// "Kijk naar het bord" is de pauzeknop van LANcelot: ook de leerlingschermen in LANcelot gaan op slot.
+// "Kijk naar het bord": alleen de Chromebooks, met een eigen zin als je die typt. Jouw scherm blijft werken.
 $('cb-bord').addEventListener('click', () => {
   const aan = !(data.pauze && data.pauze.aan);
-  socket.emit('pauze-zet', { aan, tekst: '' });
-  data.pauze = { aan };
-  tekenSchakels();
+  socket.emit('cb-kijkbord', { aan, tekst: aan ? $('cb-bord-tekst').value.trim() : '' }, r => { if (!fout(r)) { data.pauze = r; tekenSchakels(); } });
 });
-socket.on('pauze', p => { data.pauze = p || {}; tekenSchakels(); });
+$('cb-bord-form').addEventListener('submit', e => {
+  e.preventDefault();
+  socket.emit('cb-kijkbord', { aan: true, tekst: $('cb-bord-tekst').value.trim() }, r => { if (!fout(r)) { data.pauze = r; tekenSchakels(); } });
+});
+socket.on('cb-stand', s => { if (s && s.bord) { data.pauze = s.bord; tekenSchakels(); } });
 socket.on('cb-instellingen', s => { data.instellingen = s; tekenSchakels(); });
 $('cb-gesch-aan').addEventListener('change', e => zet({ geschiedenis: e.target.checked }));
 $('cb-dagen').addEventListener('change', e => zet({ dagen: Number(e.target.value) }));

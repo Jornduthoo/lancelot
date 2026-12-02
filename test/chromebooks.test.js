@@ -171,8 +171,11 @@ test('van overal bedienen: de routes vragen een sleutel en geven geen e-mailadre
     const v = await haal('/cb-afstand/doe', { sleutel: k.j.sleutel, body: { actie: 'zet', vast: true, leerkrachten: 'x@y.be' } });
     assert.strictEqual(v.j.instellingen.vast, true);
     assert.deepStrictEqual(cb.instellingen().leerkrachten, [], 'alleen tonen en vast');
-    await haal('/cb-afstand/doe', { sleutel: k.j.sleutel, body: { actie: 'pauze', aan: true } });
-    assert.strictEqual(p.aan, true);
+    const kb = await haal('/cb-afstand/doe', { sleutel: k.j.sleutel, body: { actie: 'pauze', aan: true } });
+    // Kijk naar het bord: alleen de Chromebooks, de pauzeknop van LANcelot (en dus het bord) blijft uit.
+    assert.strictEqual(kb.j.pauze.aan, true);
+    assert.strictEqual(p.aan, false);
+    assert.ok(verstuurd.some(a => a[0] === 'stand' && a[1].pauze.aan === true));
     await haal('/cb-afstand/doe', { sleutel: k.j.sleutel, body: { actie: 'terug' } });
     assert.ok(verstuurd.some(a => a[0] === 'terug'));
     assert.strictEqual((await haal('/cb-afstand/doe', { sleutel: k.j.sleutel, body: { actie: 'wis' } })).status, 400);

@@ -2981,3 +2981,7 @@ html[data-skin="neonburcht"] .ranking li { clip-path: none; border-radius: 16px;
 html[data-skin="neonburcht"] .ranking .pos { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.3rem; }
 /* NB-PODIUM-EINDE */
 html[data-skin="neonburcht"] .av-turn { display: none; }
+/* Klein knopje op de leerkrachtenschermen: Chromebooks vast / kijk naar het bord (één tik = los). */
+.cb-stand-knop { position: fixed; left: 16px; bottom: 16px; z-index: 59; display: flex; flex-wrap: wrap; gap: 6px; }
+.cb-stand-knop button { padding: 6px 12px; font-size: .9rem; font-weight: 800; border-radius: 999px; clip-path: none; background: rgb(var(--k-panel) / .95); color: rgb(var(--k-tekst)); border: 2px solid rgb(var(--k-goud) / .8); box-shadow: 0 4px 14px rgb(var(--k-zwart) / .4); cursor: pointer; }
+.cb-stand-knop button.hidden { display: none; }
