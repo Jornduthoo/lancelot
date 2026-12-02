@@ -82,3 +82,6 @@ body.cb-klein .cb-raster { grid-template-columns: 1fr; }
 .cb-groot-beeld { cursor: zoom-out; }
 .cb-zoek { flex: 1; min-width: 200px; max-width: 360px; }
 .cb-bord-zin { margin: -4px 0 12px; max-width: 640px; }
+.cb-stijl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+.cb-stijl label { display: inline-flex; gap: 6px; align-items: center; }
+.cb-stijl input { flex: 1; min-width: 240px; }

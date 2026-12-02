@@ -97,5 +97,41 @@
  },
  "terugEen": {
   "message": "Back to LANcelot"
+ },
+ "sBKop": {
+  "message": "Only LANcelot for now"
+ },
+ "sBZin": {
+  "message": "Your teacher set this up."
+ },
+ "sD1": {
+  "message": "classroom network"
+ },
+ "sD2": {
+  "message": "teacher's firewall"
+ },
+ "sDKop": {
+  "message": "ACCESS DENIED"
+ },
+ "sD3": {
+  "message": "only LANcelot is allowed"
+ },
+ "sD4": {
+  "message": "back to LANcelot? press ENTER"
+ },
+ "dBordKop": {
+  "message": "SCREEN LOCKED"
+ },
+ "sEKop": {
+  "message": "The gate is closed"
+ },
+ "sEZin": {
+  "message": "Only the LANcelot castle is open now."
+ },
+ "fStandaard": {
+  "message": "Keep working in LANcelot"
+ },
+ "fVan": {
+  "message": "Message from your teacher"
  }
 }

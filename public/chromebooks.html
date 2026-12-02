@@ -44,6 +44,13 @@
       <input id="cb-bord-tekst" maxlength="120" placeholder="Zin op hun scherm bij Kijk naar het bord, bv. Lees blz. 12" autocomplete="off">
       <button class="secondary">👀 Toon</button>
     </form>
+    <div class="cb-stijl">
+      <b>🖼 Wat zien de leerlingen?</b>
+      <label>Bij vastzetten <select id="cb-slot-stijl"><option value="a">A · Zoals nu: logo met slot</option><option value="b">B · Het andere logo, rustig</option><option value="c">C · Zwart scherm</option><option value="d">D · Hackerconsole</option><option value="e">E · De burcht: de poort is dicht</option><option value="f">F · Mijn eigen zin, groot</option></select></label>
+      <label>Bij Kijk naar het bord <select id="cb-bord-stijl"><option value="a">A · Zoals nu: logo met slot</option><option value="b">B · Het andere logo, rustig</option><option value="c">C · Zwart scherm</option><option value="d">D · Hackerconsole</option><option value="e">E · De burcht: de poort is dicht</option><option value="f">F · Mijn eigen zin, groot</option></select></label>
+      <input id="cb-slot-zin" class="hidden" maxlength="160" placeholder="Jouw zin bij vastzetten, bv. Werk verder aan je rekentaak" autocomplete="off">
+      <a class="small" href="#" id="cb-stijl-voorbeeld">Voorbeelden bekijken</a>
+    </div>
     <div class="cb-acties">
       <button type="button" class="gold" id="cb-terug">↩ Iedereen terug naar LANcelot</button>
       <button type="button" class="secondary" id="cb-naar-schermen">🖥 Alle schermen</button>

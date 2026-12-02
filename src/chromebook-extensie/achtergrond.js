@@ -158,7 +158,7 @@ async function pasToe(s) {
   if (leerkracht || (afstand && afstand.sleutel)) s = {};
   const vast = !!s.vast;
   const bord = !!(s.pauze && s.pauze.aan);
-  await chrome.storage.local.set({ vast, toegestaan: Array.isArray(s.toegestaan) ? s.toegestaan : [], bord, scherm: !!s.scherm, bordTekst: (s.pauze && s.pauze.tekst) || '', contact: Date.now() });
+  await chrome.storage.local.set({ vast, toegestaan: Array.isArray(s.toegestaan) ? s.toegestaan : [], bord, scherm: !!s.scherm, bordTekst: (s.pauze && s.pauze.tekst) || '', stijl: s.stijl && typeof s.stijl === 'object' ? { slot: String(s.stijl.slot || 'a'), bord: String(s.stijl.bord || 'a') } : { slot: 'a', bord: 'a' }, slotZin: String(s.slotZin || '').slice(0, 160), contact: Date.now() });
   // Pas vastgezet: meteen naar LANcelot. Daarna niet telkens opnieuw (een gestuurde link blijft dan vooraan).
   await regels(vast && !wasVast);
   await naElkaar(bordSchermNu);

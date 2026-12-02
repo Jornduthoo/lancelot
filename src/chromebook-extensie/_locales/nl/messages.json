@@ -97,5 +97,41 @@
  },
  "terugEen": {
   "message": "Terug naar LANcelot"
+ },
+ "sBKop": {
+  "message": "Even alleen LANcelot"
+ },
+ "sBZin": {
+  "message": "Je leerkracht zette dit klaar."
+ },
+ "sD1": {
+  "message": "klaslokaal-netwerk"
+ },
+ "sD2": {
+  "message": "firewall van de leerkracht"
+ },
+ "sDKop": {
+  "message": "TOEGANG GEWEIGERD"
+ },
+ "sD3": {
+  "message": "alleen LANcelot is toegelaten"
+ },
+ "sD4": {
+  "message": "terug naar LANcelot? druk op ENTER"
+ },
+ "dBordKop": {
+  "message": "SCHERM VERGRENDELD"
+ },
+ "sEKop": {
+  "message": "De poort is dicht"
+ },
+ "sEZin": {
+  "message": "Alleen de burcht van LANcelot is nu open."
+ },
+ "fStandaard": {
+  "message": "Werk verder in LANcelot"
+ },
+ "fVan": {
+  "message": "Bericht van je leerkracht"
  }
 }

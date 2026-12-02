@@ -97,5 +97,41 @@
  },
  "terugEen": {
   "message": "Zurück zu LANcelot"
+ },
+ "sBKop": {
+  "message": "Gerade nur LANcelot"
+ },
+ "sBZin": {
+  "message": "Deine Lehrkraft hat das eingestellt."
+ },
+ "sD1": {
+  "message": "Klassennetz"
+ },
+ "sD2": {
+  "message": "Firewall der Lehrkraft"
+ },
+ "sDKop": {
+  "message": "ZUGRIFF VERWEIGERT"
+ },
+ "sD3": {
+  "message": "nur LANcelot ist erlaubt"
+ },
+ "sD4": {
+  "message": "zurück zu LANcelot? drücke ENTER"
+ },
+ "dBordKop": {
+  "message": "BILDSCHIRM GESPERRT"
+ },
+ "sEKop": {
+  "message": "Das Tor ist zu"
+ },
+ "sEZin": {
+  "message": "Nur die Burg von LANcelot ist jetzt offen."
+ },
+ "fStandaard": {
+  "message": "Arbeite in LANcelot weiter"
+ },
+ "fVan": {
+  "message": "Nachricht deiner Lehrkraft"
  }
 }

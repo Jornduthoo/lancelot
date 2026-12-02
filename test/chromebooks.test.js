@@ -87,7 +87,7 @@ test('oude dagen gaan weg, de leerkracht wordt nooit gevolgd, vastzetten laat ge
   assert.match(r.slecht, /geen e-mailadres/);
   assert.deepStrictEqual(r.lk, { leerkracht: true });
   assert.strictEqual(r.toestellen, 0);
-  assert.deepStrictEqual(r.vast, { vast: true, toegestaan: ['bingel.be'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false });
+  assert.deepStrictEqual(r.vast, { vast: true, toegestaan: ['bingel.be'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false, stijl: { slot: 'a', bord: 'a' }, slotZin: '' });
   assert.deepStrictEqual(r.los, []);
   assert.deepStrictEqual(r.links, [false, false, true]);
 });
@@ -205,7 +205,7 @@ test('wie elders zit, wordt niet vastgezet; toegelaten sites mogen open terwijl 
     return { noor, mats, slecht, lijst, terug, vreemd, elders: cb.instellingen().elders };
   `);
   assert.deepStrictEqual(r.noor, { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' }, scherm: false });
-  assert.deepStrictEqual(r.mats, { vast: true, toegestaan: ['bingel.be', 'wikipedia.org'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false });
+  assert.deepStrictEqual(r.mats, { vast: true, toegestaan: ['bingel.be', 'wikipedia.org'], pauze: { aan: true, tekst: 'Kijk' }, scherm: false, stijl: { slot: 'a', bord: 'a' }, slotZin: '' });
   assert.match(r.slecht, /geen site/);
   assert.deepStrictEqual(r.lijst, [['Noor', true]]);
   assert.strictEqual(r.terug, true);
@@ -320,4 +320,16 @@ test('een Chrome met een bedieningssleutel is van de leerkracht', () => {
     return [cb.meld('a', { email: 'jorn@s.be', bediening: true, tabs: [] }, '10.0.0.9').leerkracht, cb.meld('b', { email: 'noor@s.be', bediening: 'ja', tabs: [] }, '10.0.0.5').leerkracht];
   `);
   assert.deepStrictEqual(r, [true, false]);
+});
+
+test('wat de leerling ziet bij vastzetten en kijk naar het bord: zes keuzes, eigen zin', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor'] });
+    cb.zet({ vast: true, slotScherm: 'd', bordScherm: 'f', slotZin: 'Werk aan je taak' });
+    cb.zet({ slotScherm: 'x' });
+    const s = cb.stand({ aan: true, tekst: 'Lees blz. 12' }, 'noor@s.be');
+    return { stijl: s.stijl, zin: s.slotZin, i: cb.instellingen().slotScherm };
+  `);
+  assert.deepStrictEqual(r, { stijl: { slot: 'd', bord: 'f' }, zin: 'Werk aan je taak', i: 'd' });
 });
