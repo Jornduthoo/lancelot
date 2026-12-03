@@ -27,7 +27,7 @@ const DIR = () => gegevens.pad('chromebooks');
 const KOPPEL = () => path.join(DIR(), 'koppel.json');
 const GESCH = () => path.join(DIR(), 'geschiedenis');
 const STIJLEN = ['a', 'b', 'c', 'd', 'e', 'f']; // wat de leerling ziet: zoals altijd, ander logo, zwart, hackerconsole, burcht, eigen zin
-const STANDAARD = { slotScherm: 'a', bordScherm: 'a', slotZin: '', tonen: false, vast: false, wazig: true, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], elders: { dag: '', lijst: [] } };
+const STANDAARD = { slotScherm: 'a', bordScherm: 'a', slotZin: '', tonen: false, vast: false, wazig: true, geschiedenis: true, dagen: 30, leerkrachten: [], sites: [], vrij: [], elders: { dag: '', lijst: [] } };
 const DAGEN = [7, 30, 90, 365];
 // Twee meldingen van dezelfde site met meer dan 3 minuten ertussen: twee bezoeken (de Chromebook stond uit of dicht).
 const NIEUW_BEZOEK = 3 * 60000;
@@ -56,7 +56,7 @@ function instellingen() {
   // Wie vandaag elders zit (bij een andere leerkracht): elke dag staat iedereen weer bij jou.
   const e = s.elders && typeof s.elders === 'object' ? s.elders : {};
   const elders = e.dag === dag() && Array.isArray(e.lijst) ? e.lijst.map(x => kort(x, 80)).filter(Boolean) : [];
-  return { slotScherm: STIJLEN.includes(s.slotScherm) ? s.slotScherm : 'a', bordScherm: STIJLEN.includes(s.bordScherm) ? s.bordScherm : 'a', slotZin: kort(s.slotZin, 160), tonen: !!s.tonen, vast: !!s.vast, wazig: s.wazig !== false, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, elders };
+  return { slotScherm: STIJLEN.includes(s.slotScherm) ? s.slotScherm : 'a', bordScherm: STIJLEN.includes(s.bordScherm) ? s.bordScherm : 'a', slotZin: kort(s.slotZin, 160), tonen: !!s.tonen, vast: !!s.vast, wazig: s.wazig !== false, geschiedenis: !!s.geschiedenis, dagen: Number(s.dagen), leerkrachten, sites, vrij: Array.isArray(s.vrij) ? s.vrij.map(x => kort(x, 80)).filter(Boolean).slice(0, 60) : [], elders };
 }
 // Toegelaten sites terwijl LANcelot vastzit (bv. bingel.be tijdens een toets): "bingel.be, https://www.wikipedia.org/x".
 function sitesUit(tekst) {
@@ -75,6 +75,13 @@ const zitElders = email => {
   const n = naamVan(email).naam;
   return !!n && instellingen().elders.some(x => x.toLowerCase() === n.toLowerCase());
 };
+// Vrijgesteld van vastzetten (Namen › Chromebooks): die Chromebook gaat niet op slot, al de rest blijft gewoon.
+// Blijft staan tot de leerkracht het weer uitzet.
+const isVrij = email => {
+  if (!email) return false;
+  const n = naamVan(email).naam;
+  return !!n && instellingen().vrij.some(x => x.toLowerCase() === n.toLowerCase());
+};
 // Een leerkracht met de extensie: zijn Chrome wordt een bedieningspaneel en wordt zelf niet gevolgd of vastgezet.
 const isLeerkracht = email => !!email && instellingen().leerkrachten.includes(sleutel(email));
 function zet(wijz = {}) {
@@ -91,6 +98,14 @@ function zet(wijz = {}) {
     const l = nu.elders.filter(x => x.toLowerCase() !== m.naam.toLowerCase());
     if (wijz.elders.aan) l.push(m.naam);
     nu.elders = l.slice(-60);
+  }
+  // Eén leerling vrijstellen van vastzetten of niet meer: { vrij: { naam, aan } }.
+  if (wijz.vrij && typeof wijz.vrij === 'object' && wijz.vrij.naam) {
+    const m = klas.match(String(wijz.vrij.naam));
+    if (!m) throw new Error('Die naam staat niet op de klaslijst.');
+    const l = nu.vrij.filter(x => x.toLowerCase() !== m.naam.toLowerCase());
+    if (wijz.vrij.aan) l.push(m.naam);
+    nu.vrij = l.slice(-60);
   }
   if ('leerkrachten' in wijz) {
     const l = (Array.isArray(wijz.leerkrachten) ? wijz.leerkrachten : String(wijz.leerkrachten || '').split(/[\s,;]+/)).map(sleutel).filter(Boolean);
@@ -187,7 +202,7 @@ function toestellen() {
   return [...live.entries()].map(([sid, t]) => {
     const n = naamVan(t.email);
     const actief = t.tabs.find(x => x.actief) || null;
-    return { sid, email: t.email, ...n, nietHier: zitElders(t.email), ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), toets: inToets(actief), sinds: t.sinds };
+    return { sid, email: t.email, ...n, nietHier: zitElders(t.email), vrij: isVrij(t.email), ip: t.ip, versie: t.versie, tabs: t.tabs, actief, elders: !!(actief && actief.soort === 'web'), toets: inToets(actief), sinds: t.sinds };
   }).sort((a, b) => (a.naam || a.email).localeCompare(b.naam || b.email, 'nl'));
 }
 
@@ -306,7 +321,8 @@ function wisGeschiedenis() {
 function stand(pauzeStand = { aan: false, tekst: '' }, email = '', scherm = false) {
   const s = instellingen();
   if (zitElders(email)) return { vast: false, toegestaan: [], pauze: { aan: false, tekst: '' }, scherm: false };
-  return { vast: s.vast, toegestaan: s.vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' }, scherm: !!scherm, stijl: { slot: s.slotScherm, bord: s.bordScherm }, slotZin: s.slotZin };
+  const vast = s.vast && !isVrij(email);
+  return { vast, toegestaan: vast ? [...new Set([...s.sites, ...toegestaan])] : [], pauze: { aan: !!pauzeStand.aan, tekst: pauzeStand.tekst || '' }, scherm: !!scherm, stijl: { slot: s.slotScherm, bord: s.bordScherm }, slotZin: s.slotZin };
 }
 // Een link die de leerkracht stuurt: geldig http(s)-adres (zonder http ervoor mag ook).
 function link(url) {
@@ -608,4 +624,4 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
   return { leerkracht, naarBord };
 }
 
-module.exports = { zoek, inToets, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
+module.exports = { zoek, inToets, isVrij, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
