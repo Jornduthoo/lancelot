@@ -30,6 +30,7 @@ function tekenSchakels() {
   if (document.activeElement !== $('cb-lk')) $('cb-lk').value = (s.leerkrachten || []).join(', ');
   tekenSites();
   tekenNamen();
+  tekenVrij();
 }
 const zet = w => socket.emit('cb-zet', w, r => { if (!fout(r)) { data.instellingen = r; tekenSchakels(); } });
 // Wat de leerlingen zien (A tot F): apart bij vastzetten en bij Kijk naar het bord.
@@ -94,6 +95,21 @@ function tekenNamen() {
   }));
 }
 
+// Vrijgesteld van vastzetten: tik op een naam om die aan of uit te zetten.
+function tekenVrij() {
+  const vrij = new Set((data.instellingen.vrij || []).map(n => n.toLowerCase()));
+  $('cb-vrij').replaceChildren(...(data.namen || []).map(n => {
+    const k = document.createElement('button');
+    const aan = vrij.has(n.toLowerCase());
+    k.type = 'button';
+    k.className = 'cb-naam cb-vrij-naam' + (aan ? ' aan' : '');
+    k.setAttribute('aria-pressed', aan ? 'true' : 'false');
+    k.textContent = (aan ? '🔓 ' : '') + n;
+    k.addEventListener('click', () => zet({ vrij: { naam: n, aan: !aan } }));
+    return k;
+  }));
+}
+
 $('cb-terug').addEventListener('click', () => socket.emit('cb-terug', {}, r => { if (!fout(r)) Ui.melding('Alle Chromebooks gaan naar LANcelot.'); }));
 $('cb-link').addEventListener('submit', e => {
   e.preventDefault();
@@ -134,7 +150,7 @@ function kaart(t) {
   mail.textContent = t.email || '';
   const waar = document.createElement('div');
   waar.className = 'cb-waar';
-  waar.textContent = t.nietHier ? '🚪 Zit elders: niet vastgezet' : !t.actief ? '💤 Niet actief' : t.actief.soort === 'lancelot' ? '✅ In LANcelot' : t.actief.soort === 'web' ? `🌐 ${t.actief.host}` : '🗂 Nieuw tabblad';
+  waar.textContent = t.nietHier ? '🚪 Zit elders: niet vastgezet' : t.vrij && data.instellingen.vast ? '🔓 Vrijgesteld: niet vastgezet' : !t.actief ? '💤 Niet actief' : t.actief.soort === 'lancelot' ? '✅ In LANcelot' : t.actief.soort === 'web' ? `🌐 ${t.actief.host}` : '🗂 Nieuw tabblad';
   const ul = document.createElement('ul');
   for (const tab of t.tabs) {
     const li = document.createElement('li');

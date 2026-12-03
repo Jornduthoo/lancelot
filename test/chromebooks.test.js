@@ -334,3 +334,18 @@ test('wat de leerling ziet bij vastzetten en kijk naar het bord: zes keuzes, eig
   `);
   assert.deepStrictEqual(r, { stijl: { slot: 'd', bord: 'f' }, zin: 'Werk aan je taak', i: 'd' });
 });
+
+test('vrijgesteld van vastzetten: die Chromebook gaat niet op slot, de rest wel, en het blijft staan', () => {
+  const A = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-'));
+  const r = run(A, `
+    klas.write({ naam: '6A', leerjaar: 6, namen: ['Noor', 'Mats'] });
+    cb.koppel('noor@s.be', 'Noor'); cb.koppel('mats@s.be', 'Mats');
+    cb.zet({ vast: true, vrij: { naam: 'noor', aan: true } });
+    const noor = cb.stand({ aan: true, tekst: 'x' }, 'noor@s.be'), mats = cb.stand({ aan: false }, 'mats@s.be');
+    let fout = ''; try { cb.zet({ vrij: { naam: 'Zoë', aan: true } }); } catch (e) { fout = e.message; }
+    const voor = cb.instellingen().vrij.slice();
+    cb.zet({ vrij: { naam: 'Noor', aan: false } });
+    return { noor: [noor.vast, noor.toegestaan.length, noor.pauze.aan], mats: mats.vast, voor, na: cb.instellingen().vrij, fout: !!fout, weer: cb.stand({}, 'noor@s.be').vast };
+  `);
+  assert.deepStrictEqual(r, { noor: [false, 0, true], mats: true, voor: ['Noor'], na: [], fout: true, weer: true });
+});

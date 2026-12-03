@@ -85,3 +85,8 @@ body.cb-klein .cb-raster { grid-template-columns: 1fr; }
 .cb-stijl { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
 .cb-stijl label { display: inline-flex; gap: 6px; align-items: center; }
 .cb-stijl input { flex: 1; min-width: 240px; }
+
+/* Vrijgesteld van vastzetten: grijze naam, aan = groen met een open slotje. */
+.cb-vrij { margin-top: 12px; }
+.cb-vrij-naam { color: inherit; font: inherit; font-weight: 600; opacity: .7; border-color: rgb(255 255 255 / .2); }
+.cb-vrij-naam.aan { opacity: 1; border-color: rgb(80 220 140); background: rgb(80 220 140 / .18); }
