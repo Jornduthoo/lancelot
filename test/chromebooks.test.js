@@ -227,7 +227,8 @@ test('schermen: wie in een toets zit, een beeld alleen als de leerkracht kijkt, 
     srv.listen(0, async () => {
       const url = 'http://127.0.0.1:' + srv.address().port;
       const r = {};
-      const toets = cb.inToets({ soort: 'lancelot', pad: '/toets' }) && cb.inToets({ soort: 'lancelot', titel: 'LANcelot · Toets' }) && !cb.inToets({ soort: 'lancelot', pad: '/proef' }) && !cb.inToets({ soort: 'web', pad: '/toets' });
+      const toets = cb.inToets({ soort: 'lancelot', pad: '/toets' }) && cb.inToets({ soort: 'lancelot', titel: 'LANcelot · Toets' }) && !cb.inToets({ soort: 'lancelot', pad: '/proef' }) && !cb.inToets({ soort: 'web', pad: '/toets' }) && cb.inToets({ soort: 'lancelot', pad: '/', titel: 'LANcelot · Test' }) && !cb.inToets({ soort: 'lancelot', pad: '/', titel: 'LANcelot · Mijn taken' })
+        && /document\.title = 'LANcelot · Toets'/.test(require('fs').readFileSync('public/js/tk-player.js', 'utf8'));
       r.toets = toets;
       const noor = client(url + '/cb'), mats = client(url + '/cb'), lk = client(url);
       const kijk = { noor: [], mats: [] }, stand = { noor: [], mats: [] };

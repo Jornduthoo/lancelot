@@ -20,8 +20,12 @@ const tkEsc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt
 
 const tk = { naam: store('lancelot-name') || '', scherm: 'join', taak: null, open: null, wacht: false };
 
+// De titel zegt "Toets" zolang de leerling aan een toets werkt: zo staat die leerling wazig bij de leerkracht
+// (Namen › Chromebooks › Alle schermen, "Wazig tijdens een toets").
+const tkTitel = document.title;
 function tkToon(scherm) {
   tk.scherm = scherm;
+  document.title = tkTitel;
   for (const s of ['join', 'lijst', 'blad', 'quiz', 'toets']) $(`tk-${s}`).classList.toggle('hidden', s !== scherm);
   // Terug gaat in een taak naar de lijst, op de lijst naar het startscherm.
   $('tk-back').href = ['blad', 'quiz', 'toets'].includes(scherm) ? '#' : '/';
@@ -375,6 +379,7 @@ function tkToets(t) {
     return $('tk-toets-intro').classList.remove('hidden');
   }
   $('tk-toets-werk').classList.remove('hidden');
+  document.title = 'LANcelot · Toets';
   tkToetsPagina();
   if (!t.beveiligd) return;
   tkBewaak(true);

@@ -180,8 +180,9 @@ function weg(sid) {
   if (t) bewaarBezoek(t.email, null, Date.now());
 }
 
-// Zit de leerling in een toets? De toetspagina van LANcelot (/toets), of bij een oudere extensie de titel.
-const inToets = tab => !!tab && tab.soort === 'lancelot' && (/^\/toets(\/|$|\.)/.test(tab.pad || '') || /·\s*Toets$/.test(tab.titel || ''));
+// Zit de leerling in een toets? De toetspagina van LANcelot (/toets), of de titel "LANcelot · Toets" (ook een
+// toets als taak op Mijn taken zet die titel; vertaald Test/Examen).
+const inToets = tab => !!tab && tab.soort === 'lancelot' && (/^\/toets(\/|$|\.)/.test(tab.pad || '') || /·\s*(Toets|Test|Examen)$/.test(tab.titel || ''));
 function toestellen() {
   return [...live.entries()].map(([sid, t]) => {
     const n = naamVan(t.email);
