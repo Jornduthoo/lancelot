@@ -658,6 +658,8 @@ if (NIEUWE_INDELING && $('toets-banier')) {
       s.append(maak('b', 'vd-tijd', x.van || '⋯'), ' ');
       if (x.vak) s.append(`${x.vak}${x.titel ? ' · ' : ''}`);
       if (x.titel) s.append(maak('strong', '', x.titel));
+      // Ronde 2: een blok dat overlapt of geen einduur heeft, blijft zichtbaar met een ⚠.
+      if (x.let_op) { const w = maak('span', 'vd-let-op', ' ⚠'); w.title = x.let_op.join(' '); s.append(w); }
       li.append(s);
       if (x.knoppen.length) li.append(knoppenRij(x.knoppen));
       if (x.onderdelen.length) {

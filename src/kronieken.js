@@ -413,7 +413,9 @@ function koppel({ map, les, boek, pagina, url }) {
     if (!m.online.some(o => ONLINE + o.id === boek)) throw new Error('Die link bestaat niet meer.');
     const lessen = m.lessen[p] || (m.lessen[p] = {});
     const links = (Array.isArray(lessen[nr]) ? lessen[nr] : []).filter(l => l.boek !== boek);
-    links.push(url && String(url).trim() ? { boek, url: webAdres(url) } : { boek });
+    // Ronde 2 (4 dec): ook bij een online bordboek het paginanummer, zodat de knop zegt welke pagina het is.
+    const pg = getal(pagina, 100000);
+    links.push({ boek, ...(url && String(url).trim() ? { url: webAdres(url) } : {}), ...(pg ? { pagina: pg } : {}) });
     lessen[nr] = links;
     schrijfMeta(m);
     return;

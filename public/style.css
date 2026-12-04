@@ -1906,6 +1906,8 @@ body[data-du="1"] .sj-card { background: linear-gradient(180deg, rgba(36, 22, 40
 .vandaag li.vd-les.nu { background: rgb(var(--k-cyan) / .14); box-shadow: inset 3px 0 0 rgb(var(--k-cyan)); opacity: 1; }
 .vandaag li.vd-les.tussendoor .vd-wat { font-style: italic; }
 .vandaag .vd-tijd { display: inline-block; min-width: 3.2em; color: rgb(var(--k-goud-l)); font-variant-numeric: tabular-nums; }
+.vandaag .vd-let-op { color: rgb(var(--k-goud-l)); cursor: help; }
+.vandaag .vd-wat { overflow-wrap: anywhere; }
 .vandaag .vd-knoppen { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .vandaag .vd-delen { flex: 1 1 100%; margin: 2px 0 0 3.2em; padding: 0 0 0 1.1em; }
 .vandaag .vd-delen > li { border-top: 0; padding: 2px 0; }
