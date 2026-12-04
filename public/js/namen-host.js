@@ -430,9 +430,12 @@
   const cbLaad = () => socket.emit('cb-bord', {}, cbTeken);
   socket.on('connect', cbLaad);
   cbLaad();
-  // In het venster Namen: de knop naar de Chromebooks.
-  const cbRij = document.createElement('p');
-  cbRij.className = 'namen-cb';
-  cbRij.innerHTML = '<a class="button secondary" href="/chromebooks">🌐 Chromebooks: welke sites staan open?</a>';
-  modal.querySelector('.namen-extra').after(cbRij);
+  // In het venster Namen: de knop naar de Chromebooks. Niet in de nieuwe indeling (Jorn 4 dec): daar staan de
+  // Chromebooks in Les › Live en Schermen, en in Klas › Chromebooks.
+  if (document.documentElement.dataset.indeling !== 'nieuw') {
+    const cbRij = document.createElement('p');
+    cbRij.className = 'namen-cb';
+    cbRij.innerHTML = '<a class="button secondary" href="/chromebooks">🌐 Chromebooks: welke sites staan open?</a>';
+    modal.querySelector('.namen-extra').after(cbRij);
+  }
 })();

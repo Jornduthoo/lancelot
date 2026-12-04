@@ -63,3 +63,9 @@ test('Live en Schermen in een eigen tabblad tonen de knoppenbalk niet (Jorn 4 de
   assert.ok(lees('public', 'live.css').includes('.live-host .snelmenu, .live-host .kop-vast-rij { display: none !important; }'));
   assert.ok(lees('public', 'chromebooks.css').includes('body.cb-alleen-schermen .snelmenu, body.cb-alleen-schermen .kop-vast-rij { display: none !important; }'));
 });
+
+test('nieuwe indeling: geen Chromebooks-knop meer in het venster Namen (Jorn 4 dec)', () => {
+  const js = lees('public', 'js', 'namen-host.js');
+  const i = js.indexOf("cbRij.className = 'namen-cb'");
+  assert.ok(i > 0 && js.lastIndexOf("if (document.documentElement.dataset.indeling !== 'nieuw') {", i) > i - 300);
+});
