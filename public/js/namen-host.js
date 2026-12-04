@@ -323,6 +323,8 @@
     meer.textContent = n - MAX_KAARTEN === 1 ? '+ nog 1 leerling' : `+ nog ${n - MAX_KAARTEN} leerlingen`;
     hulpVenster.querySelector('.hulp-rij').replaceChildren(...hulpLijst.map(h => regel(h, 'li')));
     if (!n && hulpVenster.open) hulpVenster.close();
+    // Nieuwe indeling: een rood bolletje ✋ n op de tegels Les en Live.
+    for (const el of document.querySelectorAll('[data-hulp-teller]')) { el.textContent = `✋ ${n}`; el.classList.toggle('hidden', !n); }
   };
   toonKnop();
   hulpBord.querySelector('.hulp-toon').addEventListener('click', () => {

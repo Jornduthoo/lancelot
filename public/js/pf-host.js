@@ -1648,3 +1648,9 @@ function reflOverzicht(a) {
   const teksten = r.filter(x => x.tekst || x.goed);
   return `<div class="pf-refl-overzicht"><strong>Reflectie</strong> <span class="muted">(${r.length} van ${a.spelers.length})</span>: 😃 ${tel(3)} · 🙂 ${tel(2)} · 😟 ${tel(1)}${top.length ? `<br>Vaakst moeilijk: ${top.map(([n, k]) => `vraag ${n} (${k}×)`).join(', ')}` : ''}${r.some(x => x.niets) ? `<br>Niets moeilijk: ${r.filter(x => x.niets).length}` : ''}${teksten.length ? `<details><summary>Wat ze schreven (${teksten.length})</summary><ul>${teksten.map(x => `<li><b>${esc(x.naam)}</b>: ${x.tekst ? `moeilijk: ${esc(x.tekst)}` : ''}${x.tekst && x.goed ? ' · ' : ''}${x.goed ? `goed: ${esc(x.goed)}` : ''}</li>`).join('')}</ul></details>` : ''}</div>`;
 }
+
+// Vanuit het zoekvak in de kopbalk: ?bewerk=<bestand> opent dat meteen om te bewerken.
+if (params.get('bewerk')) socket.emit('pf-open', params.get('bewerk'), res => {
+  if (res && !res.error) openEditor(res.toets, params.get('bewerk'));
+  else Ui.melding((res && res.error) || 'Dat bestand bestaat niet meer.');
+});
