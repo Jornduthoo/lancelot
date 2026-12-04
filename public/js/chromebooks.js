@@ -4,6 +4,14 @@ const socket = io({ query: { role: 'host' } });
 const $ = id => document.getElementById(id);
 const klein = new URLSearchParams(location.search).has('klein');
 if (klein) document.body.classList.add('cb-klein');
+// Les › Schermen (nieuwe indeling, Jorn 4 dec): in een eigen tabblad alleen alle schermen, met de drie knoppen voor de hele klas.
+const alleenSchermen = new URLSearchParams(location.search).has('schermen');
+if (alleenSchermen) {
+  document.body.classList.add('cb-alleen-schermen');
+  document.title = 'LANcelot · Schermen';
+  const sub = document.querySelector('.topbar .subtitle');
+  if (sub) sub.textContent = 'Schermen';
+}
 $('brand').addEventListener('click', () => { location.href = '/host'; });
 $('to-home').addEventListener('click', () => { if (history.length > 1) history.back(); else location.href = '/host'; });
 
@@ -20,6 +28,10 @@ function tekenSchakels() {
   schakel('cb-vast', s.vast);
   schakel('cb-bord', data.pauze && data.pauze.aan);
   schakel('cb-wazig', s.wazig !== false);
+  schakel('cb-s-vast', s.vast);
+  $('cb-s-vast').textContent = s.vast ? '🔓 Losmaken' : '🔒 Vastzetten';
+  schakel('cb-s-bord', data.pauze && data.pauze.aan);
+  $('cb-s-bord').textContent = data.pauze && data.pauze.aan ? '▶ Verder werken' : '👀 Kijk naar het bord';
   $('cb-slot-stijl').value = s.slotScherm || 'a';
   $('cb-bord-stijl').value = s.bordScherm || 'a';
   $('cb-slot-zin').classList.toggle('hidden', s.slotScherm !== 'f');
@@ -110,6 +122,12 @@ function tekenVrij() {
   }));
 }
 
+$('cb-s-vast').addEventListener('click', () => zet({ vast: !data.instellingen.vast }));
+$('cb-s-bord').addEventListener('click', () => {
+  const aan = !(data.pauze && data.pauze.aan);
+  socket.emit('cb-kijkbord', { aan, tekst: '' }, r => { if (!fout(r)) { data.pauze = r; tekenSchakels(); } });
+});
+$('cb-s-terug').addEventListener('click', () => socket.emit('cb-terug', {}, r => { if (!fout(r)) Ui.melding('Alle Chromebooks gaan naar LANcelot.'); }));
 $('cb-terug').addEventListener('click', () => socket.emit('cb-terug', {}, r => { if (!fout(r)) Ui.melding('Alle Chromebooks gaan naar LANcelot.'); }));
 $('cb-link').addEventListener('submit', e => {
   e.preventDefault();
@@ -229,7 +247,8 @@ function schermKaart(t) {
     k.className = 'cb-scherm';
     k.innerHTML = '<div class="cb-scherm-kop"><strong></strong><span></span><button type="button" class="secondary hidden" title="Toch kijken">👁</button></div><div class="cb-scherm-beeld"><img alt="" class="hidden"><p></p></div>';
     k.querySelector('button').addEventListener('click', e => { e.stopPropagation(); if (onthuld.has(t.sid)) onthuld.delete(t.sid); else onthuld.add(t.sid); tekenSchermen(); });
-    k.addEventListener('dblclick', () => openGroot(k.dataset.sid));
+    // Eén tik is genoeg (ook op het bord met een vinger); dubbelklikken werkt ook nog.
+    k.addEventListener('click', () => openGroot(k.dataset.sid));
     k.dataset.sid = t.sid;
     kaarten.set(t.sid, k);
   }
@@ -411,7 +430,8 @@ function toonTab(t) {
   if (t === 'nu' || t === 'schermen') laad();
   if (t !== 'schermen' && groot) sluitGroot();
   meldKijken();
-  if (!klein) history.replaceState(null, '', t === 'nu' ? location.pathname : `#${t}`);
+  if (!klein && !alleenSchermen) history.replaceState(null, '', t === 'nu' ? location.pathname : `#${t}`);
 }
 for (const b of document.querySelectorAll('.cb-tabs button')) b.addEventListener('click', () => toonTab(b.dataset.tab));
-if (['schermen', 'geschiedenis', 'installeren'].includes(location.hash.slice(1))) toonTab(location.hash.slice(1));
+if (alleenSchermen) toonTab('schermen');
+else if (['schermen', 'geschiedenis', 'installeren'].includes(location.hash.slice(1))) toonTab(location.hash.slice(1));

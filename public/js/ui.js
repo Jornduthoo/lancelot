@@ -882,7 +882,7 @@
     ['Peilingen', '/rondetafel'], ['Kringgesprek', '/kringgesprek'], ['Spelen', '/host#arena'], ['Klastools', '/host#wapenkamer'],
     ['Leerling kiezen', '/wapenkamer#lot'], ['Groepjes', '/wapenkamer#banieren'], ['Timer', '/wapenkamer#zandloper'], ['Klastaken', '/wapenkamer#wachtlijst'],
     ['Geluidsmeter', '/wapenkamer#stilte'], ['Stoplicht', '/wapenkamer#werklicht'], ['Dobbelstenen', '/wapenkamer#runensteen'], ['Opdracht', '/wapenkamer#heraut'],
-    ['Klasindeling', '/wapenkamer#indeling'], ['Live', '/live'], ['Hulp', '/live'], ['Schermen', '/chromebooks#schermen'], ['Chromebooks', '/chromebooks'], ['Opvolgen', '/opvolgen'],
+    ['Klasindeling', '/wapenkamer#indeling'], ['Live', '/live'], ['Hulp', '/live'], ['Schermen', '/chromebooks?schermen'], ['Chromebooks', '/chromebooks'], ['Opvolgen', '/opvolgen'],
     ['Toetsen verbeteren', '/proef#resultaten'], ['Zorg', '/zorg'], ['Doelen', '/klas#doelen'], ['Logboek', '/klas#logboek'], ['Lezen', '/lezen'],
     ['Rapporten', '/zegelrol', 1], ['Brief voor thuis', '/postduif', 1], ['Mijn klas', '/klas'], ['Toetsen mailen', '/klas#mail'], ['Het Klaseiland', '/klaseiland'],
     ['Het rijk van Lancelot', '/ontdek-beheer'], ['Het Runenraadsel', '/runenraadsel'], ['Instellingen', '/host?instellingen'], ['Netwerk werkt niet?', '/netwerk']];
