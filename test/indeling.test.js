@@ -69,3 +69,21 @@ test('nieuwe indeling: geen Mijn klas-tabs meer, elk scherm alleen bij zijn deur
   const ui = fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'ui.js'), 'utf8');
   assert.ok(ui.includes("if (pad === 'klas' && /^#(doelen|logboek)/.test(location.hash)) return 'opvolgen';"));
 });
+
+test('alles op één plek (Jorn 4 dec): Live, Chromebooks en Zorg per leerling', () => {
+  const fs = require('fs'), path = require('path');
+  const lees = (...p) => fs.readFileSync(path.join(__dirname, '..', ...p), 'utf8');
+  // Live: in de nieuwe indeling enkel Les › Live, ook vanuit Vandaag, de gouden balk en Taken.
+  const host = lees('public', 'js', 'host.js');
+  assert.ok(host.includes("NIEUWE_INDELING ? window.open(`/live?taak=${encodeURIComponent(id)}`, '_blank') : LiveKaders.open(id, titel)"));
+  assert.ok(host.includes("l.addEventListener('click', () => openLive(id, titel));"), 'Vandaag gebruikt openLive');
+  assert.ok(lees('public', 'js', 'tk-host.js').includes("if (document.documentElement.dataset.indeling === 'nieuw') return void window.open(`/live?taak="));
+  assert.ok(lees('public', 'js', 'live.js').includes("get('taak')"));
+  // Chromebooks: de knoppen voor tijdens de les staan in Live en Schermen, niet nog eens op de instellingenpagina.
+  assert.ok(lees('public', 'chromebooks.css').includes('html[data-indeling="nieuw"] body:not(.cb-alleen-schermen) :is(#cb-vast, #cb-bord, #cb-terug, #cb-naar-schermen, .cb-tabs [data-tab="schermen"])'));
+  // Zorg vanuit Live: alleen die leerling.
+  assert.ok(lees('public', 'js', 'live.js').includes("nieuwTab('/zorg?naam=' + encodeURIComponent(l.naam))"));
+  assert.ok(lees('public', 'zorg.html').includes('id="z-alleen"'));
+  // De deur Klas zegt wat er echt in staat.
+  assert.ok(lees('public', 'host.html').includes('<span>Je klaslijst, niveaus en toetsen mailen.</span>'));
+});

@@ -1305,6 +1305,8 @@ function remediering(t) {
 const LIVE_GRENS = 'lancelot-live-grens';
 try { const g = localStorage.getItem(LIVE_GRENS); if (g && $('lv-grens').querySelector(`option[value="${g}"]`)) $('lv-grens').value = g; } catch {}
 function live(id) {
+  // Nieuwe indeling (Jorn 4 dec): Live is één plek, Les › Live, in een eigen tabblad.
+  if (document.documentElement.dataset.indeling === 'nieuw') return void window.open(`/live?taak=${encodeURIComponent(id)}`, '_blank');
   tk.live = id;
   tekenLive();
   if (!$('tk-live').open) $('tk-live').showModal();

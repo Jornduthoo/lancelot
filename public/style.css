@@ -3031,3 +3031,7 @@ html[data-skin="neonburcht"] .kop-zoek-lijst { border: 2px solid rgb(var(--k-gou
 
 /* Nieuwe indeling (Jorn 4 dec): geen Mijn klas-tabs meer. Opvolgen, Taken, Zorg, Lezen, Doelen en Logboek staan elk op één plek, bij hun eigen deur bovenaan. */
 html[data-indeling="nieuw"] #klas-tabs { display: none !important; }
+/* Eén leerling (vanuit Live): naam groot, knop naar de hele klas. */
+.alleen-balk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: rgb(var(--k-goud) / .1); border: 1px solid rgb(var(--k-goud) / .5); }
+.alleen-balk strong { font-size: 1.15rem; }
+.alleen-balk.hidden { display: none; }

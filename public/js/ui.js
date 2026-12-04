@@ -867,6 +867,7 @@
     if (NIEUW) {
       if (pad === 'host') { const h = location.hash.slice(1); return DEUR_VAN_RIJK[h] || h; }
       if (pad === 'klas' && /^#(doelen|logboek)/.test(location.hash)) return 'opvolgen'; // Doelen en Logboek horen bij Opvolgen
+      if (pad === 'chromebooks' && !location.search.includes('schermen')) return ''; // Chromebook-instellingen: via Instellingen
       for (const [r, paden] of Object.entries(DEUR_PAD)) if (paden.includes(pad)) return r === 'geen' ? '' : r;
       return 'les'; // de spellen
     }

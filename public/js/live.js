@@ -13,6 +13,7 @@ const nieuwTab = url => window.open(url, '_blank');
 $('brand').addEventListener('click', () => { location.href = '/host'; });
 
 const GRENS = 5; // vanaf zoveel minuten op één vraag: "lang op één vraag"
+let urlTaak = new URLSearchParams(location.search).get('taak') || '';
 const st = { taken: [], cb: null, hulp: [], taak: '', filter: 'alle', beelden: true, open: '', groot: '' };
 try { st.beelden = localStorage.getItem('lv-beelden') !== '0'; } catch {}
 const beelden = new Map(); // sid -> { url, fout }
@@ -173,6 +174,8 @@ function tekenTaakKeuze() {
     sel.options[0].value = '';
     for (const t of st.taken) { const o = maak('option', '', `${SOORT_IC[t.soort] || '📄'} ${t.titel}`); o.value = t.id; sel.append(o); }
   }
+  // Vanuit Vandaag of Taken: /live?taak=… toont meteen die taak.
+  if (urlTaak && st.taken.some(t => t.id === urlTaak)) { st.taak = urlTaak; urlTaak = ''; }
   if (st.taak && !st.taken.some(t => t.id === st.taak)) st.taak = '';
   sel.value = st.taak;
 }
@@ -345,7 +348,7 @@ function tekenPaneel() {
       ? `/proef?verbeter=${encodeURIComponent(t.afname)}&leerling=${encodeURIComponent(l.naam)}` : naarTaken)),
     print && knop('🔑 Sleutel', 'De juiste antwoorden', () => nieuwTab(`${print}&sleutel=1&bekijk=1`)),
     knop('📊 Resultaten', 'Al zijn taken en toetsen', () => nieuwTab('/opvolgen?naam=' + encodeURIComponent(l.naam))),
-    knop('🩺 Zorg', 'Notities en afspraken', () => nieuwTab('/zorg')),
+    knop('🩺 Zorg', 'Notities en afspraken', () => nieuwTab('/zorg?naam=' + encodeURIComponent(l.naam))),
   ]);
   const c = p.cb;
   const cbGroep = groep('Chromebook', [

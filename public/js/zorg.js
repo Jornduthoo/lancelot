@@ -6,6 +6,9 @@ const KLEUR = { rood: 'Aandacht nodig', oranje: 'Even opletten', groen: 'Mee met
 
 let data = null;
 let open = '';
+const alleen = (new URLSearchParams(location.search).get('naam') || '').trim();
+const sleutel = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
+let alleenOpen = !!alleen;
 const drafts = {}; // notities die nog niet bewaard zijn
 const ZK = [['zeker-juist', '💪 Terecht zeker'], ['twijfel-juist', '🤔 Getwijfeld, maar juist'], ['zeker-fout', '⚠️ Zeker, maar fout'], ['twijfel-fout', '🤔 Getwijfeld en fout']];
 
@@ -100,7 +103,20 @@ function render() {
 
   const grid = $('z-leerlingen');
   grid.innerHTML = '';
-  for (const l of d.leerlingen) grid.appendChild(kaart(l));
+  // Eén leerling (Jorn 4 dec, vanuit Live › Zorg): /zorg?naam=Abdullah toont alleen die leerling, meteen open.
+  const balk = $('z-alleen');
+  balk.classList.toggle('hidden', !alleen);
+  if (alleen) {
+    const wie = d.leerlingen.filter(l => sleutel(l.naam) === sleutel(alleen));
+    if (wie[0] && alleenOpen) { open = wie[0].key; alleenOpen = false; }
+    balk.innerHTML = '';
+    const knop = el('a', 'button secondary', '👥 Hele klas');
+    knop.href = '/zorg';
+    balk.append(el('strong', '', `👤 ${alleen}`), el('span', 'muted', wie.length ? 'Alleen deze leerling.' : `${alleen} staat niet in de klaslijst.`), knop);
+    for (const l of wie) grid.appendChild(kaart(l));
+    for (const id of ['z-misverstanden', 'z-fouten', 'z-klassikaal', 'z-leertijd']) ($(id).closest('.zg-twee') || $(id).closest('.panel')).style.display = 'none';
+    $('z-tellers').style.display = 'none';
+  } else for (const l of d.leerlingen) grid.appendChild(kaart(l));
 
   renderMisverstanden($('z-misverstanden'), d.misverstanden);
   renderFouten($('z-fouten'), d.fouten || []);

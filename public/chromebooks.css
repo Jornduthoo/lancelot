@@ -101,3 +101,7 @@ body.cb-alleen-schermen .cb-schermen { grid-template-columns: repeat(auto-fill, 
 html[data-skin="neonburcht"] .cb-scherm { border-radius: 18px; }
 /* Schermen opent in een eigen tabblad (Jorn 4 dec): de knoppenbalk is hier niet nodig. */
 body.cb-alleen-schermen .snelmenu, body.cb-alleen-schermen .kop-vast-rij { display: none !important; }
+
+/* Nieuwe indeling (Jorn 4 dec, "alles op één plek"): vastzetten, kijk naar het bord, iedereen terug en de schermpjes
+   staan in Les › Live en Les › Schermen. Deze pagina is dan alleen nog de instellingen van de Chromebooks. */
+html[data-indeling="nieuw"] body:not(.cb-alleen-schermen) :is(#cb-vast, #cb-bord, #cb-terug, #cb-naar-schermen, .cb-tabs [data-tab="schermen"]) { display: none !important; }
