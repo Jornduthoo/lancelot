@@ -1,0 +1,94 @@
+/* Les › Live (nieuwe indeling, 4 dec): een kaartje per leerling. Werkt in elk thema en in beide skins (--k-*). */
+.live-host main { max-width: 1500px; }
+.lv-kop { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 8px 0 6px; }
+.lv-kop h2 { margin: 0; display: flex; align-items: center; gap: 8px; }
+.lv-taak { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.lv-taak select { max-width: 320px; }
+.lv-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.lv-filter { min-height: 38px; padding: 6px 12px; border-radius: 999px; clip-path: none; border: 1px solid rgb(var(--k-rand)); background: rgb(var(--k-panel)); color: rgb(var(--k-tekst)); box-shadow: none; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.lv-filter.aan { background: rgb(var(--k-goud)); border-color: rgb(var(--k-goud)); color: rgb(var(--k-op-goud)); }
+.lv-filter:disabled { opacity: .45; cursor: default; }
+.lv-samen { margin-left: auto; }
+.lv-cb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 8px; }
+.lv-cb button { min-height: 40px; }
+.lv-cb button[aria-pressed="true"]#lv-vast, .lv-cb button[aria-pressed="true"]#lv-bord { box-shadow: inset 0 0 0 2px rgb(var(--k-goud)); }
+.lv-cb #lv-beelden[aria-pressed="false"] { opacity: .65; }
+.lv-legende { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; }
+.lv-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.lv-l { display: inline-block; width: 16px; height: 12px; border-radius: 4px; border: 3px solid rgb(var(--k-rand)); }
+.lv-l.hulp { border-color: rgb(var(--k-rood)); }
+.lv-l.buiten { border-color: rgb(var(--k-oranje)); }
+.lv-l.achter, .lv-l.slot { border-color: rgb(var(--k-goud)); }
+.lv-l.slot { border-style: double; }
+.lv-l.klaar { border-color: rgb(var(--k-groen)); }
+.lv-l.elders { border-style: dashed; }
+
+/* De kaartjes: groot genoeg om op het bord te lezen. */
+.lv-kaarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.lv-kaart { all: unset; box-sizing: border-box; display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 12px 12px 10px; border-radius: 14px; cursor: pointer;
+  background: rgb(var(--k-panel)); border: 3px solid rgb(var(--k-rand)); color: rgb(var(--k-tekst)); box-shadow: 0 4px 14px rgb(var(--k-zwart) / .28); transition: transform .12s, box-shadow .12s; }
+.lv-kaart:hover, .lv-kaart:focus-visible { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(var(--k-zwart) / .38); }
+.lv-kaart:focus-visible { outline: 3px solid rgb(var(--k-cyan)); outline-offset: 2px; }
+.lv-kaart.klaar { border-color: rgb(var(--k-groen)); }
+.lv-kaart.achter, .lv-kaart.slot { border-color: rgb(var(--k-goud)); }
+.lv-kaart.slot { border-style: double; border-width: 5px; }
+.lv-kaart.buiten { border-color: rgb(var(--k-oranje)); background: linear-gradient(rgb(var(--k-oranje) / .12), rgb(var(--k-oranje) / .12)), rgb(var(--k-panel)); }
+.lv-kaart.hulp { border-color: rgb(var(--k-rood)); background: linear-gradient(rgb(var(--k-rood) / .12), rgb(var(--k-rood) / .12)), rgb(var(--k-panel)); animation: lv-hulp 2s ease-in-out infinite; }
+.lv-kaart.elders { border-style: dashed; opacity: .62; }
+@keyframes lv-hulp { 50% { box-shadow: 0 0 0 5px rgb(var(--k-rood) / .28), 0 4px 14px rgb(var(--k-zwart) / .28); } }
+@media (prefers-reduced-motion: reduce) { .lv-kaart.hulp { animation: none; } }
+.lv-k-kop { display: flex; align-items: center; gap: 6px; }
+.lv-k-naam { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.18rem; }
+.lv-k-hulp { flex: none; padding: 2px 8px; border-radius: 999px; background: rgb(var(--k-rood)); color: #fff; font-weight: 800; font-size: .9rem; }
+.lv-k-meer { flex: none; padding: 1px 7px; border-radius: 999px; background: rgb(var(--k-wit) / .1); font-size: .8rem; font-weight: 700; }
+.lv-k-taak { color: rgb(var(--k-muted)); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-k-wat { font-weight: 700; font-size: 1rem; }
+.lv-kaart.achter .lv-k-wat, .lv-kaart.slot .lv-k-wat { color: rgb(var(--k-goud-l)); }
+.lv-kaart.klaar .lv-k-wat { color: rgb(var(--k-groen)); }
+.lv-k-balk { display: block; height: 7px; border-radius: 4px; background: rgb(var(--k-wit) / .1); overflow: hidden; }
+.lv-k-balk i { display: block; height: 100%; background: rgb(var(--k-cyan)); border-radius: 4px; }
+.lv-kaart.klaar .lv-k-balk i { background: rgb(var(--k-groen)); }
+.lv-k-open { font-size: .85rem; color: rgb(var(--k-muted)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-kaart.buiten .lv-k-open { color: rgb(var(--k-oranje)); font-weight: 800; }
+.lv-k-beeld { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin-top: 2px; border-radius: 8px; overflow: hidden; background: rgb(var(--k-zwart) / .35); }
+.lv-k-beeld img { width: 100%; height: 100%; object-fit: cover; }
+.lv-k-beeld-leeg { font-size: .78rem; color: rgb(var(--k-muted)); padding: 4px; text-align: center; }
+.lv-k-beeld.cb-wazig img, .lv-p-groot.cb-wazig img { filter: blur(14px); transform: scale(1.08); }
+
+/* Het paneel van één leerling */
+.lv-paneel { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto; }
+.lv-p-kop { display: flex; align-items: flex-start; gap: 12px; }
+.lv-p-kop > div { flex: 1; min-width: 0; }
+.lv-p-kop h2 { margin: 0 0 2px; }
+.lv-p-kop p { margin: 0 0 8px; font-size: .95rem; }
+.lv-p-taak { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 700; }
+.lv-p-groot { display: grid; place-items: center; margin: 0 0 12px; min-height: 120px; border-radius: 12px; overflow: hidden; background: rgb(var(--k-zwart) / .4); }
+.lv-p-groot img { width: 100%; max-height: 52vh; object-fit: contain; }
+.lv-p-invoer { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgb(var(--k-goud) / .1); border: 1px solid rgb(var(--k-goud) / .5); }
+.lv-p-invoer label { display: block; font-weight: 700; margin-bottom: 6px; }
+.lv-p-invoer > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.lv-p-invoer input { flex: 1 1 220px; min-width: 0; }
+.lv-p-groep { margin: 0 0 12px; }
+.lv-p-groep h3 { margin: 0 0 6px; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; color: rgb(var(--k-goud-l)); }
+.lv-p-knoppen { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.lv-p-knop { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left; }
+.lv-p-knop-tekst { font-weight: 800; font-size: 1rem; }
+.lv-p-knop-uitleg { font-size: .78rem; font-weight: 400; opacity: .8; }
+
+/* Neonburcht: ronde kaartjes met een gloed, zoals de tegels. */
+html[data-skin="neonburcht"] .lv-kaart { border-radius: 22px; box-shadow: 0 0 0 1px rgb(var(--k-goud) / .15), 0 8px 22px rgb(var(--k-zwart) / .45); }
+html[data-skin="neonburcht"] .lv-kaart.buiten { box-shadow: 0 0 18px rgb(var(--k-oranje) / .45); }
+html[data-skin="neonburcht"] .lv-kaart.klaar { box-shadow: 0 0 14px rgb(var(--k-groen) / .3); }
+html[data-skin="neonburcht"] .lv-k-naam { color: rgb(var(--k-goud-l)); }
+html[data-skin="neonburcht"] .lv-filter { border-color: rgb(var(--k-goud) / .4); }
+html[data-skin="neonburcht"] .lv-paneel { border-radius: 26px; }
+html[data-skin="neonburcht"] .lv-p-knop { border-radius: 18px; clip-path: none; }
+
+@media (max-width: 560px) {
+  .lv-kaarten { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .lv-samen { margin-left: 0; }
+  .lv-p-knoppen { grid-template-columns: 1fr 1fr; }
+}
+
+/* Hulp staat hier op de kaartjes zelf (rood, met ✋ en Geholpen in het paneel): het zwevende hulpkader hoeft niet. Het geluid blijft. */
+.live-host .hulp-bord, .live-host .hulp-wacht { display: none !important; }

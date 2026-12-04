@@ -776,6 +776,23 @@ socket.on('hulp-stand', r => {
   }
 });
 
+// Een tip van de leerkracht (Les › Live): bovenaan in een gouden balk, tot de leerling op OK tikt.
+socket.on('tip', ({ tekst } = {}) => {
+  if (!tekst) return;
+  let balk = document.getElementById('tk-tip');
+  if (!balk) {
+    balk = document.createElement('div');
+    balk.id = 'tk-tip';
+    balk.className = 'tk-tip';
+    balk.setAttribute('role', 'status');
+    balk.innerHTML = '<span class="tk-tip-ic" aria-hidden="true">💡</span><div><strong>Tip van je leerkracht</strong><p></p></div><button type="button" class="gold">OK</button>';
+    balk.querySelector('button').addEventListener('click', () => balk.remove());
+    document.body.append(balk);
+  }
+  balk.querySelector('p').textContent = tekst;
+  if (window.sfx && sfx.tick) try { sfx.tick(); } catch {}
+});
+
 // ---------- Reflectie na een toets (wens 25 nov, punt 10) ----------
 // Algemeen (Jorn 26 nov): hoe zeker was je (3 smileys), wat was moeilijk, wat ging goed. Mag leeg blijven.
 const refl = { zeker: null };

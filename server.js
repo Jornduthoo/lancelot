@@ -920,11 +920,14 @@ setInterval(() => stemSoon(0), 15 * 60 * 1000).unref();
 // De Live-kaders op het startscherm (26 nov): elk scherm krijgt alleen de taken die het open heeft (hooguit drie),
 // niet de hele lijst. Zo blijft het startscherm snel, ook met veel taken.
 const LIVE_KIJKERS = 'live-kijkers';
+const LES_KIJKERS = 'les-kijkers';
 function takenNaarBord() {
   const r = io.sockets.adapter.rooms.get(TAKEN_KIJKERS);
   const lv = io.sockets.adapter.rooms.get(LIVE_KIJKERS);
-  if ((r && r.size) || (lv && lv.size)) {
+  const les = io.sockets.adapter.rooms.get(LES_KIJKERS);
+  if ((r && r.size) || (lv && lv.size) || (les && les.size)) {
     const lijst = taken.lijst();
+    if (les && les.size) io.to(LES_KIJKERS).emit('les-taken', { taken: lesTaken(lijst) });
     if (r && r.size) io.to(TAKEN_KIJKERS).emit('tk-lijst', lijst);
     if (lv && lv.size) {
       for (const id of lv) {
@@ -935,6 +938,9 @@ function takenNaarBord() {
   }
   vandaagSoon();
 }
+// Les › Live (nieuwe indeling, 4 dec): één kaartje per leerling met al zijn open taken. Alleen wat nu open staat.
+// De Chromebooks komen via cb-lijst, de hulpvragen via hulp-lijst (dezelfde gegevens als Namen en Chromebooks).
+const lesTaken = lijst => lijst.filter(t => !t.dicht && !t.vanaf);
 function liveVan(lijst, ids) {
   const wil = new Set(ids || []);
   return lijst.filter(t => wil.has(t.id));
@@ -1036,7 +1042,7 @@ function juniorSoon() {
 }
 
 // De leerkrachtenschermen, elk bij zijn adres.
-const PAGINAS = [['/host', 'host.html'], ['/rondetafel', 'rondetafel.html'], ['/toren', 'toren.html'], ['/schattenjacht', 'schattenjacht.html'], ['/laserslag', 'laserslag.html'], ['/ridderrace', 'ridderrace.html'], ['/kristalroof', 'kristalroof.html'], ['/verrader', 'verrader.html'], ['/burchtbouwers', 'burchtbouwers.html'], ['/duel', 'duel.html'], ['/packnight', 'packnight.html'], ['/strijdrossen', 'strijdrossen.html'], ['/gauntlet', 'gauntlet.html'], ['/ridder-royale', 'royale.html'], ['/sterrenvreter', 'sterrenvreter.html'], ['/ridderslang', 'ridderslang.html'], ['/burchtstorm', 'burchtstorm.html'], ['/poortwacht', 'poortwacht.html'], ['/neonvlucht', 'neonvlucht.html'], ['/diepboor', 'diepboor.html'], ['/raketridder', 'raketridder.html'], ['/splijtzwaard', 'splijtzwaard.html'], ['/wankelwagen', 'wankelwagen.html'], ['/plasmapoort', 'plasmapoort.html'], ['/tuimelridder', 'tuimelridder.html'], ['/hooibergjacht', 'hooibergjacht.html'], ['/zwermwacht', 'zwermwacht.html'], ['/haakridder', 'haakridder.html'], ['/kegelridder', 'kegelridder.html'], ['/kolkridder', 'kolkridder.html'], ['/neoncamelot', 'neoncamelot.html'], ['/titanenstrijd', 'titanenstrijd.html'], ['/banierveld', 'banierveld.html'], ['/pixelridder', 'pixelridder.html'], ['/robomol', 'robomol.html'], ['/kerker', 'kerker.html'], ['/hofschilder', 'hofschilder.html'], ['/robopaarden', 'robopaarden.html'], ['/neonduel', 'neonduel.html'], ['/leraarbaas', 'leraarbaas.html'], ['/cybergalaga', 'cybergalaga.html'], ['/bomberknight', 'bomberknight.html'], ['/rijk', 'rijk.html'], ['/oefenblad', 'oefenblad.html'], ['/proef', 'proef.html'], ['/proef-print', 'proef-print.html'], ['/proef-proberen', 'proef-proberen.html'], ['/reeks', 'reeks.html'], ['/wapenkamer', 'wapenkamer.html'], ['/kringgesprek', 'kringgesprek.html'], ['/kronieken', 'kronieken.html'], ['/zonnewijzer', 'zonnewijzer.html'], ['/zegelrol', 'zegelrol.html'], ['/zegelrol-print', 'zegelrol-print.html'], ['/postduif', 'postduif.html'], ['/postduif-print', 'postduif-print.html'], ['/oefenblad-print', 'oefenblad-print.html'], ['/klas', 'klas.html'], ['/zorg', 'zorg.html'], ['/taken', 'taken.html'], ['/opvolgen', 'opvolgen.html'], ['/zorg-fiche', 'zorg-fiche.html'], ['/runenraadsel', 'runenraadsel.html'], ['/lezen', 'lezen.html'], ['/ontdek-beheer', 'ontdek-beheer.html'], ['/klaseiland', 'klaseiland.html'], ['/netwerk', 'netwerk.html'], ['/chromebooks', 'chromebooks.html'], ['/scherm-sturen', 'scherm-sturen.html'], ['/welkom', 'welkom.html'], ['/privacy', 'privacy.html']];
+const PAGINAS = [['/host', 'host.html'], ['/rondetafel', 'rondetafel.html'], ['/toren', 'toren.html'], ['/schattenjacht', 'schattenjacht.html'], ['/laserslag', 'laserslag.html'], ['/ridderrace', 'ridderrace.html'], ['/kristalroof', 'kristalroof.html'], ['/verrader', 'verrader.html'], ['/burchtbouwers', 'burchtbouwers.html'], ['/duel', 'duel.html'], ['/packnight', 'packnight.html'], ['/strijdrossen', 'strijdrossen.html'], ['/gauntlet', 'gauntlet.html'], ['/ridder-royale', 'royale.html'], ['/sterrenvreter', 'sterrenvreter.html'], ['/ridderslang', 'ridderslang.html'], ['/burchtstorm', 'burchtstorm.html'], ['/poortwacht', 'poortwacht.html'], ['/neonvlucht', 'neonvlucht.html'], ['/diepboor', 'diepboor.html'], ['/raketridder', 'raketridder.html'], ['/splijtzwaard', 'splijtzwaard.html'], ['/wankelwagen', 'wankelwagen.html'], ['/plasmapoort', 'plasmapoort.html'], ['/tuimelridder', 'tuimelridder.html'], ['/hooibergjacht', 'hooibergjacht.html'], ['/zwermwacht', 'zwermwacht.html'], ['/haakridder', 'haakridder.html'], ['/kegelridder', 'kegelridder.html'], ['/kolkridder', 'kolkridder.html'], ['/neoncamelot', 'neoncamelot.html'], ['/titanenstrijd', 'titanenstrijd.html'], ['/banierveld', 'banierveld.html'], ['/pixelridder', 'pixelridder.html'], ['/robomol', 'robomol.html'], ['/kerker', 'kerker.html'], ['/hofschilder', 'hofschilder.html'], ['/robopaarden', 'robopaarden.html'], ['/neonduel', 'neonduel.html'], ['/leraarbaas', 'leraarbaas.html'], ['/cybergalaga', 'cybergalaga.html'], ['/bomberknight', 'bomberknight.html'], ['/rijk', 'rijk.html'], ['/oefenblad', 'oefenblad.html'], ['/proef', 'proef.html'], ['/proef-print', 'proef-print.html'], ['/proef-proberen', 'proef-proberen.html'], ['/reeks', 'reeks.html'], ['/wapenkamer', 'wapenkamer.html'], ['/kringgesprek', 'kringgesprek.html'], ['/kronieken', 'kronieken.html'], ['/zonnewijzer', 'zonnewijzer.html'], ['/zegelrol', 'zegelrol.html'], ['/zegelrol-print', 'zegelrol-print.html'], ['/postduif', 'postduif.html'], ['/postduif-print', 'postduif-print.html'], ['/oefenblad-print', 'oefenblad-print.html'], ['/klas', 'klas.html'], ['/zorg', 'zorg.html'], ['/taken', 'taken.html'], ['/opvolgen', 'opvolgen.html'], ['/live', 'live.html'], ['/zorg-fiche', 'zorg-fiche.html'], ['/runenraadsel', 'runenraadsel.html'], ['/lezen', 'lezen.html'], ['/ontdek-beheer', 'ontdek-beheer.html'], ['/klaseiland', 'klaseiland.html'], ['/netwerk', 'netwerk.html'], ['/chromebooks', 'chromebooks.html'], ['/scherm-sturen', 'scherm-sturen.html'], ['/welkom', 'welkom.html'], ['/privacy', 'privacy.html']];
 
 // Het leerkrachtenscherm werkt op de pc waar de server draait (meestal het digibord),
 // en op een tweede scherm dat de leerkracht met een koppelcode koppelde (de bureau-pc).
@@ -1895,6 +1901,14 @@ io.on('connection', socket => {
     });
     if (host) {
       socket.on('hulp-lijst', (arg, cb) => { if (typeof cb === 'function') cb(hulp.lijst()); });
+      // Les › Live: een tip naar één leerling (Mijn taken toont hem bovenaan, tot de leerling hem wegtikt).
+      socket.on('les-tip', (arg, cb) => {
+        const naam = String((arg && arg.naam) || '').trim();
+        const tekst = String((arg && arg.tekst) || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+        if (!naam || !tekst) { if (typeof cb === 'function') cb({ error: 'Typ eerst een tip.' }); return; }
+        io.to(kamer(naam)).emit('tip', { tekst, tijd: new Date().toISOString() });
+        if (typeof cb === 'function') cb({ ok: true });
+      });
       socket.on('hulp-geholpen', (arg, cb) => {
         const naam = arg && arg.naam;
         const r = hulp.weg({ naam });
@@ -2497,6 +2511,7 @@ io.on('connection', socket => {
       socket.join(LIVE_KIJKERS);
       return { taken: liveVan(taken.lijst(), lijst) };
     }));
+    socket.on('les-taken', handle(() => { socket.join(LES_KIJKERS); return { taken: lesTaken(taken.lijst()) }; }));
     // Mijn klas › Opvolgen: leerlingen × taken en toetsen.
     socket.on('pt-telt', handle(arg => { const r = punten.zet(arg || {}); takenNaarBord(); syncSoon(); return r; }));
     // Herkansing alleen als de leerkracht het zegt: koppelen of ontkoppelen ("Dit is geen herkansing").
