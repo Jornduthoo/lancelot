@@ -1415,6 +1415,8 @@ connector.init({
     naKlas: () => syncSoon(),
     naEer: () => { io.emit('bu-eer'); eilandSoon(); },
     naPlanning: () => { io.to('host').emit('zw-gewijzigd'); syncSoon(); },
+    // Les (src/connector-les.js): de Chromebooks, met dezelfde acties als de knoppen (pas na het starten beschikbaar).
+    chromebooks: () => { try { return cbServer.doe; } catch { return null; } },
     gezondheid: () => {
       const b = (() => { try { return bijwerken.view(); } catch { return {}; } })();
       const lm = (() => { try { return lesmap.view(); } catch { return {}; } })();

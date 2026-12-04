@@ -830,6 +830,8 @@ TOOLS.push(...require('./connector-bouw').maak({ fout, toetsBestaat, isGegeven, 
 TOOLS.push(...require('./connector-peilen').maak({ fout, mapMaken, hooks: () => hooks, tool: n => TOOLS.find(x => x.name === n) }));
 // Deel 4: Runenraadsel, Het rijk van Lancelot, Mijn klas en de Zonnewijzer (src/connector-klas.js).
 TOOLS.push(...require('./connector-klas').maak({ fout, hooks: () => hooks }));
+// Deel 5: Les, wat er nu in de klas gebeurt (Live) en de Chromebooks (src/connector-les.js).
+TOOLS.push(...require('./connector-les').maak({ fout, hooks: () => hooks }));
 
 // De antwoorden van de connector zelf (src/connector.js), voor de assistent.
 const TEKST = {
