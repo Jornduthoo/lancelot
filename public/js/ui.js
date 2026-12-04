@@ -846,9 +846,9 @@
   const DEUREN = [['voorbereiden', 'Voorbereiden'], ['les', 'Les'], ['opvolgen', 'Opvolgen'], ['klas', 'Klas']];
   const DEUR_IC = { voorbereiden: 'maken', les: 'les', opvolgen: 'resultaten', klas: 'huis' };
   const DEUR_PAD = {
-    voorbereiden: ['oefenblad', 'proef', 'reeks'],
+    voorbereiden: ['oefenblad', 'proef', 'reeks', 'taken'],
     les: ['rondetafel', 'kringgesprek', 'wapenkamer', 'zonnewijzer', 'kronieken', 'chromebooks', 'live', 'runenraadsel', 'ontdek-beheer'],
-    opvolgen: ['opvolgen', 'taken', 'zorg', 'lezen', 'zegelrol', 'postduif'],
+    opvolgen: ['opvolgen', 'zorg', 'lezen', 'zegelrol', 'postduif'],
     klas: ['klas'],
     geen: ['host', 'netwerk', 'welkom', 'privacy', 'koppel'],
   };

@@ -41,3 +41,23 @@ test('de server zet de indeling in elke pagina, standaard nieuw, en Zoals vroege
   const css = fs.readFileSync(path.join(ROOT, 'public', 'style.css'), 'utf8');
   assert.match(css, /html\[data-indeling="nieuw"\] \.realms \.realm\.oud-blok/);
 });
+
+test('Klas toont geen dubbels: Klasindeling zit in Klastools, Chromebooks in Les (Jorn 4 dec)', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'host.html'), 'utf8');
+  const a = html.indexOf('id="realm-klas"');
+  const klas = html.slice(a, html.indexOf('</div></div>', a));
+  assert.ok(!klas.includes('wapenkamer#indeling') && !klas.includes('data-ga="/chromebooks"'));
+  assert.ok(klas.includes('data-ga="/klas"'));
+});
+
+test('elke deur zonder dubbels: één plek per scherm (Jorn 4 dec, "ik wil duidelijkheid")', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'host.html'), 'utf8');
+  const doelen = [];
+  for (const r of ['voorbereiden', 'les', 'opvolgen', 'klas']) {
+    const a = html.indexOf(`id="realm-${r}"`);
+    const stuk = html.slice(a, html.indexOf('</div></div>', a));
+    for (const m of stuk.matchAll(/data-(?:ga|nieuw-tab|rijk-link|klik)="([^"]+)"/g)) doelen.push(m[1].replace(/\?start=1$/, ''));
+  }
+  const dubbel = doelen.filter((d, i) => doelen.indexOf(d) !== i);
+  assert.deepStrictEqual(dubbel, []);
+});
