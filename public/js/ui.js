@@ -648,6 +648,8 @@
       socket.on('skin', id => { if (id && id !== skinNu()) location.reload(); });
       // Een andere indeling gekozen (nieuw of zoals vroeger): dit scherm opnieuw laden.
       socket.on('indeling', id => { if (id && id !== document.documentElement.dataset.indeling) location.reload(); });
+      // De eerste Chromebook met de extensie is verbonden: de Chromebook-knoppen verschijnen (html[data-cb]).
+      socket.on('cb-verbonden', () => { document.documentElement.dataset.cb = 'ja'; });
       // Een andere taal gekozen: dit scherm opnieuw laden, dan komt het woordenboek mee.
       socket.on('taal', id => { if (id && id !== taalNu) location.reload(); });
       // Na een update (de server startte opnieuw): dit scherm laadt zichzelf opnieuw met de nieuwe versie.
@@ -884,7 +886,7 @@
     ['Peilingen', '/rondetafel'], ['Kringgesprek', '/kringgesprek'], ['Spelen', '/host#arena'], ['Klastools', '/host#wapenkamer'],
     ['Leerling kiezen', '/wapenkamer#lot'], ['Groepjes', '/wapenkamer#banieren'], ['Timer', '/wapenkamer#zandloper'], ['Klastaken', '/wapenkamer#wachtlijst'],
     ['Geluidsmeter', '/wapenkamer#stilte'], ['Stoplicht', '/wapenkamer#werklicht'], ['Dobbelstenen', '/wapenkamer#runensteen'], ['Opdracht', '/wapenkamer#heraut'],
-    ['Klasindeling', '/wapenkamer#indeling'], ['Live', '/live'], ['Hulp', '/live'], ['Schermen', '/chromebooks?schermen'], ['Chromebooks', '/chromebooks'], ['Chromebooks verbinden', '/chromebooks#installeren'], ['Opvolgen', '/opvolgen'],
+    ['Klasindeling', '/wapenkamer#indeling'], ['Live', '/live'], ['Hulp', '/live'], ...(document.documentElement.dataset.cb === 'nee' ? [] : [['Schermen', '/chromebooks?schermen'], ['Chromebooks', '/chromebooks']]), ['Chromebooks verbinden', '/host?instellingen=chromebooks'], ['Opvolgen', '/opvolgen'],
     ['Toetsen verbeteren', '/proef#resultaten'], ['Zorg', '/zorg'], ['Doelen', '/klas#doelen'], ['Logboek', '/klas#logboek'], ['Lezen', '/lezen'],
     ['Rapporten', '/zegelrol', 1], ['Brief voor thuis', '/postduif', 1], ['Mijn klas', '/klas'], ['Toetsen mailen', '/klas#mail'], ['Het Klaseiland', '/klaseiland'],
     ['Het rijk van Lancelot', '/ontdek-beheer'], ['Het Runenraadsel', '/runenraadsel'], ['Instellingen', '/host?instellingen'], ['Netwerk werkt niet?', '/netwerk']];

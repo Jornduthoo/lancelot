@@ -3035,3 +3035,16 @@ html[data-indeling="nieuw"] #klas-tabs { display: none !important; }
 .alleen-balk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: rgb(var(--k-goud) / .1); border: 1px solid rgb(var(--k-goud) / .5); }
 .alleen-balk strong { font-size: 1.15rem; }
 .alleen-balk.hidden { display: none; }
+
+/* Instellingen › Chromebooks verbinden (Jorn 4 dec). */
+.cb-in-stand { font-weight: 700; margin: 0 0 8px; }
+.cb-in-stand.aan { color: rgb(var(--k-groen)); }
+.cb-in-stappen { margin: 10px 0; padding-left: 22px; }
+.cb-in-stappen li { margin: 10px 0; }
+.cb-in-stappen .button { margin-left: 6px; }
+.cb-in-bericht { display: block; width: 100%; margin: 8px 0 0; font-size: .9rem; line-height: 1.4; resize: vertical; }
+html[data-cb="nee"] .cb-in-meer { display: none; }
+
+/* Nog nooit een Chromebook met de extensie verbonden (Jorn 4 dec): geen Schermen en geen Chromebook-knoppen.
+   Zodra de eerste Chromebook verbindt, wordt html[data-cb] "ja" en verschijnt alles vanzelf. */
+html[data-cb="nee"] :is([data-nieuw-tab="/chromebooks?schermen"], .lv-cb, .lv-leg-cb, .lv-filter[data-filter="buiten"], .cb-bord, .cb-stand-knop) { display: none !important; }

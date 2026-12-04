@@ -106,7 +106,7 @@
       <button class="realm nieuw-blok" data-realm="les">
         <img class="tile-icon" src="/img/icons/les.webp" alt="">
         <strong>Les</strong>
-        <span>Live, schermen, spelen en je planning.</span>
+        <span>Live, spelen en je planning.</span>
         <b class="hulp-teller hidden" data-hulp-teller></b>
       </button>
       <button class="realm nieuw-blok" data-realm="opvolgen">
@@ -1017,9 +1017,19 @@
       <div class="actions"><a class="button" id="junior-open" href="/junior-leerkracht">Open LANcelot Junior</a></div>
     </div>
     <div class="panel form" id="chromebooks-panel" data-tab="chromebooks">
-      <h3>Chromebooks verbinden</h3>
-      <p class="muted small">Werken je leerlingen op Chromebooks? Met de LANcelot-extensie zie je in Les › Live en Les › Schermen wie buiten LANcelot zit, stuur je iedereen terug en zet je de Chromebooks vast. De stappen staan bij Installeren.</p>
-      <div class="actions"><a class="button" href="/chromebooks#installeren" target="_blank" rel="noopener">🔌 Chromebooks verbinden</a><a class="button secondary" href="/chromebooks" target="_blank" rel="noopener">⚙ Alle Chromebook-instellingen</a></div>
+      <h3>Chromebooks verbinden<details class="hulp"><summary aria-label="Uitleg">?</summary><p>De LANcelot-extensie op de Chromebooks van je klas meldt welke site openstaat. Daarmee zie je in Les › Live wie buiten LANcelot zit, stuur je iedereen terug, zet je de Chromebooks vast op LANcelot en zie je hun schermen in Les › Schermen. Zonder Chromebooks werkt alles gewoon: dan zie je die knoppen niet.</p></details></h3>
+      <p class="cb-in-stand" id="cb-in-stand"></p>
+      <p class="muted small">Werken je leerlingen op Chromebooks van de school? Dan zet de ICT'er van je school de extensie er één keer op, via Google Admin. Dat duurt ongeveer 20 minuten. Zodra de eerste Chromebook verbonden is, verschijnen Les › Schermen en de Chromebook-knoppen in Live vanzelf.</p>
+      <ol class="cb-in-stappen">
+        <li><strong>Download de extensie.</strong> <a class="button secondary" href="/chromebooks/extensie.zip" download>⬇ Extensie (zip)</a></li>
+        <li><strong>Stuur dit bericht naar de ICT'er van je school</strong>, met de zip erbij. Alles wat die nodig heeft, staat erin, ook het adres van LANcelot op deze pc.
+          <textarea id="cb-in-bericht" class="cb-in-bericht" rows="12" readonly></textarea>
+          <div class="actions"><button type="button" class="secondary" id="cb-in-kopieer">📋 Bericht kopiëren</button></div>
+        </li>
+        <li><strong>Klaar.</strong> Zet een Chromebook van je klas aan en meld je aan met een leerlingaccount. Hier staat dan "verbonden".</li>
+      </ol>
+      <p class="muted small">Belangrijk: LANcelot en de Chromebooks moeten op hetzelfde schoolnetwerk zitten, en deze pc heeft best een vast adres (Instellingen › Netwerk).</p>
+      <div class="actions cb-in-meer"><a class="button secondary" href="/chromebooks" target="_blank" rel="noopener">⚙ Alle Chromebook-instellingen</a></div>
     </div>
     <div class="panel form" id="schermen-panel" data-tab="schermen">
       <h3>Bureau-pc koppelen<details class="hulp"><summary aria-label="Uitleg">?</summary><p>LANcelot draait op het digibord en bewaart daar alles. Met een koppelcode wordt je bureau-pc (of laptop) een tweede leerkrachtscherm: quizzen maken, taken geven, het zorgoverzicht opvolgen of een spel starten. Alles wat je op het ene scherm doet, zie je meteen op het andere. Leerlingen kunnen dit niet: de code werkt maar 10 minuten, één keer, en vervalt na 5 foute pogingen.</p></details></h3>

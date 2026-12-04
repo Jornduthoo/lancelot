@@ -175,7 +175,7 @@ const BEWAAR = ['private', 'max-age=31536000', 'immutable'].join(', ');
 // Hooguit eens per 30 seconden opnieuw bekeken (een update start LANcelot toch opnieuw).
 let beeldMemo = null;
 function beeldVersies() {
-  if (beeldMemo && Date.now() - beeldMemo.t < 30 * 1000) return beeldMemo;
+  if (beeldMemo && Date.now() - beeldMemo.t < 30 * 1000 && beeldMemo.cb === chromebooks.ooitVerbonden()) return beeldMemo;
   const mappen = {};
   const loop = (abs, rel) => {
     let items = [];
@@ -194,8 +194,10 @@ function beeldVersies() {
   // Nieuwe indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. 'oud' = zoals vroeger (Instellingen › Uiterlijk).
   const ind = settings.read().indeling === 'oud' ? 'oud' : 'nieuw';
   // Vóór elk ander script: zet een script img.src = '/img/map/x.webp', dan komt de stempel van de map erbij.
-  const script = `<script>document.documentElement.dataset.indeling='${ind}';${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
-  beeldMemo = { t: Date.now(), mappen, sleutel: sk + ind + json, script };
+  // Chromebooks pas tonen als er ooit een Chromebook met de extensie verbonden was (Jorn 4 dec).
+  const cb = chromebooks.ooitVerbonden();
+  const script = `<script>document.documentElement.dataset.indeling='${ind}';document.documentElement.dataset.cb='${cb ? 'ja' : 'nee'}';${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
+  beeldMemo = { t: Date.now(), mappen, cb, sleutel: sk + ind + (cb ? 'cb' : '') + json, script };
   return beeldMemo;
 }
 const cacheVoor = (req, st) => {
