@@ -99,3 +99,5 @@ body.cb-alleen-schermen .cb-paneel, body.cb-alleen-schermen .cb-tabs, body.cb-al
 body.cb-alleen-schermen main { max-width: 1600px; }
 body.cb-alleen-schermen .cb-schermen { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 html[data-skin="neonburcht"] .cb-scherm { border-radius: 18px; }
+/* Schermen opent in een eigen tabblad (Jorn 4 dec): de knoppenbalk is hier niet nodig. */
+body.cb-alleen-schermen .snelmenu, body.cb-alleen-schermen .kop-vast-rij { display: none !important; }

@@ -92,3 +92,6 @@ html[data-skin="neonburcht"] .lv-p-knop { border-radius: 18px; clip-path: none; 
 
 /* Hulp staat hier op de kaartjes zelf (rood, met ✋ en Geholpen in het paneel): het zwevende hulpkader hoeft niet. Het geluid blijft. */
 .live-host .hulp-bord, .live-host .hulp-wacht { display: none !important; }
+
+/* Live opent in een eigen tabblad (Jorn 4 dec): de knoppenbalk is hier niet nodig. Logo en zoeken blijven. */
+.live-host .snelmenu, .live-host .kop-vast-rij { display: none !important; }
