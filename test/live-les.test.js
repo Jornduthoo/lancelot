@@ -58,3 +58,8 @@ test('Live werkt in beide skins en heeft een vertaling', () => {
     assert.ok(d['💡 Tip geven'] && d['Tip van je leerkracht'], taal);
   }
 });
+
+test('Live en Schermen in een eigen tabblad tonen de knoppenbalk niet (Jorn 4 dec)', () => {
+  assert.ok(lees('public', 'live.css').includes('.live-host .snelmenu, .live-host .kop-vast-rij { display: none !important; }'));
+  assert.ok(lees('public', 'chromebooks.css').includes('body.cb-alleen-schermen .snelmenu, body.cb-alleen-schermen .kop-vast-rij { display: none !important; }'));
+});
