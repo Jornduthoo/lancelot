@@ -3028,3 +3028,6 @@ html[data-skin="neonburcht"] .kop-zoek-lijst { border: 2px solid rgb(var(--k-gou
 .tk-tip div { flex: 1; min-width: 0; }
 .tk-tip strong { color: var(--gold); }
 .tk-tip p { margin: 2px 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+/* Nieuwe indeling (Jorn 4 dec): geen Mijn klas-tabs meer. Opvolgen, Taken, Zorg, Lezen, Doelen en Logboek staan elk op één plek, bij hun eigen deur bovenaan. */
+html[data-indeling="nieuw"] #klas-tabs { display: none !important; }
