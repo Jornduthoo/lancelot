@@ -87,7 +87,37 @@ test('Live: kleuren zie je van ver en geen zwevend Chromebook-kader (Jorn 4 dec,
 test('Chromebooks verbinden is te vinden voor een nieuwe leerkracht (Jorn 4 dec)', () => {
   const host = lees('public', 'host.html');
   assert.ok(host.includes('<button type="button" data-tab="chromebooks">Chromebooks</button>'));
-  assert.ok(host.includes('href="/chromebooks#installeren"'));
+  assert.ok(host.includes('id="cb-in-bericht"') && host.includes('href="/chromebooks/extensie.zip" download'), 'stappen, download en bericht voor de ICT\'er');
   assert.ok(/id="cb-schermen-leeg">[^<]*<a [^>]*href="\/chromebooks#installeren"/.test(lees('public', 'chromebooks.html')), 'lege Schermen-pagina wijst de weg');
-  assert.ok(lees('public', 'js', 'ui.js').includes("['Chromebooks verbinden', '/chromebooks#installeren']"));
+  assert.ok(lees('public', 'js', 'ui.js').includes("['Chromebooks verbinden', '/host?instellingen=chromebooks']"));
+});
+
+test('Chromebook-knoppen pas na de eerste verbonden Chromebook (Jorn 4 dec)', () => {
+  const server = lees('server.js');
+  assert.ok(server.includes("document.documentElement.dataset.cb='${cb ? 'ja' : 'nee'}'"));
+  const css = lees('public', 'style.css');
+  assert.ok(css.includes('html[data-cb="nee"] :is([data-nieuw-tab="/chromebooks?schermen"], .lv-cb, .lv-leg-cb, .lv-filter[data-filter="buiten"], .cb-bord, .cb-stand-knop)'));
+  assert.ok(lees('public', 'js', 'live.js').includes("document.documentElement.dataset.cb !== 'nee' && groep('Chromebook'"));
+  assert.ok(lees('public', 'js', 'ui.js').includes("socket.on('cb-verbonden'"));
+});
+
+test('ooitVerbonden: nieuw = nee, eerste leerling-Chromebook = ja (leerkracht telt niet)', () => {
+  const os = require('os');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lc-cb-'));
+  const oud = process.env.LANCELOT_DATA;
+  process.env.LANCELOT_DATA = dir;
+  for (const k of Object.keys(require.cache)) if (k.includes(`${path.sep}src${path.sep}`)) delete require.cache[k];
+  const cb = require('../src/chromebooks');
+  cb.reset();
+  assert.strictEqual(cb.ooitVerbonden(), false);
+  cb.meld('a', { email: '' });
+  assert.strictEqual(cb.ooitVerbonden(), false, 'een Chrome zonder account is de leerkracht');
+  const r = cb.meld('b', { email: 'emma@school.be', tabs: [] });
+  assert.strictEqual(r.eerste, true);
+  assert.strictEqual(cb.ooitVerbonden(), true);
+  assert.strictEqual(cb.meld('c', { email: 'liam@school.be', tabs: [] }).eerste, false);
+  cb.reset();
+  assert.strictEqual(cb.ooitVerbonden(), true, 'onthouden in de instellingen');
+  if (oud === undefined) delete process.env.LANCELOT_DATA; else process.env.LANCELOT_DATA = oud;
+  for (const k of Object.keys(require.cache)) if (k.includes(`${path.sep}src${path.sep}`)) delete require.cache[k];
 });

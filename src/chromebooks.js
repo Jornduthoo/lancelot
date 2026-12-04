@@ -173,6 +173,24 @@ function schoonTabs(tabs) {
 // Een Chromebook meldt zich (bij elke wissel van tabblad en elke halve minuut).
 // Nooit op slot (Jorn 1 dec, het bord zat vast): een leerkracht-account, een Chrome zonder schoolaccount (geen
 // leerling-Chromebook: die is altijd aangemeld), de pc van LANcelot zelf en een gekoppelde bureau-pc (leerkrachtIp).
+// Ooit een leerling-Chromebook met de extensie verbonden? (Jorn 4 dec: de extensie installeren lukt niet op elke school.)
+// Tot dan tonen Live en Les geen Chromebook-knoppen en geen Schermen; alleen Instellingen › Chromebooks › verbinden.
+// Wie al Chromebooks had (koppelingen of geschiedenis), telt meteen als verbonden.
+let ooitMemo = false;
+function ooitVerbonden() {
+  if (ooitMemo) return true;
+  try {
+    ooitMemo = !!settings.read().cbVerbonden || Object.keys(koppelingen()).length > 0
+      || (fs.existsSync(GESCH()) && fs.readdirSync(GESCH()).some(f => f.endsWith('.json')));
+  } catch { ooitMemo = false; }
+  return ooitMemo;
+}
+function markeerVerbonden() {
+  if (ooitVerbonden()) return false;
+  try { settings.write({ cbVerbonden: new Date().toISOString() }); } catch {}
+  ooitMemo = true;
+  return true;
+}
 function meld(sid, data = {}, ip = '', naamOpIp = () => '', leerkrachtIp = () => false) {
   const email = kort(data.email, 120);
   const adres = String(ip || '').replace(/^::ffff:/, '');
@@ -187,7 +205,7 @@ function meld(sid, data = {}, ip = '', naamOpIp = () => '', leerkrachtIp = () =>
     if (n && klas.match(n)) try { koppel(email, n, true); } catch {}
   }
   bewaarBezoek(email, tabs.find(t => t.actief), nu);
-  return { leerkracht: false };
+  return { leerkracht: false, eerste: markeerVerbonden() };
 }
 function weg(sid) {
   const t = live.get(sid);
@@ -396,7 +414,7 @@ const KIJK_GELDIG = 12000; // een leerkrachtenscherm meldt zich elke 4 s; daarna
 const BEELD_MAX = 600e3;
 const SCHERM_STIL = 9000; // "Mijn scherm sturen" stopt vanzelf als er zo lang geen beeld kwam (venster dicht)
 
-function reset() { live.clear(); open.clear(); dagCache.clear(); vuil.clear(); toegestaan.clear(); koppelCache = null; afstandCode = null; clearTimeout(schrijfTimer); schrijfTimer = null; }
+function reset() { ooitMemo = false; live.clear(); open.clear(); dagCache.clear(); vuil.clear(); toegestaan.clear(); koppelCache = null; afstandCode = null; clearTimeout(schrijfTimer); schrijfTimer = null; }
 
 // ---------- Aan de server hangen ----------
 // io: de socket.io-server. naamOpIp(ip): de naam waarmee iemand vanaf dat adres in LANcelot zit.
@@ -483,7 +501,9 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
     // De stand komt na de eerste melding: dan weet LANcelot wie het is (en of die vandaag elders zit).
     socket.on('meld', data => {
       try {
-        const { leerkracht } = meld(socket.id, data, ip, naamOpIp, leerkrachtIp);
+        const { leerkracht, eerste } = meld(socket.id, data, ip, naamOpIp, leerkrachtIp);
+        // De eerste Chromebook ooit: de Chromebook-knoppen verschijnen meteen op elk leerkrachtenscherm.
+        if (eerste) io.to('host').emit('cb-verbonden');
         if (leerkracht !== socket.data.leerkracht) {
           socket.data.leerkracht = leerkracht;
           if (leerkracht) socket.join('lk'); else socket.leave('lk');
@@ -625,4 +645,4 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
   return { leerkracht, naarBord, doe };
 }
 
-module.exports = { zoek, inToets, isVrij, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
+module.exports = { ooitVerbonden, zoek, inToets, isVrij, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };

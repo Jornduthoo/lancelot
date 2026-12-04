@@ -248,6 +248,45 @@
     if (res.ok) $('sk-zet').textContent = '✓ Snelkoppeling staat klaar';
   });
 
+  // --- Chromebooks verbinden (Jorn 4 dec): de stappen en een kant-en-klaar bericht voor de ICT'er ---
+  // Tot de eerste Chromebook verbonden is, staan Schermen en de Chromebook-knoppen nergens (html[data-cb=nee]).
+  function cbInTeken() {
+    if (!$('cb-in-bericht')) return;
+    socket.emit('cb-lijst', {}, r => {
+      if (!r || r.error) return;
+      const n = (r.toestellen || []).filter(t => !t.nietHier).length;
+      const ooit = document.documentElement.dataset.cb === 'ja';
+      $('cb-in-stand').textContent = n ? `✓ ${n === 1 ? '1 Chromebook is nu verbonden.' : `${n} Chromebooks zijn nu verbonden.`}`
+        : ooit ? '✓ Er was al een Chromebook verbonden. Nu is er geen enkele aan.' : 'Nog geen Chromebook verbonden.';
+      $('cb-in-stand').classList.toggle('aan', !!(n || ooit));
+      const beleid = JSON.stringify({ server: { Value: r.adres || 'http://ADRES-VAN-LANCELOT:3000' } });
+      $('cb-in-bericht').value = [
+        'Hallo,',
+        '',
+        'In mijn klas gebruik ik LANcelot. Kan jij de extensie "LANcelot in de klas" op de Chromebooks van mijn klas zetten? De zip zit in bijlage.',
+        '',
+        '1. Chrome Web Store: ga met het schoolaccount naar https://chrome.google.com/webstore/devconsole, kies Nieuw item en upload de zip. Zet de zichtbaarheid op Privé, alleen voor ons domein. Google keurt ze meestal binnen een paar dagen goed.',
+        '2. Google Admin: maak onder de leerlingen een organisatie-eenheid voor mijn klas en zet mijn leerlingen erin.',
+        '3. Apparaten › Chrome › Apps en extensies › Gebruikers en browsers › mijn klas: voeg de extensie toe (tabblad Privé) met Installatie forceren + vastzetten in browserwerkbalk.',
+        `4. Plak bij die extensie onder Beleid voor extensies: ${beleid}`,
+        '5. Zet in dezelfde eenheid: Incognitomodus niet toestaan, Gastmodus uit, Ontwikkelaarstools nooit, Taakbeheer: geen processen beëindigen.',
+        '',
+        'De extensie meldt alleen op school welke site openstaat, zodat ik leerlingen terug naar LANcelot kan sturen. Thuis meldt ze niets.',
+        '',
+        'Bedankt!',
+      ].join('\n');
+    });
+  }
+  if ($('cb-in-kopieer')) {
+    $('cb-in-kopieer').addEventListener('click', () => {
+      Ui.kopieer($('cb-in-bericht').value);
+      Ui.melding('Het bericht staat klaar om te plakken, in een mail naar de ICT\'er.');
+    });
+    for (const b of document.querySelectorAll('#set-tabs [data-tab="chromebooks"]')) b.addEventListener('click', cbInTeken);
+    socket.on('connect', cbInTeken);
+    socket.on('cb-verbonden', cbInTeken);
+  }
+
   // --- Bureau-pc: een tweede leerkrachtscherm koppelen ---
   let adres = '';
   let sc = { lijst: [], code: null, extern: false };

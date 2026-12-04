@@ -351,7 +351,8 @@ function tekenPaneel() {
     knop('🩺 Zorg', 'Notities en afspraken', () => nieuwTab('/zorg?naam=' + encodeURIComponent(l.naam))),
   ]);
   const c = p.cb;
-  const cbGroep = groep('Chromebook', [
+  // Nog nooit een Chromebook verbonden (html[data-cb=nee]): geen Chromebook-knoppen.
+  const cbGroep = document.documentElement.dataset.cb !== 'nee' && groep('Chromebook', [
     c && !p.elders && knop(groot ? '🖥 Scherm klein' : '🖥 Scherm groot', 'Zijn scherm hier bekijken', () => { st.groot = groot ? '' : c.sid; meldKijken(); tekenPaneel(); }),
     groot && c.toets && ((st.cb && st.cb.instellingen) || {}).wazig !== false && knop(onthuld.has(c.sid) ? '🌫 Weer wazig' : '👁 Toch tonen', 'Tijdens de toets is het beeld wazig', () => { if (onthuld.has(c.sid)) onthuld.delete(c.sid); else onthuld.add(c.sid); teken(); }),
     c && !p.elders && knop('↩ Terug naar LANcelot', 'Deze Chromebook', () => socket.emit('cb-terug', { sid: c.sid }, r => { if (!fout(r)) Ui.melding(`De Chromebook van ${naam} gaat naar LANcelot.`); })),
