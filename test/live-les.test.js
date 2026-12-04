@@ -77,3 +77,9 @@ test('Resultaten in Live toont alleen die leerling (Jorn 4 dec)', () => {
   assert.ok(!js.includes('const rijen = data.rijen;'), 'beide tabellen filteren op de leerling');
   assert.ok(lees('public', 'opvolgen.html').includes('id="op-alleen"'));
 });
+
+test('Live: kleuren zie je van ver en geen zwevend Chromebook-kader (Jorn 4 dec, foto van het bord)', () => {
+  const css = lees('public', 'live.css');
+  assert.ok(css.includes('.live-host .cb-bord, .live-host .cb-stand-knop { display: none !important; }'));
+  for (const k of ['klaar', 'achter', 'buiten', 'hulp']) assert.ok(new RegExp(`\\.lv-kaart\\.${k}[^{]*\\{ background: linear-gradient\\(rgb\\(var\\(--k-[a-z]+\\) / \\.(3|4|5)`).test(css), k);
+});

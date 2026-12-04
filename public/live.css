@@ -92,6 +92,27 @@ html[data-skin="neonburcht"] .lv-p-knop { border-radius: 18px; clip-path: none; 
 
 /* Hulp staat hier op de kaartjes zelf (rood, met ✋ en Geholpen in het paneel): het zwevende hulpkader hoeft niet. Het geluid blijft. */
 .live-host .hulp-bord, .live-host .hulp-wacht { display: none !important; }
+/* Wie niet in LANcelot zit, staat hier oranje op de kaartjes; de Chromebook-knoppen staan bovenaan (Jorn 4 dec): geen zwevend kader of knop. */
+.live-host .cb-bord, .live-host .cb-stand-knop { display: none !important; }
 
 /* Live opent in een eigen tabblad (Jorn 4 dec): de knoppenbalk is hier niet nodig. Logo en zoeken blijven. */
 .live-host .snelmenu, .live-host .kop-vast-rij { display: none !important; }
+
+/* Op het bord moet je de kleur van ver zien (Jorn 4 dec, foto): dikke rand en het hele kaartje gekleurd. Na de skins, zodat het altijd wint. */
+.lv-kaart.klaar, .lv-kaart.achter, .lv-kaart.slot, .lv-kaart.buiten, .lv-kaart.hulp { border-width: 6px; }
+.lv-kaart.slot { border-width: 8px; }
+.lv-kaart.klaar { background: linear-gradient(rgb(var(--k-groen) / .38), rgb(var(--k-groen) / .38)), rgb(var(--k-panel)); }
+.lv-kaart.achter, .lv-kaart.slot { background: linear-gradient(rgb(var(--k-goud) / .38), rgb(var(--k-goud) / .38)), rgb(var(--k-panel)); }
+.lv-kaart.buiten { background: linear-gradient(rgb(var(--k-oranje) / .45), rgb(var(--k-oranje) / .45)), rgb(var(--k-panel)); }
+.lv-kaart.hulp { background: linear-gradient(rgb(var(--k-rood) / .5), rgb(var(--k-rood) / .5)), rgb(var(--k-panel)); }
+.lv-kaart.klaar .lv-k-wat, .lv-kaart.achter .lv-k-wat, .lv-kaart.slot .lv-k-wat, .lv-kaart.buiten .lv-k-open { color: rgb(var(--k-tekst)); }
+.lv-kaart:is(.klaar, .achter, .slot, .buiten, .hulp) .lv-k-taak { color: rgb(var(--k-tekst) / .85); }
+html[data-skin="neonburcht"] .lv-kaart.klaar { box-shadow: 0 0 22px rgb(var(--k-groen) / .55); }
+html[data-skin="neonburcht"] .lv-kaart.achter, html[data-skin="neonburcht"] .lv-kaart.slot { box-shadow: 0 0 22px rgb(var(--k-goud) / .55); }
+html[data-skin="neonburcht"] .lv-kaart.buiten { box-shadow: 0 0 24px rgb(var(--k-oranje) / .65); }
+html[data-skin="neonburcht"] .lv-kaart.hulp { box-shadow: 0 0 26px rgb(var(--k-rood) / .7); }
+.lv-l { width: 22px; height: 16px; border-width: 4px; }
+.lv-l.hulp { background: rgb(var(--k-rood) / .5); }
+.lv-l.buiten { background: rgb(var(--k-oranje) / .45); }
+.lv-l.achter, .lv-l.slot { background: rgb(var(--k-goud) / .38); }
+.lv-l.klaar { background: rgb(var(--k-groen) / .38); }
