@@ -97,31 +97,53 @@
     <!-- Toetsen die lopen of nog te verbeteren zijn: alleen als "Vandaag" uit staat (anders staan ze daar). -->
     <a class="toets-banier hidden" id="toets-banier" href="/proef#resultaten"><span id="toets-banier-tekst"></span> <b>Bekijk ▶</b></a>
     <div class="realms">
-      <button class="realm" data-realm="arena">
+      <!-- Nieuwe indeling (Jorn 4 dec): vier deuren in de volgorde van je dag. Zoals vroeger = Instellingen › Uiterlijk › Indeling. -->
+      <button class="realm nieuw-blok" data-realm="voorbereiden">
+        <img class="tile-icon" src="/img/icons/smidse.webp" alt="">
+        <strong>Voorbereiden</strong>
+        <span>Quizzen, oefenbladen, toetsen en taken klaarzetten.</span>
+      </button>
+      <button class="realm nieuw-blok" data-realm="les">
+        <img class="tile-icon" src="/img/icons/taken.webp" alt="">
+        <strong>Les</strong>
+        <span>Live, schermen, spelen en je planning.</span>
+        <b class="hulp-teller hidden" data-hulp-teller></b>
+      </button>
+      <button class="realm nieuw-blok" data-realm="opvolgen">
+        <img class="tile-icon" src="/img/icons/resultaten.webp" alt="">
+        <strong>Opvolgen</strong>
+        <span>Verbeteren, resultaten, zorg en rapport.</span>
+      </button>
+      <button class="realm nieuw-blok" data-realm="klas">
+        <img class="tile-icon" src="/img/icons/mijn-klas.webp" alt="">
+        <strong>Klas</strong>
+        <span>Namen, niveaus, klasindeling en Chromebooks.</span>
+      </button>
+      <button class="realm oud-blok" data-realm="arena">
         <img class="tile-icon" src="/img/icons/arena.webp" alt="">
         <strong>Spelen</strong>
         <span>Spelen en oefenen met de hele klas, met je eigen quizzen.</span>
         <em class="tag">De Arena</em>
       </button>
-      <button class="realm" data-realm="tafel">
+      <button class="realm oud-blok" data-realm="tafel">
         <img class="tile-icon" src="/img/icons/ronde-tafel.webp" alt="">
         <strong>Peilen</strong>
         <span>Vragen aan de klas: polls, woordwolken, voorkennis en kringgesprekken.</span>
         <em class="tag">De Ronde Tafel</em>
       </button>
-      <button class="realm" data-realm="smidse">
+      <button class="realm oud-blok" data-realm="smidse">
         <img class="tile-icon" src="/img/icons/smidse.webp" alt="">
         <strong>Maken</strong>
         <span>Smeed je eigen quizzen, oefenbladen en toetsen, met of zonder AI.</span>
         <em class="tag">De Smidse</em>
       </button>
-      <button class="realm" data-realm="wapenkamer">
+      <button class="realm oud-blok" data-realm="wapenkamer">
         <img class="tile-icon" src="/img/icons/wapenkamer.webp" alt="">
         <strong>Klastools</strong>
         <span>Klastools op het bord: kiezen, groepjes, timer en meer.</span>
         <em class="tag">De Wapenkamer</em>
       </button>
-      <button class="realm" data-realm="kronieken">
+      <button class="realm oud-blok" data-realm="kronieken">
         <img class="tile-icon" src="/img/icons/kronieken.webp" alt="">
         <strong>Lesgeven</strong>
         <span>Je methodes, je planning en je klas: lesgeven en opvolgen.</span>
@@ -155,6 +177,161 @@
       <img class="rijk-kop-icoon" id="rijk-kop-icoon" src="" alt="">
       <h2 id="rijk-kop-naam"></h2>
     </div>
+    <!-- De vier deuren van de nieuwe indeling. Elke tegel opent een plek die al bestond: niets is verhuisd of omgezet. -->
+    <div class="realm-panel hidden" id="realm-voorbereiden"><div class="modules">
+      <button class="module" data-klik="home-quizzen">
+        <img class="tile-icon" src="/img/icons/quizzen.webp" alt="">
+        <strong>Quizzen</strong>
+        <span>Een quiz werkt in elk spel. Maak er een met AI of zelf.</span>
+      </button>
+      <button class="module" data-ga="/oefenblad">
+        <img class="tile-icon" src="/img/icons/oefenblad.webp" alt="">
+        <strong>Oefenbladen</strong>
+        <span>Live oefenen op de Chromebooks of op papier, met verbeterblad.</span>
+      </button>
+      <button class="module" data-ga="/proef">
+        <img class="tile-icon" src="/img/icons/proef.webp" alt="">
+        <strong>Toetsen</strong>
+        <span>Een toets beveiligd afnemen, ook vanuit je eigen pdf. Verbeteren met punten.</span>
+      </button>
+      <button class="module" data-ga="/reeks">
+        <img class="tile-icon" src="/img/icons/oefenblad-ai.webp" alt="">
+        <strong>Reeks per les</strong>
+        <span>Voor elke les in één keer een quiz en een oefenblad, met AI.</span>
+      </button>
+      <button class="module" data-ga="/taken">
+        <img class="tile-icon" src="/img/icons/taken.webp" alt="">
+        <strong>Taak geven</strong>
+        <span>Een oefenblad, quiz of toets voor een of meer leerlingen, elk op zijn niveau.</span>
+      </button>
+      <button class="module niet-in-store" data-ga="/zonnewijzer">
+        <img class="tile-icon" src="/img/icons/zonnewijzer.webp" alt="">
+        <strong>Planning</strong>
+        <span>Je lesroosters en je weekplanning.</span>
+      </button>
+      <button class="module niet-in-store" data-ga="/kronieken">
+        <img class="tile-icon" src="/img/icons/kronieken.webp" alt="">
+        <strong>Mijn methodes</strong>
+        <span>Je bordboeken, handleidingen en kopieerbladen per vak en blok.</span>
+      </button>
+      <button class="module" data-ga="/rondetafel">
+        <img class="tile-icon" src="/img/icons/ronde-tafel.webp" alt="">
+        <strong>Peilingen</strong>
+        <span>Polls, stellingen en woordwolken klaarzetten, ook om voorkennis te peilen.</span>
+      </button>
+      </div></div>
+    <div class="realm-panel hidden" id="realm-les"><div class="modules">
+      <button class="module niet-in-store" data-ga="/zonnewijzer">
+        <img class="tile-icon" src="/img/icons/zonnewijzer.webp" alt="">
+        <strong>Dagplanning</strong>
+        <span>Wat staat er vandaag op het programma, met het doel van elke les.</span>
+      </button>
+      <button class="module" data-nieuw-tab="/taken" data-niet-gelijk>
+        <img class="tile-icon" src="/img/icons/taken.webp" alt="">
+        <strong>Live</strong>
+        <span>Elke leerling een kaartje: waar zit wie en hoe ver. Opent in een nieuw tabblad.</span>
+        <b class="hulp-teller hidden" data-hulp-teller></b>
+      </button>
+      <button class="module" data-nieuw-tab="/chromebooks#schermen" data-niet-gelijk>
+        <img class="tile-icon" src="/img/icons/wapenkamer.webp" alt="">
+        <strong>Schermen</strong>
+        <span>Alle Chromebooks klein op één scherm. Opent in een nieuw tabblad.</span>
+      </button>
+      <button class="module" data-rijk-link="arena">
+        <img class="tile-icon" src="/img/icons/arena.webp" alt="">
+        <strong>Spelen</strong>
+        <span>Spelen en oefenen met de hele klas, met je eigen quizzen.</span>
+      </button>
+      <button class="module" data-rijk-link="tafel">
+        <img class="tile-icon" src="/img/icons/ronde-tafel.webp" alt="">
+        <strong>Peilen</strong>
+        <span>Vragen aan de klas: polls, woordwolken, voorkennis en kringgesprekken.</span>
+      </button>
+      <button class="module" data-rijk-link="wapenkamer">
+        <img class="tile-icon" src="/img/icons/wapenkamer.webp" alt="">
+        <strong>Klastools</strong>
+        <span>Kiezen, groepjes, timer en meer, op het bord.</span>
+      </button>
+      <button class="module niet-in-store" data-ga="/kronieken">
+        <img class="tile-icon" src="/img/icons/kronieken.webp" alt="">
+        <strong>Bordboeken</strong>
+        <span>Je methode per les meteen op het bord.</span>
+      </button>
+      </div></div>
+    <div class="realm-panel hidden" id="realm-opvolgen"><div class="modules">
+      <button class="module" data-ga="/opvolgen?start=1">
+        <img class="tile-icon" src="/img/icons/mijn-klas.webp" alt="">
+        <strong>Opvolgen</strong>
+        <span>Wie deed wat, en de punten per leerling.</span>
+      </button>
+      <button class="module" data-ga="/taken">
+        <img class="tile-icon" src="/img/icons/taken.webp" alt="">
+        <strong>Gegeven taken</strong>
+        <span>Wie is bezig, wie is klaar, wie moet nog.</span>
+      </button>
+      <button class="module" data-ga="/proef#resultaten">
+        <img class="tile-icon" src="/img/icons/proef.webp" alt="">
+        <strong>Toetsen verbeteren</strong>
+        <span>De resultaten van je toetsen, verbeteren met punten.</span>
+      </button>
+      <button class="module" data-klik="open-results">
+        <img class="tile-icon" src="/img/icons/resultaten.webp" alt="">
+        <strong>Spelresultaten</strong>
+        <span>De resultaten van elke quiz en elk spel, per leerling.</span>
+      </button>
+      <button class="module" data-ga="/zorg">
+        <img class="tile-icon" src="/img/icons/mijn-klas.webp" alt="">
+        <strong>Zorg</strong>
+        <span>Notities en aandachtspunten per leerling.</span>
+      </button>
+      <button class="module" data-ga="/klas#doelen">
+        <img class="tile-icon" src="/img/icons/kronieken.webp" alt="">
+        <strong>Doelen</strong>
+        <span>Welke leerplandoelen je al oefende.</span>
+      </button>
+      <button class="module" data-ga="/lezen">
+        <img class="tile-icon" src="/img/icons/kronieken.webp" alt="">
+        <strong>Lezen</strong>
+        <span>De leescheck per leerling.</span>
+      </button>
+      <button class="module niet-in-store" data-ga="/zegelrol">
+        <img class="tile-icon" src="/img/icons/zegelrol.webp" alt="">
+        <strong>Rapporten</strong>
+        <span>Je rapporten: de toetsen komen er vanzelf in per vak.</span>
+      </button>
+      <button class="module niet-in-store" data-ga="/postduif">
+        <img class="tile-icon" src="/img/icons/postduif.webp" alt="">
+        <strong>Brief voor thuis</strong>
+        <span>Een brief voor thuis per leerling, met de verbeterde toetsen.</span>
+      </button>
+      </div></div>
+    <div class="realm-panel hidden" id="realm-klas"><div class="modules">
+      <button class="module" data-ga="/klas">
+        <img class="tile-icon" src="/img/icons/mijn-klas.webp" alt="">
+        <strong>Mijn klas</strong>
+        <span>Je klaslijst en de niveaus per vak.</span>
+      </button>
+      <button class="module" data-ga="/wapenkamer#indeling">
+        <img class="tile-icon" src="/img/icons/wk-indeling.webp" alt="">
+        <strong>Klasindeling</strong>
+        <span>Bouw je eigen lokaal na: de banken krijgen vanzelf een leerling.</span>
+      </button>
+      <button class="module" data-ga="/chromebooks">
+        <img class="tile-icon" src="/img/icons/wapenkamer.webp" alt="">
+        <strong>Chromebooks</strong>
+        <span>Vastzetten, toegelaten sites, wie elders zit en de extensie.</span>
+      </button>
+      <button class="module" data-ga="/klas#mail">
+        <img class="tile-icon" src="/img/icons/postduif.webp" alt="">
+        <strong>Toetsen mailen</strong>
+        <span>Elke verbeterde toets vanzelf naar thuis mailen.</span>
+      </button>
+      <button class="module" data-ga="/klas#logboek">
+        <img class="tile-icon" src="/img/icons/resultaten.webp" alt="">
+        <strong>Logboek</strong>
+        <span>Alles wat elke leerling deed, per dag.</span>
+      </button>
+      </div></div>
     <div class="realm-panel hidden" id="realm-arena">
       <div class="groep-kop"><h3>Quiz en duel</h3><p class="muted small">Snel antwoorden: wie het eerst juist heeft, scoort. De klas volgt alles op het bord.</p></div>
       <div class="modules">

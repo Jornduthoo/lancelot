@@ -191,9 +191,11 @@ function beeldVersies() {
   loop(path.join(PUBLIC_MAP, 'img'), 'img');
   const json = JSON.stringify(mappen);
   const sk = skin.nu();
+  // Nieuwe indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. 'oud' = zoals vroeger (Instellingen › Uiterlijk).
+  const ind = settings.read().indeling === 'oud' ? 'oud' : 'nieuw';
   // Vóór elk ander script: zet een script img.src = '/img/map/x.webp', dan komt de stempel van de map erbij.
-  const script = `<script>${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
-  beeldMemo = { t: Date.now(), mappen, sleutel: sk + json, script };
+  const script = `<script>document.documentElement.dataset.indeling='${ind}';${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
+  beeldMemo = { t: Date.now(), mappen, sleutel: sk + ind + json, script };
   return beeldMemo;
 }
 const cacheVoor = (req, st) => {
@@ -2123,6 +2125,14 @@ io.on('connection', socket => {
       paginaCache.clear();
       io.emit('skin', skin.nu());
     });
+    // De indeling kiezen (Instellingen › Uiterlijk): nieuw (vier deuren) of zoals vroeger. Elk scherm laadt zich opnieuw.
+    socket.on('indeling-zet', id => {
+      if (!['nieuw', 'oud'].includes(id)) return;
+      settings.write({ indeling: id });
+      beeldMemo = null;
+      paginaCache.clear();
+      io.to('host').emit('indeling', id);
+    });
     socket.on('thema-zet', id => {
       if (!THEMAS.includes(id)) return;
       settings.write({ thema: id });
@@ -2474,6 +2484,11 @@ io.on('connection', socket => {
     // { alleenKlas: true }: enkel de klas (na een wijziging van de klaslijst), niet alle quizzen, bladen en toetsen opnieuw.
     socket.on('tk-bronnen', handle(arg => ({ ...(arg && arg.alleenKlas ? {} : { quizzen: quizzes.list(), bladen: oefenbladen.list(), toetsen: proeven.list() }), klas: klas.names(), gast: klas.read().leerlingen.filter(l => l.gast).map(l => l.naam) })));
     socket.on('tk-lijst', handle(() => { socket.join(TAKEN_KIJKERS); return { taken: taken.lijst() }; }));
+    // Zoeken in de kopbalk (nieuwe indeling): leerlingen, toetsen, quizzen en oefenbladen, alleen naam en bestand.
+    socket.on('zoek-bronnen', handle(() => {
+      const kort = l => l.map(x => ({ t: x.title, f: x.file, m: x.folder || '' }));
+      return { klas: klas.names(), toetsen: kort(proeven.list()), quizzen: kort(quizzes.list()), bladen: kort(oefenbladen.list()) };
+    }));
     // Startscherm › 📡 Live: welke taken dit scherm in een kader toont (hooguit drie). Leeg = geen kaders meer open.
     socket.on('tk-live', handle(ids => {
       const lijst = (Array.isArray(ids) ? ids : []).filter(x => typeof x === 'string').slice(0, 3);

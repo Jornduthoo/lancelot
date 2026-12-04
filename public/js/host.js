@@ -78,7 +78,15 @@ window.snelNaar = id => {
   openRealm(id);
   sfx.tick();
 };
-$('rijk-terug').addEventListener('click', () => { openRealm(''); sfx.tick(); });
+// Nieuwe indeling: Terug uit Spelen, Peilen of Klastools gaat naar Les (de deur waar je vandaan kwam).
+const OUDER = { arena: 'les', tafel: 'les', wapenkamer: 'les', smidse: 'voorbereiden', kronieken: 'opvolgen' };
+const nieuweIndeling = () => document.documentElement.dataset.indeling === 'nieuw';
+$('rijk-terug').addEventListener('click', () => {
+  const terug = nieuweIndeling() ? OUDER[location.hash.slice(1)] || '' : '';
+  if (terug) history.pushState(null, '', `#${terug}`);
+  openRealm(terug);
+  sfx.tick();
+});
 addEventListener('hashchange', () => openRealm(location.hash.slice(1)));
 // Elke rij tegels vol, zo gelijk mogelijk verdeeld. De Arena heeft per groep een eigen raster.
 function fillRows() {
@@ -216,6 +224,11 @@ document.querySelector('[data-module="pixelridder"]').addEventListener('click', 
 document.querySelector('[data-module="rijk"]').addEventListener('click', () => { location.href = '/rijk'; });
 document.querySelector('[data-module="kringgesprek"]').addEventListener('click', () => { location.href = '/kringgesprek'; });
 for (const t of document.querySelectorAll('[data-wk]')) t.addEventListener('click', () => { location.href = `/wapenkamer#${t.dataset.wk}`; });
+// De tegels in de vier deuren (nieuwe indeling): naar een pagina, in een nieuw tabblad, een bestaande knop, of een rijk.
+for (const t of document.querySelectorAll('[data-ga]')) t.addEventListener('click', () => { location.href = t.dataset.ga; });
+for (const t of document.querySelectorAll('[data-nieuw-tab]')) t.addEventListener('click', () => { window.open(t.dataset.nieuwTab, '_blank'); });
+for (const t of document.querySelectorAll('[data-klik]')) t.addEventListener('click', () => $(t.dataset.klik).click());
+for (const t of document.querySelectorAll('[data-rijk-link]')) t.addEventListener('click', () => { history.pushState(null, '', `#${t.dataset.rijkLink}`); openRealm(t.dataset.rijkLink, true); sfx.tick(); });
 document.querySelector('[data-module="oefenblad"]').addEventListener('click', () => { location.href = '/oefenblad'; });
 
 function loadQuiz(file) {

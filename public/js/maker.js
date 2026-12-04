@@ -519,3 +519,7 @@ $('sp-nee').addEventListener('click', () => {
 });
 socket.on('connect', startpakketStatus);
 startpakketStatus();
+
+// Vanuit het zoekvak in de kopbalk: /host?bibliotheek opent Mijn quizzen, /host?bewerk=<quiz> opent die quiz om te bewerken.
+if (params.has('bibliotheek')) show('bibliotheek');
+if (params.get('bewerk')) { quizBase = 'bibliotheek'; show('bibliotheek'); editQuiz(params.get('bewerk')); }

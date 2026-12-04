@@ -797,3 +797,9 @@ const params = new URLSearchParams(location.search);
 if (params.get('maak') === 'ai') $('new-ai').click();
 // Vanuit De Kronieken: dat blad meteen live.
 if (params.get('live')) goLive(params.get('live'));
+
+// Vanuit het zoekvak in de kopbalk: ?bewerk=<bestand> opent dat meteen om te bewerken.
+if (params.get('bewerk')) socket.emit('ob-open', params.get('bewerk'), res => {
+  if (res && !res.error) openEditor(res.sheet, params.get('bewerk'));
+  else Ui.melding((res && res.error) || 'Dat bestand bestaat niet meer.');
+});

@@ -85,6 +85,30 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skinKiezer);
   else skinKiezer();
 
+  // ---------- Indeling ----------
+  // Nieuw: vier deuren in de volgorde van je dag (Voorbereiden, Les, Opvolgen, Klas) en zoeken in de kopbalk.
+  // Zoals vroeger: de vijf rijken. Niets aan je lessen, toetsen of taken verandert: alleen de weg ernaartoe.
+  function indelingKiezer() {
+    const vak = document.getElementById('thema-kiezer');
+    if (!vak || vak.querySelector('.indeling-raster')) return;
+    const nu = document.documentElement.dataset.indeling === 'oud' ? 'oud' : 'nieuw';
+    const kop = document.createElement('div');
+    kop.innerHTML = '<h3>Indeling</h3><p class="muted small">Hoe het startscherm en de kopbalk geordend zijn. Je lessen, toetsen en taken blijven altijd hetzelfde.</p><div class="thema-raster indeling-raster"></div>';
+    vak.prepend(...kop.childNodes);
+    const raster = vak.querySelector('.indeling-raster');
+    for (const k of [{ id: 'nieuw', naam: 'Nieuw', uitleg: 'Voorbereiden, Les, Opvolgen en Klas' }, { id: 'oud', naam: 'Zoals vroeger', uitleg: 'Spelen, Peilen, Maken, Klastools en Lesgeven' }]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'secondary thema-keuze indeling-keuze';
+      b.setAttribute('aria-pressed', String(k.id === nu));
+      b.innerHTML = `<strong>${k.naam}</strong><small>${k.uitleg}</small>`;
+      b.addEventListener('click', () => { if (window.Ui.hostSocket && k.id !== nu) window.Ui.hostSocket.emit('indeling-zet', k.id); });
+      raster.appendChild(b);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', indelingKiezer);
+  else indelingKiezer();
+
   // ---------- Taal ----------
   // Vult een leeg <div id="taal-kiezer"> met de talen (alleen op het leerkrachtenscherm). De taal geldt voor alle schermen.
   const TALEN = [{ id: 'nl', naam: 'Nederlands', vlag: '<svg viewBox="0 0 3 2"><path fill="#000" d="M0 0h1v2H0z"/><path fill="#fdda24" d="M1 0h1v2H1z"/><path fill="#ef3340" d="M2 0h1v2H2z"/></svg>' }, { id: 'en', naam: 'English', vlag: '<svg viewBox="0 0 60 30"><clipPath id="vlag-uk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#vlag-uk)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>' }, { id: 'fr', naam: 'Français', vlag: '<svg viewBox="0 0 3 2"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce1126" d="M2 0h1v2H2z"/></svg>' }, { id: 'es', naam: 'Español', vlag: '<svg viewBox="0 0 3 2"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>' }, { id: 'de', naam: 'Deutsch', vlag: '<svg viewBox="0 0 5 3"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#d00" d="M0 1h5v1H0z"/><path fill="#ffce00" d="M0 2h5v1H0z"/></svg>' }];
@@ -622,6 +646,8 @@
       socket.on('thema', zetThema);
       // Een andere skin gekozen: andere beelden, dus dit scherm opnieuw laden.
       socket.on('skin', id => { if (id && id !== skinNu()) location.reload(); });
+      // Een andere indeling gekozen (nieuw of zoals vroeger): dit scherm opnieuw laden.
+      socket.on('indeling', id => { if (id && id !== document.documentElement.dataset.indeling) location.reload(); });
       // Een andere taal gekozen: dit scherm opnieuw laden, dan komt het woordenboek mee.
       socket.on('taal', id => { if (id && id !== taalNu) location.reload(); });
       // Na een update (de server startte opnieuw): dit scherm laadt zichzelf opnieuw met de nieuwe versie.
@@ -815,6 +841,18 @@
   // Het rijk waar je nu bent, licht op. Loopt er een spel, dan eerst even vragen (het spel loopt gewoon door).
   // In de Store-versie heet het vijfde rijk "Mijn klas" (zonder De Kronieken).
   // Gewone woorden: wat je er doet, niet hoe het rijk heet.
+  // Nieuwe indeling (Jorn 4 dec, html[data-indeling=nieuw]): vier deuren in de volgorde van je dag, en zoeken.
+  const NIEUW = document.documentElement.dataset.indeling === 'nieuw';
+  const DEUREN = [['voorbereiden', 'Voorbereiden'], ['les', 'Les'], ['opvolgen', 'Opvolgen'], ['klas', 'Klas']];
+  const DEUR_IC = { voorbereiden: 'maken', les: 'les', opvolgen: 'resultaten', klas: 'huis' };
+  const DEUR_PAD = {
+    voorbereiden: ['oefenblad', 'proef', 'reeks'],
+    les: ['rondetafel', 'kringgesprek', 'wapenkamer', 'zonnewijzer', 'kronieken', 'chromebooks', 'live', 'runenraadsel', 'ontdek-beheer'],
+    opvolgen: ['opvolgen', 'taken', 'zorg', 'lezen', 'zegelrol', 'postduif'],
+    klas: ['klas'],
+    geen: ['host', 'netwerk', 'welkom', 'privacy', 'koppel'],
+  };
+  const DEUR_VAN_RIJK = { arena: 'les', tafel: 'les', wapenkamer: 'les', smidse: 'voorbereiden', kronieken: 'opvolgen' };
   const RIJKEN = [['arena', 'Spelen', 'arena'], ['tafel', 'Peilen', 'ronde-tafel'], ['smidse', 'Maken', 'smidse'], ['wapenkamer', 'Klastools', 'wapenkamer'],
     window.LANCELOT_STORE ? ['kronieken', 'Mijn klas', 'burcht'] : ['kronieken', 'Lesgeven', 'kronieken']];
   const PAD_RIJK = {
@@ -826,12 +864,103 @@
   };
   function rijkHier() {
     const pad = location.pathname.replace(/^\/+/, '') || 'host';
+    if (NIEUW) {
+      if (pad === 'host') { const h = location.hash.slice(1); return DEUR_VAN_RIJK[h] || h; }
+      for (const [r, paden] of Object.entries(DEUR_PAD)) if (paden.includes(pad)) return r === 'geen' ? '' : r;
+      return 'les'; // de spellen
+    }
     if (pad === 'host') return location.hash.slice(1);
     for (const [r, paden] of Object.entries(PAD_RIJK)) if (paden.includes(pad)) return r === 'geen' ? '' : r;
     return 'arena'; // alle andere leerkrachtenschermen met een topbalk zijn spellen
   }
   // Simpele lijn-iconen in de kopbalk (de geschilderde beelden staan op de grote tegels).
   const KOP_IC = { arena: 'spelen', tafel: 'peilen', smidse: 'maken', wapenkamer: 'klastools', kronieken: window.LANCELOT_STORE ? 'namen' : 'lesgeven' };
+  // Zoeken in de kopbalk: typ een naam, een toets, een quiz, een oefenblad of een plek (Timer, Rapporten...).
+  // Je zoekt op wie of wat, nooit op waar. De lijsten komen één keer van de server zodra je begint te typen.
+  const PLEKKEN = [['Quizzen', '/host?bibliotheek'], ['Oefenbladen', '/oefenblad'], ['Toetsen', '/proef'], ['Reeks per les', '/reeks'],
+    ['Taak geven', '/taken'], ['Gegeven taken', '/taken'], ['Planning', '/zonnewijzer', 1], ['Dagplanning', '/zonnewijzer', 1], ['Mijn methodes', '/kronieken', 1], ['Bordboeken', '/kronieken', 1],
+    ['Peilingen', '/rondetafel'], ['Kringgesprek', '/kringgesprek'], ['Spelen', '/host#arena'], ['Klastools', '/host#wapenkamer'],
+    ['Leerling kiezen', '/wapenkamer#lot'], ['Groepjes', '/wapenkamer#banieren'], ['Timer', '/wapenkamer#zandloper'], ['Klastaken', '/wapenkamer#wachtlijst'],
+    ['Geluidsmeter', '/wapenkamer#stilte'], ['Stoplicht', '/wapenkamer#werklicht'], ['Dobbelstenen', '/wapenkamer#runensteen'], ['Opdracht', '/wapenkamer#heraut'],
+    ['Klasindeling', '/wapenkamer#indeling'], ['Schermen', '/chromebooks#schermen'], ['Chromebooks', '/chromebooks'], ['Opvolgen', '/opvolgen'],
+    ['Toetsen verbeteren', '/proef#resultaten'], ['Zorg', '/zorg'], ['Doelen', '/klas#doelen'], ['Logboek', '/klas#logboek'], ['Lezen', '/lezen'],
+    ['Rapporten', '/zegelrol', 1], ['Brief voor thuis', '/postduif', 1], ['Mijn klas', '/klas'], ['Toetsen mailen', '/klas#mail'], ['Het Klaseiland', '/klaseiland'],
+    ['Het rijk van Lancelot', '/ontdek-beheer'], ['Het Runenraadsel', '/runenraadsel'], ['Instellingen', '/host?instellingen'], ['Netwerk werkt niet?', '/netwerk']];
+  const plat = x => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function zoekBouw(groep) {
+    const t = x => (window.I18n ? I18n.t(x) : x);
+    const vak = document.createElement('div');
+    vak.className = 'kop-zoek';
+    vak.setAttribute('data-niet-gelijk', '');
+    vak.innerHTML = '<input type="search" autocomplete="off" spellcheck="false"><ul class="kop-zoek-lijst hidden" role="listbox"></ul>';
+    const inp = vak.querySelector('input');
+    const lijst = vak.querySelector('ul');
+    inp.placeholder = t('Zoek een naam of toets…');
+    inp.setAttribute('aria-label', t('Zoeken'));
+    groep.before(vak);
+    let bron = null, vraagt = false, treffers = [], keuze = 0;
+    const laad = () => {
+      if (bron || vraagt || !window.Ui.hostSocket) return;
+      vraagt = true;
+      window.Ui.hostSocket.emit('zoek-bronnen', null, res => { vraagt = false; if (res && !res.error) { bron = res; teken(); } });
+    };
+    const SOORT = { leerling: ['👤', 'Leerling'], plek: ['➜', 'Ga naar'], toets: ['📝', 'Toets'], quiz: ['❓', 'Quiz'], blad: ['📄', 'Oefenblad'] };
+    function teken() {
+      const q = plat(inp.value.trim());
+      treffers = [];
+      if (q) {
+        const past = x => plat(x).includes(q);
+        if (bron) for (const n of bron.klas || []) if (past(n)) treffers.push({ soort: 'leerling', naam: n, url: '/opvolgen' });
+        for (const [naam, url, kron] of PLEKKEN) if (!(kron && window.LANCELOT_STORE) && (past(naam) || past(t(naam)))) treffers.push({ soort: 'plek', naam: t(naam), url });
+        if (bron) {
+          for (const x of bron.toetsen || []) if (past(x.t)) treffers.push({ soort: 'toets', naam: x.t, extra: x.m, url: `/proef?bewerk=${encodeURIComponent(x.f)}` });
+          for (const x of bron.quizzen || []) if (past(x.t)) treffers.push({ soort: 'quiz', naam: x.t, extra: x.m, url: `/host?bewerk=${encodeURIComponent(x.f)}` });
+          for (const x of bron.bladen || []) if (past(x.t)) treffers.push({ soort: 'blad', naam: x.t, extra: x.m, url: `/oefenblad?bewerk=${encodeURIComponent(x.f)}` });
+        }
+        treffers = treffers.slice(0, 14);
+      }
+      keuze = 0;
+      lijst.replaceChildren(...treffers.map((r, i) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.className = i === keuze ? 'on' : '';
+        const [ic, wat] = SOORT[r.soort];
+        const b = document.createElement('span');
+        b.textContent = r.naam;
+        const k = document.createElement('small');
+        k.textContent = `${t(wat)}${r.extra ? ` · ${r.extra}` : ''}`;
+        li.append(`${ic} `, b, k);
+        li.addEventListener('mousedown', e => { e.preventDefault(); ga(r); });
+        return li;
+      }));
+      if (q && !treffers.length) {
+        const li = document.createElement('li');
+        li.className = 'leeg';
+        li.textContent = bron ? t('Niets gevonden') : t('Even zoeken…');
+        lijst.append(li);
+      }
+      lijst.classList.toggle('hidden', !q);
+    }
+    function ga(r) {
+      inp.value = '';
+      lijst.classList.add('hidden');
+      inp.blur();
+      if (location.pathname === '/host' && window.snelNaar && /^\/host#/.test(r.url)) return window.snelNaar(r.url.split('#')[1]);
+      location.href = r.url;
+    }
+    inp.addEventListener('focus', laad);
+    inp.addEventListener('input', () => { laad(); teken(); });
+    inp.addEventListener('blur', () => setTimeout(() => lijst.classList.add('hidden'), 150));
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { inp.value = ''; teken(); inp.blur(); }
+      else if (e.key === 'Enter' && treffers[keuze]) { e.preventDefault(); ga(treffers[keuze]); }
+      else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && treffers.length) {
+        e.preventDefault();
+        keuze = (keuze + (e.key === 'ArrowDown' ? 1 : treffers.length - 1)) % treffers.length;
+        [...lijst.children].forEach((li, i) => li.classList.toggle('on', i === keuze));
+      }
+    });
+  }
   let snelMarkeer = () => {};
   function snelmenu() {
     const brand = document.querySelector('.topbar > .brand');
@@ -839,7 +968,7 @@
     const nav = document.createElement('nav');
     nav.className = 'snelmenu';
     nav.setAttribute('aria-label', 'Snel naar');
-    nav.innerHTML = `${
+    nav.innerHTML = NIEUW ? `${DEUREN.map(([id, naam]) => `<a href="/host#${id}" data-rijk="${id}" title="${naam}"><i class="ic ic-${DEUR_IC[id]}" aria-hidden="true"></i><span>${naam}</span></a>`).join('')}<a href="/host?instellingen" class="snel-inst" data-inst="1" title="Instellingen" aria-label="Instellingen"><i class="ic ic-instellingen" aria-hidden="true"></i><span>Instellingen</span></a>` : `${
       RIJKEN.map(([id, naam]) => `<a href="/host#${id}" data-rijk="${id}" title="${id === 'kronieken' && window.LANCELOT_STORE ? naam : `Naar De ${naam}`}"><i class="ic ic-${KOP_IC[id]}" aria-hidden="true"></i><span>${naam}</span></a>`).join('')}<a href="/taken" class="snel-taken" data-taken="1" title="Taken geven en zien wie bezig of klaar is"><i class="ic ic-taak" aria-hidden="true"></i><span>Taken</span></a><a href="/host?instellingen" class="snel-inst" data-inst="1" title="Instellingen" aria-label="Instellingen"><i class="ic ic-instellingen" aria-hidden="true"></i><span>Instellingen</span></a>`;
     brand.after(nav);
     // Meteen ook de vaste knoppen ernaast (Pauze · Namen · QR-code · Geluid), zodat de kopbalk vanaf de eerste
@@ -876,12 +1005,14 @@
       new MutationObserver(woord).observe(mute, { childList: true });
     }
     nav.after(groep);
+    if (NIEUW) zoekBouw(groep);
     snelMarkeer = () => {
       const r = rijkHier();
       for (const a of nav.querySelectorAll('[data-rijk]')) a.classList.toggle('on', a.dataset.rijk === r);
       nav.querySelector('[data-inst]').classList.toggle('on', !!document.querySelector('#settings:not(.hidden)'));
       // Taken: één klik vanaf elk scherm (sneller bereikbaar, 26 nov).
-      nav.querySelector('[data-taken]').classList.toggle('on', location.pathname === '/taken');
+      const tk = nav.querySelector('[data-taken]');
+      if (tk) tk.classList.toggle('on', location.pathname === '/taken');
     };
     snelMarkeer();
     addEventListener('hashchange', () => snelMarkeer());
