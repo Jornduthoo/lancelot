@@ -2739,8 +2739,9 @@ body:has(.kies-eerst) .panel.form > p.muted.small:last-child { display: none; }
 #cn-nieuwe code { word-break: break-all; }
 
 /* Instellingen: alle tabs altijd zichtbaar; past het niet op één rij, dan loopt de rij door op een tweede rij (Junior verdween achter Connector). */
-/* Instellingen: alle tabs op één rij (Jorn 4 dec: "Junior past niet meer"). Smaller tussen de woorden; op een smal scherm schuift de rij. */
-#set-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 0; }
+/* Instellingen: alle tabs op één rij (Jorn 4 dec: "Junior past niet meer"): smaller tussen de woorden.
+   Alleen op een echt smal scherm breekt de rij, zodat geen tab achter de rand verdwijnt. */
+#set-tabs { flex-wrap: wrap; overflow: visible; gap: 0; }
 #set-tabs > button { flex: 1 1 auto; justify-content: center; padding: 10px 7px; font-size: .95rem; white-space: nowrap; }
 @media (max-width: 1100px) { #set-tabs > button { padding: 9px 5px; font-size: .88rem; } }
 @media (max-width: 560px) { #set-tabs { grid-template-columns: repeat(3, 1fr); } #set-tabs > button { padding: 8px 4px; font-size: .9rem; } }

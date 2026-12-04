@@ -101,6 +101,7 @@ test('Klas is één pagina: geen tussenmenu met twee tegels naar /klas (Jorn 4 d
 
 test('Instellingen: alle tabs op één rij (Jorn 4 dec, "Junior past niet meer")', () => {
   const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'style.css'), 'utf8');
-  assert.ok(css.includes('#set-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 0; }'));
+  assert.ok(css.includes('#set-tabs { flex-wrap: wrap; overflow: visible; gap: 0; }'));
+  assert.ok(css.includes('#set-tabs > button { flex: 1 1 auto; justify-content: center; padding: 10px 7px; font-size: .95rem; white-space: nowrap; }'));
   assert.ok(!css.includes('#set-tabs { display: grid; grid-template-columns: repeat(6, 1fr); }'));
 });
