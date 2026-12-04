@@ -83,3 +83,11 @@ test('Live: kleuren zie je van ver en geen zwevend Chromebook-kader (Jorn 4 dec,
   assert.ok(css.includes('.live-host .cb-bord, .live-host .cb-stand-knop { display: none !important; }'));
   for (const k of ['klaar', 'achter', 'buiten', 'hulp']) assert.ok(new RegExp(`\\.lv-kaart\\.${k}[^{]*\\{ background: linear-gradient\\(rgb\\(var\\(--k-[a-z]+\\) / \\.(3|4|5)`).test(css), k);
 });
+
+test('Chromebooks verbinden is te vinden voor een nieuwe leerkracht (Jorn 4 dec)', () => {
+  const host = lees('public', 'host.html');
+  assert.ok(host.includes('<button type="button" data-tab="chromebooks">Chromebooks</button>'));
+  assert.ok(host.includes('href="/chromebooks#installeren"'));
+  assert.ok(/id="cb-schermen-leeg">[^<]*<a [^>]*href="\/chromebooks#installeren"/.test(lees('public', 'chromebooks.html')), 'lege Schermen-pagina wijst de weg');
+  assert.ok(lees('public', 'js', 'ui.js').includes("['Chromebooks verbinden', '/chromebooks#installeren']"));
+});
