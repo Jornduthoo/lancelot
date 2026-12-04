@@ -61,3 +61,11 @@ test('elke deur zonder dubbels: één plek per scherm (Jorn 4 dec, "ik wil duide
   const dubbel = doelen.filter((d, i) => doelen.indexOf(d) !== i);
   assert.deepStrictEqual(dubbel, []);
 });
+
+test('nieuwe indeling: geen Mijn klas-tabs meer, elk scherm alleen bij zijn deur (Jorn 4 dec)', () => {
+  const fs = require('fs'), path = require('path');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public', 'style.css'), 'utf8');
+  assert.ok(css.includes('html[data-indeling="nieuw"] #klas-tabs { display: none !important; }'));
+  const ui = fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'ui.js'), 'utf8');
+  assert.ok(ui.includes("if (pad === 'klas' && /^#(doelen|logboek)/.test(location.hash)) return 'opvolgen';"));
+});
