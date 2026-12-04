@@ -56,6 +56,8 @@ window.storeBlok = () => {
 };
 if (window.LANCELOT_STORE) window.storeBlok();
 function openRealm(id, scroll) {
+  // Nieuwe indeling (Jorn 4 dec): Klas is één pagina (klaslijst, niveaus, toetsen mailen), geen tussenmenu met twee tegels naar hetzelfde.
+  if (id === 'klas' && document.documentElement.dataset.indeling === 'nieuw') return void location.replace('/klas');
   const tegel = id && document.querySelector(`.realm[data-realm="${id}"]`);
   if (!tegel) id = '';
   for (const p of document.querySelectorAll('.realm-panel')) p.classList.toggle('hidden', p.id !== `realm-${id}`);
