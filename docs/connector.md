@@ -72,6 +72,12 @@ blijft, een bestaand woord wordt enkel aangevuld; gaat mee met Mijn lesmap), `ru
 `leerling_niveau` (ook per vak), `zorg_notitie`, `eer_geven` en `les_plannen` (staat er al een les, dan veranderen enkel
 de velden die meekomen). Wissen kan niet via de connector: dat doet de leerkracht zelf op het scherm.
 
+Les, wat er nu in de klas gebeurt (`src/connector-les.js`, nieuwe indeling 4 dec): lezen met `les_nu` (zoals Les ›
+Live: de hulprij, per open taak wie bezig is, op welke vraag en hoe lang, wie lang vastzit, op slot staat of klaar is,
+welke Chromebooks buiten LANcelot zitten en wie vandaag elders zit). Schrijven met `leerling_elders` (vandaag elders of
+weer bij mij) en `sites_geven` (sites toelaten terwijl LANcelot vastzit, één lijst voor de klas; met `namen` of
+`openen` gaat de eerste site meteen open). Dezelfde acties als de knoppen op Live en Chromebooks.
+
 Versies: elke wijziging via de connector bewaart eerst de vorige versie in `proeven/_versies` (quizzen:
 `quizzes/_versies`, oefenbladen: `oefenbladen/_versies`). Een toets die al gegeven werd, verandert nooit: de wijziging
 komt in een nieuwe toets met "(v2)" in de titel. Een quiz of oefenblad mag bijgewerkt worden: een taak houdt haar kopie.

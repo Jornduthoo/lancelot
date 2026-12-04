@@ -621,7 +621,8 @@ function start({ io, naamOpIp, leerkrachtIp = () => false, pauze, adres, afstand
     }
     if (tunnel) bediening(tunnel);
   }
-  return { leerkracht, naarBord };
+  // doe: dezelfde acties voor de connector (Les: leerling_elders, sites_geven).
+  return { leerkracht, naarBord, doe };
 }
 
 module.exports = { zoek, inToets, isVrij, KIJK, sitesUit, zitElders, start, instellingen, zet, isLeerkracht, koppel, naamVan, raad, meld, weg, toestellen, bord, geschiedenis, dagen, opruimen, wisGeschiedenis, schrijfNu, stand, link, staToe, reset, dag, DAGEN, nieuweAfstandCode, afstandKoppel, afstandGeldig, afstandIntrekken, afstandView };
