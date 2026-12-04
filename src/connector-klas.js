@@ -19,6 +19,7 @@ const zonnewijzer = require('./zonnewijzer');
 const kronieken = require('./kronieken');
 const niveaus = require('./niveaus');
 const dagplan = require('./dagplan');
+const handleidingen = require('./handleidingen');
 const quizzes = require('./quizzes');
 const oefenbladen = require('./oefenbladen');
 const proeven = require('./proeven');
@@ -342,16 +343,33 @@ function maak(ctx) {
   // De dag uit de week: lesuren en blokken tussendoor in volgorde, met de les en de links naar het bordboek.
   function dagVan(w, d, boekLijst) {
     if (w.vrij[d]) return { dag: DAG[d], vrij: w.vrij[d] };
+    // Ronde 2: wat op het bord niet goed zichtbaar is (overlap, geen einduur, dubbel met een pauze uit het rooster).
+    const controle = zonnewijzer.controle(w, d);
     return {
       dag: DAG[d],
-      lesuren: zonnewijzer.dagVolgorde(w, d).filter(x => x.soort !== 'pauze').map(x => {
+      ...(controle.length ? { controle: controle.map(c => `${c.plek}: ${c.melding}`) } : {}),
+      pauzes: zonnewijzer.dagVolgorde(w, d).filter(x => x.soort === 'pauze').map(x => `${x.van}–${x.tot}${x.vak ? ` ${x.vak}` : ''}`),
+      lesuren: zonnewijzer.dagVolgorde(w, d).map(x => {
         const les = x.soort === 'les' ? w.lessen[x.plek] : w.tussen[x.plek];
         const links = les ? bordboekLinks(les, boekLijst()) : [];
+        if (x.soort === 'pauze') return null;
         const uur = x.soort === 'les' ? { plek: x.plek, van: x.van, tot: x.tot, vak: x.vak }
           : { plek: x.plek, soort: 'tussendoor', ...(x.van ? { van: x.van } : {}), ...(x.tot ? { tot: x.tot } : {}), ...(x.na ? { na: x.na } : {}) };
         return { ...uur, ...(les ? { les } : {}), ...(links.length ? { bordboek_links: links } : {}) };
-      }),
+      }).filter(Boolean),
     };
+  }
+  const dagControle = (id, d) => { const w = zonnewijzer.week(id); return w.vrij[d] ? [] : zonnewijzer.controle(w, d).map(c => `${c.plek}: ${c.melding}`); };
+  // Velden die je bij een bestaande les leeg wil maken (ronde 2, punt 4).
+  const WISBAAR = ['titel', 'vak', 'doel', 'criteria', 'doelen', 'notitie', 'links', 'onderdelen', 'oefen', 'bordboek', 'verloop', 'handleiding', 'van', 'tot', 'na', 'map', 'nr'];
+  function wis(les, velden) {
+    if (velden == null) return les;
+    const v = Array.isArray(velden) ? velden : [velden];
+    const fout1 = v.find(x => !WISBAAR.includes(x));
+    if (fout1) fout(`"${fout1}" kan je niet leegmaken. Wel: ${WISBAAR.join(', ')}.`);
+    const uit = { ...les };
+    for (const x of v) delete uit[x];
+    return uit;
   }
 
   function weekplanning({ week } = {}) {
@@ -378,7 +396,7 @@ function maak(ctx) {
   }
   const zonderLeeg = l => Object.fromEntries(Object.entries(l).filter(([, v]) => v !== undefined && v !== null && v !== ''));
 
-  function lesPlannen({ week, plek, les } = {}) {
+  function lesPlannen({ week, plek, les, velden_wissen } = {}) {
     const id = weekId(week);
     const l = lesUit(les, 'les');
     let p = String(plek || '').trim();
@@ -389,7 +407,10 @@ function maak(ctx) {
     const oud = tussen ? w0.tussen[p] : w0.lessen[p];
     if (tussen && p.length > 3 && !oud) fout(`Er staat geen blok tussendoor op "${p}". Een nieuw blok: plek "${p.slice(0, 3)}".`);
     // Er staat al een les: aanvullen en wijzigen wat je meegeeft, de rest (en wat al afgevinkt is) blijft.
-    const samen = oud ? { ...oud, ...zonderLeeg(l) } : l;
+    const samen = wis(oud ? { ...oud, ...zonderLeeg(l) } : l, velden_wissen);
+    // Ronde 2: een speeltijd of middagpauze die het rooster al heeft, niet nog eens als blok tussendoor.
+    const pz = tussen && !l.dubbel_mag && zonnewijzer.pauzeDubbel(w0, Number(p[0]), samen);
+    if (pz) fout(`"${samen.titel || samen.vak}" staat al in het rooster als pauze (${pz.van}–${pz.tot}${pz.vak ? ` ${pz.vak}` : ''}). Zet het niet dubbel; is het echt iets anders, geef dan "dubbel_mag": true in de les.`);
     zonnewijzer.bewaarVersie(id);
     let w;
     try { w = zonnewijzer.zetLes({ week: id, slot: p, les: samen }); } catch (e) { fout(e.message); }
@@ -397,7 +418,8 @@ function maak(ctx) {
     const nu = tussen ? w.tussen[klaar] : w.lessen[klaar];
     if (!nu) fout('Die les is leeg: geef minstens een titel, doel, succescriteria, notitie, link of onderdeel.');
     roep('naPlanning');
-    return { week: id, plek: klaar, ...(tussen ? { tussendoor: true } : {}), ...(oud ? { bijgewerkt: true } : { nieuw: true }), les: nu };
+    const controle = dagControle(id, Number(p[0]));
+    return { week: id, plek: klaar, ...(tussen ? { tussendoor: true } : {}), ...(oud ? { bijgewerkt: true } : { nieuw: true }), les: nu, ...(controle.length ? { controle } : {}) };
   }
 
   function dagPlannen({ week, dag, lessen, vervang } = {}) {
@@ -431,6 +453,59 @@ function maak(ctx) {
     return { week: id, dag: DAG[d], nu: kort(zonnewijzer.week(id)), versies: lijst, uitleg: 'Nieuwste eerst. Een versie is de week zoals ze was vóór een wijziging via de connector. Terugzetten met "dag_terugzetten".' };
   }
 
+  // Een les of blok weghalen (ronde 2, punt 4). Een lesuur blijft staan (enkel de les gaat eraf); een blok
+  // tussendoor gaat helemaal weg. De vorige versie van de week blijft bewaard: terugzetten met "dag_terugzetten".
+  function lesWeghalen({ week, plek } = {}) {
+    const id = weekId(week);
+    const p = String(plek || '').trim();
+    if (!/^[1-5]-(\d{1,2}|t\d{1,2})$/.test(p)) fout('Geef "plek" zoals in "weekplanning": een lesuur ("2-0") of een blok tussendoor ("2-t1").');
+    const w0 = zonnewijzer.week(id);
+    const tussen = p.includes('-t');
+    const oud = tussen ? w0.tussen[p] : w0.lessen[p];
+    if (!oud) fout(`Op "${p}" staat niets in week ${id}.`);
+    const versie = zonnewijzer.bewaarVersie(id);
+    zonnewijzer.zetLes({ week: id, slot: p, les: null });
+    roep('naPlanning');
+    return { week: id, plek: p, weggehaald: oud.titel || oud.vak || p, ...(tussen ? { tussendoor: true } : {}), melding: `Weggehaald. De vorige versie van deze week heet "${versie}": terugzetten met "dag_terugzetten".` };
+  }
+
+  // De lesuren van één dag aanpassen (ronde 2, punt 2): enkel deze week, het vaste rooster blijft.
+  function lesurenAanpassen({ week, dag, wijzigingen, nieuw } = {}) {
+    const { id, d } = dagUit(week, dag);
+    const wz = wijzigingen == null ? [] : json(wijzigingen, 'wijzigingen');
+    const nw = nieuw == null ? [] : json(nieuw, 'nieuw');
+    if (!Array.isArray(wz) || !Array.isArray(nw) || (!wz.length && !nw.length)) fout('Geef "wijzigingen" (bv. [{"plek":"3-2","tot":"10:40"}] of [{"plek":"3-3","weg":true}]) en/of "nieuw" (bv. [{"van":"13:15","tot":"14:05","vak":"Zwemmen"}]).');
+    const versie = zonnewijzer.bewaarVersie(id);
+    let r;
+    try { r = zonnewijzer.pasUrenAan({ week: id, dag: d, wijzigingen: wz, nieuw: nw }); } catch (e) { fout(e.message); }
+    roep('naPlanning');
+    let boeken = null;
+    return {
+      week: id, ...dagVan(r.weekData, d, () => boeken || (boeken = kronieken.lijst())),
+      ...(r.weggehaald.length ? { les_van_weggelaten_lesuur: r.weggehaald } : {}),
+      melding: `Enkel deze dag is aangepast, je vaste rooster blijft. ${versie ? `De vorige versie heet "${versie}" (terugzetten met "dag_terugzetten").` : ''}${r.weggehaald.length ? ' Een weggelaten lesuur had een les: die staat in "les_van_weggelaten_lesuur", zet ze opnieuw met "les_plannen" als ze moet blijven.' : ''}`.trim(),
+    };
+  }
+
+  // De handleiding bij een les zoeken (ronde 2, punt 8): op lesnummer, titel of woorden, of op een plek in de planning.
+  async function handleiding({ week, plek, map, les, zoek, boek, pagina, aantal } = {}) {
+    if (boek) { try { return await handleidingen.pagina({ boek, pagina, aantal }); } catch (e) { fout(e.message); } }
+    let m = map;
+    let nr = les;
+    let z = zoek;
+    if (plek) {
+      const w = zonnewijzer.week(weekId(week));
+      const l = String(plek).includes('-t') ? w.tussen[plek] : w.lessen[plek];
+      if (!l) fout(`Op "${plek}" staat geen les.`);
+      m = m || l.map;
+      nr = nr || l.nr;
+      z = z || [l.titel, l.vak].filter(Boolean).join(' ');
+    }
+    let r;
+    try { r = await handleidingen.zoek({ zoek: z, map: m, les: nr }); } catch (e) { fout(e.message); }
+    return { ...r, uitleg: 'Lees de tekst en vul de les aan met "les_plannen": "doel", "criteria", "verloop" (stappen met minuten) en "handleiding": {"boek": "...", "pagina": N} zodat er een knop naar de juiste pagina komt. Verder lezen: "handleiding" met "boek" en "pagina" (en "aantal"). Schrijf in eigen woorden, neem geen lange stukken letterlijk over.' };
+  }
+
   function dagTerugzetten({ week, dag, versie } = {}) {
     const { id, d } = dagUit(week, dag);
     if (!versie) fout('Geef "versie" (zie "dag_versies").');
@@ -446,7 +521,7 @@ function maak(ctx) {
   const RUNENWOORDEN = { type: ['array', 'string'], items: { type: 'object' }, description: '[{"woord":"kompas","betekenis":"een toestel dat het noorden aanwijst","zin":"Met een kompas vind je de weg."}]' };
   const WEETJES = { type: ['array', 'string'], items: { type: 'object' }, description: 'Meerkeuze-weetjes: [{"niveau":"page","onderwerp":"Dieren","vraag":"Hoeveel harten heeft een octopus?","opties":["1","2","3"],"juist":2,"weetje":"Een octopus heeft drie harten en blauw bloed."}]. Page 3 keuzes, schildknaap en ridder 4; "juist" telt vanaf 0. Feitelijk juist, Belgisch-Nederlands.' };
   const OD_WOORDEN = { type: ['array', 'string'], items: { type: 'object' }, description: 'Woorden voor De Woordenwachter: [{"niveau":"page","woord":"oogst","betekenis":"...","zin":"..."}].' };
-  const LES = { type: ['object', 'string'], description: '{"vak":"Rekenen","titel":"Breuken vergelijken","nr":12,"doel":"Ik kan ...","criteria":["Ik ...","Ik ..."],"notitie":"...","doelen":["1.5.GL6.3"],"bordboek":{"url":"https://…","naam":"Bingel · Talent 6 blz. 39"},"links":[{"url":"https://…","naam":"Quizlet"}],"oefen":[{"soort":"quiz","file":"…","vorm":"toernooi"}],"onderdelen":[{"titel":"Karrewiet","minuten":10,"notitie":"...","links":[{"url":"https://…","naam":"Aflevering"}],"oefen":[]}]}. "bordboek" = de juiste link naar het bordboek voor deze les. "links" = gewone links (hooguit 8): een website, filmpje, Quizlet, Google Classroom. "oefen" = een LANcelot-quiz, toets of oefenblad aan de les hangen (hooguit 6; "file" uit "quizzen", "toetsen" of "oefenbladen"; vorm bij een quiz: "toernooi" (standaard), "taak" of een spel zoals "/duel"; bij een toets: "afnemen" (standaard) of "print"; bij een oefenblad: "live" (standaard), "print" of "taak"). "onderdelen" = meerdere stukken op één plek (hooguit 10), elk met eigen titel, notitie, links en oefeningen. Webadressen in een notitie worden op het bord ook knoppen. Een blok tussendoor krijgt daarnaast "van" en "tot" (bv. "10:10") of "na" (een lesuur, bv. "3-2"). Met "map" + "nr" van een les in Mijn methodes komen ook de vaste koppelingen van die les mee (tool "bordboeken"). Bij een plek waar al een les staat, veranderen alleen de velden die je meegeeft.' };
+  const LES = { type: ['object', 'string'], description: '{"vak":"Rekenen","titel":"Breuken vergelijken","nr":12,"doel":"Ik kan ...","criteria":["Ik ...","Ik ..."],"notitie":"...","doelen":["1.5.GL6.3"],"bordboek":{"url":"https://…","naam":"Bingel · Talent 6 blz. 39"},"links":[{"url":"https://…","naam":"Quizlet"}],"oefen":[{"soort":"quiz","file":"…","vorm":"toernooi"}],"onderdelen":[{"titel":"Karrewiet","minuten":10,"notitie":"...","links":[{"url":"https://…","naam":"Aflevering"}],"oefen":[]}]}. "bordboek" = de juiste link naar het bordboek voor deze les. "links" = gewone links (hooguit 8): een website, filmpje, Quizlet, Google Classroom. "oefen" = een LANcelot-quiz, toets of oefenblad aan de les hangen (hooguit 6; "file" uit "quizzen", "toetsen" of "oefenbladen"; vorm bij een quiz: "toernooi" (standaard), "taak" of een spel zoals "/duel"; bij een toets: "afnemen" (standaard) of "print"; bij een oefenblad: "live" (standaard), "print" of "taak"). "onderdelen" = meerdere stukken op één plek (hooguit 10), elk met eigen titel, notitie, links en oefeningen. "verloop" = het lesverloop: genummerde stappen [{"titel":"Instap","minuten":10,"tekst":"..."}] (hooguit 15). "handleiding" = {"boek":"Rekenen/Blok 4/handleiding.pdf","pagina":30}: een knop naar die pagina van de handleiding (zie tool "handleiding"). "bordboek" mag ook "pagina" hebben (komt op de knop). Een notitie houdt haar regels: gebruik regelafbrekingen, lijstjes met "- " en een lege regel tussen stappen. Een blok dat een pauze uit het rooster herhaalt (speeltijd, middag) wordt geweigerd, behalve met "dubbel_mag": true. Webadressen in een notitie worden op het bord ook knoppen. Een blok tussendoor krijgt daarnaast "van" en "tot" (bv. "10:10") of "na" (een lesuur, bv. "3-2"). Met "map" + "nr" van een les in Mijn methodes komen ook de vaste koppelingen van die les mee (tool "bordboeken"). Bij een plek waar al een les staat, veranderen alleen de velden die je meegeeft.' };
   const naam = r => ({ naam: r.naam });
 
   return [
@@ -457,7 +532,7 @@ function maak(ctx) {
     { name: 'weekplanning', title: 'Weekplanning (Zonnewijzer)', description: 'De weekplanning in De Zonnewijzer: per dag de lesuren uit het rooster (van, tot, vak) en de blokken tussendoor (soort "tussendoor", plek "dag-tN") in volgorde, met hun plek en de geplande les (titel, doel, succescriteria, notitie, links, onderdelen, gekoppelde oefeningen) en "bordboek_links": de bewaarde links naar het bordboek van die les (gebruik die, raad nooit zelf een link). Standaard deze week.', inputSchema: obj({ week: S('JJJJ-Www (bv. 2026-W48) of een dag JJJJ-MM-DD; leeg = deze week.') }), fn: weekplanning },
 
     { name: 'bordboeken', title: 'Bordboeken per les', description: 'De boeken in Mijn methodes (pdf\'s en online bordboeken zoals Bingel, met "boek"-sleutel) en per les (map + lesnummer) de bewaarde links naar de juiste pagina. Kijk hier voor je in een dagplan of dagpresentatie naar een bordboek linkt.', inputSchema: obj({ map: S('Optioneel: alleen deze map en haar submappen, bv. "Rekenen/Blok 4".') }), fn: bordboeken },
-    { name: 'bordboek_koppelen', schrijft: true, title: 'Bordboek koppelen aan een les', description: 'Per les van een methode (map + lesnummer in Mijn methodes) de juiste link naar het bordboek bewaren: bij een online bordboek het adres van de juiste pagina, bij een pdf het paginanummer. Staat er voor dat boek al een link bij die les, dan wordt die vervangen; andere boeken blijven. Gaat mee met Mijn lesmap.', inputSchema: obj({ map: S('De map van de les in Mijn methodes, bv. "Rekenen/Blok 4" (tool "bordboeken").'), les: { type: 'integer', minimum: 1, maximum: 999, description: 'Lesnummer.' }, boek: S('Sleutel van het boek uit "bordboeken", bv. "online:ab12cd34ef56" of "Rekenen/Blok 4/werkschrift.pdf".'), url: S('Online bordboek: het volledige adres van de juiste pagina (leeg = het boek zelf).'), pagina: { type: 'integer', minimum: 1, description: 'Pdf: de pagina.' } }, ['map', 'les', 'boek']), fn: bordboekKoppelen, log: (a, r) => ({ map: r.map, les: r.les }) },
+    { name: 'bordboek_koppelen', schrijft: true, title: 'Bordboek koppelen aan een les', description: 'Per les van een methode (map + lesnummer in Mijn methodes) de juiste link naar het bordboek bewaren: bij een online bordboek het adres van de juiste pagina, bij een pdf het paginanummer. Staat er voor dat boek al een link bij die les, dan wordt die vervangen; andere boeken blijven. Gaat mee met Mijn lesmap.', inputSchema: obj({ map: S('De map van de les in Mijn methodes, bv. "Rekenen/Blok 4" (tool "bordboeken").'), les: { type: 'integer', minimum: 1, maximum: 999, description: 'Lesnummer.' }, boek: S('Sleutel van het boek uit "bordboeken", bv. "online:ab12cd34ef56" of "Rekenen/Blok 4/werkschrift.pdf".'), url: S('Online bordboek: het volledige adres van de juiste pagina of les (leeg = het boek zelf). Kopieer het adres uit de adresbalk terwijl die pagina open staat.'), pagina: { type: 'integer', minimum: 1, description: 'Het paginanummer (pdf: daar opent hij; online: komt op de knop, bv. "p. 39").' } }, ['map', 'les', 'boek']), fn: bordboekKoppelen, log: (a, r) => ({ map: r.map, les: r.les }) },
 
     { name: 'runenwoorden_toevoegen', schrijft: true, title: 'Runenwoorden toevoegen', description: `Woorden bij de woorden van de week van Het Runenraadsel zetten. Wat er al staat blijft; een woord dat er al staat wordt enkel aangevuld (betekenis of zin die ontbrak). ${runenRegels} Gaat mee met Mijn lesmap.`, inputSchema: obj({ woorden: RUNENWOORDEN, doel: S('Optioneel: de code van het leerplandoel (bv. 1.5.GL6.3).') }, ['woorden']), fn: runenwoordenToevoegen, log: (a, r) => ({ n: r.toegevoegd }) },
     { name: 'runenwoord_wijzigen', schrijft: true, title: 'Runenwoord wijzigen', description: 'Eén woord van de week van Het Runenraadsel aanpassen: betekenis, voorbeeldzin of het woord zelf (bv. een tikfout).', inputSchema: obj({ woord: S('Het woord zoals het nu staat.'), betekenis: S('Nieuwe betekenis.'), zin: S('Nieuwe voorbeeldzin.'), nieuw_woord: S('Optioneel: het verbeterde woord.') }, ['woord']), fn: runenwoordWijzigen, log: (a, r) => ({ woord: r.gewijzigd.woord }) },
@@ -467,7 +542,10 @@ function maak(ctx) {
     { name: 'leerling_niveau', schrijft: true, title: 'Niveau van een leerling', description: 'Het niveau van een leerling zetten (Page, Schildknaap, Ridder), in het algemeen of voor één vak (zie "klas" voor de vakken per leerling). Geldt voor nieuwe taken, quizzen en oefenbladen.', inputSchema: obj({ naam: S('Naam zoals op de klaslijst.'), niveau: NIVEAU, vak: S('Optioneel: het vak (bv. Wiskunde). Leeg = algemeen niveau.') }, ['naam', 'niveau']), fn: leerlingNiveau, log: (a, r) => ({ ...naam(r), niveau: r.niveau, vak: r.vak }) },
     { name: 'zorg_notitie', schrijft: true, title: 'Zorgnotitie toevoegen', description: 'Een notitie bij een leerling zetten in Mijn klas › Zorg (een observatie, afspraak of opvolging). Blijft op deze pc. Enkel wat de leerkracht vraagt.', inputSchema: obj({ naam: S('Naam zoals op de klaslijst.'), tekst: S('De notitie (hooguit 1000 tekens).') }, ['naam', 'tekst']), fn: zorgNotitie, log: (a, r) => naam(r) },
     { name: 'eer_geven', schrijft: true, title: 'Eer geven', description: 'Leerlingen Eer geven (het beloningssysteem: met Eer bouwen ze hun burcht op het Klaseiland), met een korte reden.', inputSchema: obj({ namen: { type: 'array', items: { type: 'string' }, description: 'Namen zoals op de klaslijst.' }, aantal: { type: 'integer', minimum: 1, maximum: 50, description: 'Hoeveel Eer per leerling.' }, reden: S('Korte reden (hooguit 40 tekens), bv. "Goed samengewerkt".') }, ['namen', 'aantal']), fn: eerGeven, log: (a, r) => ({ n: r.gegeven, eer: r.eer }) },
-    { name: 'les_plannen', schrijft: true, title: 'Les plannen (Zonnewijzer)', description: 'Een les zetten op één plek in de weekplanning van De Zonnewijzer (zie "weekplanning" voor de plekken): een lesuur ("2-0") of een blok tussendoor ("2-t1"; "2-t" = een nieuw blok, met "van"/"tot" of "na" in de les). Staat er al een les, dan veranderen enkel de velden die je meegeeft; niets wordt gewist. Een hele dag in één keer: "dag_plannen".', inputSchema: obj({ week: S('JJJJ-Www of een dag JJJJ-MM-DD; leeg = deze week.'), plek: S('"dag-lesuur", bv. "2-0", of een blok tussendoor "2-t1" / "2-t" (nieuw).'), les: LES }, ['plek', 'les']), fn: lesPlannen, log: (a, r) => ({ week: r.week, plek: r.plek, titel: r.les.titel }) },
+    { name: 'les_plannen', schrijft: true, title: 'Les plannen (Zonnewijzer)', description: 'Een les zetten op één plek in de weekplanning van De Zonnewijzer (zie "weekplanning" voor de plekken): een lesuur ("2-0") of een blok tussendoor ("2-t1"; "2-t" = een nieuw blok, met "van"/"tot" of "na" in de les). Staat er al een les, dan veranderen enkel de velden die je meegeeft; niets wordt gewist. Een hele dag in één keer: "dag_plannen".', inputSchema: obj({ week: S('JJJJ-Www of een dag JJJJ-MM-DD; leeg = deze week.'), plek: S('"dag-lesuur", bv. "2-0", of een blok tussendoor "2-t1" / "2-t" (nieuw).'), les: LES, velden_wissen: { type: 'array', items: { type: 'string' }, description: 'Optioneel: velden van de les die leeg moeten, bv. ["notitie","links"].' } }, ['plek', 'les']), fn: lesPlannen, log: (a, r) => ({ week: r.week, plek: r.plek, titel: r.les.titel }) },
+    { name: 'les_weghalen', schrijft: true, title: 'Les of blok weghalen (Zonnewijzer)', description: 'Een les van een plek in de weekplanning halen: bij een lesuur ("2-0") gaat enkel de les eraf (het lesuur blijft), een blok tussendoor ("2-t1") gaat helemaal weg. De vorige versie van de week blijft bewaard: terugzetten met "dag_terugzetten". Eén veld leegmaken (bv. de notitie) gaat met "les_plannen" en "velden_wissen".', inputSchema: obj({ week: S('JJJJ-Www of een dag JJJJ-MM-DD; leeg = deze week.'), plek: S('"2-0" (lesuur) of "2-t1" (blok tussendoor), zie "weekplanning".') }, ['plek']), fn: lesWeghalen, log: (a, r) => ({ week: r.week, plek: r.plek, titel: r.weggehaald }) },
+    { name: 'lesuren_aanpassen', schrijft: true, title: 'Lesuren van één dag aanpassen (Zonnewijzer)', description: 'De lesuren en pauzes van één dag aanpassen, enkel voor die datum (het vaste rooster blijft): een lesuur inkorten of verschuiven ("van"/"tot"), een ander vak, of weglaten ("weg": true, bv. bij een uitstap of zwembeurt), en lesuren toevoegen ("nieuw"). Een pauze vind je met "pauze": haar beginuur. De lessen schuiven mee met hun lesuur (de plekken kunnen daardoor veranderen: kijk naar het antwoord). Uren mogen niet overlappen. De vorige versie blijft bewaard ("dag_terugzetten").', inputSchema: obj({ dag: S('De datum JJJJ-MM-DD, of 1 (maandag) tot 5 (vrijdag) samen met "week".'), week: S('Optioneel bij dag 1-5: JJJJ-Www; leeg = deze week.'), wijzigingen: { type: ['array', 'string'], items: { type: 'object' }, description: '[{"plek":"3-2","tot":"10:40"},{"plek":"3-3","weg":true},{"pauze":"10:10","van":"10:40","tot":"10:55"}]' }, nieuw: { type: ['array', 'string'], items: { type: 'object' }, description: '[{"van":"10:55","tot":"12:05","vak":"Zwemmen"}] (soort "pauze" voor een pauze).' } }, ['dag']), fn: lesurenAanpassen, log: (a, r) => ({ week: r.week, dag: r.dag }) },
+    { name: 'handleiding', title: 'Handleiding bij een les', description: 'De handleiding van een les opzoeken in Mijn methodes (pdf\'s met "handleiding" in de naam of map): op een plek in de planning ("plek"), op map + lesnummer, of op woorden ("zoek"). Geeft de beste pagina\'s met hun tekst (lesdoel, lesverloop) en een link om de pagina op het bord te openen. Verder lezen met "boek" + "pagina". De eerste keer lezen kan even duren.', inputSchema: obj({ week: S('Bij "plek": JJJJ-Www of een dag JJJJ-MM-DD; leeg = deze week.'), plek: S('Optioneel: een plek uit "weekplanning", bv. "3-1": dan zoekt hij met de map, het lesnummer en de titel van die les.'), map: S('Optioneel: de map in Mijn methodes, bv. "Rekenen/Blok 4".'), les: { type: 'integer', minimum: 1, maximum: 999, description: 'Optioneel: het lesnummer.' }, zoek: S('Optioneel: woorden, bv. de titel van de les.'), boek: S('Om verder te lezen: de "boek" uit een vorig antwoord.'), pagina: { type: 'integer', minimum: 1, description: 'Met "boek": de pagina.' }, aantal: { type: 'integer', minimum: 1, maximum: 4, description: 'Met "boek": hoeveel pagina\'s (standaard 1).' } }), fn: handleiding },
     { name: 'dag_plannen', schrijft: true, title: 'Dag plannen (Zonnewijzer)', description: 'Een lijst lessen voor één hele dag in één keer in de weekplanning zetten. Elk item is een les (zelfde velden als bij "les_plannen") met een "plek": een lesuur van die dag ("3-0", "3-1"…, zie "weekplanning") of een bestaand blok tussendoor ("3-t1"). Zonder plek wordt het een nieuw blok tussendoor: geef dan "van" en "tot" (bv. "10:10"), of "na" (bv. "3-1" = meteen na dat lesuur). Standaard wordt aangevuld: wat al op een plek staat, verandert alleen in de velden die je meegeeft. Met "vervang": true wordt eerst alles van die dag weggehaald. De vorige versie blijft altijd bewaard: terugzetten met "dag_terugzetten". Alles of niets: bij een fout wordt niets bewaard.', inputSchema: obj({ dag: S('De datum JJJJ-MM-DD (bv. 2026-12-07), of 1 (maandag) tot 5 (vrijdag) samen met "week".'), week: S('Optioneel bij dag 1-5: JJJJ-Www; leeg = deze week.'), lessen: { type: ['array', 'string'], items: { type: 'object' }, description: '[{"plek":"1-0","vak":"Onthaal","titel":"Ochtendblok","onderdelen":[{"titel":"Karrewiet","links":[{"url":"https://…","naam":"Aflevering"}]},{"titel":"Quiz","oefen":[{"soort":"quiz","file":"…","vorm":"toernooi"}]}]},{"titel":"Speeltijd","van":"10:10","tot":"10:25"},{"titel":"Toets breuken","na":"1-1","oefen":[{"soort":"toets","file":"…"}]}]' }, vervang: B('true = eerst alles van die dag weghalen (de vorige versie blijft bewaard). Standaard false = aanvullen.') }, ['dag', 'lessen']), fn: dagPlannen, log: (a, r) => ({ week: r.week, dag: r.dag, n: r.gezet.length, vervang: !!r.vervangen }) },
     { name: 'dag_versies', title: 'Vorige versies van een dag (Zonnewijzer)', description: 'De vorige versies van een dag in de weekplanning (nieuwste eerst): telkens de week zoals ze was vóór een wijziging via de connector, met per versie de lessen van die dag. Om terug te zetten met "dag_terugzetten".', inputSchema: obj({ dag: S('De datum JJJJ-MM-DD, of 1 (maandag) tot 5 (vrijdag) samen met "week".'), week: S('Optioneel bij dag 1-5: JJJJ-Www; leeg = deze week.') }, ['dag']), fn: dagVersies },
     { name: 'dag_terugzetten', schrijft: true, title: 'Dag terugzetten (Zonnewijzer)', description: 'Eén dag van de weekplanning terugzetten zoals hij in een vorige versie stond (zie "dag_versies"): de lessen, blokken tussendoor, eigen uren en vrije dag van die dag. Wat er nu staat, wordt eerst zelf een versie, dus ook dit kan weer terug. De andere dagen blijven zoals ze zijn.', inputSchema: obj({ dag: S('De datum JJJJ-MM-DD, of 1 (maandag) tot 5 (vrijdag) samen met "week".'), week: S('Optioneel bij dag 1-5: JJJJ-Www; leeg = deze week.'), versie: S('De versie uit "dag_versies".') }, ['dag', 'versie']), fn: dagTerugzetten, log: (a, r) => ({ week: r.week, dag: r.dag, versie: r.teruggezet }) },

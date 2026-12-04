@@ -57,8 +57,21 @@ body.zonnewijzer main { max-width: 1440px; }
 .zw-lesknoppen { display: flex; flex-wrap: wrap; gap: 8px; }
 .zw-notitie summary { cursor: pointer; color: var(--muted); }
 .zw-notitie p { white-space: pre-line; margin: 8px 0 0; }
+/* Ronde 2: lange notities en het lesverloop leesbaar, nooit buiten het scherm. */
+.zw-nu, .zw-tekst, .zw-verloop, .zw-deel { min-width: 0; overflow-wrap: anywhere; }
+.zw-tekst p { margin: 4px 0; white-space: pre-line; }
+.zw-tekst ul, .zw-tekst ol { margin: 4px 0; padding-left: 1.4em; }
+.zw-tekst li { margin: 2px 0; }
+.zw-stap { border-left: 2px solid rgb(var(--k-cyan) / .35); padding: 2px 0 2px 10px; margin: 6px 0; }
+.zw-stap > summary { cursor: pointer; font-weight: 600; }
+.zw-verloop ol { margin: 6px 0 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 4px; }
+.zw-verloop li { font-size: 1.05rem; }
+.zw-verloop summary { cursor: pointer; }
+.zw-let-op { margin-left: auto; color: rgb(var(--k-goud-l)); }
+.zw-waarschuwing { margin: 0; padding: 6px 10px; border-radius: 8px; background: rgb(var(--k-goud) / .14); box-shadow: inset 0 0 0 1px rgb(var(--k-goud) / .5); }
+.zw-wk-tussen.let-op { background: repeating-linear-gradient(135deg, rgb(var(--k-goud) / .35) 0 6px, rgb(var(--k-goud) / .18) 6px 12px); }
 /* Wens 4 dec: links in de notitie, onderdelen op één plek, blokken tussendoor. */
-.zw-link { color: rgb(var(--k-cyan-l)); text-decoration: underline; word-break: break-all; }
+.zw-url { color: rgb(var(--k-cyan-l)); text-decoration: underline; word-break: break-all; }
 .zw-delen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .zw-deel { padding: 8px 12px; border-radius: 10px; background: rgb(var(--k-panel) / .5); box-shadow: inset 3px 0 0 rgb(var(--vk, var(--k-goud)) / .8); display: flex; flex-direction: column; gap: 6px; }
 .zw-deel > strong { font-size: 1.05rem; }

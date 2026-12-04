@@ -16,6 +16,8 @@ const DAGEN = [1, 2, 3, 4, 5];
 const MAX_UREN = 20;
 const MAX_ROOSTERS = 12;
 const tekst = (v, max) => String(v == null ? '' : v).replace(/[\x00-\x1f]/g, ' ').trim().slice(0, max);
+// Een notitie houdt haar regels (stappen, lijstjes): enkel regelafbrekingen blijven, andere stuurtekens worden spaties.
+const notitieTekst = (v, max) => String(v == null ? '' : v).replace(/\r\n?/g, '\n').replace(/[\x00-\x09\x0b-\x1f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 const tijd = v => (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(v)) ? String(v) : '');
 
 function lees(naam, leeg) {
@@ -158,7 +160,7 @@ function schoonOnderdeel(o) {
   if (!o || typeof o !== 'object') return null;
   const uit = {
     titel: tekst(o.titel, 120),
-    notitie: tekst(o.notitie, 600),
+    notitie: notitieTekst(o.notitie, 2000),
     links: schoonLinks(o.links),
     oefen: (Array.isArray(o.oefen) ? o.oefen : []).slice(0, MAX_OEFEN).map(schoonOefen).filter(Boolean),
   };
@@ -166,6 +168,29 @@ function schoonOnderdeel(o) {
   if (minuten > 0 && minuten <= 240) uit.minuten = minuten;
   if (!uit.titel && !uit.notitie && !uit.links.length && !uit.oefen.length) return null;
   return uit;
+}
+
+const paginaNr = v => { const n = Math.floor(Number(v)); return n >= 1 && n <= 100000 ? n : 0; };
+// Lesverloop: [{ titel, minuten, tekst }], hooguit 15 stappen. Een stap als gewone tekst mag ook.
+const MAX_STAPPEN = 15;
+function schoonVerloop(lijst) {
+  return (Array.isArray(lijst) ? lijst : []).slice(0, MAX_STAPPEN).map(x => {
+    const o = typeof x === 'string' ? { titel: x } : x;
+    if (!o || typeof o !== 'object') return null;
+    const stap = { titel: tekst(o.titel || o.stap, 120) };
+    const m = Math.floor(Number(o.minuten));
+    if (m > 0 && m <= 240) stap.minuten = m;
+    const t = String(o.tekst == null ? '' : o.tekst).replace(/\r/g, '').replace(/[\x00-\x09\x0b-\x1f]/g, ' ').trim().slice(0, 1500);
+    if (t) stap.tekst = t;
+    return stap.titel || stap.tekst ? stap : null;
+  }).filter(Boolean);
+}
+// { boek: "Rekenen/Blok 4/handleiding.pdf", pagina, naam }: een pdf uit Mijn methodes (zie src/dagplan.js voor de knop).
+function schoonHandleiding(h) {
+  if (!h || typeof h !== 'object') return null;
+  const boek = tekst(h.boek, 300);
+  if (!boek || boek.includes('..') || !/\.pdf$/i.test(boek)) return null;
+  return { boek, pagina: paginaNr(h.pagina) || 1, ...(tekst(h.naam, 80) ? { naam: tekst(h.naam, 80) } : {}) };
 }
 
 function schoonLes(l) {
@@ -179,19 +204,30 @@ function schoonLes(l) {
     doel: tekst(l.doel, 300),
     criteria: (Array.isArray(l.criteria) ? l.criteria : []).map(c => tekst(c, 160)).filter(Boolean).slice(0, 8),
     af: (Array.isArray(l.af) ? l.af : []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < 8),
-    notitie: tekst(l.notitie, 600),
+    notitie: notitieTekst(l.notitie, 2000),
     // Zelf gekoppelde oefeningen: een quiz in een gekozen spel, een oefenblad live, een toets... (zie public/js/lessen.js).
     oefen: (Array.isArray(l.oefen) ? l.oefen : []).slice(0, MAX_OEFEN).map(schoonOefen).filter(Boolean),
   };
   // De juiste pagina in het online bordboek voor deze les (wens 26 nov, punt 4): zo moet een dagplan die niet raden.
   const bb = schoonBordboek(l.bordboek);
-  if (bb) les.bordboek = bb;
+  if (bb) {
+    // Ronde 2 (4 dec): ook het paginanummer, zodat de knop zegt waar je zit ("p. 39").
+    const pg = paginaNr(l.bordboek && l.bordboek.pagina);
+    if (pg) bb.pagina = pg;
+    les.bordboek = bb;
+  }
+  // Het lesverloop (ronde 2, 4 dec): genummerde stappen met minuten, naast de notitie.
+  const verloop = schoonVerloop(l.verloop);
+  if (verloop.length) les.verloop = verloop;
+  // De handleiding bij deze les (een pdf in Mijn methodes, op de juiste pagina).
+  const hl = schoonHandleiding(l.handleiding);
+  if (hl) les.handleiding = hl;
   // Nieuw (4 dec), enkel bewaard als er iets in staat: zo blijven oude lessen precies zoals ze waren.
   const links = schoonLinks(l.links);
   if (links.length) les.links = links;
   const delen = (Array.isArray(l.onderdelen) ? l.onderdelen : []).slice(0, MAX_ONDERDELEN).map(schoonOnderdeel).filter(Boolean);
   if (delen.length) les.onderdelen = delen;
-  if (!les.titel && !les.doel && !les.criteria.length && !les.notitie && !les.nr && !les.oefen.length && !les.bordboek && !links.length && !delen.length) return null;
+  if (!les.titel && !les.doel && !les.criteria.length && !les.notitie && !les.nr && !les.oefen.length && !les.bordboek && !links.length && !delen.length && !verloop.length && !hl) return null;
   return les;
 }
 
@@ -364,6 +400,102 @@ function dagVolgorde(w, d, alle = roosters()) {
   return [...lijst, ...achteraan];
 }
 
+// ---------- Controle (ronde 2, 4 dec): wat op het bord niet goed zichtbaar is ----------
+const minuten = t => { const [h, m] = String(t || '').split(':').map(Number); return h * 60 + m; };
+const PAUZE = /speeltijd|pauze|middag|lunch|boterham|eetmoment|refter|^eten\b/i;
+const tijdVan = (w, d, t, volgorde) => {
+  if (t.van) return [minuten(t.van), t.tot ? minuten(t.tot) : minuten(t.van) + 10];
+  return null;
+};
+// De pauze uit het rooster die met dit blok samenvalt (zelfde tijd of overlap), als het blok een pauze lijkt.
+function pauzeDubbel(w, d, t, alle = roosters()) {
+  if (!t || !PAUZE.test(`${t.titel || ''} ${t.vak || ''}`)) return null;
+  const uren = w.dagen[d] || roosterVan(w, alle).dagen[d] || [];
+  const blok = t.van ? [minuten(t.van), t.tot ? minuten(t.tot) : minuten(t.van) + 10] : null;
+  return uren.find(u => u.soort === 'pauze' && u.van && u.tot && (!blok || (blok[0] < minuten(u.tot) + 10 && minuten(u.van) - 10 < blok[1]))) || null;
+}
+function controle(w, d, alle = roosters()) {
+  if (w.vrij[d]) return [];
+  const uit = [];
+  const volgorde = dagVolgorde(w, d, alle);
+  const lesuren = volgorde.filter(x => x.soort !== 'tussendoor' && x.van && x.tot);
+  const blokken = [];
+  for (const x of volgorde.filter(y => y.soort === 'tussendoor')) {
+    const t = w.tussen[x.plek];
+    const naam = t.titel || t.vak || 'blok tussendoor';
+    if (!t.van && !t.na) uit.push({ plek: x.plek, melding: `"${naam}" heeft geen tijd en geen "na": het staat achteraan de dag.` });
+    if (t.na && !volgorde.some(y => y.plek === t.na)) uit.push({ plek: x.plek, melding: `"${naam}" staat na lesuur ${t.na}, maar dat lesuur is er niet (meer): het staat achteraan de dag.` });
+    if (t.van && !t.tot) uit.push({ plek: x.plek, melding: `"${naam}" heeft geen einduur: op het bord telt het als 10 minuten.` });
+    const p = pauzeDubbel(w, d, t, alle);
+    if (p) uit.push({ plek: x.plek, dubbel: true, melding: `"${naam}" is dubbel met de pauze uit het rooster (${p.van}–${p.tot}${p.vak ? ` ${p.vak}` : ''}).` });
+    const blok = tijdVan(w, d, t, volgorde);
+    if (!blok) continue;
+    for (const u of lesuren) {
+      if (blok[0] < minuten(u.tot) && minuten(u.van) < blok[1] && !(p && u === p)) {
+        const les = u.soort === 'les' ? w.lessen[u.plek] : null;
+        if (u.soort === 'pauze' && p) continue;
+        uit.push({ plek: x.plek, overlap: u.plek || 'pauze', melding: `"${naam}" (${t.van}${t.tot ? `–${t.tot}` : ''}) overlapt met ${u.soort === 'pauze' ? `de pauze ${u.van}–${u.tot}` : `lesuur ${u.plek} ${(les && les.titel) || u.vak || ''} (${u.van}–${u.tot})`.replace(/\s+\(/, ' (')}. Beide blijven zichtbaar.` });
+      }
+    }
+    for (const b of blokken) if (blok[0] < b.blok[1] && b.blok[0] < blok[1]) uit.push({ plek: x.plek, overlap: b.plek, melding: `"${naam}" overlapt met het blok tussendoor ${b.plek}.` });
+    blokken.push({ plek: x.plek, blok });
+  }
+  return uit;
+}
+
+// ---------- De lesuren van één dag aanpassen (ronde 2): inkorten, verschuiven, weglaten, toevoegen ----------
+// Enkel deze week: het vaste rooster blijft. wijzigingen = [{ plek: "3-2" | pauze: "10:10", van, tot, vak, weg }],
+// nieuw = [{ van, tot, vak, soort }]. De lessen schuiven mee met hun lesuur; een weggelaten lesuur geeft zijn les terug
+// in "weggehaald" (de vorige versie van de week blijft bewaard). Blokken "na" een lesuur blijven bij dat lesuur.
+function pasUrenAan({ week: id, dag, wijzigingen, nieuw } = {}) {
+  const d = Number(dag);
+  if (!DAGEN.includes(d)) throw new Error('Ongeldige dag.');
+  const w = week(id);
+  if (w.vrij[d]) throw new Error(`Die dag is vrij (${w.vrij[d]}). Maak er eerst weer een lesdag van in De Zonnewijzer.`);
+  let n = 0;
+  const items = (w.dagen[d] || roosterVan(w, roosters()).dagen[d] || []).map(u => ({ ...u, oud: u.soort === 'les' ? `${d}-${n++}` : '' }));
+  for (const [i, x] of (Array.isArray(wijzigingen) ? wijzigingen : []).entries()) {
+    const it = x && x.plek ? items.find(u => u.oud === String(x.plek)) : x && x.pauze ? items.find(u => u.soort === 'pauze' && u.van === String(x.pauze)) : null;
+    if (!it) throw new Error(`Wijziging ${i + 1}: ${x && x.plek ? `lesuur "${x.plek}"` : x && x.pauze ? `een pauze om ${x.pauze}` : 'geef "plek" (lesuur) of "pauze" (beginuur)'} bestaat niet op die dag.`);
+    if (x.weg === true) { it.weg = true; continue; }
+    if (x.van !== undefined) { if (!tijd(x.van)) throw new Error(`Wijziging ${i + 1}: "van" is een uur zoals 09:20.`); it.van = tijd(x.van); }
+    if (x.tot !== undefined) { if (!tijd(x.tot)) throw new Error(`Wijziging ${i + 1}: "tot" is een uur zoals 10:10.`); it.tot = tijd(x.tot); }
+    if (x.vak !== undefined) it.vak = tekst(x.vak, 30);
+  }
+  for (const [i, x] of (Array.isArray(nieuw) ? nieuw : []).entries()) {
+    if (!x || !tijd(x.van) || !tijd(x.tot)) throw new Error(`Nieuw lesuur ${i + 1}: geef "van" en "tot", bv. "13:15" en "14:05".`);
+    items.push({ van: tijd(x.van), tot: tijd(x.tot), soort: x.soort === 'pauze' ? 'pauze' : 'les', vak: tekst(x.vak, 30), oud: '' });
+  }
+  const blijft = items.filter(u => !u.weg).sort((a, b) => a.van.localeCompare(b.van));
+  for (const u of blijft) if (u.van && u.tot && u.tot <= u.van) throw new Error(`${u.vak || u.soort} (${u.van}–${u.tot}): het einde moet na het begin komen.`);
+  for (let i = 1; i < blijft.length; i++) if (blijft[i].van < blijft[i - 1].tot) throw new Error(`${blijft[i - 1].vak || blijft[i - 1].soort} (${blijft[i - 1].van}–${blijft[i - 1].tot}) en ${blijft[i].vak || blijft[i].soort} (${blijft[i].van}–${blijft[i].tot}) overlappen. Maak er een korter of schuif het op.`);
+  if (blijft.length > MAX_UREN) throw new Error(`Hooguit ${MAX_UREN} uren op een dag.`);
+  // De lessen en de blokken "na" een lesuur volgen hun lesuur naar zijn nieuwe nummer.
+  const naar = new Map();
+  let m = 0;
+  for (const u of blijft) if (u.soort === 'les') { if (u.oud) naar.set(u.oud, `${d}-${m}`); m++; }
+  const weggehaald = [];
+  const lessen = {};
+  for (const [k, l] of Object.entries(w.lessen)) {
+    if (!k.startsWith(`${d}-`)) { lessen[k] = l; continue; }
+    if (naar.has(k)) lessen[naar.get(k)] = l; else weggehaald.push({ plek: k, les: l });
+  }
+  for (const [k, t] of Object.entries(w.tussen)) {
+    if (!k.startsWith(`${d}-t`) || !t.na) continue;
+    if (naar.has(t.na)) t.na = naar.get(t.na);
+    else {
+      // Het lesuur ervoor is weg: dan na het lesuur dat er vlak voor kwam, of vooraan.
+      const oudNr = Number(t.na.split('-')[1]);
+      const ervoor = [...naar.keys()].filter(x => Number(x.split('-')[1]) < oudNr).pop();
+      if (ervoor) t.na = naar.get(ervoor); else delete t.na;
+    }
+  }
+  w.lessen = lessen;
+  w.dagen[d] = blijft.map(({ van, tot, soort, vak }) => ({ van, tot, soort, vak }));
+  bewaarWeek(w);
+  return { weekData: week(id), weggehaald };
+}
+
 // Zonder lege velden: bij een plek waar al iets staat, veranderen alleen de velden die meegegeven worden.
 const ingevuld = l => Object.fromEntries(Object.entries(l || {}).filter(([, v]) => v !== undefined && v !== null && v !== ''));
 
@@ -385,7 +517,7 @@ function zetDag({ week: id, dag, lessen, vervang } = {}) {
   const gezet = [];
   lessen.forEach((item, i) => {
     if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Les ${i + 1}: geef een object.`);
-    const { plek: p, tussendoor, ...l } = item;
+    const { plek: p, tussendoor, dubbel_mag: _d, ...l } = item;
     let plek = p == null || p === '' || p === 'tussendoor' || tussendoor === true ? '' : String(p);
     if (plek && !plek.startsWith(`${d}-`)) throw new Error(`Les ${i + 1}: plek "${plek}" ligt niet op deze dag (die begint met "${d}-").`);
     if (plek && SLOT.test(plek)) {
@@ -400,6 +532,9 @@ function zetDag({ week: id, dag, lessen, vervang } = {}) {
       const oud = w.tussen[plek];
       const t = schoonTussen(oud ? { ...oud, ...ingevuld(l) } : l, plek);
       if (!t) throw new Error(`Les ${i + 1}: dat blok tussendoor is leeg. Geef minstens een titel.`);
+      // Ronde 2: een speeltijd of middagpauze die het rooster al heeft, niet nog eens als blok.
+      const p = !item.dubbel_mag && pauzeDubbel(w, d, t);
+      if (p) throw new Error(`Les ${i + 1}: "${t.titel || t.vak}" staat al in het rooster als pauze (${p.van}–${p.tot}${p.vak ? ` ${p.vak}` : ''}). Zet het niet dubbel; is het echt iets anders, geef dan "dubbel_mag": true.`);
       w.tussen[plek] = t;
     }
     gezet.push(plek);
@@ -682,4 +817,4 @@ function leesVoorstel(data) {
   return { doel, criteria };
 }
 
-module.exports = { DIR, zetTussen, zetDag, dagVolgorde, bewaarVersie, versies, dagTerug, roosterVan, maandag, mijnLessen, bewaarMijnLes, verwijderMijnLes, ingebouwdVoorstel, voorstelPrompt, leesVoorstel, vul, roosters, bewaarRoosters, importeerRoosters, schoonRooster, week, laatsteVan, zetLes, zetWeekRooster, vink, schuif, zetDagen, zetVrij, doelInfo, ikZin, weekVan, lesStart };
+module.exports = { DIR, controle, pauzeDubbel, pasUrenAan, zetTussen, zetDag, dagVolgorde, bewaarVersie, versies, dagTerug, roosterVan, maandag, mijnLessen, bewaarMijnLes, verwijderMijnLes, ingebouwdVoorstel, voorstelPrompt, leesVoorstel, vul, roosters, bewaarRoosters, importeerRoosters, schoonRooster, week, laatsteVan, zetLes, zetWeekRooster, vink, schuif, zetDagen, zetVrij, doelInfo, ikZin, weekVan, lesStart };

@@ -47,7 +47,7 @@ test('een hele dag plannen met onderdelen, links, tussendoor, quiz en toets, en 
         { titel: 'Woordenschat', notitie: 'Lijst op https://quizlet.com/abc.' },
       ] },
       { plek: '1-1', vak: 'Rekenen', titel: 'Breuken', links: [{ url: 'https://classroom.google.com/c/1', naam: 'Classroom' }], oefen: [{ soort: 'quiz', file: quiz, vorm: 'duel' }] },
-      { titel: 'Speeltijd', van: '10:10', tot: '10:25' },
+      { titel: 'Speeltijd', van: '10:10', tot: '10:25', dubbel_mag: true },
       { titel: 'Toets breuken', na: '1-1', oefen: [{ soort: 'toets', file: toets }] },
     ] });
     out.wp = (await roep('weekplanning', { week: '2026-W50' })).data.dagen[0];
