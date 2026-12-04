@@ -11,6 +11,15 @@ $('to-home').addEventListener('click', () => { location.href = '/host'; });
 
 let data = null;
 let modus = 'stand';
+// Eén leerling (Jorn 4 dec, vanuit Live › Resultaten): /opvolgen?naam=Abdullah toont alleen zijn rij, met een knop naar de hele klas.
+const alleen = (new URLSearchParams(location.search).get('naam') || '').trim();
+const zichtRijen = () => (alleen ? data.rijen.filter(r => key(r.naam) === key(alleen)) : data.rijen);
+function tekenAlleen() {
+  const balk = $('op-alleen');
+  balk.classList.toggle('hidden', !alleen);
+  if (!alleen) return;
+  balk.innerHTML = `<strong>👤 ${esc(alleen)}</strong> <span class="muted">Alleen de resultaten van deze leerling.</span> <a class="button secondary" href="/opvolgen">👥 Hele klas</a>`;
+}
 const SOORT = { oefenblad: '📄', quiz: '❓', proef: '📝' };
 // De gekozen filters blijven staan (per toestel).
 const BEWAAR = 'lancelot-opvolgen';
@@ -110,16 +119,18 @@ function teken() {
   vakSel.parentElement.classList.toggle('hidden', !vakken.length);
   try { localStorage.setItem(BEWAAR, JSON.stringify({ periode: $('op-periode').value, soort: $('op-soort').value, vak: vakSel.value, modus, op: $('op-op').value, gem: $('op-gem').value, grens: $('op-grens').value })); } catch {}
   tekenLegende();
+  tekenAlleen();
   for (const b of document.querySelectorAll('.op-modus button')) b.classList.toggle('on', b.dataset.modus === modus);
   for (const id of ['op-op-label', 'op-gem-label', 'op-kopieer', 'op-punten-uitleg']) $(id).classList.toggle('hidden', modus !== 'punten');
   $('op-soort').parentElement.classList.toggle('hidden', modus === 'punten');
   if (modus === 'punten') return tekenPunten(vakSel.value);
 
-  const kol = data.kolommen.filter(k => inPeriode(k.dag) && (!$('op-soort').value || k.soort === $('op-soort').value) && vakPast(k.vak, vakSel.value));
-  const rijen = data.rijen;
+  const rijen = zichtRijen();
+  const kol = data.kolommen.filter(k => inPeriode(k.dag) && (!$('op-soort').value || k.soort === $('op-soort').value) && vakPast(k.vak, vakSel.value)
+    && (!alleen || rijen.some(r => k.vakjes[key(r.naam)])));
   const leeg = !kol.length || !rijen.length;
   $('op-leeg').classList.toggle('hidden', !leeg);
-  $('op-leeg').textContent = !rijen.length ? 'Er staat nog geen klaslijst. Zet je leerlingen in Mijn klas › Klas.'
+  $('op-leeg').textContent = !rijen.length ? (alleen ? `${alleen} staat niet in de klaslijst.` : 'Er staat nog geen klaslijst. Zet je leerlingen in Mijn klas › Klas.')
     : 'Geen taken of toetsen in deze periode. Kies een andere periode of geef een taak bij Taken.';
   $('op-wrap').classList.toggle('hidden', leeg);
   if (leeg) return;
@@ -182,7 +193,7 @@ function tekenPunten(vak) {
   const op = Number($('op-op').value) || 0;
   const omreken = (p, max) => (op ? (p / max) * op : p);
   const totaal = max => (op || max);
-  const rijen = data.rijen;
+  const rijen = zichtRijen();
   const dagTekst = d => new Date(d).toLocaleDateString('nl-BE', { day: 'numeric', month: 'short' });
   // Eén groep per toets: de eerste keer, daarna de herkansingen. Een herkansing is er alleen als de leerkracht
   // het zei (↻ Herkansing geven, of zelf gekoppeld): dezelfde toets twee keer geven = twee kolommen (verbeterpunten 20 nov, 2).
@@ -202,7 +213,7 @@ function tekenPunten(vak) {
     .sort((a, b) => String(b[1][0].dag).localeCompare(String(a[1][0].dag)));
   const leeg = !zicht.length || !rijen.length;
   $('op-leeg').classList.toggle('hidden', !leeg);
-  $('op-leeg').textContent = !rijen.length ? 'Er staat nog geen klaslijst. Zet je leerlingen in Mijn klas › Klas.' : 'Geen toetsen in deze periode. Kies een andere periode.';
+  $('op-leeg').textContent = !rijen.length ? (alleen ? `${alleen} staat niet in de klaslijst.` : 'Er staat nog geen klaslijst. Zet je leerlingen in Mijn klas › Klas.') : 'Geen toetsen in deze periode. Kies een andere periode.';
   $('op-wrap').classList.toggle('hidden', leeg);
   $('op-gasten').textContent = (data.gasten || []).length ? `👤 Gasten staan niet in de tabel: ${data.gasten.join(', ')}.` : '';
   if (leeg) { puntenTabel = []; return; }

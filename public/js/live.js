@@ -344,7 +344,7 @@ function tekenPaneel() {
     l.status !== 'nieuw' && knop('✔ Correctie bekijken', toets ? 'Verbeterd, met punten' : 'Zijn antwoorden', () => nieuwTab(toets && t.afname
       ? `/proef?verbeter=${encodeURIComponent(t.afname)}&leerling=${encodeURIComponent(l.naam)}` : naarTaken)),
     print && knop('🔑 Sleutel', 'De juiste antwoorden', () => nieuwTab(`${print}&sleutel=1&bekijk=1`)),
-    knop('📊 Resultaten', 'Al zijn taken en toetsen', () => nieuwTab('/opvolgen')),
+    knop('📊 Resultaten', 'Al zijn taken en toetsen', () => nieuwTab('/opvolgen?naam=' + encodeURIComponent(l.naam))),
     knop('🩺 Zorg', 'Notities en afspraken', () => nieuwTab('/zorg')),
   ]);
   const c = p.cb;

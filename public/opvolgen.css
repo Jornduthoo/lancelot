@@ -57,3 +57,7 @@ button.op-herk { background: none; border: 0; padding: 0; cursor: pointer; font-
 /* Tot de klas binnen is: geen lege tabel of filters tonen (nacontrole, 4). */
 .op-paneel.laden > :not(.op-kop):not(.op-laden) { display: none !important; }
 .op-paneel:not(.laden) .op-laden { display: none; }
+/* Eén leerling (vanuit Live): naam groot, knop naar de hele klas. */
+.op-alleen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: rgb(var(--k-goud) / .1); border: 1px solid rgb(var(--k-goud) / .5); }
+.op-alleen strong { font-size: 1.15rem; }
+.op-alleen.hidden { display: none; }
