@@ -47,7 +47,8 @@
   const leeg = document.createElement('p');
   leeg.className = 'leeg hidden';
   leeg.textContent = 'Geen spel gevonden. Probeer een ander woord.';
-  panel.prepend(balk, recent, leeg);
+  // Geen rij "Laatst gespeeld" meer bovenaan (Jorn 4 dec, alles op één plek): elk spel staat één keer, in de lijst.
+  panel.prepend(balk, leeg);
   const zoek = balk.querySelector('input');
   zoek.addEventListener('input', filter);
 

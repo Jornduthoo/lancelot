@@ -87,3 +87,8 @@ test('alles op één plek (Jorn 4 dec): Live, Chromebooks en Zorg per leerling',
   // De deur Klas zegt wat er echt in staat.
   assert.ok(lees('public', 'host.html').includes('<span>Je klaslijst, niveaus en toetsen mailen.</span>'));
 });
+
+test('Spelen: geen rij "Laatst gespeeld" meer, elk spel één keer (Jorn 4 dec)', () => {
+  const js = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'js', 'arena-kies.js'), 'utf8');
+  assert.ok(js.includes('panel.prepend(balk, leeg);') && !js.includes('panel.prepend(balk, recent, leeg);'));
+});
