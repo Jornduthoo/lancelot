@@ -579,7 +579,17 @@ socket.on('pf-afnames', lijst => {
 });
 
 // 📡 Live in zwevende kaders op het startscherm (Jorn 26 nov): de gouden balk en Vandaag openen ze hier.
-if (window.LiveKaders && $('toets-banier')) {
+// Nieuwe indeling (Jorn 4 dec, "alles op één plek"): Live is enkel Les › Live; geen zwevende kaders meer.
+const NIEUWE_INDELING = document.documentElement.dataset.indeling === 'nieuw';
+const openLive = (id, titel) => (NIEUWE_INDELING ? window.open(`/live?taak=${encodeURIComponent(id)}`, '_blank') : LiveKaders.open(id, titel));
+if (NIEUWE_INDELING && $('toets-banier')) {
+  $('toets-banier').addEventListener('click', e => {
+    const b = e.currentTarget;
+    if (!b.dataset.live) return;
+    e.preventDefault();
+    openLive(b.dataset.live);
+  });
+} else if (window.LiveKaders && $('toets-banier')) {
   LiveKaders.init(socket);
   $('toets-banier').addEventListener('click', e => {
     const b = e.currentTarget;
@@ -612,7 +622,7 @@ if (window.LiveKaders && $('toets-banier')) {
     const l = maak('button', 'gold', '📡 Live');
     l.type = 'button';
     l.title = 'Live meevolgen: wie op welke vraag zit, wie vastzit en wie klaar is';
-    l.addEventListener('click', () => LiveKaders.open(id, titel));
+    l.addEventListener('click', () => openLive(id, titel));
     return l;
   }
   function blok(id, items, rij) {
