@@ -69,3 +69,11 @@ test('nieuwe indeling: geen Chromebooks-knop meer in het venster Namen (Jorn 4 d
   const i = js.indexOf("cbRij.className = 'namen-cb'");
   assert.ok(i > 0 && js.lastIndexOf("if (document.documentElement.dataset.indeling !== 'nieuw') {", i) > i - 300);
 });
+
+test('Resultaten in Live toont alleen die leerling (Jorn 4 dec)', () => {
+  assert.ok(lees('public', 'js', 'live.js').includes("nieuwTab('/opvolgen?naam=' + encodeURIComponent(l.naam))"));
+  const js = lees('public', 'js', 'opvolgen.js');
+  assert.ok(js.includes("get('naam')") && js.includes('const zichtRijen'));
+  assert.ok(!js.includes('const rijen = data.rijen;'), 'beide tabellen filteren op de leerling');
+  assert.ok(lees('public', 'opvolgen.html').includes('id="op-alleen"'));
+});
