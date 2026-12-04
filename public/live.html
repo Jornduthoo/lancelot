@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <script src="/taal.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANcelot · Live</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/live.css">
+</head>
+<body class="live-host">
+<main>
+  <div class="topbar">
+    <div class="brand" id="brand" title="Naar het startscherm">
+      <img src="/img/mark.webp" alt="">
+      <div>
+        <div class="wordmark">LAN<span>celot</span></div>
+        <div class="subtitle">Live</div>
+      </div>
+    </div>
+    <div class="actions"></div>
+  </div>
+
+  <!-- Les › Live (Jorn 4 dec): elke leerling een kaartje met bijna alles. Tik op een kaartje: alle opties. -->
+  <section class="lv-kop">
+    <h2><i class="ic ic-les" aria-hidden="true"></i> Live</h2>
+    <label class="lv-taak">Taak <select id="lv-taak"><option value="">Alle open taken</option></select></label>
+    <div class="lv-filters" id="lv-filters" role="tablist" aria-label="Wie tonen"></div>
+    <span class="lv-samen muted small" id="lv-samen"></span>
+  </section>
+  <div class="lv-cb" id="lv-cb">
+    <span class="muted small">Chromebooks:</span>
+    <button type="button" class="secondary" id="lv-vast" aria-pressed="false">🔒 Vastzetten</button>
+    <button type="button" class="secondary" id="lv-bord">👀 Kijk naar het bord</button>
+    <button type="button" class="secondary" id="lv-terug">↩ Iedereen terug naar LANcelot</button>
+    <button type="button" class="secondary" id="lv-beelden" aria-pressed="true" title="Kleine schermbeelden op de kaartjes aan of uit">🖼 Schermpjes</button>
+  </div>
+  <p class="lv-legende muted small">
+    <span><i class="lv-l hulp"></i>vraagt hulp</span>
+    <span><i class="lv-l buiten"></i>buiten LANcelot</span>
+    <span><i class="lv-l achter"></i>lang op één vraag</span>
+    <span><i class="lv-l slot"></i>toets op slot</span>
+    <span><i class="lv-l klaar"></i>klaar</span>
+    <span><i class="lv-l elders"></i>zit elders</span>
+  </p>
+  <p class="muted lv-leeg hidden" id="lv-leeg"></p>
+  <div class="lv-kaarten" id="lv-kaarten"></div>
+
+  <dialog class="ui-venster lv-paneel" id="lv-paneel">
+    <div class="lv-p-kop">
+      <div><h2 id="lv-p-naam"></h2><p class="muted small" id="lv-p-info"></p></div>
+      <button type="button" class="secondary icon" id="lv-p-dicht" title="Sluiten" aria-label="Sluiten"><i class="ic ic-kruis"></i></button>
+    </div>
+    <label class="lv-p-taak hidden" id="lv-p-taak-rij">Taak <select id="lv-p-taak"></select></label>
+    <div class="lv-p-groot hidden" id="lv-p-groot"><img alt="" class="hidden" id="lv-p-img"><p class="muted" id="lv-p-img-leeg"></p></div>
+    <form class="lv-p-invoer hidden" id="lv-p-invoer">
+      <label id="lv-p-invoer-label" for="lv-p-invoer-veld"></label>
+      <div><input id="lv-p-invoer-veld" autocomplete="off" maxlength="300"><button class="gold" id="lv-p-invoer-ok">OK</button><button type="button" class="secondary" id="lv-p-invoer-weg">Annuleren</button></div>
+    </form>
+    <div id="lv-p-groepen"></div>
+  </dialog>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/live-raster.js"></script>
+<script src="/js/live.js"></script>
+</body>
+</html>

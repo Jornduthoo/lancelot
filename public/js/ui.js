@@ -882,7 +882,7 @@
     ['Peilingen', '/rondetafel'], ['Kringgesprek', '/kringgesprek'], ['Spelen', '/host#arena'], ['Klastools', '/host#wapenkamer'],
     ['Leerling kiezen', '/wapenkamer#lot'], ['Groepjes', '/wapenkamer#banieren'], ['Timer', '/wapenkamer#zandloper'], ['Klastaken', '/wapenkamer#wachtlijst'],
     ['Geluidsmeter', '/wapenkamer#stilte'], ['Stoplicht', '/wapenkamer#werklicht'], ['Dobbelstenen', '/wapenkamer#runensteen'], ['Opdracht', '/wapenkamer#heraut'],
-    ['Klasindeling', '/wapenkamer#indeling'], ['Schermen', '/chromebooks#schermen'], ['Chromebooks', '/chromebooks'], ['Opvolgen', '/opvolgen'],
+    ['Klasindeling', '/wapenkamer#indeling'], ['Live', '/live'], ['Hulp', '/live'], ['Schermen', '/chromebooks#schermen'], ['Chromebooks', '/chromebooks'], ['Opvolgen', '/opvolgen'],
     ['Toetsen verbeteren', '/proef#resultaten'], ['Zorg', '/zorg'], ['Doelen', '/klas#doelen'], ['Logboek', '/klas#logboek'], ['Lezen', '/lezen'],
     ['Rapporten', '/zegelrol', 1], ['Brief voor thuis', '/postduif', 1], ['Mijn klas', '/klas'], ['Toetsen mailen', '/klas#mail'], ['Het Klaseiland', '/klaseiland'],
     ['Het rijk van Lancelot', '/ontdek-beheer'], ['Het Runenraadsel', '/runenraadsel'], ['Instellingen', '/host?instellingen'], ['Netwerk werkt niet?', '/netwerk']];
@@ -910,7 +910,7 @@
       treffers = [];
       if (q) {
         const past = x => plat(x).includes(q);
-        if (bron) for (const n of bron.klas || []) if (past(n)) treffers.push({ soort: 'leerling', naam: n, url: '/opvolgen' });
+        if (bron) for (const n of bron.klas || []) if (past(n)) treffers.push({ soort: 'leerling', naam: n, url: `/live?naam=${encodeURIComponent(n)}` });
         for (const [naam, url, kron] of PLEKKEN) if (!(kron && window.LANCELOT_STORE) && (past(naam) || past(t(naam)))) treffers.push({ soort: 'plek', naam: t(naam), url });
         if (bron) {
           for (const x of bron.toetsen || []) if (past(x.t)) treffers.push({ soort: 'toets', naam: x.t, extra: x.m, url: `/proef?bewerk=${encodeURIComponent(x.f)}` });
