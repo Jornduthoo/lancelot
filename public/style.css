@@ -2739,9 +2739,10 @@ body:has(.kies-eerst) .panel.form > p.muted.small:last-child { display: none; }
 #cn-nieuwe code { word-break: break-all; }
 
 /* Instellingen: alle tabs altijd zichtbaar; past het niet op één rij, dan loopt de rij door op een tweede rij (Junior verdween achter Connector). */
-#set-tabs { flex-wrap: wrap; overflow: visible; gap: 0 2px; }
-#set-tabs > button { flex: 1 1 auto; justify-content: center; padding: 10px 10px; }
-@media (max-width: 1180px) { #set-tabs { display: grid; grid-template-columns: repeat(6, 1fr); } }
+/* Instellingen: alle tabs op één rij (Jorn 4 dec: "Junior past niet meer"). Smaller tussen de woorden; op een smal scherm schuift de rij. */
+#set-tabs { flex-wrap: nowrap; overflow-x: auto; gap: 0; }
+#set-tabs > button { flex: 1 1 auto; justify-content: center; padding: 10px 7px; font-size: .95rem; white-space: nowrap; }
+@media (max-width: 1100px) { #set-tabs > button { padding: 9px 5px; font-size: .88rem; } }
 @media (max-width: 560px) { #set-tabs { grid-template-columns: repeat(3, 1fr); } #set-tabs > button { padding: 8px 4px; font-size: .9rem; } }
 /* Chromebooks: wie op een andere site zit, linksonder op elk leerkrachtenscherm (namen-host.js, chromebooks.js). */
 .cb-bord { position: fixed; left: 16px; bottom: 72px; z-index: 59; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 160px); overflow: auto; padding: 12px; border-radius: 18px; background: rgb(var(--k-panel) / .96); border: 2px solid rgb(var(--k-rood) / .85); box-shadow: 0 0 0 5px rgb(var(--k-rood) / .15), 0 10px 30px rgb(var(--k-zwart) / .5); color: rgb(var(--k-tekst)); animation: hulp-in .35s ease-out; }
