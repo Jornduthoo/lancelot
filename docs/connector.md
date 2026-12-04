@@ -72,6 +72,15 @@ blijft, een bestaand woord wordt enkel aangevuld; gaat mee met Mijn lesmap), `ru
 `leerling_niveau` (ook per vak), `zorg_notitie`, `eer_geven` en `les_plannen` (staat er al een les, dan veranderen enkel
 de velden die meekomen). Wissen kan niet via de connector: dat doet de leerkracht zelf op het scherm.
 
+De weekplanning (wens 4 dec): een les kan `links` (gewone links), `onderdelen` (meerdere stukken op één plek, elk met
+titel, notitie, links en oefeningen) en `oefen` (een quiz in het Toernooi of een spel, een toets afnemen, een oefenblad)
+hebben; de connector kijkt na of die quiz, toets of dat oefenblad bestaat. Een blok tussendoor (speeltijd, het bezoek
+van de Sint) hangt niet aan een lesuur: plek `dag-tN`, met `van`/`tot` of `na` een lesuur (week-bestand: `tussen`).
+`dag_plannen` zet een hele dag in één keer (aanvullen, of `vervang`), `dag_versies` en `dag_terugzetten` zetten een dag
+terug zoals hij was. Vóór elke wijziging via de connector gaat een kopie van de week naar `zonnewijzer/_versies/<week>/`
+(niet in Mijn lesmap, per pc). Het blok Vandaag op het startscherm toont de dag uit de weekplanning met de knoppen
+(`src/dagplan.js`); een dagpresentatie van die dag blijft er gewoon naast staan.
+
 Les, wat er nu in de klas gebeurt (`src/connector-les.js`, nieuwe indeling 4 dec): lezen met `les_nu` (zoals Les ›
 Live: de hulprij, per open taak wie bezig is, op welke vraag en hoe lang, wie lang vastzit, op slot staat of klaar is,
 welke Chromebooks buiten LANcelot zitten en wie vandaag elders zit). Schrijven met `leerling_elders` (vandaag elders of

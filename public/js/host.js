@@ -633,6 +633,48 @@ if (NIEUWE_INDELING && $('toets-banier')) {
     const ul = b.querySelector('ul');
     ul.replaceChildren(...items.map(rij));
   }
+  // De dag uit de weekplanning (De Zonnewijzer, wens 4 dec): per les de tijd, het vak, de titel en de knoppen
+  // (bordboek, links, quiz, toets...). Het lesuur van nu licht op. Zo is een aparte dagpresentatie niet meer nodig.
+  let laatstePlan = null;
+  const minVan = t => { const [h, m] = String(t || '').split(':').map(Number); return h * 60 + m; };
+  function knoppenRij(knoppen) {
+    const rij = maak('span', 'vd-knoppen');
+    for (const k of knoppen) {
+      const a = maak('a', 'button secondary', k.tekst);
+      a.href = k.href;
+      if (k.extern) { a.target = 'lancelot-bordboek'; a.rel = 'noopener'; }
+      rij.append(a);
+    }
+    return rij;
+  }
+  function tekenDagplan(plan) {
+    laatstePlan = plan || null;
+    const nu = new Date().getHours() * 60 + new Date().getMinutes();
+    blok('vandaag-dagplan', plan ? plan.items : [], x => {
+      const li = maak('li', `vd-les${x.gepland ? '' : ' vd-vrij'}${x.soort === 'tussendoor' ? ' tussendoor' : ''}`);
+      if (x.van && x.tot && nu >= minVan(x.van) && nu < minVan(x.tot)) li.classList.add('nu');
+      else if (x.tot && nu >= minVan(x.tot)) li.classList.add('voorbij');
+      const s = maak('span', 'vd-wat');
+      s.append(maak('b', 'vd-tijd', x.van || '⋯'), ' ');
+      if (x.vak) s.append(`${x.vak}${x.titel ? ' · ' : ''}`);
+      if (x.titel) s.append(maak('strong', '', x.titel));
+      li.append(s);
+      if (x.knoppen.length) li.append(knoppenRij(x.knoppen));
+      if (x.onderdelen.length) {
+        const ol = maak('ol', 'vd-delen');
+        for (const o of x.onderdelen) {
+          const r = maak('li');
+          r.append(maak('span', '', `${o.titel || '…'}${o.minuten ? ` · ${o.minuten} min` : ''}`));
+          if (o.knoppen.length) r.append(knoppenRij(o.knoppen));
+          ol.append(r);
+        }
+        li.append(ol);
+      }
+      return li;
+    });
+  }
+  // Elke minuut: het lesuur van nu opschuiven.
+  setInterval(() => { if (laatstePlan && !document.hidden) tekenDagplan(laatstePlan); }, 60000);
   function teken(d) {
     const v = $('vandaag');
     if (d && !d.error) {
@@ -655,6 +697,7 @@ if (NIEUWE_INDELING && $('toets-banier')) {
     if (d.verbeteren.length) tel.push(`${d.verbeteren.length} ${d.verbeteren.length === 1 ? 'toets' : 'toetsen'}`);
     if (d.nietAf.length) tel.push(`${d.nietAf.length} niet af`);
     $('vandaag-telling').textContent = tel.length ? `· ${tel.join(' · ')}` : '';
+    tekenDagplan(d.dagplan);
     // De dagpresentatie van vandaag (Mijn methodes › Dagpresentaties): één tik en ze staat op het bord.
     blok('vandaag-presentatie', d.presentatie ? [d.presentatie] : [], p => {
       const li = maak('li');

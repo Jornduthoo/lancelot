@@ -81,6 +81,30 @@ function weekUren(d) {
   const eigen = ((zw.weekData && zw.weekData.dagen) || {})[d];
   return dagUren(eigen ? { dagen: { [d]: eigen } } : rooster(), d);
 }
+// De uren van een dag met de blokken tussendoor ertussen (wens 4 dec), zelfde volgorde als op de server
+// (src/zonnewijzer.js, dagVolgorde): met een eigen tijd op die tijd, "na" een lesuur meteen erna, anders achteraan.
+const tussenOp = d => Object.entries((zw.weekData && zw.weekData.tussen) || {}).filter(([k]) => k.startsWith(`${d}-t`))
+  .sort((a, b) => Number(a[0].split('-t')[1]) - Number(b[0].split('-t')[1]));
+function dagMetTussen(d) {
+  const lijst = weekUren(d).map(u => ({ ...u }));
+  if (vrijOp(d)) return lijst;
+  const achteraan = [];
+  for (const [plek, t] of tussenOp(d).filter(([, t]) => t.van)) {
+    const item = { soort: 'tussendoor', plek, van: t.van, tot: t.tot || '', vak: t.vak };
+    const i = lijst.findIndex(x => x.van && x.van > t.van);
+    if (i < 0) lijst.push(item); else lijst.splice(i, 0, item);
+  }
+  for (const [plek, t] of tussenOp(d).filter(([, t]) => !t.van)) {
+    const item = { soort: 'tussendoor', plek, van: '', tot: '', vak: t.vak, na: t.na || '' };
+    let i = t.na ? lijst.findIndex(x => x.soort === 'les' && `${d}-${x.les}` === t.na) : -1;
+    if (i < 0) { achteraan.push(item); continue; }
+    while (lijst[i + 1] && lijst[i + 1].na === t.na) i++;
+    lijst.splice(i + 1, 0, item);
+  }
+  return [...lijst, ...achteraan];
+}
+// De les op een plek: een lesuur ("3-1") of een blok tussendoor ("3-t1").
+const lesOp = slot => (String(slot).includes('-t') ? ((zw.weekData.tussen || {})[slot]) : zw.weekData.lessen[slot]) || null;
 const vakOp = (d, u) => (weekUren(d).find(x => x.les === u) || {}).vak || '';
 // Alle vakken uit het rooster, het vaakst eerst.
 function roosterVakken(r) {
@@ -147,17 +171,17 @@ function tekenVandaag() {
   lijst.textContent = '';
   const nu = nuMinuten();
   let nuSlot = null;
-  for (const u of weekUren(zw.dag)) {
+  for (const u of dagMetTussen(zw.dag)) {
     const li = el('li', `zw-uur ${u.soort}`);
-    const tijd = el('span', 'zw-tijd', u.van ? `${u.van}` : '');
+    const tijd = el('span', 'zw-tijd', u.van ? `${u.van}` : u.soort === 'tussendoor' ? '⋯' : '');
     if (u.soort === 'pauze') {
       li.append(tijd, el('span', 'zw-pauze', `☕ ${u.vak || 'pauze'}`));
       lijst.append(li);
       continue;
     }
-    const slot = `${zw.dag}-${u.les}`;
+    const slot = u.soort === 'tussendoor' ? u.plek : `${zw.dag}-${u.les}`;
     const vak = u.vak;
-    const les = zw.weekData.lessen[slot];
+    const les = lesOp(slot);
     const st = vakStijl((les && les.vak) || vak);
     if (isVandaag && u.van && u.tot && nu >= min(u.van) && nu < min(u.tot)) {
       li.classList.add('nu');
@@ -168,8 +192,14 @@ function tekenVandaag() {
     knop.type = 'button';
     knop.append(el('span', 'zw-icoon', st.icoon));
     const t = el('span', 'zw-uur-tekst');
-    t.append(el('strong', '', (les && les.vak) || vak || 'Vrij'));
-    if (les && les.titel) t.append(el('span', '', les.titel));
+    // Een blok tussendoor: de titel groot (bv. "Speeltijd"), het vak eronder als het er een heeft.
+    if (u.soort === 'tussendoor') {
+      t.append(el('strong', '', (les && les.titel) || 'Tussendoor'));
+      if (les && les.vak) t.append(el('span', '', les.vak));
+    } else {
+      t.append(el('strong', '', (les && les.vak) || vak || 'Vrij'));
+      if (les && les.titel) t.append(el('span', '', les.titel));
+    }
     knop.append(t);
     if (les && les.criteria.length) knop.append(el('span', 'zw-af', `${les.af.length}/${les.criteria.length}`));
     knop.addEventListener('click', () => { zw.gekozen = slot; tekenVandaag(); });
@@ -179,7 +209,7 @@ function tekenVandaag() {
   }
   // Welke les staat groot? De gekozen, anders die van nu, anders de eerste met iets gepland.
   const sloten = [...lijst.querySelectorAll('[data-slot]')].map(x => x.dataset.slot);
-  if (!sloten.includes(zw.gekozen)) zw.gekozen = nuSlot || sloten.find(s => zw.weekData.lessen[s]) || sloten[0] || null;
+  if (!sloten.includes(zw.gekozen)) zw.gekozen = nuSlot || sloten.find(s => lesOp(s)) || sloten[0] || null;
   for (const li of lijst.querySelectorAll('[data-slot]')) li.classList.toggle('on', li.dataset.slot === zw.gekozen);
   tekenNu(r);
 }
@@ -197,21 +227,38 @@ function tekenNu(r) {
     kaart.append(el('p', 'muted', 'Op deze dag staan geen lesuren in je rooster.'));
     return;
   }
-  const [d, u] = slot.split('-').map(Number);
-  const vak = vakOp(d, u);
-  const les = zw.weekData.lessen[slot];
+  const tussen = slot.includes('-t');
+  const [d, u] = slot.split('-').map(x => Number(String(x).replace('t', '')));
+  const vak = tussen ? '' : vakOp(d, u);
+  const les = lesOp(slot);
   const st = vakStijl((les && les.vak) || vak);
   kaart.className = `panel zw-nu kleur-${st.kleur}`;
   const kop = el('div', 'zw-nu-kop');
   kop.append(el('span', 'zw-nu-icoon', st.icoon));
   const titel = el('div');
-  titel.append(el('div', 'zw-nu-vak', (les && les.vak) || vak || 'Vrij lesuur'));
+  titel.append(el('div', 'zw-nu-vak', (les && les.vak) || vak || (tussen ? 'Tussendoor' : 'Vrij lesuur')));
   titel.append(el('h2', '', (les && les.titel) || (les ? '' : 'Nog niets gepland')));
   kop.append(titel);
-  const plan = el('button', 'secondary', les ? '✏️ Aanpassen' : '➕ Plannen');
-  plan.type = 'button';
-  plan.addEventListener('click', () => openEditor(slot));
-  kop.append(plan);
+  if (tussen) {
+    // Een blok tussendoor (via Claude gepland): enkel weghalen kan hier.
+    const weg = el('button', 'secondary', '🗑 Weghalen');
+    weg.type = 'button';
+    weg.addEventListener('click', async () => {
+      if (!await Ui.vraag('Dit blok tussendoor uit de planning halen?', { ja: 'Weghalen', gevaar: true })) return;
+      socket.emit('zw-les', { week: zw.week, slot, les: null }, res => {
+        if (res && res.error) return Ui.melding(res.error);
+        if (res) zw.weekData = res.weekData;
+        tekenVandaag();
+        tekenWeek();
+      });
+    });
+    kop.append(weg);
+  } else {
+    const plan = el('button', 'secondary', les ? '✏️ Aanpassen' : '➕ Plannen');
+    plan.type = 'button';
+    plan.addEventListener('click', () => openEditor(slot));
+    kop.append(plan);
+  }
   kaart.append(kop);
   if (!les) return;
   if (les.doel || les.doelen.length) {
@@ -255,6 +302,8 @@ function tekenNu(r) {
   };
   // De link naar het bordboek die bij deze les bewaard werd: opent in het venster van de bordboeken.
   if (les.bordboek) knop(`🌐 ${les.bordboek.naam || 'Bordboek'}`, les.bordboek.url, 'Het bordboek openen op de pagina van deze les', true);
+  // Gewone links bij de les (wens 4 dec): een filmpje, Quizlet, Google Classroom...
+  for (const l of les.links || []) knop(`🔗 ${l.naam}`, l.url, 'Deze link openen', true);
   if (info) {
     for (const l of info.links || []) {
       if (l.bestand.soort === 'online') knop(`🌐 ${l.bestand.naam}`, Lessen.link.online(l.bestand, l.url), 'Het online bordboek openen', l.bestand.inbed === false);
@@ -267,7 +316,7 @@ function tekenNu(r) {
   }
   // Nog niets om te oefenen bij deze les: laat de AI een quiz en een oefenblad maken, met de les al ingevuld.
   const vakNaam = les.vak || vak;
-  if (les.titel && !(info && (info.quiz || info.blad)) && !(les.oefen || []).length) {
+  if (!tussen && les.titel && !(info && (info.quiz || info.blad)) && !(les.oefen || []).length && !(les.onderdelen || []).length) {
     knop('Maak quiz en oefenblad', `/reeks?${new URLSearchParams({ vak: vakNaam, les: les.titel, inhoud: [les.doel, ...les.criteria].filter(Boolean).join('; ').slice(0, 300) })}`, 'De AI maakt een quiz en een oefenblad bij deze les');
   }
   // Exit-ticket: de leerlingen duiden per succescriterium aan of het lukt. Start meteen aan De Ronde Tafel.
@@ -284,15 +333,63 @@ function tekenNu(r) {
     });
     knoppen.append(b);
   }
+  // Meerdere onderdelen op één plek (wens 4 dec): elk met zijn eigen links en oefeningen.
+  if ((les.onderdelen || []).length) kaart.append(onderdelenBlok(les.onderdelen, { week: zw.week, slot }));
   if ((les.oefen || []).length) kaart.append(oefenKnoppen(les.oefen, { week: zw.week, slot }));
   const taken = takenVan(zw.week, slot);
   if (taken.length) kaart.append(takenBlok(taken));
   if (knoppen.children.length) kaart.append(knoppen);
   if (les.notitie) {
     const n = el('details', 'zw-notitie');
-    n.append(el('summary', '', '🗒 Mijn notitie'), el('p', '', les.notitie));
+    const p = metLinks(les.notitie);
+    // Staan er webadressen in de notitie: open, zodat je er meteen op kan tikken.
+    if (p.querySelector('a')) n.open = true;
+    n.append(el('summary', '', '🗒 Mijn notitie'), p);
     kaart.append(n);
   }
+}
+
+// Een tekst met klikbare webadressen (wens 4 dec: links in de notitie klikbaar op het bord).
+function metLinks(tekst, tag = 'p') {
+  const p = el(tag);
+  let rest = String(tekst || '');
+  const re = /https?:\/\/[^\s<>"']+/i;
+  for (let m = re.exec(rest); m; m = re.exec(rest)) {
+    const url = m[0].replace(/[.,;:!?)\]]+$/, '');
+    p.append(rest.slice(0, m.index));
+    const a = el('a', 'zw-link', url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 60));
+    a.href = url;
+    a.target = 'lancelot-bordboek';
+    a.rel = 'noopener';
+    p.append(a);
+    rest = rest.slice(m.index + url.length);
+  }
+  p.append(rest);
+  return p;
+}
+
+// De onderdelen van een les: titel, minuten, notitie (met klikbare links), links en oefeningen.
+function onderdelenBlok(delen, les) {
+  const box = el('ol', 'zw-delen');
+  for (const o of delen) {
+    const li = el('li', 'zw-deel');
+    li.append(el('strong', '', `${o.titel || '…'}${o.minuten ? ` · ${o.minuten} min` : ''}`));
+    if (o.notitie) li.append(metLinks(o.notitie, 'div'));
+    if ((o.links || []).length) {
+      const rij = el('div', 'zw-lesknoppen');
+      for (const l of o.links) {
+        const a = el('a', 'button secondary', `🔗 ${l.naam}`);
+        a.href = l.url;
+        a.target = 'lancelot-bordboek';
+        a.rel = 'noopener';
+        rij.append(a);
+      }
+      li.append(rij);
+    }
+    if ((o.oefen || []).length) li.append(oefenKnoppen(o.oefen, les));
+    box.append(li);
+  }
+  return box;
 }
 
 // Zelf gekoppelde oefeningen: één grote knop per oefening, met het icoon van het spel.
@@ -459,6 +556,27 @@ function tekenWeek() {
       sleepbaar(b, d, i);
       lijf.append(b);
     });
+    // Blokken tussendoor (wens 4 dec): een smal blokje op hun tijd, of meteen na hun lesuur. Tik = toon op Vandaag.
+    for (const t of dagMetTussen(d).filter(x => x.soort === 'tussendoor')) {
+      const les = lesOp(t.plek) || {};
+      let van = t.van ? min(t.van) : 0;
+      if (!van && t.na) { const u = weekUren(d).find(x => `${d}-${x.les}` === t.na); van = u && u.tot ? min(u.tot) : 0; }
+      if (!van) continue;
+      const tot = t.tot ? min(t.tot) : van + 10;
+      const b = el('button', 'zw-wk-tussen', `⋯ ${les.titel || les.vak || 'Tussendoor'}`);
+      b.type = 'button';
+      b.title = `${t.van ? `${t.van} · ` : ''}${les.titel || ''}`;
+      b.style.top = `${(van - start) * PX}px`;
+      b.style.height = `${Math.max(16, (tot - van) * PX - 2)}px`;
+      b.addEventListener('click', () => {
+        zw.dag = d;
+        zw.gekozen = t.plek;
+        tekenVandaag();
+        const tab = document.querySelector('button[data-tab="vandaag"]');
+        if (tab) tab.click();
+      });
+      lijf.append(b);
+    }
     kol.append(kop, lijf);
     doos.append(kol);
   }
@@ -1057,8 +1175,13 @@ function openEditor(slot, nieuw = null) {
   $('zw-ed-plak').value = '';
   $('zw-ed-notitie').value = les ? les.notitie : '';
   $('zw-ed-bordboek').value = les && les.bordboek ? les.bordboek.url : '';
+  $('zw-ed-links').value = les && les.links ? les.links.map(l => `${l.naam} ${l.url}`).join('\n') : '';
+  // Onderdelen (gezet via Claude) blijven bij de les; hier zie je enkel welke er zijn.
+  const delen = (les && les.onderdelen) || [];
+  $('zw-ed-delen').textContent = delen.length ? `Onderdelen op het bord: ${delen.map(o => o.titel || '…').join(', ')}` : '';
+  $('zw-ed-delen').classList.toggle('hidden', !delen.length);
   zetOefen(les ? les.oefen || [] : []);
-  $('zw-ed-meer').open = !!(les && (les.doelen.length || les.notitie || les.bordboek));
+  $('zw-ed-meer').open = !!(les && (les.doelen.length || les.notitie || les.bordboek || (les.links || []).length));
   meerTel();
   $('zw-ed-fout').textContent = '';
   stopDenken();
@@ -1344,7 +1467,19 @@ function leesEditor() {
     notitie: $('zw-ed-notitie').value.trim(),
     oefen: ed.oefen,
     bordboek: bordboekVeld(),
+    links: linksVeld(),
+    // Wat deze editor (nog) niet toont, gaat niet verloren.
+    onderdelen: (zw.bewerk.oud && zw.bewerk.oud.onderdelen) || [],
   };
+}
+// Andere links: één per regel, eerst een naam en dan het adres ("Karrewiet https://…"). Zonder naam: de naam van de site.
+function linksVeld() {
+  return $('zw-ed-links').value.split('\n').map(r => {
+    const m = /(\S+:\/\/\S+|www\.\S+)\s*$/i.exec(r.trim());
+    if (!m) return null;
+    const url = /^https?:\/\//i.test(m[1]) ? m[1] : `https://${m[1].replace(/^\S+:\/\//, '')}`;
+    return { url, naam: r.trim().slice(0, m.index).trim().replace(/[:\-–|]+$/, '').trim() };
+  }).filter(Boolean);
 }
 // Het adres van het bordboek bij deze les; de naam blijft die van vroeger (bv. van de connector), anders "Bordboek".
 function bordboekVeld() {
@@ -1364,7 +1499,7 @@ function stuurLes(les) {
 }
 $('zw-ed-bewaar').addEventListener('click', () => {
   const les = leesEditor();
-  const leeg = !les.titel && !les.doel && !les.criteria.length && !les.nr && !les.oefen.length && !les.bordboek;
+  const leeg = !les.titel && !les.doel && !les.criteria.length && !les.nr && !les.oefen.length && !les.bordboek && !les.links.length && !les.onderdelen.length;
   const { nieuw, dag, index } = zw.bewerk;
   const van = $('zw-ed-van').value;
   const tot = $('zw-ed-tot').value;

@@ -117,6 +117,7 @@ const opvolgen = require('./src/opvolgen');
 const toestellen = require('./src/toestellen');
 const takenstandaard = require('./src/takenstandaard');
 const vandaag = require('./src/vandaag');
+const dagplan = require('./src/dagplan');
 const connector = require('./src/connector');
 const punten = require('./src/punten');
 const notities = require('./src/notities');
@@ -826,7 +827,7 @@ function runSync() {
     }
     for (const kind of changed) {
       if (LIBS[kind]) sendLibrary(kind, null, true);
-      else if (kind === 'zonnewijzer') io.to('host').emit('zw-gewijzigd');
+      else if (kind === 'zonnewijzer') { io.to('host').emit('zw-gewijzigd'); vandaagSoon(); }
       else if (kind === 'punten') takenNaarBord();
       else if (kind === 'takenstandaard') io.to('host').emit('tk-standaard', takenstandaard.read());
       else if (kind === 'stem') { if (stem.uitLesmap()) { io.to('host').emit('stem-standen', stem.standenView()); io.to('host').emit('stem-gewijzigd'); stemSoon(); } }
@@ -956,7 +957,11 @@ function vandaagData() {
   const d = vandaag.samenvatting(taken.lijst(), afnameLijst());
   // De dagpresentatie van vandaag (Mijn methodes › Dagpresentaties, bv. via de connector geplaatst): één tik om te openen.
   const p = connector.presentatieVan();
-  return p ? { ...d, presentatie: p, leeg: false } : d;
+  // De dag uit de weekplanning (De Zonnewijzer), met per les de knoppen (wens 4 dec). Staat er ook een
+  // dagpresentatie, dan blijven ze allebei te openen.
+  let plan = null;
+  try { plan = dagplan.dag(); } catch {}
+  return { ...d, ...(p ? { presentatie: p } : {}), ...(plan ? { dagplan: plan } : {}), leeg: d.leeg && !p && !plan };
 }
 let vandaagTimer = null;
 function vandaagSoon() {
@@ -1416,7 +1421,7 @@ connector.init({
     naOntdekToegang: toegang => { io.emit('od-toegang', toegang); ontdekSoon(); },
     naKlas: () => syncSoon(),
     naEer: () => { io.emit('bu-eer'); eilandSoon(); },
-    naPlanning: () => { io.to('host').emit('zw-gewijzigd'); syncSoon(); },
+    naPlanning: () => { io.to('host').emit('zw-gewijzigd'); vandaagSoon(); syncSoon(); },
     // Les (src/connector-les.js): de Chromebooks, met dezelfde acties als de knoppen (pas na het starten beschikbaar).
     chromebooks: () => { try { return cbServer.doe; } catch { return null; } },
     gezondheid: () => {
@@ -3174,6 +3179,7 @@ io.on('connection', socket => {
     const zwWijzig = fn => handle(arg => {
       const res = fn(arg || {});
       socket.broadcast.to('host').emit('zw-gewijzigd');
+      vandaagSoon();
       syncSoon();
       return res;
     });
