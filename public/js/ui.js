@@ -970,7 +970,7 @@
     const nav = document.createElement('nav');
     nav.className = 'snelmenu';
     nav.setAttribute('aria-label', 'Snel naar');
-    nav.innerHTML = NIEUW ? `${DEUREN.map(([id, naam]) => `<a href="/host#${id}" data-rijk="${id}" title="${naam}"><i class="ic ic-${DEUR_IC[id]}" aria-hidden="true"></i><span>${naam}</span></a>`).join('')}<a href="/host?instellingen" class="snel-inst" data-inst="1" title="Instellingen" aria-label="Instellingen"><i class="ic ic-instellingen" aria-hidden="true"></i><span>Instellingen</span></a>` : `${
+    nav.innerHTML = NIEUW ? `${DEUREN.map(([id, naam]) => `<a href="${id === 'klas' ? '/klas' : `/host#${id}`}" data-rijk="${id}" title="${naam}"><i class="ic ic-${DEUR_IC[id]}" aria-hidden="true"></i><span>${naam}</span></a>`).join('')}<a href="/host?instellingen" class="snel-inst" data-inst="1" title="Instellingen" aria-label="Instellingen"><i class="ic ic-instellingen" aria-hidden="true"></i><span>Instellingen</span></a>` : `${
       RIJKEN.map(([id, naam]) => `<a href="/host#${id}" data-rijk="${id}" title="${id === 'kronieken' && window.LANCELOT_STORE ? naam : `Naar De ${naam}`}"><i class="ic ic-${KOP_IC[id]}" aria-hidden="true"></i><span>${naam}</span></a>`).join('')}<a href="/taken" class="snel-taken" data-taken="1" title="Taken geven en zien wie bezig of klaar is"><i class="ic ic-taak" aria-hidden="true"></i><span>Taken</span></a><a href="/host?instellingen" class="snel-inst" data-inst="1" title="Instellingen" aria-label="Instellingen"><i class="ic ic-instellingen" aria-hidden="true"></i><span>Instellingen</span></a>`;
     brand.after(nav);
     // Meteen ook de vaste knoppen ernaast (Pauze · Namen · QR-code · Geluid), zodat de kopbalk vanaf de eerste

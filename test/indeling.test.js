@@ -92,3 +92,9 @@ test('Spelen: geen rij "Laatst gespeeld" meer, elk spel één keer (Jorn 4 dec)'
   const js = require('fs').readFileSync(require('path').join(__dirname, '..', 'public', 'js', 'arena-kies.js'), 'utf8');
   assert.ok(js.includes('panel.prepend(balk, leeg);') && !js.includes('panel.prepend(balk, recent, leeg);'));
 });
+
+test('Klas is één pagina: geen tussenmenu met twee tegels naar /klas (Jorn 4 dec)', () => {
+  const lees = (...p) => require('fs').readFileSync(require('path').join(__dirname, '..', ...p), 'utf8');
+  assert.ok(lees('public', 'js', 'host.js').includes("if (id === 'klas' && document.documentElement.dataset.indeling === 'nieuw') return void location.replace('/klas');"));
+  assert.ok(lees('public', 'js', 'ui.js').includes("id === 'klas' ? '/klas'"));
+});
