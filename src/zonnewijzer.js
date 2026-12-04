@@ -136,6 +136,38 @@ function schoonBordboek(b) {
   return { url: u.href, naam: tekst(o.naam, 80) || 'Bordboek' };
 }
 
+// Gewone links bij een les of een onderdeel (wens 4 dec): een Karrewiet-aflevering, Quizlet, Google Classroom...
+// Zelfde regels als het bordboek: enkel een gewoon webadres. Zonder naam: de naam van de site.
+const MAX_LINKS = 8;
+function schoonLinks(lijst) {
+  const uit = [];
+  for (const x of (Array.isArray(lijst) ? lijst : []).slice(0, MAX_LINKS * 2)) {
+    const b = schoonBordboek(x);
+    if (!b || uit.some(y => y.url === b.url)) continue;
+    if (!tekst(x && x.naam, 80)) { try { b.naam = new URL(b.url).hostname.replace(/^www\./, ''); } catch {} }
+    uit.push(b);
+    if (uit.length >= MAX_LINKS) break;
+  }
+  return uit;
+}
+
+// Meerdere onderdelen op één plek (wens 4 dec): een kort ochtendblok met Karrewiet, quiz, toets en woordenschat.
+// Elk onderdeel heeft een eigen titel, notitie, links en oefeningen. Optioneel: een les zonder onderdelen blijft zoals ze was.
+const MAX_ONDERDELEN = 10;
+function schoonOnderdeel(o) {
+  if (!o || typeof o !== 'object') return null;
+  const uit = {
+    titel: tekst(o.titel, 120),
+    notitie: tekst(o.notitie, 600),
+    links: schoonLinks(o.links),
+    oefen: (Array.isArray(o.oefen) ? o.oefen : []).slice(0, MAX_OEFEN).map(schoonOefen).filter(Boolean),
+  };
+  const minuten = Math.floor(Number(o.minuten));
+  if (minuten > 0 && minuten <= 240) uit.minuten = minuten;
+  if (!uit.titel && !uit.notitie && !uit.links.length && !uit.oefen.length) return null;
+  return uit;
+}
+
 function schoonLes(l) {
   if (!l || typeof l !== 'object') return null;
   const les = {
@@ -154,12 +186,41 @@ function schoonLes(l) {
   // De juiste pagina in het online bordboek voor deze les (wens 26 nov, punt 4): zo moet een dagplan die niet raden.
   const bb = schoonBordboek(l.bordboek);
   if (bb) les.bordboek = bb;
-  if (!les.titel && !les.doel && !les.criteria.length && !les.notitie && !les.nr && !les.oefen.length && !les.bordboek) return null;
+  // Nieuw (4 dec), enkel bewaard als er iets in staat: zo blijven oude lessen precies zoals ze waren.
+  const links = schoonLinks(l.links);
+  if (links.length) les.links = links;
+  const delen = (Array.isArray(l.onderdelen) ? l.onderdelen : []).slice(0, MAX_ONDERDELEN).map(schoonOnderdeel).filter(Boolean);
+  if (delen.length) les.onderdelen = delen;
+  if (!les.titel && !les.doel && !les.criteria.length && !les.notitie && !les.nr && !les.oefen.length && !les.bordboek && !links.length && !delen.length) return null;
   return les;
 }
 
+// Een los blok "tussendoor" (wens 4 dec): speeltijd, het bezoek van de Sint, een toets meteen na de quiz...
+// Het hangt niet aan een lesuur van het rooster: plek "dag-tN" (bv. "3-t1"), met een eigen tijd (van, tot)
+// of "na" een lesuur (bv. "3-2"). Zonder tijd en zonder "na" staat het achteraan de dag.
+const TSLOT = /^[1-5]-t\d{1,2}$/;
+const MAX_TUSSEN = 12;
+function schoonTussen(l, slot) {
+  const les = schoonLes(l);
+  if (!les) return null;
+  const van = tijd(l.van);
+  const tot = tijd(l.tot);
+  const na = SLOT.test(String(l.na || '')) && String(l.na).split('-')[0] === String(slot).split('-')[0] ? String(l.na) : '';
+  return { ...les, ...(van ? { van } : {}), ...(van && tot && tot > van ? { tot } : {}), ...(na && !van ? { na } : {}) };
+}
+// De volgende vrije plek voor een blok tussendoor op die dag.
+function nieuweTussenPlek(w, d) {
+  const n = Object.keys(w.tussen || {}).filter(k => k.startsWith(`${d}-t`)).map(k => Number(k.split('-t')[1]));
+  if (n.length >= MAX_TUSSEN) throw new Error(`Hooguit ${MAX_TUSSEN} blokken tussendoor op één dag.`);
+  const plek = `${d}-t${n.length ? Math.max(...n) + 1 : 1}`;
+  if (!TSLOT.test(plek)) throw new Error('Geen plaats meer voor een blok tussendoor op die dag.');
+  return plek;
+}
+
 function week(id) {
-  const data = lees(weekNaam(id), {});
+  return weekUit(lees(weekNaam(id), {}), id);
+}
+function weekUit(data, id) {
   const lessen = {};
   for (const [slot, l] of Object.entries(data.lessen || {})) {
     const les = SLOT.test(slot) && schoonLes(l);
@@ -173,18 +234,25 @@ function week(id) {
     if (data.dagen && Array.isArray(data.dagen[d])) dagen[d] = schoonDag(data.dagen[d]);
     if (data.vrij && typeof data.vrij[d] === 'string') vrij[d] = tekst(data.vrij[d], 60) || 'Vrije dag';
   }
-  return { week: id, rooster: typeof data.rooster === 'string' ? data.rooster : '', lessen, dagen, vrij };
+  // Blokken tussendoor (nieuw 4 dec): een week zonder heeft gewoon een leeg lijstje.
+  const tussen = {};
+  for (const [slot, l] of Object.entries(data.tussen || {})) {
+    const t = TSLOT.test(slot) && schoonTussen(l, slot);
+    if (t) tussen[slot] = t;
+  }
+  return { week: id, rooster: typeof data.rooster === 'string' ? data.rooster : '', lessen, dagen, vrij, tussen };
 }
 
 function bewaarWeek(w) {
   const naam = weekNaam(w.week);
   const dagen = w.dagen || {};
   const vrij = w.vrij || {};
-  if (!w.rooster && !Object.keys(w.lessen).length && !Object.keys(dagen).length && !Object.keys(vrij).length) {
+  const tussen = w.tussen || {};
+  if (!w.rooster && !Object.keys(w.lessen).length && !Object.keys(dagen).length && !Object.keys(vrij).length && !Object.keys(tussen).length) {
     try { fs.unlinkSync(path.join(DIR, naam)); } catch {}
     return;
   }
-  schrijf(naam, { week: w.week, rooster: w.rooster, lessen: w.lessen, dagen, vrij });
+  schrijf(naam, { week: w.week, rooster: w.rooster, lessen: w.lessen, dagen, vrij, ...(Object.keys(tussen).length ? { tussen } : {}) });
 }
 
 // Eén of meer dagen van deze week anders: { dagen: { 3: { uren, lessen } } } met de lessen per lesuurnummer van die dag.
@@ -218,12 +286,25 @@ function zetVrij({ week: id, dag, reden } = {}) {
 }
 
 function zetLes({ week: id, slot, les }) {
+  if (/^[1-5]-t\d{0,2}$/.test(String(slot))) return zetTussen({ week: id, slot, les });
   if (!SLOT.test(String(slot))) throw new Error('Ongeldig lesuur.');
   const w = week(id);
   const schoon = schoonLes(les);
   if (schoon) w.lessen[slot] = schoon; else delete w.lessen[slot];
   bewaarWeek(w);
   return w;
+}
+
+// Een blok tussendoor zetten, wijzigen of (les = null) weghalen. slot = "dag-tN"; "dag-t" = een nieuw blok.
+function zetTussen({ week: id, slot, les }) {
+  const w = week(id);
+  let plek = String(slot);
+  if (/^[1-5]-t$/.test(plek)) plek = nieuweTussenPlek(w, Number(plek[0]));
+  if (!TSLOT.test(plek)) throw new Error('Ongeldig blok tussendoor.');
+  const schoon = les ? schoonTussen(les, plek) : null;
+  if (schoon) w.tussen[plek] = schoon; else delete w.tussen[plek];
+  bewaarWeek(w);
+  return Object.assign(w, { plek });
 }
 
 // Meerdere lessen tegelijk, enkel op lege plekken (Vul de week aan).
@@ -248,13 +329,129 @@ function zetWeekRooster({ week: id, rooster }) {
 // Afvinken tijdens de les: welke succescriteria zijn gehaald.
 function vink({ week: id, slot, i, aan }) {
   const w = week(id);
-  const l = w.lessen[slot];
+  const l = w.lessen[slot] || w.tussen[slot];
   if (!l) throw new Error('Die les bestaat niet meer.');
   const set = new Set(l.af);
   if (aan) set.add(Number(i)); else set.delete(Number(i));
   l.af = [...set].filter(n => n < l.criteria.length).sort();
   bewaarWeek(w);
   return w;
+}
+
+// ---------- Een hele dag (wens 4 dec) ----------
+
+// De dag in volgorde: lesuren (met plek), pauzes en blokken tussendoor. Een vrije dag is leeg.
+function dagVolgorde(w, d, alle = roosters()) {
+  if (w.vrij[d]) return [];
+  const uren = w.dagen[d] || roosterVan(w, alle).dagen[d] || [];
+  let n = 0;
+  const lijst = uren.map(u => (u.soort === 'pauze' ? { soort: 'pauze', van: u.van, tot: u.tot, vak: u.vak } : { soort: 'les', plek: `${d}-${n++}`, van: u.van, tot: u.tot, vak: u.vak }));
+  const tussen = Object.entries(w.tussen || {}).filter(([k]) => k.startsWith(`${d}-t`)).sort((a, b) => Number(a[0].split('-t')[1]) - Number(b[0].split('-t')[1]));
+  const achteraan = [];
+  // Eerst de blokken met een eigen tijd, dan die "na" een lesuur komen.
+  for (const [plek, t] of tussen.filter(([, t]) => t.van)) {
+    const item = { soort: 'tussendoor', plek, van: t.van, tot: t.tot || '', vak: t.vak };
+    const i = lijst.findIndex(x => x.van && x.van > t.van);
+    if (i < 0) lijst.push(item); else lijst.splice(i, 0, item);
+  }
+  for (const [plek, t] of tussen.filter(([, t]) => !t.van)) {
+    const item = { soort: 'tussendoor', plek, van: '', tot: '', vak: t.vak, ...(t.na ? { na: t.na } : {}) };
+    let i = t.na ? lijst.findIndex(x => x.plek === t.na) : -1;
+    if (i < 0) { achteraan.push(item); continue; }
+    while (lijst[i + 1] && lijst[i + 1].na === t.na) i++;
+    lijst.splice(i + 1, 0, item);
+  }
+  return [...lijst, ...achteraan];
+}
+
+// Zonder lege velden: bij een plek waar al iets staat, veranderen alleen de velden die meegegeven worden.
+const ingevuld = l => Object.fromEntries(Object.entries(l || {}).filter(([, v]) => v !== undefined && v !== null && v !== ''));
+
+// Een lijst lessen voor één dag in één keer. Elk item heeft een plek: een lesuur ("3-0") of een blok tussendoor
+// ("3-t1", of zonder plek / "tussendoor" voor een nieuw blok). vervang = eerst alles van die dag weghalen
+// (de vorige versie blijft bewaard, zie dagTerug). Eerst alles nakijken, dan pas bewaren: alles of niets.
+function zetDag({ week: id, dag, lessen, vervang } = {}) {
+  const d = Number(dag);
+  if (!DAGEN.includes(d)) throw new Error('Ongeldige dag.');
+  if (!Array.isArray(lessen) || !lessen.length) throw new Error('Geef minstens één les.');
+  if (lessen.length > 30) throw new Error('Hooguit 30 lessen op één dag.');
+  const w = week(id);
+  if (w.vrij[d]) throw new Error(`Die dag is vrij (${w.vrij[d]}). Maak er eerst weer een lesdag van in De Zonnewijzer.`);
+  const lesuren = dagVolgorde(w, d).filter(x => x.soort === 'les').map(x => x.plek);
+  if (vervang) {
+    for (const k of Object.keys(w.lessen)) if (k.startsWith(`${d}-`)) delete w.lessen[k];
+    for (const k of Object.keys(w.tussen)) if (k.startsWith(`${d}-t`)) delete w.tussen[k];
+  }
+  const gezet = [];
+  lessen.forEach((item, i) => {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error(`Les ${i + 1}: geef een object.`);
+    const { plek: p, tussendoor, ...l } = item;
+    let plek = p == null || p === '' || p === 'tussendoor' || tussendoor === true ? '' : String(p);
+    if (plek && !plek.startsWith(`${d}-`)) throw new Error(`Les ${i + 1}: plek "${plek}" ligt niet op deze dag (die begint met "${d}-").`);
+    if (plek && SLOT.test(plek)) {
+      if (!lesuren.includes(plek)) throw new Error(`Les ${i + 1}: lesuur "${plek}" bestaat niet op die dag. Lesuren: ${lesuren.join(', ') || 'geen'}. Iets zonder lesuur: geef geen plek (een blok tussendoor).`);
+      const oud = w.lessen[plek];
+      const les = schoonLes(oud ? { ...oud, ...ingevuld(l) } : l);
+      if (!les) throw new Error(`Les ${i + 1}: die les is leeg. Geef minstens een titel, doel, notitie, link of onderdeel.`);
+      w.lessen[plek] = les;
+    } else {
+      if (plek && !TSLOT.test(plek)) throw new Error(`Les ${i + 1}: plek "${plek}" is geen lesuur ("${d}-0") en geen blok tussendoor ("${d}-t1").`);
+      if (!plek) plek = nieuweTussenPlek(w, d);
+      const oud = w.tussen[plek];
+      const t = schoonTussen(oud ? { ...oud, ...ingevuld(l) } : l, plek);
+      if (!t) throw new Error(`Les ${i + 1}: dat blok tussendoor is leeg. Geef minstens een titel.`);
+      w.tussen[plek] = t;
+    }
+    gezet.push(plek);
+  });
+  bewaarWeek(w);
+  return { weekData: w, gezet };
+}
+
+// Vorige versies van een week: vóór elke wijziging van buitenaf (de connector) een kopie in zonnewijzer/_versies/<week>/.
+// Die map gaat niet mee met Mijn lesmap (begint met _): elke pc houdt zijn eigen vorige versies. Niets wordt gewist.
+const VERSIES = '_versies';
+function bewaarVersie(id) {
+  const bron = path.join(DIR, weekNaam(id));
+  if (!fs.existsSync(bron)) return null;
+  const dir = path.join(DIR, VERSIES, id);
+  fs.mkdirSync(dir, { recursive: true });
+  const nu = new Date();
+  const basis = `${gegevens.stempel(nu)}${String(nu.getSeconds()).padStart(2, '0')}`;
+  let naam = '';
+  for (let i = 1; !naam || fs.existsSync(path.join(dir, naam)); i++) naam = `${basis}-${String(i).padStart(2, '0')}.json`;
+  fs.copyFileSync(bron, path.join(dir, naam));
+  return naam.replace(/\.json$/, '');
+}
+function versies(id) {
+  weekNaam(id);
+  const dir = path.join(DIR, VERSIES, id);
+  let lijst = [];
+  try { lijst = fs.readdirSync(dir).filter(f => f.endsWith('.json')); } catch {}
+  return lijst.sort().reverse().map(f => {
+    let data = {};
+    try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch {}
+    return { versie: f.replace(/\.json$/, ''), weekData: weekUit(data, id) };
+  });
+}
+// Eén dag terugzetten zoals hij in een vorige versie stond (lessen, blokken tussendoor, eigen uren, vrije dag).
+// Wat er nu staat, wordt eerst zelf een versie: terugzetten kan dus ook weer ongedaan gemaakt worden.
+function dagTerug({ week: id, dag, versie } = {}) {
+  const d = Number(dag);
+  if (!DAGEN.includes(d)) throw new Error('Ongeldige dag.');
+  const v = versies(id).find(x => x.versie === String(versie || ''));
+  if (!v) throw new Error('Die versie bestaat niet (meer). Kijk welke er zijn.');
+  const oud = v.weekData;
+  const bewaard = bewaarVersie(id);
+  const w = week(id);
+  for (const k of Object.keys(w.lessen)) if (k.startsWith(`${d}-`)) delete w.lessen[k];
+  for (const k of Object.keys(w.tussen)) if (k.startsWith(`${d}-t`)) delete w.tussen[k];
+  for (const [k, l] of Object.entries(oud.lessen)) if (k.startsWith(`${d}-`)) w.lessen[k] = l;
+  for (const [k, l] of Object.entries(oud.tussen)) if (k.startsWith(`${d}-t`)) w.tussen[k] = l;
+  if (oud.dagen[d]) w.dagen[d] = oud.dagen[d]; else delete w.dagen[d];
+  if (oud.vrij[d]) w.vrij[d] = oud.vrij[d]; else delete w.vrij[d];
+  bewaarWeek(w);
+  return { weekData: w, versie_van_daarnet: bewaard };
 }
 
 // ---------- Doorschuiven ----------
@@ -418,7 +615,7 @@ function bewaarMijnLes(l) {
   // Dezelfde titel bij hetzelfde vak: die les bijwerken in plaats van een tweede te maken.
   const zelfde = x => x.titel.toLowerCase() === titel.toLowerCase() && x.vak.toLowerCase() === vak.toLowerCase();
   const oud = lijst.find(zelfde);
-  const nieuw = { id: oud ? oud.id : crypto.randomBytes(6).toString('hex'), vak, titel, doel, criteria, doelen: codes, notitie, oefen, ...(les.bordboek ? { bordboek: les.bordboek } : {}), bewaard: Date.now() };
+  const nieuw = { id: oud ? oud.id : crypto.randomBytes(6).toString('hex'), vak, titel, doel, criteria, doelen: codes, notitie, oefen, ...(les.bordboek ? { bordboek: les.bordboek } : {}), ...(les.links ? { links: les.links } : {}), ...(les.onderdelen ? { onderdelen: les.onderdelen } : {}), bewaard: Date.now() };
   const rest = lijst.filter(x => !zelfde(x));
   if (rest.length >= MAX_MIJN) throw new Error(`Hooguit ${MAX_MIJN} lessen in Mijn lessen. Haal er eerst een paar weg.`);
   schrijf(MIJN, { lessen: [nieuw, ...rest] });
@@ -485,4 +682,4 @@ function leesVoorstel(data) {
   return { doel, criteria };
 }
 
-module.exports = { DIR, mijnLessen, bewaarMijnLes, verwijderMijnLes, ingebouwdVoorstel, voorstelPrompt, leesVoorstel, vul, roosters, bewaarRoosters, importeerRoosters, schoonRooster, week, laatsteVan, zetLes, zetWeekRooster, vink, schuif, zetDagen, zetVrij, doelInfo, ikZin, weekVan, lesStart };
+module.exports = { DIR, zetTussen, zetDag, dagVolgorde, bewaarVersie, versies, dagTerug, roosterVan, maandag, mijnLessen, bewaarMijnLes, verwijderMijnLes, ingebouwdVoorstel, voorstelPrompt, leesVoorstel, vul, roosters, bewaarRoosters, importeerRoosters, schoonRooster, week, laatsteVan, zetLes, zetWeekRooster, vink, schuif, zetDagen, zetVrij, doelInfo, ikZin, weekVan, lesStart };

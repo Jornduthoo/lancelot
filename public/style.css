@@ -1898,6 +1898,18 @@ body[data-du="1"] .sj-card { background: linear-gradient(180deg, rgba(36, 22, 40
 .vandaag.leeg .ic-klap { display: none; }
 .vandaag.leeg .vandaag-klap { cursor: default; flex: 0 1 auto; }
 .vandaag h3 > .vandaag-leeg { flex: 1 1 auto; margin-left: 6px; }
+/* De dag uit de weekplanning in het blok Vandaag (wens 4 dec): het lesuur van nu licht op. */
+.vandaag h4 .vd-open { float: right; font-weight: 400; font-size: .85rem; color: rgb(var(--k-cyan-l)); }
+.vandaag li.vd-les { align-items: flex-start; padding: 5px 6px; border-radius: 8px; }
+.vandaag li.vd-les.vd-vrij { opacity: .55; }
+.vandaag li.vd-les.voorbij { opacity: .6; }
+.vandaag li.vd-les.nu { background: rgb(var(--k-cyan) / .14); box-shadow: inset 3px 0 0 rgb(var(--k-cyan)); opacity: 1; }
+.vandaag li.vd-les.tussendoor .vd-wat { font-style: italic; }
+.vandaag .vd-tijd { display: inline-block; min-width: 3.2em; color: rgb(var(--k-goud-l)); font-variant-numeric: tabular-nums; }
+.vandaag .vd-knoppen { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.vandaag .vd-delen { flex: 1 1 100%; margin: 2px 0 0 3.2em; padding: 0 0 0 1.1em; }
+.vandaag .vd-delen > li { border-top: 0; padding: 2px 0; }
+.vandaag .vd-delen > li > span:first-child { flex: 0 1 auto; }
 /* 📡 Live in zwevende kaders op het startscherm (live-kaders.js, Jorn 26 nov): hooguit drie, verslepen aan de kop,
    groter of kleiner via de hoek. Onder de hulpkaarten (z-index 60), zodat een hulpvraag altijd zichtbaar blijft. */
 .lv-kaders { position: fixed; inset: 0; z-index: 50; pointer-events: none; }

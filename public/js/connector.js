@@ -75,6 +75,9 @@
       case 'map_hernoemen': return `Map ${r.van} heet nu ${r.naar}`;
       case 'naar_map': return `${r.file} naar de map ${r.map || '(bovenaan)'}`;
       case 'sync_starten': return 'Mijn lesmap gesynchroniseerd';
+      case 'les_plannen': return `Les gepland op ${r.plek} (${r.week})`;
+      case 'dag_plannen': return r.vervang ? `Dag ${r.dag} (${r.week}) opnieuw gepland` : `Dag ${r.dag} (${r.week}) gepland`;
+      case 'dag_terugzetten': return `Dag ${r.dag} (${r.week}) teruggezet`;
       default: return `Gelezen: ${r.actie}`;
     }
   }
