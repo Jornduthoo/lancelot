@@ -1,0 +1,21 @@
+{
+  "titel": "⚡ Snelle werkers - week 7 december",
+  "onderwerp": "⚡ SNELLE WERKERS",
+  "tekst": "Klaar met je werk? Kies een opdracht! Vink in het blad aan wat je gedaan hebt.\n\n1. VIER VIEREN (puzzel): Je mag enkel het cijfer 4 gebruiken, precies vier keer, en de tekens + − × ÷ en haakjes. Kun je zo alle getallen van 1 tot en met 10 maken? Voorbeeld: 0 = 4 + 4 − 4 − 4. Schrijf elke som in je schrift.\n2. PASSERBLOEM (meetkunde): Teken met je passer een cirkel met straal 4 cm. Zet de passer op de rand van de cirkel en draai een boogje. Zet de passer telkens op het nieuwe snijpunt en herhaal, tot je rond bent. Je krijgt een bloem met zes blaadjes! Kleur ze mooi en maak er een kerstster of mandala van.\n3. MA TENUE D'HIVER (Frans): Teken jezelf in winterkleren en schrijf de Franse woorden erbij: le manteau, l'écharpe, le bonnet, les gants, les bottes, le pull. Schrijf daarna 3 zinnen: \"Il fait froid. Je porte ...\"\n4. WOORDSPIN (taaldenken): Sommige woorden hebben meer dan één betekenis, zoals bank, blad, kaart, slot. Zoek 5 zulke woorden. Schrijf bij elk woord twee zinnen, één voor elke betekenis.\n5. TORENS VAN HANOI (website): Verplaats de hele toren naar het andere paaltje. Je mag maar één schijf per keer nemen en nooit een grote schijf op een kleine leggen. Lukt het met 3 schijven? En met 4? Hoeveel zetten had je minstens nodig?\n\n⭐ BONUS: Hanoi met 5 schijven! Er bestaat een regel voor het minimum aantal zetten. Ontdek het patroon (3 schijven, 4 schijven, 5 schijven) en leg het uit aan je meester.",
+  "punten": 100,
+  "sjabloon": "1ys56v5EldZCEaxW8WWNfq3vTyJBx8QbZLk252nZQp4Q",
+  "sheetTitel": "Snelle werkers - week 7 december",
+  "cellen": {
+    "C2": "Snelle werkers",
+    "D2": "week 7 december",
+    "C4:E8": [
+      ["Puzzel","Vier vieren","Maak de getallen 1 tot 10 met precies vier 4'en en + − × ÷"],
+      ["Meetkunde","Passerbloem","Teken een bloem met zes blaadjes met je passer (straal 4 cm)"],
+      ["Frans","Ma tenue d'hiver","Teken jezelf in winterkleren en schrijf de Franse woorden + 3 zinnen"],
+      ["Taal","Woordspin","Vijf woorden met twee betekenissen, twee zinnen per woord"],
+      ["Website","Torens van Hanoi","Verplaats de toren met 3 en 4 schijven, tel je zetten"]
+    ],
+    "C11:E11": [["BONUS","Hanoi met 5 schijven","Ontdek de regel voor het minimum aantal zetten"]]
+  },
+  "links": [{ "url": "https://www.mathsisfun.com/games/towerofhanoi.html", "titel": "Torens van Hanoi" }]
+}
