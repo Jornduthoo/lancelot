@@ -44,13 +44,14 @@
         <small id="od-gebied">Het Kristalwoud</small>
       </div>
       <div class="od-teller" title="Jouw kristallen"><span class="od-kristal-ic" aria-hidden="true"></span><b id="od-kristallen">0</b></div>
+      <button type="button" class="od-knop od-kaart-knop" id="od-kaart-knop" title="Waar kan ik naartoe?">🗺<span class="od-knop-tekst">Kaart</span></button>
       <button type="button" class="od-knop" id="od-boek-knop" title="Woordenboek en ontdekkersboek">📖<span class="od-badge" id="od-boek-aantal">0</span><span class="od-badge od-stip hidden" id="od-opdracht-stip" title="Er is een opdracht klaar">📜</span></button>
     </div>
     <div class="od-spel-start hidden" id="od-start-banner">
       <span>⚔️ De leerkracht startte een spel!</span>
       <a class="button gold" href="/">Ga meedoen</a>
     </div>
-    <div class="od-hint" id="od-hint">Tik waar je heen wil, of loop met de pijltjes. Bij een <b>!</b> wacht een raadsel.</div>
+    <div class="od-hint" id="od-hint">Tik waar je heen wil. Bij een <b>!</b> wacht een raadsel. Waar kan je naartoe? Tik op <b>🗺 Kaart</b>.</div>
     <div class="od-toast hidden" id="od-toast" role="status"></div>
     <div class="od-pad" id="od-pad" aria-hidden="true">
       <button type="button" data-d="0">▲</button><button type="button" data-d="3">◀</button><button type="button" data-d="1">▶</button><button type="button" data-d="2">▼</button>
@@ -67,6 +68,17 @@
       </header>
       <div class="od-body" id="odv-body"></div>
       <p class="od-melding" id="odv-melding" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- De kaart: waar ben je, waar kan je naartoe (od-wegwijzer.js). -->
+  <div class="od-venster hidden" id="od-kaartvenster" role="dialog" aria-modal="true">
+    <div class="od-kaart od-wk">
+      <header class="od-kop">
+        <div class="od-kop-tekst"><b>🗺 Kaart van het rijk</b><small id="odk-sub"></small></div>
+        <button type="button" class="od-dicht" id="odk-dicht" aria-label="Sluiten">✕</button>
+      </header>
+      <div class="od-body" id="odk-body"></div>
     </div>
   </div>
 
@@ -99,6 +111,7 @@
 <script src="/js/od-wereld.js"></script>
 <script src="/js/od-player.js"></script>
 <script src="/js/od-raadsels.js"></script>
+<script src="/js/od-wegwijzer.js"></script>
 <script src="/js/klas-kies.js"></script>
 </body>
 </html>

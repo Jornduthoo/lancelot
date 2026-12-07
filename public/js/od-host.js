@@ -186,6 +186,8 @@ $('odh-plak-knop').addEventListener('click', () => {
 
 socket.on('connect', laad);
 socket.on('od-bord', b => bord(b));
+// Weetjes of woorden van een andere pc (via Mijn lesmap).
+socket.on('od-eigen', e => eigen(e));
 socket.on('settings', s => Ui.zetAi(s));
 socket.on('avatars', map => Avatar.setAll(map));
 socket.emit('avatars-get', null, map => Avatar.setAll(map));

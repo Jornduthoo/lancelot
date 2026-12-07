@@ -215,13 +215,6 @@ function odHemel() {
   g.fillRect(0, 0, hemel.width, hemel.height);
 }
 
-// "de Drakenkust", "het Kristalwoud": de naam van het eiland waar de Q-tegel naartoe gaat.
-function odTerugNaam() {
-  const t = od.kaart.terug;
-  const naam = t ? OdWereld.KAARTEN[t.kaart].naam : 'Het Kristalwoud';
-  return naam.replace(/^(De|Het) /, m => m.toLowerCase());
-}
-
 // Sci-fi in de verte: twee nevels in de kleur van het eiland en een ringstation dat ver weg in de ruimte hangt.
 const OD_NEVEL = { woud: ['76,201,255', '199,125,255'], ijs: ['159,243,255', '120,160,255'], vuur: ['255,90,40', '199,60,120'], cyber: ['255,60,200', '76,201,255'], station: ['76,201,255', '46,230,166'], maan: ['170,170,255', '199,125,255'] };
 function odNevel(g, W, H) {
@@ -439,19 +432,7 @@ function odTeken(t) {
       g.ellipse(dx, dy - f * od.T * 1.1, od.T * 0.22, od.T * 0.08, 0, 0, Math.PI * 2);
       g.stroke();
     }
-    if (d.c !== 'D') {
-      g.fillStyle = '#e8fff6';
-      g.font = `bold ${od.T * 0.2}px sans-serif`;
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      const tekst = d.c === 'q' ? '⇩ Naar buiten' : `⇩ Terug naar ${odTerugNaam()}`;
-      // een donkere rand, zodat je het ook op sneeuw en wolken kan lezen
-      g.strokeStyle = 'rgba(10,16,32,.85)';
-      g.lineWidth = Math.max(2, od.T * 0.05);
-      g.lineJoin = 'round';
-      g.strokeText(tekst, dx, dy + od.T * 0.42);
-      g.fillText(tekst, dx, dy + od.T * 0.42);
-    }
+    // Het bordje ("Terug naar ...", "Naar buiten") tekent od-wegwijzer.js, boven alles.
   }
 
   // Wat zichtbaar is, op de kaart (met wat marge voor hoge stukken).
@@ -545,6 +526,8 @@ function odTeken(t) {
     g.closePath();
     g.stroke();
   }
+  // Naambordjes boven de plekken en wegwijzers aan de rand (od-wegwijzer.js).
+  if (typeof OdWegwijzer !== 'undefined') OdWegwijzer.teken(g, t, ox, oy, x0, x1, y0, y1);
 }
 
 // Boven een plek: een zwevend uitroepteken (nog te doen vandaag) of een groen kristal (vandaag gelukt).
