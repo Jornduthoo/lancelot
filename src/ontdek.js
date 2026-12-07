@@ -211,15 +211,107 @@ function eigen() {
   if (eigenCache) return eigenCache;
   try {
     const e = JSON.parse(fs.readFileSync(EIGEN(), 'utf8'));
-    eigenCache = { woorden: Array.isArray(e.woorden) ? e.woorden : [], weetjes: Array.isArray(e.weetjes) ? e.weetjes : [], leerjaar: e.leerjaar || '' };
+    eigenCache = eigenSchoon(e);
   } catch {
-    eigenCache = { woorden: [], weetjes: [], leerjaar: '' };
+    eigenCache = eigenSchoon({});
   }
   return eigenCache;
 }
 
+function eigenSchoon(e) {
+  const weg = e.weg && typeof e.weg === 'object' && !Array.isArray(e.weg) ? e.weg : {};
+  return { woorden: Array.isArray(e.woorden) ? e.woorden : [], weetjes: Array.isArray(e.weetjes) ? e.weetjes : [], leerjaar: e.leerjaar || '', lt: Number(e.lt) || 0, weg };
+}
+
 function bewaarEigen() {
   schrijf(EIGEN(), eigenCache);
+}
+
+// ---------- Mee met Mijn lesmap (Jorn 2026-12-07: "en syncen die weetjes?") ----------
+// De eigen weetjes en woorden gaan mee naar je andere pc's: thuis (of via de connector) toevoegen, op het digibord spelen.
+// Een kopie staat in ontdek/lesmap/eigen.json; die gaat via Mijn lesmap mee. Twee pc's voegden iets toe? Alles samen.
+// Per weetje of woord wint de laatste wijziging (t). Wat de leerkracht wiste, onthouden we in weg (sleutel -> tijd),
+// zodat het op de andere pc niet terugkomt. Een weetje dat daarna opnieuw toegevoegd wordt, is nieuwer en blijft.
+const LESMAP_DIR = () => path.join(DIR(), 'lesmap');
+const LESMAP_BESTAND = () => path.join(LESMAP_DIR(), 'eigen.json');
+const sleutelWeetje = x => `v:${weetjeId(x)}`;
+const sleutelWoord = x => `w:${x.w}`;
+const nuT = () => Date.now();
+const MAX_WEG = 2000;
+
+function lesmapGeldig(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('Ongeldig bestand.');
+  for (const k of ['weetjes', 'woorden']) if (k in d && !Array.isArray(d[k])) throw new Error('Ongeldig bestand.');
+  if ('weg' in d && (!d.weg || typeof d.weg !== 'object' || Array.isArray(d.weg))) throw new Error('Ongeldig bestand.');
+  if ((d.weetjes || []).some(x => !x || typeof x.v !== 'string' || !Array.isArray(x.a))) throw new Error('Ongeldig bestand.');
+  if ((d.woorden || []).some(x => !x || typeof x.w !== 'string')) throw new Error('Ongeldig bestand.');
+}
+
+// Twee kanten samen: per sleutel de nieuwste, min wat (later) gewist werd. De volgorde van de eerste kant blijft.
+function eigenSamen(a, b) {
+  a = eigenSchoon(a);
+  b = eigenSchoon(b);
+  const weg = { ...a.weg };
+  for (const [k, t] of Object.entries(b.weg)) if (!(Number(weg[k]) >= Number(t))) weg[k] = Number(t) || 0;
+  const lijst = (x, y, sleutel) => {
+    const per = new Map();
+    for (const it of [...x, ...y]) {
+      const k = sleutel(it);
+      const oud = per.get(k);
+      if (!oud || (Number(it.t) || 0) > (Number(oud.t) || 0)) per.set(k, it);
+    }
+    return [...per.entries()].filter(([k, it]) => !(k in weg) || (Number(it.t) || 0) > Number(weg[k])).map(([, it]) => it);
+  };
+  // Hooguit zoveel wis-sporen: de oudste eerst weg.
+  const wegLijst = Object.entries(weg).sort((p, q) => q[1] - p[1]).slice(0, MAX_WEG);
+  const nieuwer = b.lt > a.lt ? b : a;
+  return {
+    leerjaar: nieuwer.leerjaar,
+    lt: nieuwer.lt,
+    weetjes: lijst(a.weetjes, b.weetjes, sleutelWeetje),
+    woorden: lijst(a.woorden, b.woorden, sleutelWoord),
+    weg: Object.fromEntries(wegLijst),
+  };
+}
+const lesmapSamen = (hier, daar) => JSON.stringify(eigenSamen(JSON.parse(hier), JSON.parse(daar)));
+const zelfde = (x, y) => JSON.stringify(eigenSamen(x, {})) === JSON.stringify(eigenSamen(y, {}));
+
+function leesLesmap() {
+  try {
+    const d = JSON.parse(fs.readFileSync(LESMAP_BESTAND(), 'utf8'));
+    lesmapGeldig(d);
+    return d;
+  } catch {
+    return null;
+  }
+}
+
+// Vóór het syncen: wat hier staat in de kopie voor Mijn lesmap (alleen als er hier ooit iets eigens was).
+function naarLesmap() {
+  const daar = leesLesmap();
+  if (!daar && !fs.existsSync(EIGEN())) return false;
+  const uit = eigenSamen(eigen(), daar || {});
+  if (daar && zelfde(uit, daar)) return false;
+  fs.mkdirSync(LESMAP_DIR(), { recursive: true });
+  fs.writeFileSync(LESMAP_BESTAND() + '.tmp', JSON.stringify(uit));
+  fs.renameSync(LESMAP_BESTAND() + '.tmp', LESMAP_BESTAND());
+  return true;
+}
+
+// Na het syncen: wat van een andere pc kwam, hier overnemen. Geeft terug of er iets veranderde.
+function uitLesmap() {
+  const daar = leesLesmap();
+  if (!daar) return false;
+  const uit = eigenSamen(eigen(), daar);
+  if (zelfde(uit, eigen())) return false;
+  eigenCache = uit;
+  bewaarEigen();
+  return true;
+}
+
+// Iets gewist: onthouden, zodat het via Mijn lesmap ook op je andere pc's weggaat.
+function wis(sleutel) {
+  eigen().weg[sleutel] = nuT();
 }
 
 const tekst = (v, max = 200) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
@@ -277,13 +369,26 @@ function zetWoorden(text) {
   const woorden = leesWoorden(text);
   if (woorden.length > 300) throw new Error('Hooguit 300 woorden.');
   // Het niveau dat de AI meegaf blijft bewaard.
-  const oud = new Map(eigen().woorden.map(x => [x.w, x.niveau]));
-  eigenCache.woorden = woorden.map(x => ({ ...x, niveau: x.niveau || oud.get(x.w) || '' }));
+  const oud = new Map(eigen().woorden.map(x => [x.w, x]));
+  const t = nuT();
+  eigenCache.woorden = woorden.map(x => {
+    const o = oud.get(x.w);
+    const n = { ...x, niveau: x.niveau || (o && o.niveau) || '' };
+    // Onveranderd: de oude tijd houden (zo wint een wijziging op een andere pc).
+    const gelijk = o && o.b === n.b && (o.z || '') === (n.z || '') && (o.niveau || '') === n.niveau;
+    n.t = gelijk ? o.t || 0 : t;
+    if (!o) delete eigenCache.weg[sleutelWoord(n)];
+    return n;
+  });
+  const nu = new Set(woorden.map(x => x.w));
+  for (const w of oud.keys()) if (!nu.has(w)) wis(sleutelWoord({ w }));
   bewaarEigen();
   return eigenView();
 }
 
 function wisWeetje(i) {
+  const x = eigen().weetjes[Number(i)];
+  if (x) wis(sleutelWeetje(x));
   eigen().weetjes.splice(Number(i), 1);
   bewaarEigen();
   return eigenView();
@@ -301,6 +406,7 @@ function wijzigWeetje(i, w) {
   if (e.weetjes.some((y, k) => k !== i && y.v === nieuw.v)) return { fout: 'dubbel' };
   // Hetzelfde id, zodat het weetje in het ontdekkersboek van wie het al vond blijft staan.
   nieuw.id = weetjeId(oud);
+  nieuw.t = nuT();
   e.weetjes[i] = nieuw;
   bewaarEigen();
   return { nieuw };
@@ -315,6 +421,8 @@ function wijzigWoord(woord, w) {
   const nieuw = schoonWoord({ woord: veld('woord', 'w'), betekenis: veld('betekenis', 'b'), zin: veld('zin', 'z'), niveau: veld('niveau', 'niveau') });
   if (!nieuw) return { fout: 'kapot' };
   if (e.woorden.some((y, k) => k !== i && y.w === nieuw.w)) return { fout: 'dubbel' };
+  if (nieuw.w !== oud.w) wis(sleutelWoord(oud));
+  nieuw.t = nuT();
   e.woorden[i] = nieuw;
   bewaarEigen();
   return { nieuw };
@@ -322,6 +430,8 @@ function wijzigWoord(woord, w) {
 
 function wisAlles() {
   eigen();
+  for (const x of eigenCache.weetjes) wis(sleutelWeetje(x));
+  for (const x of eigenCache.woorden) wis(sleutelWoord(x));
   eigenCache.weetjes = [];
   eigenCache.woorden = [];
   bewaarEigen();
@@ -341,17 +451,24 @@ function voegToe(res, leerjaar) {
   for (const x of lijst(/weetje|vragen|facts|questions/i)) {
     const w = schoonWeetje(x);
     if (!w || e.weetjes.some(y => y.v === w.v) || e.weetjes.length >= 300) continue;
+    w.t = nuT();
+    delete e.weg[sleutelWeetje(w)];
     e.weetjes.push(w);
     weetjes++;
   }
   for (const x of lijst(/woord|words/i)) {
     const w = schoonWoord(x);
     if (!w || e.woorden.some(y => y.w === w.w) || e.woorden.length >= 300) continue;
+    w.t = nuT();
+    delete e.weg[sleutelWoord(w)];
     e.woorden.push(w);
     woorden++;
   }
   if (!weetjes && !woorden) throw new Error('Er zat niets bruikbaars in. Vraag de AI om enkel de JSON en probeer opnieuw.');
-  if (leerjaar) e.leerjaar = tekst(leerjaar, 30);
+  if (leerjaar) {
+    e.leerjaar = tekst(leerjaar, 30);
+    e.lt = nuT();
+  }
   bewaarEigen();
   return { ...eigenView(), nieuw: { weetjes, woorden } };
 }
@@ -785,5 +902,6 @@ module.exports = {
   vind,
   opdracht,
   NAAM, SPEL, get DIR() { return DIR(); }, STATIONS, view, open, poging, bouw, boek, bord, zetToegang, toegangVoor,
+  LESMAP_DIR, lesmapGeldig, lesmapSamen, eigenSamen, naarLesmap, uitLesmap,
   eigenView, zetWoorden, wisWeetje, wisAlles, voegToe, wijzigWeetje, wijzigWoord, instellingen, aiMaak, aiPrompt, plak, flush, dagVan, versleutel,
 };

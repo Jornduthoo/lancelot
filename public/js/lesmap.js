@@ -16,6 +16,7 @@
     vakken: 'Vakken', punten: 'Punten', toestellen: 'Je pc\'s', takenstand: 'Stand van de taken', klastaken: 'Klastaken',
     klasindeling: 'Klasindeling', klas: 'Klaslijst', klassen: 'Klassen', toetsmail: 'Toetsen mailen', burchten: 'Klaseiland',
     runen: 'Runenraadsel', inbeeld: 'Woordkaarten', resultaat: 'Spelresultaten', bordboeken: 'Bordboeken',
+    ontdek: 'Weetjes van het rijk', lezen: 'Leescheck', stem: 'Voorlezen',
   };
   // "Wat kwam er binnen?": per soort wat er de laatste keer van je andere pc's binnenkwam, en wat niet lukte.
   function soorten(v) {

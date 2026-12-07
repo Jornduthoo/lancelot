@@ -779,6 +779,8 @@ lesmap.init([
   { kind: 'burchten', dir: () => burchten.LESMAP, perKlas: true, remote: 'klaseiland', validate: burchten.kopieGeldig },
   // De Leescheck: de leerlingen vullen in op het digibord, je ziet het ook op je andere pc's (en via de connector).
   { kind: 'lezen', dir: () => lezen.DIR, perKlas: true, remote: 'leescheck', validate: lezen.syncGeldig, merge: lezen.syncSamen, altijdSamen: true },
+  // Het rijk van Lancelot: de eigen weetjes en woorden van de leerkracht (ook die van de connector). Samenvoegen, wissen gaat mee.
+  { kind: 'ontdek', dir: ontdek.LESMAP_DIR, perKlas: true, remote: 'rijk-van-lancelot', validate: ontdek.lesmapGeldig, merge: ontdek.lesmapSamen, altijdSamen: true },
   // De woorden van de week van het Runenraadsel: thuis klaarzetten, op het bord raden. De resultaten blijven op deze pc.
   { kind: 'runen', dir: () => runen.WOORDEN_DIR, perKlas: true, remote: 'runenraadsel', validate: runen.lijstGeldig },
   // In Beeld: welke kaartensets je ophaalde en de kaarten van de week. De andere pc haalt die sets dan zelf op.
@@ -812,6 +814,7 @@ function runSync() {
   try { klas.naarLesmapKlassen(); } catch (err) { console.error('Klassen voor de lesmap bewaren mislukt:', err.message); }
   try { toetsmail.naarLesmap(); } catch (err) { console.error('Adressen voor toetsen mailen bewaren mislukt:', err.message); }
   try { stem.naarLesmap(); } catch (err) { console.error('Voorleesinstellingen voor de lesmap bewaren mislukt:', err.message); }
+  try { ontdek.naarLesmap(); } catch (err) { console.error('Weetjes van het rijk voor de lesmap bewaren mislukt:', err.message); }
   runen.verhuis();
   if (settings.read().lesmap) {
     try { toestellen.hartslag(false, taken.openIds()); } catch (err) { console.error('Toestel voor de lesmap bewaren mislukt:', err.message); }
@@ -836,6 +839,7 @@ function runSync() {
       else if (kind === 'klastaken') io.to('host').emit('wk-taken', klastaken.read());
       else if (kind === 'klasindeling') io.to('host').emit('wk-indeling', klasindeling.read());
       else if (kind === 'burchten') io.to('host').emit('bu-eiland', burchten.eiland());
+      else if (kind === 'ontdek') { if (ontdek.uitLesmap()) io.to('host').emit('od-eigen', ontdek.eigenView()); }
       else if (kind === 'runen') { runen.uitLesmap(); io.to('host').emit('rn-bord', runen.bord()); }
       else if (kind === 'inbeeld') inbeeld.uitLesmap().then(() => io.to('host').emit('ib-view', inbeeld.view()));
     }
