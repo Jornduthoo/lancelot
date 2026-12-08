@@ -727,5 +727,48 @@ window.WEKEN = [
   }
   ]
 }
+,{
+  week: "2026-12-14",
+  label: "Week van 14 december",
+  toetsen: [
+  {
+    id: "wisk-meten-b4",
+    vak: "Wiskunde",
+    titel: "Meten en metend rekenen blok 4: omtrek en oppervlakte",
+    datum: "dinsdag 15 december",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "invul", v: "Een rechthoek is 8 cm lang en 5 cm breed. Hoe groot is de omtrek? (in cm)", a: ["26", "26 cm", "26cm"], u: "2 × (8 + 5) = 26 cm." },
+          { t: "invul", v: "Een rechthoek is 8 cm lang en 5 cm breed. Hoe groot is de oppervlakte? (in cm²)", a: ["40", "40 cm2", "40 cm²", "40cm2"], u: "8 × 5 = 40 cm²." },
+          { t: "invul", v: "Een vierkant heeft een zijde van 6,5 cm. Hoe groot is de oppervlakte? (in cm²)", a: ["42,25", "42.25", "42,25 cm²", "42,25 cm2"], u: "6,5 × 6,5 = 42,25 cm²." },
+          { t: "invul", v: "Een driehoek heeft een basis van 9 cm en een hoogte van 6 cm. Hoe groot is de oppervlakte? (in cm²)", a: ["27", "27 cm2", "27 cm²", "27cm2"], u: "9 × 6 : 2 = 27 cm²." },
+          { t: "invul", v: "Een parallellogram heeft een basis van 7 cm en een hoogte van 4 cm. Hoe groot is de oppervlakte? (in cm²)", a: ["28", "28 cm2", "28 cm²", "28cm2"], u: "Basis × hoogte = 7 × 4 = 28 cm²." },
+          { t: "invul", v: "Een tuin heeft de vorm van een L: een rechthoek van 12 m op 8 m waar een hoekje van 5 m op 3 m uit is. Hoe groot is de oppervlakte? (in m²)", a: ["81", "81 m2", "81 m²", "81m2"], u: "12 × 8 = 96 m², min 5 × 3 = 15 m²: 81 m²." },
+          { t: "invul", v: "Een weide heeft zijden van 40 m, 25 m, 18 m, 30 m en 22 m. Hoe lang is de omheining? (in m)", a: ["135", "135 m", "135m"], u: "40 + 25 + 18 + 30 + 22 = 135 m." },
+          { t: "invul", v: "3 m² = … cm²", a: ["30000", "30 000", "30000 cm²", "30 000 cm²"], u: "1 m² = 10 000 cm², dus 3 m² = 30 000 cm²." },
+          { t: "invul", v: "2,5 a = … m²", a: ["250", "250 m2", "250 m²"], u: "1 a = 100 m², dus 2,5 a = 250 m²." },
+          { t: "invul", v: "Een kamer is 4,5 m op 3,2 m. Hoeveel meter plint is er nodig rondom? (in m)", a: ["15,4", "15.4", "15,4 m"], u: "2 × (4,5 + 3,2) = 15,4 m." },
+          { t: "mc", v: "Drie rechthoeken hebben allemaal een omtrek van 20 cm. Welke heeft de grootste oppervlakte?", k: ["6 cm op 4 cm", "9 cm op 1 cm", "5 cm op 5 cm"], a: 2, u: "24 cm², 9 cm² en 25 cm²: het vierkant van 5 cm op 5 cm is het grootst." },
+          { t: "jf", v: "Twee figuren met dezelfde omtrek hebben altijd dezelfde oppervlakte.", a: false, u: "Niet waar: een rechthoek van 6 op 4 en een van 9 op 1 hebben dezelfde omtrek maar niet dezelfde oppervlakte." },
+          { t: "mc", v: "In welke eenheid geef je een oppervlakte aan?", k: ["cm of m", "cm² of m²", "liter"], a: 1, u: "Oppervlakte geef je aan in vierkante eenheden: cm² of m²." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Wat is de omtrek?", k: ["De lengte van de rand rond een figuur", "Hoeveel plaats er binnen in de figuur is"], a: 0, u: "Omtrek = rond de figuur. Oppervlakte = binnenin." },
+          { t: "invul", v: "Een rechthoek is 6 cm lang en 4 cm breed. Hoe groot is de omtrek? (in cm)", a: ["20", "20 cm", "20cm"], u: "6 + 4 + 6 + 4 = 20 cm." },
+          { t: "invul", v: "Een rechthoek is 6 cm lang en 4 cm breed. Hoe groot is de oppervlakte? (in cm²)", a: ["24", "24 cm2", "24 cm²", "24cm2"], u: "6 × 4 = 24 cm²." },
+          { t: "invul", v: "Een vierkant heeft zijden van 5 cm. Hoe groot is de oppervlakte? (in cm²)", a: ["25", "25 cm2", "25 cm²", "25cm2"], u: "5 × 5 = 25 cm²." },
+          { t: "mc", v: "Je wilt hekwerk rond een tuin zetten. Zoek je de omtrek of de oppervlakte?", k: ["de omtrek", "de oppervlakte"], a: 0, u: "Hekwerk staat rond de tuin: omtrek." },
+          { t: "mc", v: "Je wilt gras zaaien in een tuin. Zoek je de omtrek of de oppervlakte?", k: ["de omtrek", "de oppervlakte"], a: 1, u: "Gras groeit binnen in de tuin: oppervlakte." },
+          { t: "mc", v: "Waarin meet je een oppervlakte?", k: ["cm² of m²", "cm of m"], a: 0, u: "Oppervlakte meet je in cm² of m²." },
+          { t: "invul", v: "Een tuin is 10 m lang en 6 m breed. Hoe groot is de oppervlakte? (in m²)", a: ["60", "60 m2", "60 m²", "60m2"], u: "10 × 6 = 60 m²." }
+        ]
+      }
+    }
+  }
+  ]
+}
 
 ];
