@@ -82,7 +82,7 @@ test('alles op één plek (Jorn 4 dec): Live, Chromebooks en Zorg per leerling',
   // Chromebooks: de knoppen voor tijdens de les staan in Live en Schermen, niet nog eens op de instellingenpagina.
   assert.ok(lees('public', 'chromebooks.css').includes('html[data-indeling="nieuw"] body:not(.cb-alleen-schermen) :is(#cb-vast, #cb-bord, #cb-terug, #cb-naar-schermen, .cb-tabs [data-tab="schermen"])'));
   // Zorg vanuit Live: alleen die leerling.
-  assert.ok(lees('public', 'js', 'live.js').includes("nieuwTab('/zorg?naam=' + encodeURIComponent(l.naam))"));
+  assert.ok(lees('public', 'js', 'live.js').includes("'/zorg?naam=' + encodeURIComponent(l.naam)"));
   assert.ok(lees('public', 'zorg.html').includes('id="z-alleen"'));
   // De deur Klas zegt wat er echt in staat.
   assert.ok(lees('public', 'host.html').includes('<span>Je klaslijst, niveaus en toetsen mailen.</span>'));

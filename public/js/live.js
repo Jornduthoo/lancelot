@@ -47,9 +47,22 @@ function takenVan(naam) {
     const l = (t.leerlingen || []).find(x => !x.niet && key(x.naam) === k);
     if (l) uit.push({ t, l });
   }
-  // Waar hij nu mee bezig is eerst, dan wat nog moet, dan wat klaar is.
-  return uit.sort((a, b) => (ORDE[a.l.status] ?? 3) - (ORDE[b.l.status] ?? 3) || (b.l.posSinds || b.l.actief || '').localeCompare(a.l.posSinds || a.l.actief || ''));
+  // Waar hij net nog aan werkte eerst (ook een toets die hij net inleverde, Jorn 8 dec: niet een oud blad van vorige week),
+  // dan wat hij bezig is, dan wat nog moet, dan wat klaar is.
+  const nu = Date.now();
+  return uit.sort((a, b) => {
+    const ra = recent(a.l, nu), rb = recent(b.l, nu);
+    if (ra || rb) return rb - ra;
+    return (ORDE[a.l.status] ?? 3) - (ORDE[b.l.status] ?? 3) || laatst(b.l) - laatst(a.l);
+  });
 }
+// Het laatste wat de leerling aan deze taak deed: een vraag verder, iets ingevuld of ingeleverd.
+function laatst(l) {
+  return Math.max(0, ...[l.posSinds, l.actief, l.status === 'klaar' ? l.klaar : null].map(x => (x && Date.parse(x)) || 0));
+}
+// Binnen de laatste drie uur: dan telt alleen hoe kort geleden.
+const RECENT = 3 * 60 * 60000;
+const recent = (l, nu) => { const t = laatst(l); return nu - t < RECENT ? t : 0; };
 const toestelVan = naam => ((st.cb && st.cb.toestellen) || []).find(t => t.naam && key(t.naam) === key(naam)) || null;
 const eldersLijst = () => (((st.cb && st.cb.instellingen) || {}).elders || []).map(key);
 const hulpVan = naam => st.hulp.find(h => key(h.naam) === key(naam)) || null;
@@ -131,7 +144,8 @@ function kaart(p) {
     k.append(b);
   }
   k.title = 'Tik voor alle opties';
-  k.addEventListener('click', () => openPaneel(p.naam));
+  // Het paneel toont de taak van dit kaartje en blijft daarbij, ook als de volgorde intussen verandert (Jorn 8 dec).
+  k.addEventListener('click', () => openPaneel(p.naam, p.hoofd ? p.hoofd.t.id : ''));
   return k;
 }
 
@@ -228,9 +242,9 @@ socket.on('cb-beeld', ({ sid, beeld, fout: f } = {}) => {
 // ---------- Het paneel van één leerling ----------
 let paneelTaak = ''; // welke taak in het paneel (als hij er meer heeft)
 let invoer = null; // { label, type, ok(tekst) }
-function openPaneel(naam) {
+function openPaneel(naam, taak = '') {
   st.open = naam;
-  paneelTaak = '';
+  paneelTaak = taak;
   invoer = null;
   st.groot = '';
   if (!$('lv-paneel').open) $('lv-paneel').showModal();
@@ -272,6 +286,13 @@ function knop(tekst, uitleg, doe, cls = 'secondary') {
   b.addEventListener('click', doe);
   return b;
 }
+// Een knop die het werk van de leerling in een nieuw tabblad opent: alleen op dit scherm, nooit mee op het bord
+// (bureau-pc en bord tonen hetzelfde, maar het werk van één leerling hoort niet voor de klas).
+function tabKnop(tekst, uitleg, url, cls) {
+  const b = knop(tekst, uitleg, () => nieuwTab(typeof url === 'function' ? url() : url), cls);
+  b.setAttribute('data-niet-gelijk', '');
+  return b;
+}
 function groep(titel, knoppen) {
   const l = knoppen.filter(Boolean);
   if (!l.length) return null;
@@ -292,6 +313,8 @@ function tekenPaneel() {
   $('lv-p-taak-rij').classList.toggle('hidden', p.tk.length < 2);
   if (paneelTaak && !p.tk.some(x => x.t.id === paneelTaak)) paneelTaak = '';
   const x = p.tk.find(y => y.t.id === paneelTaak) || p.hoofd;
+  // Vastzetten wat nu getoond wordt: een nieuwe volgorde (iemand werkt verder) mag het paneel niet naar een andere taak doen springen.
+  if (x) paneelTaak = x.t.id;
   if (p.tk.length > 1) {
     const wil = p.tk.map(y => y.t.id).join('|');
     if ([...sel.options].map(o => o.value).join('|') !== wil) {
@@ -330,8 +353,8 @@ function tekenPaneel() {
 
   const helpen = groep('Helpen', [
     p.hulp && knop('✔ Geholpen', 'Weg uit de hulprij', () => socket.emit('hulp-geholpen', { naam }, r => { if (!fout(r)) { st.hulp = st.hulp.filter(h => key(h.naam) !== key(naam)); teken(); } }), 'gold'),
-    t && l.status !== 'nieuw' && knop('👁 Meevolgen', 'Zie wat hij invult', () => nieuwTab(toets && t.afname && l.status === 'bezig'
-      ? `/proef?verbeter=${encodeURIComponent(t.afname)}&live=${encodeURIComponent(l.naam)}` : naarTaken)),
+    t && l.status !== 'nieuw' && tabKnop('👁 Meevolgen', 'Zie wat hij invult', toets && t.afname && l.status === 'bezig'
+      ? `/proef?verbeter=${encodeURIComponent(t.afname)}&live=${encodeURIComponent(l.naam)}` : naarTaken),
     knop('💡 Tip geven', 'Een korte zin op zijn scherm', () => vraagInvoer(`Tip voor ${naam}`, tekst => socket.emit('les-tip', { naam, tekst }, r => { if (!fout(r)) Ui.melding(`Tip gestuurd naar ${naam}.`); }))),
     t && t.tijd && t.soort !== 'quiz' && knop('⏱ Tijd aanpassen', `Nu ${l.tijd || t.tijd} min`, () => vraagInvoer(`Hoeveel minuten krijgt ${naam}?`, tekst => {
       socket.emit('tk-tijd', { id: t.id, naam: l.naam, minuten: Number(tekst) }, r => { if (!fout(r)) Ui.melding(`${naam} krijgt ${r.minuten || tekst} minuten.`); });
@@ -343,12 +366,12 @@ function tekenPaneel() {
     }),
   ]);
   const toetsGroep = t && groep(toets ? 'Toets' : 'Taak', [
-    print && knop(toets ? '📄 Toets bekijken' : '📄 Blad bekijken', 'Zoals de leerling hem krijgt', () => nieuwTab(`${print}&bekijk=1`)),
-    l.status !== 'nieuw' && knop('✔ Correctie bekijken', toets ? 'Verbeterd, met punten' : 'Zijn antwoorden', () => nieuwTab(toets && t.afname
-      ? `/proef?verbeter=${encodeURIComponent(t.afname)}&leerling=${encodeURIComponent(l.naam)}` : naarTaken)),
-    print && knop('🔑 Sleutel', 'De juiste antwoorden', () => nieuwTab(`${print}&sleutel=1&bekijk=1`)),
-    knop('📊 Resultaten', 'Al zijn taken en toetsen', () => nieuwTab('/opvolgen?naam=' + encodeURIComponent(l.naam))),
-    knop('🩺 Zorg', 'Notities en afspraken', () => nieuwTab('/zorg?naam=' + encodeURIComponent(l.naam))),
+    print && tabKnop(toets ? '📄 Toets bekijken' : '📄 Blad bekijken', 'Zoals de leerling hem krijgt', `${print}&bekijk=1`),
+    l.status !== 'nieuw' && tabKnop('✔ Correctie bekijken', toets ? 'Verbeterd, met punten' : 'Zijn antwoorden', toets && t.afname
+      ? `/proef?verbeter=${encodeURIComponent(t.afname)}&leerling=${encodeURIComponent(l.naam)}` : naarTaken),
+    print && tabKnop('🔑 Sleutel', 'De juiste antwoorden', `${print}&sleutel=1&bekijk=1`),
+    tabKnop('📊 Resultaten', 'Al zijn taken en toetsen', '/opvolgen?naam=' + encodeURIComponent(l.naam)),
+    tabKnop('🩺 Zorg', 'Notities en afspraken', '/zorg?naam=' + encodeURIComponent(l.naam)),
   ]);
   const c = p.cb;
   // Nog nooit een Chromebook verbonden (html[data-cb=nee]): geen Chromebook-knoppen.
@@ -362,7 +385,7 @@ function tekenPaneel() {
     knop(p.elders ? '🏠 Weer bij mij' : '🚪 Zit elders', p.elders ? 'Weer vastzetten en volgen' : 'Vandaag niet vastzetten', () => socket.emit('cb-zet', { elders: { naam, aan: !p.elders } }, r => { if (!fout(r) && st.cb) { st.cb.instellingen = r; laadCb(); } })),
   ]);
   const volgende = groep('Volgende', [
-    knop('➕ Taak klaarzetten', 'Iets nieuws voor deze leerling', () => nieuwTab(`/taken?namen=${encodeURIComponent(naam)}`)),
+    tabKnop('➕ Taak klaarzetten', 'Iets nieuws voor deze leerling', `/taken?namen=${encodeURIComponent(naam)}`),
   ]);
   $('lv-p-groepen').replaceChildren(...[helpen, toetsGroep, cbGroep, volgende].filter(Boolean));
 }
