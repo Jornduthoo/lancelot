@@ -1478,7 +1478,11 @@ function leerlingAfname(i) {
     ? `<strong>⚠ Verliet de toets ${s.events.length}×:</strong> ${s.events.map(e => `${tijd(e.t)} ${esc(SOORT[e.soort] || e.soort)}${e.ms ? ` (${Math.round(e.ms / 1000)} s weg)` : ''}`).join(' · ')}`
     : '<span class="muted">Bleef de hele tijd in de toets.</span>';
   const scroll = $('detail').classList.contains('hidden') ? 0 : $('detail').querySelector('.ob-modal-box').scrollTop;
-  PfPaper.render($('d-paper'), pages, opts);
+  // Opnieuw tekenen na een klik op ✔ / ✘: hou de hoogte vast tot de beelden er weer staan, anders springt de pagina weg.
+  const papier = $('d-paper');
+  papier.style.minHeight = scroll ? `${papier.offsetHeight}px` : '';
+  PfPaper.render(papier, pages, opts);
+  if (papier.style.minHeight) Promise.all([...papier.querySelectorAll('img')].map(im => (im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })))).then(() => { papier.style.minHeight = ''; });
   // Onder elke vraag: ✔ / ✘ of punten, ook waar de computer al verbeterde.
   for (const { id, q } of vragen) {
     const el = $('d-paper').querySelector(`.pf-q[data-id="${id}"]`);
