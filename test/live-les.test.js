@@ -71,7 +71,7 @@ test('nieuwe indeling: geen Chromebooks-knop meer in het venster Namen (Jorn 4 d
 });
 
 test('Resultaten in Live toont alleen die leerling (Jorn 4 dec)', () => {
-  assert.ok(lees('public', 'js', 'live.js').includes("nieuwTab('/opvolgen?naam=' + encodeURIComponent(l.naam))"));
+  assert.ok(lees('public', 'js', 'live.js').includes("'/opvolgen?naam=' + encodeURIComponent(l.naam)"));
   const js = lees('public', 'js', 'opvolgen.js');
   assert.ok(js.includes("get('naam')") && js.includes('const zichtRijen'));
   assert.ok(!js.includes('const rijen = data.rijen;'), 'beide tabellen filteren op de leerling');
@@ -120,4 +120,23 @@ test('ooitVerbonden: nieuw = nee, eerste leerling-Chromebook = ja (leerkracht te
   assert.strictEqual(cb.ooitVerbonden(), true, 'onthouden in de instellingen');
   if (oud === undefined) delete process.env.LANCELOT_DATA; else process.env.LANCELOT_DATA = oud;
   for (const k of Object.keys(require.cache)) if (k.includes(`${path.sep}src${path.sep}`)) delete require.cache[k];
+});
+
+test('het paneel opent de taak van het kaartje en springt niet naar een andere (Jorn 8 dec)', () => {
+  const js = lees('public', 'js', 'live.js');
+  // Net ingeleverd of net nog aan gewerkt komt eerst, niet een oud blad dat al dagen "bezig" staat.
+  assert.ok(js.includes('const RECENT = 3 * 60 * 60000'));
+  assert.ok(/l\.status === 'klaar' \? l\.klaar : null/.test(js), 'inleveren telt als laatste activiteit');
+  // Tik op het kaartje: het paneel krijgt de taak van dat kaartje mee en houdt die vast.
+  assert.ok(js.includes("openPaneel(p.naam, p.hoofd ? p.hoofd.t.id : '')"));
+  assert.ok(js.includes('if (x) paneelTaak = x.t.id;'));
+});
+
+test('werk van een leerling in een nieuw tabblad opent niet mee op het andere scherm', () => {
+  const js = lees('public', 'js', 'live.js');
+  assert.ok(/function tabKnop[\s\S]*?setAttribute\('data-niet-gelijk', ''\)/.test(js));
+  // Elke knop die een nieuw tabblad opent, loopt via tabKnop.
+  assert.equal((js.match(/nieuwTab\(/g) || []).length, 1);
+  // En de spiegel slaat zulke knoppen over.
+  assert.ok(/t\.closest\('label, \.scherm-merk, #to-home, \[data-niet-gelijk\]'\)/.test(lees('public', 'js', 'ui.js')));
 });
