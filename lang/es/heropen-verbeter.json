@@ -1,0 +1,10 @@
+{
+ "{0} werkt verder met wat er al stond": "{0} sigue con lo que ya había",
+ "{0} begint met een leeg blad": "{0} empieza con una hoja en blanco",
+ "🔓 Heropen voor {0}": "🔓 Reabrir para {0}",
+ "✏️ {0} werkt weer verder": "✏️ {0} vuelve a trabajar",
+ "{0} opnieuw laten beginnen? Alle antwoorden van {1} worden gewist, ook hier bij de Resultaten. {2} begint met een leeg blad.": "¿Hacer que {0} empiece de nuevo? Se borrarán todas las respuestas de {1}, también aquí en los Resultados. {2} empieza con una hoja en blanco.",
+ "De toets weer openzetten voor {0}? Wat {1} al invulde, blijft staan.": "¿Reabrir la prueba para {0}? Lo que {1} ya rellenó se queda.",
+ "{0} werkt op {1}. Daar gaat de toets weer open zodra die pc bijwerkt (meestal binnen een minuut).": "{0} trabaja en {1}. La prueba se reabre allí en cuanto ese pc se actualice (normalmente en menos de un minuto).",
+ "De toets staat weer open voor {0}.": "La prueba vuelve a estar abierta para {0}."
+}

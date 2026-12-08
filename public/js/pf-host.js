@@ -1461,10 +1461,16 @@ function leerlingAfname(i) {
   for (const { id, q } of vragen) if (q.type === 'blad') opts.vakken[id] = vakOordeel(s, id, q);
   const st = standVan(s);
   $('d-name').textContent = `${s.naam} · ${nl(st.punten)} / ${nl(st.max)}${s.reflectie ? ` · ${reflKort(s.reflectie)}` : ''}`;
-  $('d-actions').innerHTML = `${i > 0 ? '<button class="secondary" data-a="vorige">◀ Vorige leerling</button>' : ''}${i < afname.spelers.length - 1 ? '<button class="secondary" data-a="volgende">Volgende leerling ▶</button>' : ''}<button class="secondary" data-a="sluit">Sluiten</button>`;
+  // Een toets als taak die hij inleverde: hier meteen weer openzetten (8 dec), zoals bij Taken en Live.
+  const taakL = afname.taak && (afnameLeerlingen || []).find(l => l.naam.trim().toLowerCase() === s.naam.trim().toLowerCase());
+  const heropenKnop = taakL && taakL.status === 'klaar'
+    ? `<button class="secondary" data-a="heropen" title="${esc(s.naam)} werkt verder met wat er al stond">🔓 Heropen voor ${esc(s.naam)}</button><button class="secondary" data-a="opnieuw" title="${esc(s.naam)} begint met een leeg blad">↺ Opnieuw beginnen</button>`
+    : taakL && taakL.status === 'bezig' ? `<span class="tag">✏️ ${esc(s.naam)} werkt weer verder</span>` : '';
+  $('d-actions').innerHTML = `${heropenKnop}${i > 0 ? '<button class="secondary" data-a="vorige">◀ Vorige leerling</button>' : ''}${i < afname.spelers.length - 1 ? '<button class="secondary" data-a="volgende">Volgende leerling ▶</button>' : ''}<button class="secondary" data-a="sluit">Sluiten</button>`;
   for (const b of $('d-actions').querySelectorAll('button')) {
     b.addEventListener('click', () => {
       if (b.dataset.a === 'sluit') return sluitDetail();
+      if (b.dataset.a === 'heropen' || b.dataset.a === 'opnieuw') return heropenLeerling(s.naam, b.dataset.a === 'opnieuw', i);
       leerlingAfname(i + (b.dataset.a === 'volgende' ? 1 : -1));
     });
   }
@@ -1482,6 +1488,24 @@ function leerlingAfname(i) {
   for (const b of $('d-paper').querySelectorAll('.pf-vak-oordeel')) b.addEventListener('click', () => zetVak(i, b.dataset.id, Number(b.dataset.k), () => leerlingAfname(i)));
   $('detail').classList.remove('hidden');
   $('detail').querySelector('.ob-modal-box').scrollTop = scroll;
+}
+
+// Weer openzetten voor één leerling: verder werken (antwoorden blijven) of opnieuw beginnen (leeg blad, weg uit de afname).
+// Werkt hij op een andere pc, dan gaat het daar open zodra die pc bijwerkt (via Mijn lesmap).
+async function heropenLeerling(naam, opnieuw, i) {
+  const vraag = opnieuw
+    ? `${naam} opnieuw laten beginnen? Alle antwoorden van ${naam} worden gewist, ook hier bij de Resultaten. ${naam} begint met een leeg blad.`
+    : `De toets weer openzetten voor ${naam}? Wat ${naam} al invulde, blijft staan.`;
+  if (!await Ui.vraag(vraag, opnieuw ? { ja: '↺ Opnieuw beginnen', gevaar: true } : { ja: '🔓 Openzetten', nee: 'Nee' })) return;
+  const file = afname.file;
+  socket.emit('tk-heropen', { id: afname.taak, naam, opnieuw }, res => {
+    if (res && res.error) return Ui.melding(res.error);
+    Ui.melding(res && res.elders
+      ? `${naam} werkt op ${res.elders}. Daar gaat de toets weer open zodra die pc bijwerkt (meestal binnen een minuut).`
+      : `De toets staat weer open voor ${naam}.`);
+    if (opnieuw) { sluitDetail(); openAfname(file, true); return; }
+    openAfname(file, true, () => { if (afname && afname.spelers[i]) leerlingAfname(i); });
+  });
 }
 
 // Foutenanalyse: per vraag (en per vakje op een blad) hoeveel procent het juist had en welke foute antwoorden het vaakst voorkwamen.
