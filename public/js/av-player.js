@@ -176,7 +176,7 @@ function avTile(row, i) {
   const src = Avatar.sprite(av, { k: 6, back: !!row.back });
   const c = document.createElement('canvas');
   // In de skin Neonburcht is de ridder een chibi (groter hoofd, kleiner lijf): dan liggen de stukken elders.
-  const chibi = ['neonburcht', 'aluminium'].includes(document.documentElement.dataset.skin);
+  const chibi = ['neonburcht', 'aluminium', 'zonnig'].includes(document.documentElement.dataset.skin);
   const crop = chibi
     ? (row.head ? [0, .3, 12, 9.8] : row.shield ? [6.7, 10.1, 4.6, 5.8] : row.arm ? [.8, 8.6, 5.4, 6] : [0, 0, 12, 17])
     : (row.head ? [0, 0, 12, 8] : row.shield ? [7, 8.6, 5, 6.4] : row.arm ? [0, 7, 6, 7] : [0, 0, 12, 17]);

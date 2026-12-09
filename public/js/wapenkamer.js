@@ -180,8 +180,61 @@ const Lot = (() => {
   }
 
   // Het rad van fortuin wordt één keer getekend; draaien is daarna alleen een CSS-rotatie (zuinig op Chromebooks en het bord).
+  // Lichte skins (Aluminium, Zonnig): een vlak, strak rad zonder hout, ijzer of goud (Jorn 9 dec: "klastools steken af").
+  const skinNu = () => document.documentElement.dataset.skin;
+  const strak = () => ['aluminium', 'zonnig'].includes(skinNu()) && !document.documentElement.dataset.thema;
+  const STRAK_KLEUR = {
+    aluminium: [['#0071e3', '#fff'], ['#34c759', '#fff'], ['#ff9500', '#fff'], ['#af52de', '#fff'], ['#ff3b30', '#fff'], ['#5ac8fa', '#0b2a3d'], ['#ffcc00', '#1d1d1f'], ['#ff2d55', '#fff']],
+    zonnig: [['#ffde00', '#241c15'], ['#ffffff', '#241c15'], ['#ff4fa3', '#241c15'], ['#241c15', '#ffde00'], ['#1fb85a', '#241c15'], ['#fff6c2', '#241c15']],
+  };
+  function tekenStrak() {
+    const zon = skinNu() === 'zonnig', ink = zon ? '#241c15' : '#1d1d1f';
+    const W = canvas.width, H = W / 2, R = H - (zon ? 14 : 22);
+    ctx.clearRect(0, 0, W, W);
+    ctx.save();
+    ctx.translate(H, H);
+    const n = Math.max(pot.length, 1), stuk = Math.PI * 2 / n;
+    const pal = STRAK_KLEUR[zon ? 'zonnig' : 'aluminium'];
+    const kl = i => pal[(n > 1 && n % pal.length === 1 && i === n - 1 ? 2 : i) % pal.length];
+    // Rand: een witte ring met zachte schaduw (Aluminium) of een dikke inktlijn (Zonnig).
+    if (!zon) {
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, H - 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + i * stuk;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a, a + stuk); ctx.closePath();
+      ctx.fillStyle = pot.length ? kl(i)[0] : (zon ? '#fff6c2' : '#e5e5ea');
+      ctx.fill();
+    }
+    if (pot.length > 1) {
+      ctx.strokeStyle = zon ? ink : '#fff';
+      ctx.lineWidth = zon ? Math.max(2.5, 5 - n / 12) : Math.max(1.5, 4 - n / 12);
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * stuk; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R); }
+      ctx.stroke();
+    }
+    if (zon) { ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke(); }
+    if (pot.length) {
+      const fs = Math.max(14, Math.min(40, 820 / n));
+      ctx.font = zon ? `400 ${fs * 1.08}px 'DM Serif Display', Georgia, serif` : `700 ${fs}px Inter, 'Segoe UI', sans-serif`;
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      for (let i = 0; i < n; i++) {
+        ctx.save();
+        ctx.rotate(-Math.PI / 2 + i * stuk + stuk / 2);
+        let naam = pot[i].naam;
+        while (ctx.measureText(naam).width > R - 120 && naam.length > 3) naam = naam.slice(0, -2) + '…';
+        ctx.fillStyle = kl(i)[1];
+        ctx.fillText(naam, R - 24, 1);
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
   function teken() {
     pot = rad();
+    if (strak()) { tekenStrak(); return naTeken(); }
     const W = canvas.width, H = W / 2;
     const R_BAND = H - 4, R_HOUT = R_BAND - 24, R = R_HOUT - 38;
     ctx.clearRect(0, 0, W, W);
@@ -278,6 +331,9 @@ const Lot = (() => {
       ctx.restore();
     }
     ctx.restore();
+    naTeken();
+  }
+  function naTeken() {
     const totaal = aanwezigen().length;
     $('lot-tel').textContent = !totaal ? '' : pot.length === totaal ? `${totaal} namen in het rad` : `Nog ${pot.length} van ${totaal} in het rad`;
     $('lot-draai').disabled = !pot.length;
@@ -336,11 +392,12 @@ const Lot = (() => {
   addEventListener('keydown', e => { if (huidig === 'lot' && (e.code === 'Space' || e.code === 'Enter') && e.target === document.body) { e.preventDefault(); draai(); } });
   // De namen staan in Cinzel: opnieuw tekenen zodra die letter geladen is.
   if (document.fonts) document.fonts.load('700 30px Cinzel').then(() => { if (!bezig) teken(); }, () => {});
-  WkArt.klaar(n => { if (n === 'schild' && !bezig) teken(); });
+  WkArt.klaar(n => { if (n === 'schild' && !bezig && !strak()) teken(); });
+  if (document.fonts && strak()) document.fonts.load(skinNu() === 'zonnig' ? "400 30px 'DM Serif Display'" : '700 30px Inter').then(() => { if (!bezig) teken(); }, () => {});
   // Het geschilderde zwaard als wijzer.
   WkArt.klaar(n => {
     const svg = document.querySelector('.lot-wijzer');
-    if (n !== 'wijzer' || !svg) return;
+    if (n !== 'wijzer' || !svg || strak()) return;
     const img = document.createElement('img');
     img.className = 'lot-wijzer lot-wijzer-beeld';
     img.src = WkArt.art.wijzer.src;

@@ -39,3 +39,13 @@ Ridders en huisdieren: alle keuzes van Klassiek, als sticker getekend (groot hoo
 De riddermaker is een wit venster met gesegmenteerde tabbladen. Klastools (wapenkamer.css) zonder zaal, fakkels of goud.
 De spellen zelf blijven donker (`html[data-spel]`), zoals bij Neonburcht.
 Originelen in volle grootte: projectmap `lancelot/skin-aluminium/originelen/`.
+
+## Zonnig (9 dec 2026)
+Vrolijk getekend: zwarte inktlijnen op felgeel, kleur enkel als klein accent (roze, groen).
+- Deelt de lichte basis met Aluminium: CSS `html:is([data-skin="aluminium"],[data-skin="zonnig"])` met variabelen `--s-acc`, `--s-ink`, `--s-kop`; eigen regels voor Zonnig staan aan het einde van `style.css`.
+- Lettertype koppen: DM Serif Display (`public/fonts`). Kaarten als stickers met harde inktschaduw.
+- Beelden: `public/skins/zonnig/img` (logo, mark, startscherm, 79 iconen), `achter/` (achtergrond per domein + `hemel.webp`), `mascotte.webp` (Lancelot met draakje op een eiland, rechtsonder op Start vanaf 1700px breed).
+- Lancelot is altijd een echte ridderhelm met vizier, nooit ronde vormen.
+- Ridders en huisdieren: sticker met inktrand (`avatar.js sticker(c, k, true)`, `hd-art.js tekenVinyl`).
+- Klastools (rad, zandloper, banier, stoplicht, dobbelstenen, groepjes, klasindeling) zijn in beide lichte skins vlak hertekend: einde `wapenkamer.css`, rad via `wapenkamer.js tekenStrak()`.
+- Originelen (volle grootte): `/mnt/project-files/lancelot/skin-zonnig/originelen/`.
