@@ -2061,13 +2061,15 @@ const BuArt = (() => {
   let hemelGroot = null;
   let hemelSkinImg = null;
   function hemelSkin() {
-    if (typeof document === 'undefined' || document.documentElement.dataset.skin !== 'neonburcht') return false;
+    const sk = typeof document !== 'undefined' && document.documentElement.dataset.skin;
+    if (sk !== 'neonburcht' && sk !== 'aluminium') return false;
     const p = location.pathname.replace(/^\/+|\.html$/g, '');
     if (!['klaseiland', 'burcht', 'ontdek'].includes(p)) return false;
     if (!hemelSkinImg) {
       hemelSkinImg = new Image();
       hemelSkinImg.onload = () => { ART.hemelSkin = hemelSkinImg; for (const k of [...cache.keys()]) if (k.startsWith('h|')) cache.delete(k); };
-      hemelSkinImg.src = `/skins/neonburcht/achter/${p}.webp`;
+      // Aluminium (Jorn 9 dec): één lichte daghemel achter alle zwevende eilanden.
+      hemelSkinImg.src = sk === 'aluminium' ? '/skins/aluminium/achter/hemel.webp' : `/skins/neonburcht/achter/${p}.webp`;
     }
     return true;
   }

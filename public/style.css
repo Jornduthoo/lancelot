@@ -3077,7 +3077,7 @@ html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) {
   --k-bg: 245 245 247; --k-bg2: 236 236 240; --k-panel: 255 255 255; --k-rand: 210 210 215;
   --k-tekst: 29 29 31; --k-muted: 110 110 115; --k-wit: 29 29 31; --k-zwart: 60 60 70;
   --k-cyan: 0 113 227; --k-cyan-l: 0 102 204; --k-blauw: 0 122 255;
-  --k-goud: 196 120 0; --k-goud-l: 160 92 0; --k-goud-d: 176 108 0;
+  --k-goud: 255 149 0; --k-goud-l: 29 29 31; --k-goud-d: 201 100 0;
   --k-rood: 215 0 21; --k-rood-l: 190 0 18; --k-paars: 137 68 171; --k-groen: 36 138 61; --k-oranje: 201 52 0;
   --k-op-goud: 255 255 255; --k-op-cyan: 255 255 255;
   --panel: rgb(255 255 255 / .78); --line: rgb(0 0 0 / .08); --cyan-glow: rgb(0 113 227 / .18); --logo-tint: none;
@@ -3085,23 +3085,34 @@ html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) {
 /* Letters: geen hoofdletters met wijde spatiëring meer, maar rustige, iets strakkere titels. */
 html[data-skin="aluminium"] :is(h1, h2, h3) { letter-spacing: -.015em; font-weight: 700; }
 html[data-skin="aluminium"] h1 { letter-spacing: -.025em; }
-/* Achtergrond: zacht zilverwit, met het golvende aluminium beeld op het startscherm en heel licht op de andere pagina's. */
-html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body { background: radial-gradient(1100px 600px at 10% -10%, rgb(0 113 227 / .06), transparent 60%), radial-gradient(900px 600px at 110% 110%, rgb(120 130 150 / .08), transparent 60%), #f5f5f7; background-attachment: fixed; }
-html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { background: linear-gradient(180deg, rgb(245 245 247 / .25), rgb(245 245 247 / .7) 70%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
-html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home.in-rijk)::before { background: linear-gradient(rgb(245 245 247 / .72), rgb(245 245 247 / .9)), url('/img/startscherm.webp') center / cover no-repeat; }
-html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter] body:not([data-wacht]):not(:has(#home:not(.hidden))) { background: linear-gradient(rgb(245 245 247 / .8), rgb(245 245 247 / .92)), url('/img/startscherm.webp') center / cover no-repeat fixed; }
-html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: linear-gradient(rgb(245 245 247 / .45), rgb(245 245 247 / .75)), url('/img/startscherm.webp') center / cover no-repeat fixed; }
+/* Achtergronden (Jorn 9 dec: "grote duidelijke achtergronden, mooi op elke resolutie"): elk deel een eigen licht glasbeeld in 2560 breed,
+   altijd 'cover' en vast, zodat het op bord, Chromebook en gsm het hele scherm vult. Weinig overschilderd: de kaarten zijn zelf wit glas. */
+html[data-skin="aluminium"] { --alu-achter: url('/img/startscherm.webp'); }
+html[data-skin="aluminium"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --alu-achter: url('/skins/aluminium/achter/voorbereiden.webp'); }
+html[data-skin="aluminium"]:is([data-achter="les"], [data-achter="arena"]) { --alu-achter: url('/skins/aluminium/achter/les.webp'); }
+html[data-skin="aluminium"][data-achter="opvolgen"] { --alu-achter: url('/skins/aluminium/achter/opvolgen.webp'); }
+html[data-skin="aluminium"][data-achter="klas"] { --alu-achter: url('/skins/aluminium/achter/klas.webp'); }
+html[data-skin="aluminium"][data-achter="tafel"] { --alu-achter: url('/skins/aluminium/achter/tafel.webp'); }
+html[data-skin="aluminium"][data-achter="kronieken"] { --alu-achter: url('/skins/aluminium/achter/kronieken.webp'); }
+html[data-skin="aluminium"][data-achter="wapenkamer"] { --alu-achter: url('/skins/aluminium/achter/klastools.webp'); }
+html[data-skin="aluminium"][data-achter="leerling"] { --alu-achter: url('/skins/aluminium/achter/leerling.webp'); }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat fixed, #f5f5f7 !important; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { background: linear-gradient(180deg, rgb(245 245 247 / .15), rgb(245 245 247 / .55) 80%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home.in-rijk)::before { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)) { background: linear-gradient(180deg, rgb(245 245 247 / .1), rgb(245 245 247 / .45) 80%), url('/img/startscherm.webp') center / cover no-repeat fixed, #f5f5f7 !important; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { display: none; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .3)), var(--alu-achter) center / cover no-repeat fixed !important; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { background: #f5f5f7 !important; }
 /* Glazen kaarten: wit, doorschijnend, vervaagd, ronde hoeken en een zachte schaduw. */
 html[data-skin="aluminium"] .panel { clip-path: none; border-radius: 18px; border: 1px solid rgb(var(--k-wit) / .07);
   box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 28px rgb(0 0 0 / .07); backdrop-filter: blur(20px) saturate(180%); }
-/* Knoppen: pillen. Blauw voor de hoofdactie, lichtgrijs met blauwe tekst voor de rest, donker grafiet voor 'goud'. */
-:where(html[data-skin="aluminium"]) :is(button, a.button, label.button) { clip-path: none; border-radius: 980px; font-weight: 600; letter-spacing: 0;
-  background: rgb(var(--k-cyan)); color: #fff; box-shadow: none; transition: background .15s, transform .12s; }
-:where(html[data-skin="aluminium"]) :is(button, a.button, label.button):hover:not(:disabled) { filter: none; background: rgb(0 119 237); }
-:where(html[data-skin="aluminium"]) :is(button.secondary, .button.secondary) { background: rgb(var(--k-wit) / .06); color: rgb(var(--k-cyan)); box-shadow: none; }
-:where(html[data-skin="aluminium"]) :is(button.secondary, .button.secondary):hover:not(:disabled) { background: rgb(var(--k-wit) / .1); }
-:where(html[data-skin="aluminium"]) :is(button.gold, .button.gold) { background: #1d1d1f; color: #fff; }
-:where(html[data-skin="aluminium"]) :is(button.gold, .button.gold):hover:not(:disabled) { background: #3a3a3c; }
+/* Knoppen: afgeronde rechthoeken zoals op een Mac. Blauw voor de hoofdactie, lichtgrijs met blauwe tekst voor de rest,
+   donker grafiet voor 'goud'. Bewust lage specificiteit: eigen kaart-knoppen (tegels, keuzes) houden hun eigen vorm. */
+:where(html[data-skin="aluminium"]) button, :where(html[data-skin="aluminium"]) a.button, :where(html[data-skin="aluminium"]) label.button { clip-path: none; border-radius: 12px; font-weight: 600; letter-spacing: 0;
+  background: rgb(var(--k-cyan)); color: #fff; box-shadow: none; transition: filter .15s, transform .12s; }
+:where(html[data-skin="aluminium"]) button:hover:not(:disabled), :where(html[data-skin="aluminium"]) a.button:hover, :where(html[data-skin="aluminium"]) label.button:hover { filter: brightness(1.06); }
+:where(html[data-skin="aluminium"]) button.secondary, :where(html[data-skin="aluminium"]) .button.secondary { background: rgb(255 255 255 / .75); color: rgb(var(--k-cyan)); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .05); }
+:where(html[data-skin="aluminium"]) button.gold, :where(html[data-skin="aluminium"]) .button.gold { background: #1d1d1f; color: #fff; }
 html[data-skin="aluminium"] :is(input, select, textarea) { border-radius: 10px; }
 /* Logo: het aluminium icoon als afgeronde app-tegel; het woordmerk als gewone strakke letters. */
 html[data-skin="aluminium"] .brand::before, html[data-skin="aluminium"] .brand .wordmark::after { display: none; }
@@ -3161,3 +3172,61 @@ html[data-skin="aluminium"] .topbar > .snelmenu a.on { box-shadow: none; border:
 html[data-skin="aluminium"] .kop-vast-rij > .pauze-knop .ic { color: #ff9500; filter: none; }
 html[data-skin="aluminium"] .brand .subtitle { letter-spacing: .01em; }
 html[data-skin="aluminium"] .topbar > .snelmenu a.on { background: rgb(0 113 227 / .1); }
+/* Leerlingenscherm (Aluminium): het logo als app-tegel en de knoppen als een nette lijst witte kaarten met een aluminium icoon en een pijltje. */
+html[data-skin="aluminium"] .player .welcome img { width: min(150px, 40vw); border-radius: 22.5%; filter: drop-shadow(0 14px 26px rgb(0 0 0 / .22)); animation: none; }
+html[data-skin="aluminium"] .player .mini img { border-radius: 10px; box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
+html[data-skin="aluminium"] .player .title { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; }
+html[data-skin="aluminium"] .player .rn-knop { justify-content: flex-start; gap: 14px; padding: 10px 16px 10px 10px; min-height: 64px; text-align: left; border: 0; border-radius: 16px;
+  font-family: Inter, sans-serif; font-weight: 600; letter-spacing: -.01em; font-size: 1.08rem; color: #1d1d1f;
+  background: rgb(255 255 255 / .82); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 24px rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .player .rn-knop::before { content: ''; flex: none; width: 44px; height: 44px; border-radius: 22.5%; background: var(--alu-ic, url('/img/icons/runenraadsel.webp')) center / cover no-repeat; box-shadow: 0 3px 8px rgb(0 0 0 / .18); }
+html[data-skin="aluminium"] .player .rn-knop::after { content: '›'; margin-left: auto; font-size: 1.6rem; font-weight: 400; color: #c7c7cc; line-height: 1; }
+html[data-skin="aluminium"] .player .rn-knop:hover { transform: translateY(-1px); filter: none; box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 12px 30px rgb(0 0 0 / .12); }
+html[data-skin="aluminium"] .player .bu-knop { --alu-ic: url('/img/icons/klaseiland.webp'); }
+html[data-skin="aluminium"] .player .hd-knop { --alu-ic: url('/img/icons/huisdier.webp'); }
+html[data-skin="aluminium"] .player .od-knop-start { --alu-ic: url('/img/icons/ontdek.webp'); }
+html[data-skin="aluminium"] .player .lz-knop { --alu-ic: url('/img/icons/kronieken.webp'); }
+html[data-skin="aluminium"] .player .tk-knop { --alu-ic: url('/img/icons/taken.webp'); }
+html[data-skin="aluminium"] .player .tk-teller { background: #ff3b30; color: #fff; font-family: Inter, sans-serif; font-weight: 700; }
+html[data-skin="aluminium"] .player .welcome .rn-knop img { display: none; }
+html[data-skin="aluminium"] .player :is(input#name, input) { border-radius: 12px; }
+/* Aluminium: nergens gloed of schaduw achter letters; alle app-iconen dezelfde afgeronde vorm met een zachte schaduw. */
+html[data-skin="aluminium"]:not([data-spel]) body * { text-shadow: none !important; }
+html[data-skin="aluminium"]:not([data-spel]) img[src*="/img/icons/"] { filter: none !important; border-radius: 22.5%; box-shadow: 0 3px 10px rgb(0 0 0 / .16); }
+html[data-skin="aluminium"] .kg-titel span { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; }
+html[data-skin="aluminium"] .brand .wordmark { color: #1d1d1f !important; }
+/* Aluminium: de riddermaker als een strak instellingenvenster (Jorn 9 dec: "Apple-stijl builder"). Witte plaat, gesegmenteerde tabbladen,
+   witte tegels met een blauwe rand als keuze, kleurbolletjes met een witte ring. De ridder staat op een zachte lichtvlek. */
+html[data-skin="aluminium"] .av-maker { background: rgb(245 245 247 / .55); backdrop-filter: blur(24px) saturate(180%); }
+html[data-skin="aluminium"] .av-maker-box { padding: 22px; border-radius: 28px; background: rgb(255 255 255 / .92); box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 30px 80px rgb(0 0 0 / .18); }
+html[data-skin="aluminium"] .av-maker-box > .title { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.025em; color: #1d1d1f; }
+html[data-skin="aluminium"] .av-stage { border: 0; border-radius: 22px; background: radial-gradient(ellipse 70% 45% at 50% 85%, rgb(0 113 227 / .12), transparent 70%), linear-gradient(180deg, #fbfbfd, #eef0f5); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
+html[data-skin="aluminium"] .av-stage::before { display: none; }
+html[data-skin="aluminium"] .av-platform { background: radial-gradient(ellipse, rgb(0 0 0 / .16), rgb(0 0 0 / 0) 70%); box-shadow: none; animation: none; }
+html[data-skin="aluminium"] .av-name { font-family: Inter, sans-serif; font-weight: 600; letter-spacing: 0; text-transform: none; color: #1d1d1f; }
+html[data-skin="aluminium"] .av-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: rgb(118 118 128 / .12); }
+html[data-skin="aluminium"] .av-tab { padding: 7px 6px; border-radius: 9px; font-size: .85rem; font-weight: 600; background: transparent; color: #1d1d1f; box-shadow: none; }
+html[data-skin="aluminium"] .av-tab.on { background: #fff; color: #1d1d1f; box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 0 0 .5px rgb(0 0 0 / .04); }
+html[data-skin="aluminium"] .av-label { font-family: Inter, sans-serif; font-size: .82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #86868b; }
+html[data-skin="aluminium"] .av-tile { position: relative; border-radius: 16px; background: #f5f5f7; box-shadow: none; color: #1d1d1f; font-weight: 600; }
+html[data-skin="aluminium"] .av-tile:hover { background: #ececf0; box-shadow: none; }
+html[data-skin="aluminium"] .av-tile.on { background: #fff; box-shadow: 0 0 0 2.5px rgb(0 113 227), 0 6px 16px rgb(0 113 227 / .18); }
+html[data-skin="aluminium"] .av-tile.on::after { content: '✓'; position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; background: rgb(0 113 227); box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
+html[data-skin="aluminium"] .av-swatch { width: 38px; height: 38px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); }
+html[data-skin="aluminium"] .av-swatch.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(0 113 227); transform: none; }
+html[data-skin="aluminium"] .av-buttons button { min-height: 48px; border-radius: 14px; font-size: 1.05rem; }
+html[data-skin="aluminium"] .av-mine canvas { filter: none; animation: none; }
+html[data-skin="aluminium"] .av-chip { filter: none; }
+/* Aluminium: titels op de leerlingenpagina's en het Klaseiland als gewone strakke letters, geen goudverloop. */
+html[data-skin="aluminium"] :is(.bu-naam-spel, .rn-naam-spel, .ke-titel h1, .od-titel b) { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: #1d1d1f !important; color: #1d1d1f !important; font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.02em; filter: none; }
+html[data-skin="aluminium"] .ke-titel p { color: #6e6e73; letter-spacing: .01em; text-transform: none; font-family: Inter, sans-serif; }
+html[data-skin="aluminium"] :is(.ke-doel, .ke-join, .ke-tour, .ke-leeg, .ke-paneel) { color: #1d1d1f; border: 0 !important; border-radius: 20px; background: rgb(255 255 255 / .82) !important; backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 12px 34px rgb(0 0 0 / .12) !important; }
+html[data-skin="aluminium"]:not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea) { background: #fff; color: #1d1d1f; border: 1px solid rgb(0 0 0 / .12); border-radius: 12px; }
+html[data-skin="aluminium"]:not([data-spel]) :is(input, textarea)::placeholder { color: #8e8e93; }
+html[data-skin="aluminium"] .player :is(input#name, .welcome input:not([type])) { background: #fff; color: #1d1d1f; border: 1px solid rgb(0 0 0 / .12); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+html[data-skin="aluminium"] .player :is(input#name, .welcome input:not([type]))::placeholder { color: #8e8e93; }
+html[data-skin="aluminium"] .klaskiezer .kk-klas { background: #fff; color: #1d1d1f; border: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .klaskiezer .kk-klas.on { background: rgb(0 113 227 / .1); box-shadow: 0 0 0 2px rgb(0 113 227); }
+html[data-skin="aluminium"] :is(.rt-text input, .rt-text textarea, .ui-getal input) { background: #fff; color: #1d1d1f; border: 1px solid rgb(0 0 0 / .14); box-shadow: none; border-radius: 14px; }
