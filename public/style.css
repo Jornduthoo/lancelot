@@ -3064,3 +3064,100 @@ html[data-cb="nee"] .cb-in-meer { display: none; }
 /* Nog nooit een Chromebook met de extensie verbonden (Jorn 4 dec): geen Schermen en geen Chromebook-knoppen.
    Zodra de eerste Chromebook verbindt, wordt html[data-cb] "ja" en verschijnt alles vanzelf. */
 html[data-cb="nee"] :is([data-nieuw-tab="/chromebooks?schermen"], .lv-cb, .lv-leg-cb, .lv-filter[data-filter="buiten"], .cb-bord, .cb-stand-knop) { display: none !important; }
+
+/* ---------- Skin Aluminium (Jorn 9 dec): LANcelot zoals een strak, licht computerbedrijf hem zou uitbrengen ----------
+   Licht en rustig: zilverwit, één blauwe kleur, ronde kaarten met zachte schaduw, glas met vervaging, letter Inter.
+   Beelden komen uit public/skins/aluminium/img (src/skin.js). In een spel blijven de donkere kleuren (de spellen zijn donker getekend). */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/fonts/inter-latin-700-normal.woff2) format('woff2'); }
+html[data-skin="aluminium"] { --head: Inter, 'Segoe UI', system-ui, sans-serif; --body: Inter, 'Segoe UI', system-ui, sans-serif; --tech: Inter, 'Segoe UI', system-ui, sans-serif; --cut: 0px; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) {
+  color-scheme: light;
+  --k-bg: 245 245 247; --k-bg2: 236 236 240; --k-panel: 255 255 255; --k-rand: 210 210 215;
+  --k-tekst: 29 29 31; --k-muted: 110 110 115; --k-wit: 29 29 31; --k-zwart: 60 60 70;
+  --k-cyan: 0 113 227; --k-cyan-l: 0 102 204; --k-blauw: 0 122 255;
+  --k-goud: 196 120 0; --k-goud-l: 160 92 0; --k-goud-d: 176 108 0;
+  --k-rood: 215 0 21; --k-rood-l: 190 0 18; --k-paars: 137 68 171; --k-groen: 36 138 61; --k-oranje: 201 52 0;
+  --k-op-goud: 255 255 255; --k-op-cyan: 255 255 255;
+  --panel: rgb(255 255 255 / .78); --line: rgb(0 0 0 / .08); --cyan-glow: rgb(0 113 227 / .18); --logo-tint: none;
+}
+/* Letters: geen hoofdletters met wijde spatiëring meer, maar rustige, iets strakkere titels. */
+html[data-skin="aluminium"] :is(h1, h2, h3) { letter-spacing: -.015em; font-weight: 700; }
+html[data-skin="aluminium"] h1 { letter-spacing: -.025em; }
+/* Achtergrond: zacht zilverwit, met het golvende aluminium beeld op het startscherm en heel licht op de andere pagina's. */
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body { background: radial-gradient(1100px 600px at 10% -10%, rgb(0 113 227 / .06), transparent 60%), radial-gradient(900px 600px at 110% 110%, rgb(120 130 150 / .08), transparent 60%), #f5f5f7; background-attachment: fixed; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { background: linear-gradient(180deg, rgb(245 245 247 / .25), rgb(245 245 247 / .7) 70%), url('/img/startscherm.webp') center / cover no-repeat; filter: none; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) body:has(#home.in-rijk)::before { background: linear-gradient(rgb(245 245 247 / .72), rgb(245 245 247 / .9)), url('/img/startscherm.webp') center / cover no-repeat; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter] body:not([data-wacht]):not(:has(#home:not(.hidden))) { background: linear-gradient(rgb(245 245 247 / .8), rgb(245 245 247 / .92)), url('/img/startscherm.webp') center / cover no-repeat fixed; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: linear-gradient(rgb(245 245 247 / .45), rgb(245 245 247 / .75)), url('/img/startscherm.webp') center / cover no-repeat fixed; }
+/* Glazen kaarten: wit, doorschijnend, vervaagd, ronde hoeken en een zachte schaduw. */
+html[data-skin="aluminium"] .panel { clip-path: none; border-radius: 18px; border: 1px solid rgb(var(--k-wit) / .07);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 28px rgb(0 0 0 / .07); backdrop-filter: blur(20px) saturate(180%); }
+/* Knoppen: pillen. Blauw voor de hoofdactie, lichtgrijs met blauwe tekst voor de rest, donker grafiet voor 'goud'. */
+:where(html[data-skin="aluminium"]) :is(button, a.button, label.button) { clip-path: none; border-radius: 980px; font-weight: 600; letter-spacing: 0;
+  background: rgb(var(--k-cyan)); color: #fff; box-shadow: none; transition: background .15s, transform .12s; }
+:where(html[data-skin="aluminium"]) :is(button, a.button, label.button):hover:not(:disabled) { filter: none; background: rgb(0 119 237); }
+:where(html[data-skin="aluminium"]) :is(button.secondary, .button.secondary) { background: rgb(var(--k-wit) / .06); color: rgb(var(--k-cyan)); box-shadow: none; }
+:where(html[data-skin="aluminium"]) :is(button.secondary, .button.secondary):hover:not(:disabled) { background: rgb(var(--k-wit) / .1); }
+:where(html[data-skin="aluminium"]) :is(button.gold, .button.gold) { background: #1d1d1f; color: #fff; }
+:where(html[data-skin="aluminium"]) :is(button.gold, .button.gold):hover:not(:disabled) { background: #3a3a3c; }
+html[data-skin="aluminium"] :is(input, select, textarea) { border-radius: 10px; }
+/* Logo: het aluminium icoon als afgeronde app-tegel; het woordmerk als gewone strakke letters. */
+html[data-skin="aluminium"] .brand::before, html[data-skin="aluminium"] .brand .wordmark::after { display: none; }
+html[data-skin="aluminium"] .brand img { width: 54px; height: 54px; border-radius: 13px; box-shadow: 0 4px 12px rgb(0 0 0 / .18); animation: none; }
+html[data-skin="aluminium"] :is(.brand, .player .mini) .wordmark { aspect-ratio: auto; height: auto; background: none; overflow: visible; filter: none;
+  font-family: Inter, sans-serif; font-weight: 700; font-size: 1.9rem; letter-spacing: -.03em; line-height: 1; color: rgb(var(--k-tekst)); }
+html[data-skin="aluminium"] .player .mini .wordmark { font-size: 1.5rem; }
+html[data-skin="aluminium"] :is(.brand, .player .mini) .wordmark span { display: inline; color: rgb(var(--k-muted)); font-weight: 600; }
+html[data-skin="aluminium"] .brand small, html[data-skin="aluminium"] .brand .sub { letter-spacing: .02em; }
+/* Groot logo op het startscherm: de aluminium tegel met de naam eronder. */
+html[data-skin="aluminium"] .hero img { width: min(168px, 34vw); border-radius: 22.5%; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .22)); animation: none; }
+html[data-skin="aluminium"] .hero::after { content: 'LANcelot'; order: 1; font: 700 clamp(2.2rem, 4vw, 3.2rem)/1.05 Inter, sans-serif; letter-spacing: -.035em; color: #1d1d1f; margin-top: 10px; }
+html[data-skin="aluminium"] .hero p { order: 2; font-family: Inter, sans-serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgb(var(--k-muted)); }
+/* Kopbalk: één glazen strook met grijze lijniconen, de gekozen knop in blauw. */
+html[data-skin="aluminium"] :is(.kop-vast-rij, .snelmenu, .vandaag) { background: rgb(255 255 255 / .72); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 6px 20px rgb(0 0 0 / .06); backdrop-filter: blur(20px) saturate(180%); border-radius: 16px; }
+html[data-skin="aluminium"] .topbar > .snelmenu { border-radius: 16px 0 0 16px; }
+html[data-skin="aluminium"] .topbar > .snelmenu + .kop-vast-rij { border-radius: 0 16px 16px 0; }
+html[data-skin="aluminium"] :is(.kop-vast-rij, .snelmenu) :is(button, a) { background: transparent; color: #3a3a3c; border-radius: 12px; font-weight: 600; }
+html[data-skin="aluminium"] :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: rgb(0 0 0 / .05); color: rgb(var(--k-cyan)); }
+html[data-skin="aluminium"] :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current], html[data-skin="aluminium"] :is(.kop-vast-rij, .snelmenu) :is(button, a).on { color: rgb(var(--k-cyan)); background: rgb(0 113 227 / .08); }
+html[data-skin="aluminium"] .vandaag h3 { font-family: Inter, sans-serif; text-transform: none; letter-spacing: 0; }
+html[data-skin="aluminium"] .vandaag li { border-top-color: rgb(0 0 0 / .06); }
+/* Startdeuren en tegels: witte kaarten met het aluminium icoon groot, zonder gloed of animatie. */
+html[data-skin="aluminium"] .realm { clip-path: none; border-radius: 22px; border: 0; padding: 26px 18px 22px;
+  background: rgb(255 255 255 / .8); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .realm::before, html[data-skin="aluminium"] .realm::after { display: none; }
+html[data-skin="aluminium"] .realm:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 18px 40px rgb(0 0 0 / .12); }
+html[data-skin="aluminium"] .realm.on { background: #fff; box-shadow: 0 0 0 2px rgb(var(--k-cyan)), 0 14px 34px rgb(0 113 227 / .18); }
+html[data-skin="aluminium"] :is(.realm, .module) .tile-icon, html[data-skin="aluminium"] .rijk-kop-icoon { clip-path: none; border-radius: 22.5%; box-shadow: 0 6px 16px rgb(0 0 0 / .16); animation: none; filter: none; }
+html[data-skin="aluminium"] .realm strong { font-family: Inter, sans-serif; font-weight: 700; font-size: clamp(1.1rem, 1.4vw, 1.3rem); letter-spacing: -.015em; color: #1d1d1f; text-shadow: none; }
+html[data-skin="aluminium"] .realm span { color: rgb(var(--k-muted)); }
+html[data-skin="aluminium"] .realm .tag, html[data-skin="aluminium"] .module .tag { color: rgb(var(--k-cyan)); font-family: Inter, sans-serif; letter-spacing: .02em; text-transform: none; font-size: .8rem; font-weight: 600; }
+html[data-skin="aluminium"] .module { clip-path: none; border-radius: 20px; background: rgb(255 255 255 / .82); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 26px rgb(0 0 0 / .07); transition: transform .15s ease, box-shadow .15s ease; }
+html[data-skin="aluminium"] .module:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 16px 36px rgb(0 0 0 / .11); }
+html[data-skin="aluminium"] .module strong { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.01em; color: #1d1d1f; }
+html[data-skin="aluminium"] .module span { color: rgb(var(--k-muted)); }
+html[data-skin="aluminium"] :is(.realm, .module) svg { color: rgb(var(--k-cyan)); filter: none; }
+/* In een rijk: tegels als app-kaarten, icoon groot in het midden. */
+html[data-skin="aluminium"] .realm-panel .modules { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+html[data-skin="aluminium"] .realm-panel .module { align-items: center; text-align: center; padding: 24px 16px 20px; }
+html[data-skin="aluminium"] .realm-panel .module .tile-icon { width: 104px; height: 104px; margin: 0 0 6px; }
+html[data-skin="aluminium"] .realm-panel .module span { font-size: .88rem; line-height: 1.4; }
+/* Spellen blijven donker: de spelwerelden zijn donker getekend. */
+html[data-skin="aluminium"][data-spel]:not([data-thema]) { --head: Inter, 'Segoe UI', system-ui, sans-serif; }
+@media (max-width: 760px) { html[data-skin="aluminium"] .realm { border-radius: 18px; padding: 18px 12px 14px; } }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) :where(input, select, textarea) { color: #1d1d1f; }
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) :where(select) { background-color: #fff; border: 1px solid rgb(0 0 0 / .14); }
+html[data-skin="aluminium"] .subtitle { font-family: Inter, sans-serif; letter-spacing: .01em; text-transform: none; font-size: .85rem; font-weight: 600; }
+html[data-skin="aluminium"] .brand .subtitle { color: rgb(var(--k-muted)); }
+html[data-skin="aluminium"] .brand .subtitle::before { width: 7px; height: 7px; border-radius: 50%; transform: none; background: #34c759; box-shadow: none; }
+html[data-skin="aluminium"] .eerste-start { border: 0; border-radius: 20px; background: rgb(255 255 255 / .8); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); }
+/* Kopbalk: grafiet lijniconen zonder gloed; het gekozen rijk blauw. */
+html[data-skin="aluminium"] :is(.topbar > .snelmenu, .kop-vast-rij) .ic { color: #1d1d1f; filter: none; }
+html[data-skin="aluminium"] .topbar > .snelmenu a.on, html[data-skin="aluminium"] .topbar > .snelmenu a.on .ic { color: rgb(var(--k-cyan)); filter: none; }
+html[data-skin="aluminium"] .topbar > .snelmenu a.on { box-shadow: none; border: 0; }
+html[data-skin="aluminium"] .kop-vast-rij > .pauze-knop .ic { color: #ff9500; filter: none; }
+html[data-skin="aluminium"] .brand .subtitle { letter-spacing: .01em; }
+html[data-skin="aluminium"] .topbar > .snelmenu a.on { background: rgb(0 113 227 / .1); }
