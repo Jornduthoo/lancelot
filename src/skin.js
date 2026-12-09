@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const settings = require('./settings');
 
-const SKINS = ['klassiek', 'neonburcht'];
+const SKINS = ['klassiek', 'neonburcht', 'aluminium'];
 const MAP = path.join(__dirname, '..', 'public', 'skins');
 
 let huidig = null;

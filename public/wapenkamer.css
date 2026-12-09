@@ -381,3 +381,68 @@ body.tijd-om main { animation: tijd-om .5s ease-in-out 6; }
   .wk-titel img { width: 48px; height: 48px; }
   .wk-titel span { padding: 4px 30px 4px 38px; font-size: clamp(1.2rem, 2.2vw, 1.7rem); }
 }
+
+/* ---------- Skin Aluminium (Jorn 9 dec): klastools zoals een strakke app. Geen zaal, fakkels of goud: licht glas, één lijn. ---------- */
+html[data-skin="aluminium"]:not([data-thema]) :is(#wk-zaal, #wk-vlammen) { display: none; }
+html[data-skin="aluminium"] .wk-rek { padding: 8px; gap: 4px; border-radius: 22px; background: rgb(255 255 255 / .75); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 10px 30px rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .wk-rek::before, html[data-skin="aluminium"] .wk-rek::after, html[data-skin="aluminium"] .wk-rek a.on::after { display: none; }
+html[data-skin="aluminium"] .wk-rek a { padding: 8px 4px 6px; border-radius: 16px; color: #3a3a3c; font-family: Inter, sans-serif; font-weight: 600; font-size: .82rem; letter-spacing: 0; text-shadow: none; transition: background .15s; }
+html[data-skin="aluminium"] .wk-rek img { width: 54px; height: 54px; border-radius: 22.5%; filter: none; box-shadow: 0 3px 10px rgb(0 0 0 / .16); }
+html[data-skin="aluminium"] .wk-rek a:hover { background: rgb(0 0 0 / .04); }
+html[data-skin="aluminium"] .wk-rek a:hover img { transform: translateY(-2px); filter: none; }
+html[data-skin="aluminium"] .wk-rek a.on { background: rgb(0 113 227 / .1); color: rgb(0 113 227); }
+html[data-skin="aluminium"] .wk-rek a.on img { transform: none; filter: none; box-shadow: 0 0 0 2px rgb(0 113 227), 0 4px 12px rgb(0 113 227 / .25); }
+html[data-skin="aluminium"] .wk-titel::before, html[data-skin="aluminium"] .wk-titel::after { display: none; }
+html[data-skin="aluminium"] .wk-titel { gap: 14px; }
+html[data-skin="aluminium"] .wk-titel img { margin: 0; width: 56px; height: 56px; border-radius: 22.5%; filter: none; box-shadow: 0 4px 12px rgb(0 0 0 / .18); }
+html[data-skin="aluminium"] .wk-titel span { padding: 0; clip-path: none; background: none; border: 0; box-shadow: none; font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.025em; text-transform: none;
+  font-size: clamp(1.8rem, 3vw, 2.6rem); color: #1d1d1f; text-shadow: none; }
+html[data-skin="aluminium"] .wk-lijst { border: 0; border-image: none; border-radius: 24px; color: #1d1d1f; background: rgb(255 255 255 / .85); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 14px 40px rgb(0 0 0 / .1); }
+html[data-skin="aluminium"] .wk-lijst::before, html[data-skin="aluminium"] .wk-lijst::after { display: none; }
+html[data-skin="aluminium"] .wk-lijst-label { font-family: Inter, sans-serif; letter-spacing: .08em; color: #86868b; font-weight: 600; }
+html[data-skin="aluminium"] .wk-bediening { border: 0; border-radius: 18px; background: rgb(255 255 255 / .75); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .07); }
+html[data-skin="aluminium"] :is(.wk-bediening label, .wk-schakel) { color: #1d1d1f; }
+html[data-skin="aluminium"] .wk-schakel input { accent-color: rgb(0 113 227); }
+html[data-skin="aluminium"] .wk-tel { font-family: Inter, sans-serif; color: rgb(0 113 227); }
+html[data-skin="aluminium"] .wk-tip { color: #6e6e73; text-shadow: none; }
+html[data-skin="aluminium"] .wk-sokkel { display: none; }
+html[data-skin="aluminium"] #geen-klas { background: rgb(255 255 255 / .85); }
+html[data-skin="aluminium"] .wk-dialoog { border-radius: 20px; border: 0; background: #fff; box-shadow: 0 30px 80px rgb(0 0 0 / .25); }
+html[data-skin="aluminium"] .wk-dialoog::backdrop { background: rgb(0 0 0 / .25); backdrop-filter: blur(6px); }
+html[data-skin="aluminium"] .wk-chip { color: #1d1d1f; background: #f2f2f7; border-radius: 999px; box-shadow: none; }
+/* Aluminium: alle grote cijfers en woorden donker en strak, zonder gloed (leesbaar op het lichte glas). */
+html[data-skin="aluminium"] .wk-titel span small { font-family: Inter, sans-serif; font-weight: 600; letter-spacing: .02em; color: #86868b; opacity: 1; font-size: .4em; }
+html[data-skin="aluminium"] :is(.zl-tijd, .hr-klok) { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.03em; color: #1d1d1f; text-shadow: none; }
+html[data-skin="aluminium"] .hr-klok { background: none; border: 0; box-shadow: none; }
+html[data-skin="aluminium"] :is(.lot-naam, .st-tekst) { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.03em; text-shadow: none; }
+html[data-skin="aluminium"] .lot-naam { color: #1d1d1f; }
+html[data-skin="aluminium"] .lot-uitslag.raak { box-shadow: 0 0 0 3px rgb(0 113 227), 0 20px 50px rgb(0 113 227 / .2); }
+html[data-skin="aluminium"] .lot-uitslag.raak .lot-naam { color: rgb(0 113 227); text-shadow: none; }
+html[data-skin="aluminium"] .st-veld { --st: #248a3d; }
+html[data-skin="aluminium"] .st-veld.bijna { --st: #c93400; }
+html[data-skin="aluminium"] .st-veld.luid { --st: #d70015; }
+html[data-skin="aluminium"] .lot-geweest { color: #6e6e73; text-shadow: none; }
+html[data-skin="aluminium"] .st-tel { color: #86868b; font-family: Inter, sans-serif; }
+html[data-skin="aluminium"] .st-tel strong { color: #1d1d1f; }
+html[data-skin="aluminium"] .wl-titel { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -.03em; color: #1d1d1f; text-shadow: none; }
+html[data-skin="aluminium"] #t-werklicht[data-licht="rood"] .wl-titel { color: #d70015; text-shadow: none; }
+html[data-skin="aluminium"] #t-werklicht[data-licht="oranje"] .wl-titel { color: #c93400; text-shadow: none; }
+html[data-skin="aluminium"] #t-werklicht[data-licht="groen"] .wl-titel { color: #248a3d; text-shadow: none; }
+html[data-skin="aluminium"] .wl-plaat p { color: #6e6e73; }
+/* Dobbelbak en takenbord: licht glas in plaats van eik en kurk. */
+html[data-skin="aluminium"] .rs-tafel { background: linear-gradient(180deg, #ffffff, #eef0f4) !important; border: 0 !important; border-radius: 28px !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 20px 50px rgb(0 0 0 / .12), inset 0 0 0 1px rgb(0 0 0 / .05) !important; }
+html[data-skin="aluminium"] .rs-tafel > * { background: transparent; }
+html[data-skin="aluminium"] .wl-bord { background: rgb(255 255 255 / .7) !important; border: 0 !important; border-radius: 24px !important; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 14px 40px rgb(0 0 0 / .1) !important; backdrop-filter: blur(20px); }
+html[data-skin="aluminium"] .wl-kaart, html[data-skin="aluminium"] .wl-bord li { border-radius: 14px; }
+html[data-skin="aluminium"] .rs-vilt { background: radial-gradient(ellipse at 50% 40%, #f5f7fb, #e6e9f0); box-shadow: inset 0 2px 8px rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .rs-runen { stroke: rgb(0 113 227 / .15); }
+html[data-skin="aluminium"] .rs-schaduw { background: radial-gradient(ellipse, rgb(0 0 0 / .25), rgb(0 0 0 / 0) 70%); }
+html[data-skin="aluminium"] .wl-taak { transform: none; clip-path: none; border-radius: 18px; color: #1d1d1f; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 10px 26px rgb(0 0 0 / .1); }
+html[data-skin="aluminium"] .wl-nagel { display: none; }
+html[data-skin="aluminium"] .wl-taak-naam { font-family: Inter, sans-serif; font-weight: 700; color: rgb(0 113 227); border-bottom-color: rgb(0 0 0 / .08); }
+html[data-skin="aluminium"] .wl-taak-uitleg { color: #6e6e73; font-style: normal; }
+html[data-skin="aluminium"] .wl-taak-wie .muted { color: #86868b; }
+html[data-skin="aluminium"] .wl-bord .leeg { background: rgb(0 0 0 / .04); color: #86868b; }
