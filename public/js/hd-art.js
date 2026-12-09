@@ -805,9 +805,9 @@
     lg.fillRect(0, 0, W, H);
     lg.restore();
     // Skin Aluminium: een witte stickerrand met een zachte schaduw in plaats van de donkere contour.
-    const alu = skinNu() === 'aluminium';
-    const r = Math.round(Math.max(1.2, h * (alu ? .03 : .022)) * 10) / 10;
-    const c = alu ? '#ffffff' : '#0c0822';
+    const alu = skinNu() === 'aluminium', zon = skinNu() === 'zonnig';
+    const r = Math.round(Math.max(1.2, h * (alu ? .03 : zon ? .026 : .022)) * 10) / 10;
+    const c = alu ? '#ffffff' : zon ? '#241c15' : '#0c0822';
     g.save();
     g.filter = [[r, 0], [-r, 0], [0, r], [0, -r]].map(([dx, dy]) => `drop-shadow(${dx}px ${dy}px 0 ${c})`).join(' ') + (alu ? ` drop-shadow(0 ${r * 1.5}px ${r * 2}px rgba(0,0,0,.2))` : '');
     g.drawImage(los, 0, 0, W, H, x - W / 2, y - (H - voet), W, H);
@@ -816,7 +816,7 @@
 
   function teken(g, dier, x, y, h, opts = {}) {
     if (!dier) return;
-    if (!opts._vinyl && (skinNu() === 'neonburcht' || skinNu() === 'aluminium')) return tekenVinyl(g, dier, x, y, h, opts);
+    if (!opts._vinyl && ['neonburcht', 'aluminium', 'zonnig'].includes(skinNu())) return tekenVinyl(g, dier, x, y, h, opts);
     const o = { t: 0, ...opts };
     const K = KLEUREN[dier.kleur] || KLEUREN[0];
     g.save();
