@@ -26,3 +26,16 @@ Nog te doen: de 43 games, Het rijk, Klaseiland, iconen van de spellen en alle an
 Ridders in Neonburcht: getekend in code als chibi-speelgoed (groot hoofd, gelakt harnas in de kleur van het kind met gouden randen,
 groot wapen vóór de ridder, schaduw, dikke contour). Alle keuzes van Klassiek blijven, plus 3 extra wapens.
 De geschilderde figuren (#725) zijn weg: Jorn vond de maker zo te arm aan keuzes.
+
+## Aluminium (9 dec 2026)
+
+LANcelot zoals een strak, licht computerbedrijf hem zou uitbrengen: "clean, duidelijk en simpel" (Jorn).
+Zilverwit, één blauwe kleur, witte glazen kaarten met vervaging, knoppen als afgeronde rechthoeken, letter Inter (`public/fonts/inter-*`).
+Logo: de aluminium app-tegel met stalen helm, koptelefoon en blauw vizier (`skins/aluminium/img/logo.webp`, `mark.webp`).
+Alle 79 iconen in aluminium (`skins/aluminium/img/icons/`), gemaakt met Canva in vellen van 3x3 en uitgesneden.
+Grote achtergronden van 2560 breed, één per deel (`skins/aluminium/achter/`: voorbereiden, les, opvolgen, klas, tafel, kronieken, klastools, leerling, hemel),
+gekozen via `html[data-achter]` in `--alu-achter`; altijd `cover`, dus mooi op bord, Chromebook en gsm.
+Ridders en huisdieren: alle keuzes van Klassiek, als sticker getekend (groot hoofd, witte rand, zachte schaduw; `avatar.js sticker()`, `hd-art.js tekenVinyl`).
+De riddermaker is een wit venster met gesegmenteerde tabbladen. Klastools (wapenkamer.css) zonder zaal, fakkels of goud.
+De spellen zelf blijven donker (`html[data-spel]`), zoals bij Neonburcht.
+Originelen in volle grootte: projectmap `lancelot/skin-aluminium/originelen/`.
