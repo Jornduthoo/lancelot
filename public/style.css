@@ -3619,21 +3619,23 @@ html[data-skin="vanilla"] :is(h1, h2, h3), html[data-skin="vanilla"] :is(.realm,
 html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark, html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark span { font-weight: 600; }
 /* Achtergrond: effen vanillepapier. Enkel in de hoeken onderaan een klein pentekeningetje: links het slakje, rechts een tekening per deel.
    Zo blijft het midden altijd leeg en rustig, en past het op elk scherm (gsm, Chromebook, bord, 21:9) zonder bijsnijden of vervagen. */
-html[data-skin="vanilla"] { --alu-achter: none; --alu-start: none; --v-l: url('/skins/vanilla/achter/links.webp'); --v-r: url('/skins/vanilla/achter/start.webp'); --v-h: min(34vh, 400px); }
-html[data-skin="vanilla"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --v-r: url('/skins/vanilla/achter/voorbereiden.webp'); }
-html[data-skin="vanilla"]:is([data-achter="les"], [data-achter="arena"]) { --v-r: url('/skins/vanilla/achter/les.webp'); }
-html[data-skin="vanilla"][data-achter="opvolgen"] { --v-r: url('/skins/vanilla/achter/opvolgen.webp'); }
-html[data-skin="vanilla"][data-achter="klas"] { --v-r: url('/skins/vanilla/achter/klas.webp'); }
-html[data-skin="vanilla"][data-achter="tafel"] { --v-r: url('/skins/vanilla/achter/tafel.webp'); }
-html[data-skin="vanilla"][data-achter="kronieken"] { --v-r: url('/skins/vanilla/achter/kronieken.webp'); }
-html[data-skin="vanilla"][data-achter="wapenkamer"] { --v-r: url('/skins/vanilla/achter/klastools.webp'); }
-html[data-skin="vanilla"][data-achter="leerling"] { --v-r: url('/skins/vanilla/achter/leerling.webp'); }
+html[data-skin="vanilla"] { --alu-achter: none; --alu-start: none; --v-l: url('/skins/vanilla/achter/links.webp'); --v-r: url('/skins/vanilla/achter/start.webp'); --v-rx: 0px; --v-h: min(24vh, 280px); }
+/* Op het startscherm mag het draakje groter gluren; op andere pagina's blijft het klein in de hoek. */
+html[data-skin="vanilla"] body:has(#home:not(.hidden):not(.in-rijk)) { --v-h: min(34vh, 400px); }
+html[data-skin="vanilla"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --v-r: url('/skins/vanilla/achter/voorbereiden.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"]:is([data-achter="les"], [data-achter="arena"]) { --v-r: url('/skins/vanilla/achter/les.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="opvolgen"] { --v-r: url('/skins/vanilla/achter/opvolgen.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="klas"] { --v-r: url('/skins/vanilla/achter/klas.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="tafel"] { --v-r: url('/skins/vanilla/achter/tafel.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="kronieken"] { --v-r: url('/skins/vanilla/achter/kronieken.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="wapenkamer"] { --v-r: url('/skins/vanilla/achter/klastools.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
+html[data-skin="vanilla"][data-achter="leerling"] { --v-r: url('/skins/vanilla/achter/leerling.webp'); --v-rx: max(10px, 1.5vw); --v-ry: 12px; --v-hr: min(22vh, 260px); }
 html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body,
 html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)),
 html[data-skin="vanilla"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) {
-  background: var(--v-l) left max(10px, 1.5vw) bottom 0 / auto calc(var(--v-h) * .62) no-repeat fixed, var(--v-r) right max(10px, 1.5vw) bottom 0 / auto var(--v-h) no-repeat fixed, #f7f1e6 !important; }
+  background: var(--v-l) left max(10px, 1.5vw) bottom 6px / auto calc(var(--v-h) * .42) no-repeat fixed, var(--v-r) right var(--v-rx, max(10px, 1.5vw)) bottom var(--v-ry, 0px) / auto var(--v-hr, var(--v-h)) no-repeat fixed, #f7f1e6 !important; }
 html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body:is(:has(#home.in-rijk), :has(#home:not(.hidden)))::before { display: none; }
-@media (max-width: 760px), (max-height: 560px) { html[data-skin="vanilla"] { --v-h: 22vh; } }
+@media (max-width: 760px), (max-height: 560px) { html[data-skin="vanilla"], html[data-skin="vanilla"] body:has(#home:not(.hidden):not(.in-rijk)) { --v-h: 18vh; } }
 /* Rustiger dan Zonnig: de kopbalk en het logo op wit papier, de iconen zonder kader (het zijn losse pentekeningen). */
 html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) { background: #fffdf8 !important; }
 html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: #fdf3d6; }
