@@ -2347,7 +2347,7 @@ html[data-spel][data-thema="daglicht"], html[data-spel][data-thema="ijspaleis"] 
 
 /* De thema-kiezer */
 .thema-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
-.thema-keuze { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px; text-align: left; }
+.thema-keuze { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 10px; text-align: left; }
 .thema-keuze[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--gold), 0 0 14px rgb(var(--k-goud) / .45); }
 .thema-staal { display: flex; height: 34px; border-radius: 6px; overflow: hidden; border: 1px solid rgb(var(--k-wit) / .2); }
 .thema-staal i { flex: 1; }
@@ -3279,11 +3279,12 @@ html[data-skin="zonnig"]:not([data-spel]) img[src*="/img/icons/"] { box-shadow: 
 html[data-skin="zonnig"] :is(.realm, .module) strong { font-weight: 400; font-size: clamp(1.2rem, 1.5vw, 1.45rem); letter-spacing: 0; }
 html[data-skin="zonnig"] :is(.realm, .module) .tag { color: #241c15; font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
 /* Knoppen als stickers: zwart met wit (hoofdactie), room met inkt (de rest), geel met inkt (goud). Altijd een inktrand. */
-:where(html[data-skin="zonnig"]) button, :where(html[data-skin="zonnig"]) a.button, :where(html[data-skin="zonnig"]) label.button { border-radius: 999px; background: #241c15; color: #fff;
+:where(html[data-skin="zonnig"]) button, :where(html[data-skin="zonnig"]) a.button, :where(html[data-skin="zonnig"]) label.button { border-radius: 24px; /* vaste straal: een gewone knop blijft een pil, een hoge keuzekaart wordt een afgeronde kaart in plaats van een ovaal */ background: #241c15; color: #fff;
   box-shadow: 0 0 0 2px #241c15; font-family: var(--body); font-weight: 700; transition: transform .12s, box-shadow .12s; }
 :where(html[data-skin="zonnig"]) button:hover:not(:disabled), :where(html[data-skin="zonnig"]) a.button:hover, :where(html[data-skin="zonnig"]) label.button:hover { filter: none; transform: translate(-1px, -2px); box-shadow: 0 0 0 2px #241c15, 3px 4px 0 2px #241c15; }
 :where(html[data-skin="zonnig"]) button.secondary, :where(html[data-skin="zonnig"]) .button.secondary { background: #ffffff; color: #241c15; box-shadow: 0 0 0 2px #241c15; }
 :where(html[data-skin="zonnig"]) button.gold, :where(html[data-skin="zonnig"]) .button.gold { background: #ffde00; color: #241c15; box-shadow: 0 0 0 2px #241c15, 3px 3px 0 2px #241c15; }
+html[data-skin="zonnig"] :is(.thema-keuze, .taal-keuze)[aria-pressed="true"] { background: #ffde00; box-shadow: 0 0 0 2.5px #241c15, 3px 3px 0 2.5px #241c15; }
 html[data-skin="zonnig"]:not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select) { background: #fff; border: 2px solid #241c15 !important; border-radius: 12px; box-shadow: none; }
 /* Kopbalk: een gele strook met een inktlijn; de gekozen knop wit met inktrand. */
 html[data-skin="zonnig"] :is(.kop-vast-rij, .snelmenu) { background: #ffde00 !important; box-shadow: 0 0 0 2.5px #241c15, 4px 4px 0 2.5px #241c15 !important; backdrop-filter: none; }
@@ -3395,7 +3396,7 @@ html[data-skin="glas"] :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { back
 html[data-skin="glas"] .topbar > .snelmenu a.on, html[data-skin="glas"] :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current] { background: rgb(255 255 255 / .16); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 0 0 1px rgb(255 255 255 / .18); color: #fff; }
 html[data-skin="glas"] .kop-vast-rij > .pauze-knop .ic { color: rgb(255 150 180); }
 /* Knoppen: pillen. Hoofdactie = helder verloop violet naar blauw met gloed; tweede keus = glas; goud = warm verloop. */
-:where(html[data-skin="glas"]) button, :where(html[data-skin="glas"]) a.button, :where(html[data-skin="glas"]) label.button { clip-path: none; border-radius: 999px; font-weight: 600; letter-spacing: 0; text-shadow: none;
+:where(html[data-skin="glas"]) button, :where(html[data-skin="glas"]) a.button, :where(html[data-skin="glas"]) label.button { clip-path: none; border-radius: 24px; /* vaste straal: een gewone knop blijft een pil, een hoge keuzekaart wordt een afgeronde kaart in plaats van een ovaal */ font-weight: 600; letter-spacing: 0; text-shadow: none;
   background: linear-gradient(135deg, #8b5cff, #3d8bff); color: #fff; border: 1px solid rgb(255 255 255 / .22); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 6px 20px rgb(110 90 255 / .35); }
 :where(html[data-skin="glas"]) button:hover:not(:disabled), :where(html[data-skin="glas"]) a.button:hover, :where(html[data-skin="glas"]) label.button:hover { filter: brightness(1.1); }
 :where(html[data-skin="glas"]) button.secondary, :where(html[data-skin="glas"]) .button.secondary { background: rgb(255 255 255 / .08); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .2); backdrop-filter: blur(10px); }
@@ -3544,11 +3545,12 @@ html[data-skin="vanilla"] :is(.realm, .module) .tile-icon, html[data-skin="vanil
 html[data-skin="vanilla"]:not([data-spel]) img[src*="/img/icons/"] { box-shadow: 0 0 0 1.5px #2b3a67; }
 html[data-skin="vanilla"] :is(.realm, .module) strong { font-weight: 400; font-size: clamp(1.2rem, 1.5vw, 1.45rem); letter-spacing: 0; }
 html[data-skin="vanilla"] :is(.realm, .module) .tag { color: #2b3a67; font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
-:where(html[data-skin="vanilla"]) button, :where(html[data-skin="vanilla"]) a.button, :where(html[data-skin="vanilla"]) label.button { border-radius: 999px; background: #2b3a67; color: #fff;
+:where(html[data-skin="vanilla"]) button, :where(html[data-skin="vanilla"]) a.button, :where(html[data-skin="vanilla"]) label.button { border-radius: 24px; /* vaste straal: een gewone knop blijft een pil, een hoge keuzekaart wordt een afgeronde kaart in plaats van een ovaal */ background: #2b3a67; color: #fff;
   box-shadow: 0 0 0 1.5px #2b3a67; font-family: var(--body); font-weight: 700; transition: transform .12s, box-shadow .12s; }
 :where(html[data-skin="vanilla"]) button:hover:not(:disabled), :where(html[data-skin="vanilla"]) a.button:hover, :where(html[data-skin="vanilla"]) label.button:hover { filter: none; transform: translate(-1px, -2px); box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 2px 0 1.5px rgb(43 58 103 / .12); }
 :where(html[data-skin="vanilla"]) button.secondary, :where(html[data-skin="vanilla"]) .button.secondary { background: #ffffff; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67; }
 :where(html[data-skin="vanilla"]) button.gold, :where(html[data-skin="vanilla"]) .button.gold { background: #fbe9a6; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 1.5px 0 1.5px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"] :is(.thema-keuze, .taal-keuze)[aria-pressed="true"] { background: #fbe9a6; box-shadow: 0 0 0 2px #2b3a67, 2px 2px 0 2px rgb(43 58 103 / .15); }
 html[data-skin="vanilla"]:not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select) { background: #fff; border: 1.5px solid #2b3a67 !important; border-radius: 12px; box-shadow: none; }
 html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) { background: #fbe9a6 !important; box-shadow: 0 0 0 1.5px #2b3a67, 2px 2px 0 1.5px rgb(43 58 103 / .12) !important; backdrop-filter: none; }
 html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a) { color: #2b3a67; box-shadow: none; background: transparent; }
