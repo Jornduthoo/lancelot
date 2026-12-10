@@ -20,14 +20,17 @@
   // Alleen op leerlingschermen (niet in Junior of een pagina van de leerkracht).
   const leerlingPagina = () => !!document.body && (document.body.classList.contains('player') || document.body.classList.contains('pf-leerling'));
 
-  let skin = html.dataset.skin || '';
+  // De skin van het bord blijft bewaard in html[data-bordskin]: ui.js vergelijkt daarmee wanneer het bord een
+  // skin stuurt, anders laadt dit scherm zich eindeloos opnieuw (het eigen thema haalt data-skin weg).
+  let skin = html.dataset.skin || html.dataset.bordskin || '';
+  html.dataset.bordskin = skin;
   let kleur = html.dataset.thema || '';
   function zet(t) {
     t = geldig(t);
     if (t && document.body && !leerlingPagina()) t = '';
     if (t) {
       html.dataset.lthema = t;
-      if (html.dataset.skin) { skin = html.dataset.skin; delete html.dataset.skin; }
+      if (html.dataset.skin) { skin = html.dataset.skin; html.dataset.bordskin = skin; delete html.dataset.skin; }
       if (html.dataset.thema) { kleur = html.dataset.thema; delete html.dataset.thema; }
     } else {
       delete html.dataset.lthema;
@@ -40,7 +43,7 @@
   new MutationObserver(() => {
     const t = html.dataset.lthema;
     if (!t) return;
-    if (html.dataset.skin) { skin = html.dataset.skin; delete html.dataset.skin; }
+    if (html.dataset.skin) { skin = html.dataset.skin; html.dataset.bordskin = skin; delete html.dataset.skin; }
     if (html.dataset.thema) { kleur = html.dataset.thema; delete html.dataset.thema; }
   }).observe(html, { attributes: true, attributeFilter: ['data-skin', 'data-thema'] });
 
