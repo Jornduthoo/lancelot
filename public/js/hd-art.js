@@ -816,7 +816,7 @@
 
   function teken(g, dier, x, y, h, opts = {}) {
     if (!dier) return;
-    if (!opts._vinyl && ['neonburcht', 'aluminium', 'zonnig'].includes(skinNu())) return tekenVinyl(g, dier, x, y, h, opts);
+    if (!opts._vinyl && ['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(skinNu())) return tekenVinyl(g, dier, x, y, h, opts);
     const o = { t: 0, ...opts };
     const K = KLEUREN[dier.kleur] || KLEUREN[0];
     g.save();

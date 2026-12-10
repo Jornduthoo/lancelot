@@ -182,9 +182,10 @@ const Lot = (() => {
   // Het rad van fortuin wordt één keer getekend; draaien is daarna alleen een CSS-rotatie (zuinig op Chromebooks en het bord).
   // Lichte skins (Aluminium, Zonnig): een vlak, strak rad zonder hout, ijzer of goud (Jorn 9 dec: "klastools steken af").
   const skinNu = () => document.documentElement.dataset.skin;
-  const strak = () => ['aluminium', 'zonnig'].includes(skinNu()) && !document.documentElement.dataset.thema;
+  const strak = () => ['aluminium', 'zonnig', 'glas'].includes(skinNu()) && !document.documentElement.dataset.thema;
   const STRAK_KLEUR = {
     aluminium: [['#0071e3', '#fff'], ['#34c759', '#fff'], ['#ff9500', '#fff'], ['#af52de', '#fff'], ['#ff3b30', '#fff'], ['#5ac8fa', '#0b2a3d'], ['#ffcc00', '#1d1d1f'], ['#ff2d55', '#fff']],
+    glas: [['#7c4dff', '#fff'], ['#2f7bff', '#fff'], ['#ff4fa0', '#fff'], ['#00c2a8', '#06201c'], ['#a77bff', '#fff'], ['#36b4ff', '#06182c'], ['#ff8a5c', '#2a1006']],
     zonnig: [['#ffde00', '#241c15'], ['#ffffff', '#241c15'], ['#ff4fa3', '#241c15'], ['#241c15', '#ffde00'], ['#1fb85a', '#241c15'], ['#fff6c2', '#241c15']],
   };
   function tekenStrak() {
@@ -194,21 +195,25 @@ const Lot = (() => {
     ctx.save();
     ctx.translate(H, H);
     const n = Math.max(pot.length, 1), stuk = Math.PI * 2 / n;
-    const pal = STRAK_KLEUR[zon ? 'zonnig' : 'aluminium'];
+    const pal = STRAK_KLEUR[zon ? 'zonnig' : skinNu() === 'glas' ? 'glas' : 'aluminium'];
     const kl = i => pal[(n > 1 && n % pal.length === 1 && i === n - 1 ? 2 : i) % pal.length];
     // Rand: een witte ring met zachte schaduw (Aluminium) of een dikke inktlijn (Zonnig).
     if (!zon) {
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, H - 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      // Glas: een doorschijnende ring met een lichtrand in plaats van wit.
+      const glas = skinNu() === 'glas';
+      if (glas) { ctx.shadowColor = 'rgba(110,90,255,.45)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 0; }
+      ctx.fillStyle = glas ? 'rgba(255,255,255,.14)' : '#fff'; ctx.beginPath(); ctx.arc(0, 0, H - 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      if (glas) { ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, H - 9, 0, Math.PI * 2); ctx.stroke(); }
     }
     for (let i = 0; i < n; i++) {
       const a = -Math.PI / 2 + i * stuk;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, a, a + stuk); ctx.closePath();
-      ctx.fillStyle = pot.length ? kl(i)[0] : (zon ? '#fff6c2' : '#e5e5ea');
+      ctx.fillStyle = pot.length ? kl(i)[0] : (zon ? '#fff6c2' : skinNu() === 'glas' ? '#2a2b52' : '#e5e5ea');
       ctx.fill();
     }
     if (pot.length > 1) {
-      ctx.strokeStyle = zon ? ink : '#fff';
+      ctx.strokeStyle = zon ? ink : skinNu() === 'glas' ? 'rgba(255,255,255,.55)' : '#fff';
       ctx.lineWidth = zon ? Math.max(2.5, 5 - n / 12) : Math.max(1.5, 4 - n / 12);
       ctx.beginPath();
       for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * stuk; ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R, Math.sin(a) * R); }

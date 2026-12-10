@@ -306,6 +306,44 @@ const KgTafel = (() => {
     g.restore();
   }
 
+  // Strakke skins (Aluminium, Zonnig, Glas): geen geschilderde zaal maar een vlakke tafel in de vormtaal van de skin
+  // (Jorn 10 dec: "alles moet anders"). De pagina zelf blijft zichtbaar rond de tafel; geen vuurschalen.
+  const STRAK = {
+    aluminium: { blad: '#ffffff', hart: '#f5f5f7', rand: 'rgb(0 0 0 / .08)', lijn: 1, ring: 'rgb(0 113 227 / .55)', stoel: '#d1d1d6', stoelRand: 'rgb(0 0 0 / .06)', schaduw: 'rgb(0 0 0 / .16)', hard: false },
+    zonnig: { blad: '#ffde00', hart: '#ffffff', rand: '#241c15', lijn: 4, ring: '#241c15', stoel: '#ffffff', stoelRand: '#241c15', schaduw: '#241c15', hard: true },
+    glas: { blad: 'rgb(255 255 255 / .1)', hart: 'rgb(10 12 30 / .55)', rand: 'rgb(255 255 255 / .35)', lijn: 1.5, ring: 'rgb(170 150 255 / .7)', stoel: 'rgb(255 255 255 / .14)', stoelRand: 'rgb(255 255 255 / .4)', schaduw: 'rgb(110 90 255 / .45)', hard: false },
+  };
+  const strakSkin = () => {
+    const d = document.documentElement;
+    return !d.dataset.thema && STRAK[d.dataset.skin] ? STRAK[d.dataset.skin] : null;
+  };
+  function tekenStrak(g, w, h, m, hoeken, st) {
+    const { cx, cy, rx, ry } = m;
+    const s = Math.max(26, Math.min(56, Math.min(w, h) * .065, (2 * Math.PI * (m.sx + m.sy) / 2) / Math.max(1, hoeken.length) * .5));
+    const ellips = f => { g.beginPath(); g.ellipse(cx, cy, rx * f, ry * f, 0, 0, Math.PI * 2); };
+    const schaduw = (blur, dx, dy) => { g.shadowColor = st.schaduw; g.shadowBlur = st.hard ? 0 : blur; g.shadowOffsetX = dx; g.shadowOffsetY = dy; };
+    const stoel = a => {
+      const x = cx + Math.cos(a) * m.sx * .94, y = cy + Math.sin(a) * m.sy * .94;
+      g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2);
+      schaduw(s * .5, st.hard ? s * .08 : 0, st.hard ? s * .08 : s * .12);
+      g.fillStyle = st.stoel; g.beginPath(); g.roundRect(-s * .48, -s * .5, s * .96, s * .82, s * .3); g.fill();
+      g.shadowColor = 'transparent';
+      g.strokeStyle = st.stoelRand; g.lineWidth = Math.max(1, st.lijn * .8); g.stroke();
+      g.restore();
+    };
+    const achter = hoeken.filter(a => Math.sin(a) < 0), voor = hoeken.filter(a => Math.sin(a) >= 0);
+    achter.forEach(stoel);
+    g.save();
+    schaduw(rx * .12, st.hard ? 10 : 0, st.hard ? 10 : ry * .08);
+    ellips(1); g.fillStyle = st.blad; g.fill();
+    g.restore();
+    g.save(); ellips(1); g.strokeStyle = st.rand; g.lineWidth = st.lijn; g.stroke(); g.restore();
+    g.save(); ellips(.62); g.fillStyle = st.hart; g.fill(); g.strokeStyle = st.ring; g.lineWidth = Math.max(1.5, st.lijn); g.stroke(); g.restore();
+    voor.forEach(stoel);
+    m.vuur = [];
+    return m;
+  }
+
   // hoeken: waar de stoelen staan (in radialen, 0 = rechts, met de klok mee).
   function teken(canvas, w, h, hoeken) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2, 3000 / Math.max(1, w));
@@ -314,6 +352,8 @@ const KgTafel = (() => {
     const g = canvas.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     const m = maten(w, h);
+    const st = strakSkin();
+    if (st) return tekenStrak(g, w, h, m, hoeken, st);
     m.vuur = vloer(g, w, h, m);
     const s = Math.max(26, Math.min(64, Math.min(w, h) * .075, (2 * Math.PI * (m.sx + m.sy) / 2) / Math.max(1, hoeken.length) * .55));
     // Eerst de stoelen achteraan (bovenaan), dan de tafel, dan de stoelen vooraan: zo staat alles goed voor elkaar.

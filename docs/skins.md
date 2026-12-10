@@ -49,3 +49,16 @@ Vrolijk getekend: zwarte inktlijnen op felgeel, kleur enkel als klein accent (ro
 - Ridders en huisdieren: sticker met inktrand (`avatar.js sticker(c, k, true)`, `hd-art.js tekenVinyl`).
 - Klastools (rad, zandloper, banier, stoplicht, dobbelstenen, groepjes, klasindeling) zijn in beide lichte skins vlak hertekend: einde `wapenkamer.css`, rad via `wapenkamer.js tekenStrak()`.
 - Originelen (volle grootte): `/mnt/project-files/lancelot/skin-zonnig/originelen/`.
+
+## Glas (10 dec 2026)
+Donkere modus met glazen kaarten: nachtblauw met zachte lichtbollen (violet, blauw, roze, groenblauw) die traag zweven (`html::before`),
+kaarten van doorschijnend glas met vervaging en een flinterdunne lichtrand, knoppen als pillen met een violet-blauw verloop.
+- Bouwt op de donkere basis van Klassiek (eigen `--k-*`); regels aan het einde van `style.css`, klastools in `wapenkamer.css` (zelfde vormen als de lichte skins, eigen glaskleuren).
+- Beelden: `public/skins/glas/img` (logo, mark, 79 iconen van glas, gemaakt met Canva in 9 vellen van 3x3).
+- Rad: `wapenkamer.js tekenStrak()` met het glaspalet. Kringgesprek: vlakke tafel (`kg-tafel.js tekenStrak`) in alle drie de nieuwe skins.
+- Originelen: `/mnt/project-files/lancelot/skin-glas/originelen/`.
+
+## Alles in de skin (Jorn 10 dec: "Alles moet anders!!!!")
+Een skin geldt voor elke pagina, ook Runenraadsel, Kringgesprek, Live, Chromebooks, wachtschermen en lobby's van de spellen.
+Controleer een nieuwe skin altijd door elke pagina te fotograferen (alle `public/*.html`) en elk spel kort te spelen.
+`data-spel` wordt alleen bij de lichte thema's gezet, niet bij skins: in een skin krijgen ook de spelschermen de skinkleuren.

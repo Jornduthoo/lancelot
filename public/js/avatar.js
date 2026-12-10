@@ -1007,7 +1007,7 @@ const Avatar = (() => {
     g.save();
     g.scale(k, k);
     // Skin Neonburcht: een chibi-ridder zoals de mascotte. Lichaam iets kleiner, hoofd groter (rond de hals).
-    const chibi = ['neonburcht', 'aluminium', 'zonnig'].includes(skinNu());
+    const chibi = ['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(skinNu());
     const hoofd = fn => {
       if (!chibi) return fn();
       g.save(); g.translate(6, 8); g.scale(1.4, 1.4); g.translate(-6, -8); fn(); g.restore();
@@ -1191,7 +1191,7 @@ const Avatar = (() => {
     c.height = 17 * k;
     drawKnight(c.getContext('2d'), k, av, opts);
     if (skinNu() === 'neonburcht') vinyl(c, k);
-    else if (skinNu() === 'aluminium') sticker(c, k);
+    else if (['aluminium', 'glas'].includes(skinNu())) sticker(c, k);
     else if (skinNu() === 'zonnig') sticker(c, k, true);
     if (cache.size > 400) cache.clear();
     cache.set(key, c);
@@ -1205,7 +1205,7 @@ const Avatar = (() => {
     const full = sprite(av, { k });
     const c = document.createElement('canvas');
     c.width = full.width;
-    c.height = Math.round((['neonburcht', 'aluminium', 'zonnig'].includes(skinNu()) ? 9.8 : 8) * k);
+    c.height = Math.round((['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(skinNu()) ? 9.8 : 8) * k);
     c.getContext('2d').drawImage(full, 0, 0);
     cache.set(key, c);
     return c;
@@ -1225,7 +1225,7 @@ const Avatar = (() => {
     drawWeapon(d, palette(a, {}), a.wapen);
     g.restore();
     if (skinNu() === 'neonburcht') vinyl(c, k);
-    else if (skinNu() === 'aluminium') sticker(c, k);
+    else if (['aluminium', 'glas'].includes(skinNu())) sticker(c, k);
     else if (skinNu() === 'zonnig') sticker(c, k, true);
     cache.set(key, c);
     return c;
