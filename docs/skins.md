@@ -76,3 +76,11 @@ Idee van de klas: elke leerling kiest zelf zijn wereld op zijn eigen toestel. He
 - Beelden: `public/leerling-themas/<thema>/achter.webp` (1600 breed), `mascotte.webp` (Lancelot in die wereld, rechtsonder op de wachtschermen), `kaart.webp` (kiezer).
   Gemaakt met Canva; originelen in de projectmap `lancelot/leerling-themas/originelen/`. Lettertype Pixelrijk: Pixelify Sans (`public/fonts`).
 - De spelvelden zelf blijven zoals ze zijn; alles errond (wachten, vragen, knoppen, Runenraadsel, Mijn taken, burcht, huisdier, toets) krijgt het thema.
+
+## Vanilla (10 dec 2026)
+Rustig en kinderlijk getekend (Jorn: "rustig met kinderlijke pentekeningen, leuk en grappig, vooral heel kalm en overzichtelijk"): dunne blauwe balpenlijnen op vanillepapier, kleur enkel als zacht pastel.
+- Volgt de getekende opbouw van Zonnig, maar kalm: penlijn `#2b3a67` van 1,5 px, bijna geen schaduw, effen papier `#f7f1e6`, letter Mali (`public/fonts/mali-*`). De regels die Zonnig alleen heeft, staan als Vanilla-kopie onderaan `style.css`, `wapenkamer.css`, `kringgesprek.css`, `runen.css` en `neon.css`; daarna eigen Vanilla-regels.
+- Achtergrond: effen papier, met enkel in de hoeken onderaan een kleine pentekening: links het slakje (`achter/links.webp`), rechts per deel een tekening (`achter/<deel>.webp`, op Start het gluurdraakje `start.webp`). Het midden blijft altijd leeg, dus het past op elk scherm (gsm, 16:9, 21:9, 4K) zonder bijsnijden.
+- Beelden: `public/skins/vanilla/img` (logo = ridderhelm met vizier en gele pluim, mark, startscherm, 79 iconen zonder tegel, losse pentekeningen), `achter/hemel.webp` (papier met wolkjes achter de eilanden).
+- Ridders en huisdieren: sticker met dunne blauwe penlijn (`avatar.js sticker(c, k, [43, 58, 103])`, `hd-art.js tekenVinyl`). Rad: `wapenkamer.js tekenStrak()` met pastelpalet. Kringgesprek: `kg-tafel.js` STRAK.vanilla.
+- Originelen (Canva, volle grootte): `/mnt/project-files/lancelot/skin-vanilla/originelen/`.

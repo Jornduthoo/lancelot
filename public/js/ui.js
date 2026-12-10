@@ -65,6 +65,7 @@
     { id: 'aluminium', naam: 'Aluminium', uitleg: 'Licht en strak, zilver met blauw' },
     { id: 'zonnig', naam: 'Zonnig', uitleg: 'Vrolijk getekend, geel met inktlijnen' },
     { id: 'glas', naam: 'Glas', uitleg: 'Donker glas met gekleurde lichtbollen' },
+    { id: 'vanilla', naam: 'Vanilla', uitleg: 'Rustig, met kinderlijke pentekeningen' },
   ];
   const skinNu = () => document.documentElement.dataset.skin || 'klassiek';
   function skinKiezer() {
