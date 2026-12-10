@@ -269,3 +269,54 @@ html[data-skin="neonburcht"] .rnh-mini i { border-radius: 3px; }
 html[data-skin="neonburcht"] .rnh-onthul-knop { font-family: 'Lilita One', var(--head); font-weight: 400; font-size: 1.4rem; letter-spacing: .03em; border-radius: 22px; }
 html[data-skin="neonburcht"] .rnh-onthul-kaart { border: 0; border-radius: 26px; background: linear-gradient(180deg, rgb(var(--k-panel) / .95), rgb(var(--k-bg2) / .95)); box-shadow: inset 0 2px 0 rgb(255 255 255 / .14), inset 0 0 0 3px rgb(var(--k-goud) / .6), 0 8px 0 rgb(var(--k-bg) / .7), 0 0 40px rgb(var(--k-cyan) / .2); }
 html[data-skin="neonburcht"] .rnh-chip { border-radius: 99px; font-family: 'Lilita One', var(--head); background: rgb(var(--k-cyan) / .16); box-shadow: inset 0 0 0 1px rgb(var(--k-cyan) / .45); }
+
+/* ---------- Runenraadsel in de skins Aluminium, Zonnig en Glas (Jorn 10 dec: "leesbaarheid overal") ----------
+   Elke skin geeft zijn eigen kleuren via --rs-*; de regels zelf zijn voor de drie skins dezelfde. */
+html[data-skin="aluminium"] { --rs-kaart: #ffffff; --rs-rand: 0 0 0 1px rgb(0 0 0 / .08), 0 4px 14px rgb(0 0 0 / .06); --rs-tekst: #1d1d1f; --rs-zacht: #6e6e73;
+  --rs-tegel: #ffffff; --rs-tegel-rand: 0 0 0 1.5px #d2d2d7; --rs-vol: 0 0 0 2.5px #0071e3; --rs-key: #e8e8ed; --rs-key-tekst: #1d1d1f;
+  --rs-g: #2fa84f; --rs-g-t: #fff; --rs-o: #f5a300; --rs-o-t: #1d1d1f; --rs-x: #8e8e93; --rs-x-t: #ffffff; --rs-on: #e8f1fc; --rs-on-rand: 0 0 0 2px #0071e3; --rs-acc: #0071e3; }
+html[data-skin="zonnig"] { --rs-kaart: #ffffff; --rs-rand: 0 0 0 2.5px #241c15, 4px 4px 0 2.5px #241c15; --rs-tekst: #241c15; --rs-zacht: #5c5047;
+  --rs-tegel: #ffffff; --rs-tegel-rand: 0 0 0 2.5px #241c15; --rs-vol: 0 0 0 2.5px #241c15, 3px 3px 0 2.5px #241c15; --rs-key: #ffffff; --rs-key-tekst: #241c15;
+  --rs-g: #1f9d55; --rs-g-t: #fff; --rs-o: #ffd400; --rs-o-t: #241c15; --rs-x: #6b6259; --rs-x-t: #ffffff; --rs-on: #ffde00; --rs-on-rand: 0 0 0 2.5px #241c15, 4px 4px 0 2.5px #241c15; --rs-acc: #241c15; }
+html[data-skin="glas"] { --rs-kaart: linear-gradient(160deg, rgb(255 255 255 / .14), rgb(255 255 255 / .05)); --rs-rand: inset 0 0 0 1px rgb(255 255 255 / .18); --rs-tekst: #ffffff; --rs-zacht: #c9cbe8;
+  --rs-tegel: rgb(255 255 255 / .1); --rs-tegel-rand: inset 0 0 0 1px rgb(255 255 255 / .25); --rs-vol: inset 0 0 0 2px #b9a6ff, 0 0 14px rgb(170 150 255 / .5); --rs-key: rgb(255 255 255 / .14); --rs-key-tekst: #ffffff;
+  --rs-g: #14a37a; --rs-g-t: #fff; --rs-o: #e8930c; --rs-o-t: #1b1300; --rs-x: rgb(10 10 30 / .55); --rs-x-t: #8f92b8; --rs-on: rgb(170 150 255 / .3); --rs-on-rand: inset 0 0 0 2px #b9a6ff; --rs-acc: #c9b8ff; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) {
+  & .rn-naam-spel { background: none; color: var(--rs-tekst); -webkit-text-fill-color: currentColor; }
+  & .rn-dag, & .rn-teller i, & .rn-niveau small, & .rn-kaart-kop, & .rn-verder, & .rn-zin { color: var(--rs-zacht); }
+  & .rn-teller, & .rn-niveau, & .rn-kaart, & .rn-uitleg, & .rn-klaar { background: var(--rs-kaart); color: var(--rs-tekst); border: 0; box-shadow: var(--rs-rand); }
+  & .rn-teller b, & .rn-teller.vuur b { color: var(--rs-tekst); text-shadow: none; }
+  & .rn-niveau b { background: var(--rs-key); color: var(--rs-key-tekst); box-shadow: var(--rs-tegel-rand); }
+  & .rn-niveau.eigen small { color: var(--rs-acc); }
+  & .rn-niveau.on { background: var(--rs-on); box-shadow: var(--rs-on-rand); }
+  & .rn-niveau.opgelost b { background: var(--rs-g); color: var(--rs-g-t); box-shadow: none; }
+  & .rn-hulp { background: var(--rs-kaart); color: var(--rs-tekst); border: 1.5px dashed var(--rs-zacht); }
+  & .rn-hulp b { color: var(--rs-acc); }
+  & .rn-melding { color: var(--rs-tekst); }
+  & .rn-melding.slecht { color: #c4002b; }
+  & .rn-tegel, & .rn-rij.actief .rn-tegel { background: var(--rs-tegel); color: var(--rs-tekst); text-shadow: none; box-shadow: var(--rs-tegel-rand); }
+  & .rn-tegel.vol { background: var(--rs-tegel); color: var(--rs-tekst); text-shadow: none; box-shadow: var(--rs-vol); }
+  & .rn-tegel.g { background: var(--rs-g); color: var(--rs-g-t); text-shadow: none; box-shadow: var(--rs-tegel-rand); }
+  & .rn-tegel.o { background: var(--rs-o); color: var(--rs-o-t); text-shadow: none; box-shadow: var(--rs-tegel-rand); }
+  & .rn-tegel.x { background: var(--rs-x); color: var(--rs-x-t); text-shadow: none; box-shadow: var(--rs-tegel-rand); }
+  & .rn-key { background: var(--rs-key); color: var(--rs-key-tekst); text-shadow: none; box-shadow: var(--rs-tegel-rand); }
+  & .rn-key.g, & .rn-mini.g { background: var(--rs-g); color: var(--rs-g-t); }
+  & .rn-key.o, & .rn-mini.o { background: var(--rs-o); color: var(--rs-o-t); }
+  & .rn-key.x, & .rn-mini.x { background: var(--rs-x); color: var(--rs-x-t); box-shadow: none; }
+  & .rn-krans-bg { opacity: .25; }
+  & .rn-balk { background: rgb(128 128 140 / .25); }
+  & .rn-woord span { background: var(--rs-g); color: var(--rs-g-t); box-shadow: none; }
+  & .rn-verdiend li { background: rgb(128 128 140 / .14); }
+  & .rn-verdiend b, & .rnh-rang b { color: var(--rs-tekst); }
+  & .rn-page #rn-name { background: var(--rs-tegel); color: var(--rs-tekst); box-shadow: var(--rs-tegel-rand); border: 0; }
+  /* bord van de leerkracht */
+  & .rnh-leeg span, & .rnh-mini i { background: var(--rs-tegel); box-shadow: var(--rs-tegel-rand); }
+  & .rnh-mini i.g { background: var(--rs-g); } & .rnh-mini i.o { background: var(--rs-o); }
+  & .rnh-speler { background: rgb(128 128 140 / .08); }
+  & .rnh-lengte, & .rnh-status { color: var(--rs-zacht); }
+  & .rnh-krans { color: var(--rs-acc); }
+  & .rnh-onthul-kaart { background: var(--rs-kaart); color: var(--rs-tekst); border: 0; box-shadow: var(--rs-rand); }
+  & .rnh-chip { background: rgb(128 128 140 / .16); color: var(--rs-tekst); }
+  & .rn-host textarea { background: var(--rs-tegel); color: var(--rs-tekst); }
+}
+html[data-skin="zonnig"]:not([data-thema]) :is(.rn-naam-spel, .rnh-naam, .rnh-intro .title, .rn-krans-naam, .rn-klaar-kop) { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
