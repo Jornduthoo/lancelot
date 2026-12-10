@@ -3507,3 +3507,11 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .rnh-te
 html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .jr-ochtend-knop.jr-eigen { color: #fff; }
 /* Zonnig: grijze hulpteksten donkerder, zodat ze op geel papier ook van op afstand leesbaar blijven. */
 html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) { --k-muted: 78 64 52; }
+
+/* Antwoorden op het toestel van de leerling (Toernooi): elke plaats een eigen kleur, in elke skin (Jorn 10 dec: "Waarom krijgen
+   de leerlingen de kleuren niet?"). Andere kleuren dan op het bord: de volgorde is per leerling anders (tegen spieken),
+   dus roze op het toestel mag nooit lijken op roze op het bord. */
+.answer.neutral.p0 { --c: #ff8c42 !important; }
+.answer.neutral.p1 { --c: #a275ff !important; }
+.answer.neutral.p2 { --c: #1cc6b4 !important; }
+.answer.neutral.p3 { --c: #5b6cff !important; }
