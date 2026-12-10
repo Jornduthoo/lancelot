@@ -108,7 +108,6 @@ const doelen = require('./src/doelen');
 const logboek = require('./src/logboek');
 const pauze = require('./src/pauze');
 // Moet overeenkomen met de lijst in public/js/ui.js.
-const THEMAS = ['nachtburcht', 'daglicht', 'ijspaleis', 'rozenkasteel', 'smaragdwoud', 'drakenvuur', 'contrast'];
 const opwarmer = require('./src/opwarmer');
 const startpakket = require('./src/startpakket');
 const eerstestart = require('./src/eerstestart');
@@ -1765,7 +1764,7 @@ io.on('connection', socket => {
   // Staat de pauzeknop aan, dan ziet ook wie nu pas binnenkomt meteen het slot.
   if (pauze.stand().aan) socket.emit('pauze', pauze.stand());
   // Het thema dat de leerkracht koos (Instellingen > Uiterlijk), voor elk scherm.
-  socket.emit('thema', settings.read().thema || 'nachtburcht');
+  socket.emit('thema', 'nachtburcht'); // geen kleurthema's meer (Jorn 10 dec), skins doen dat
   socket.emit('skin', skin.nu());
   socket.on('klas-namen', (_, cb) => typeof cb === 'function' && cb(klas.names()));
   socket.on('klas-bezet', (playerId, cb) => typeof cb === 'function' && cb(bezetteNamen(playerId)));
@@ -2181,11 +2180,6 @@ io.on('connection', socket => {
       beeldMemo = null;
       paginaCache.clear();
       io.emit('skin', skin.nu());
-    });
-    socket.on('thema-zet', id => {
-      if (!THEMAS.includes(id)) return;
-      settings.write({ thema: id });
-      io.emit('thema', id);
     });
     // De taal kiezen: elk scherm (ook bij de leerlingen) laadt zich dan opnieuw in de nieuwe taal.
     socket.on('taal-zet', id => {
