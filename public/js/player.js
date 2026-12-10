@@ -73,7 +73,8 @@ $('join').addEventListener('submit', e => {
 });
 $('name').value = myName;
 
-// Tegen spieken: elke leerling krijgt de antwoorden in een eigen volgorde, en alle blokken hebben dezelfde kleur.
+// Tegen spieken: elke leerling krijgt de antwoorden in een eigen volgorde. De blokken krijgen kleuren per plaats (p0-p3),
+// andere kleuren dan op het bord, zodat niemand denkt dat roze op het toestel roze op het bord is (Jorn 10 dec).
 // De volgorde hangt af van de leerling en de vraag, zodat ze na herladen gelijk blijft.
 function myOrder(n, index, question) {
   let h = 2166136261;
@@ -101,7 +102,7 @@ function buildButtons(state) {
   }
   myOrder(state.answerCount, state.index, state.question).forEach((orig, i) => {
     const b = document.createElement('button');
-    b.className = 'answer neutral enter';
+    b.className = `answer neutral p${i % 4} enter`;
     b.style.animationDelay = `${i * 70}ms`;
     b.innerHTML = `<b class="rune">${i + 1}</b><span class="label"></span>`;
     b.querySelector('.label').textContent = state.answers[orig];
