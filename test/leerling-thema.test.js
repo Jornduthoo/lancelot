@@ -1,0 +1,44 @@
+// Leerlingen kiezen zelf hun thema (src/leerling-thema.js): bewaard op naam op de pc, elk thema heeft zijn beelden en stijl.
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
+process.env.LANCELOT_DATA = fs.mkdtempSync(path.join(os.tmpdir(), 'lancelot-lthema-'));
+const lt = require('../src/leerling-thema');
+const PUB = path.join(__dirname, '..', 'public');
+
+test('een thema wordt op naam bewaard, ook na hoofdletters of spaties', () => {
+  assert.equal(lt.get('Mila'), '');
+  assert.ok(lt.set('Mila', 'pixel'));
+  assert.equal(lt.get(' mila '), 'pixel');
+  assert.ok(!lt.set('Mila', 'pixel'), 'niets veranderd');
+  assert.ok(!lt.set('Mila', 'bestaat-niet'));
+  assert.equal(lt.get('Mila'), 'pixel');
+  assert.ok(lt.set('Mila', ''), 'terug naar het bord');
+  assert.equal(lt.get('Mila'), '');
+  assert.ok(!lt.set('', 'pixel'), 'zonder naam niets');
+});
+
+test('het bestand staat bij de gegevens van de klas (back-up, verhuis)', () => {
+  lt.set('Noor', 'ruimte');
+  const f = path.join(process.env.LANCELOT_DATA, 'leerling-themas.json');
+  assert.equal(JSON.parse(fs.readFileSync(f, 'utf8')).noor, 'ruimte');
+  assert.ok(require('../src/gegevens').ITEMS.includes('leerling-themas.json'));
+});
+
+test('elk thema heeft achtergrond, mascotte, kaart, stijl en een plaats in de kiezer', () => {
+  const css = fs.readFileSync(path.join(PUB, 'leerling-thema.css'), 'utf8');
+  const js = fs.readFileSync(path.join(PUB, 'js', 'leerling-thema.js'), 'utf8');
+  for (const t of lt.THEMAS) {
+    for (const f of ['achter.webp', 'mascotte.webp', 'kaart.webp']) assert.ok(fs.existsSync(path.join(PUB, 'leerling-themas', t, f)), `${t}/${f}`);
+    assert.ok(css.includes(`html[data-lthema="${t}"] {`), `${t}: kleuren in leerling-thema.css`);
+    assert.ok(js.includes(`id: '${t}'`), `${t}: in de kiezer`);
+  }
+});
+
+test('het bord krijgt nooit een leerlingthema: enkel pagina\'s voor leerlingen', () => {
+  const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+  assert.match(server, /if \(!isLeerkracht\(req\) && [^\n]*leerlingVersie\(p\)/);
+});
