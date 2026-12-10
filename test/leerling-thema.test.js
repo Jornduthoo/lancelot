@@ -42,3 +42,14 @@ test('het bord krijgt nooit een leerlingthema: enkel pagina\'s voor leerlingen',
   const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
   assert.match(server, /if \(!isLeerkracht\(req\) && [^\n]*leerlingVersie\(p\)/);
 });
+
+// Jorn 10 dec: met skin Vanilla laadde een leerling met een eigen thema zich eindeloos opnieuw, want het thema haalt
+// data-skin weg en ui.js zag dan 'klassiek' als skin. De skin van het bord blijft daarom in data-bordskin.
+test('eigen thema laat het leerlingscherm niet eindeloos herladen', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const lees = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  assert.match(lees('server.js'), /h\.dataset\.bordskin=h\.dataset\.skin\|\|'';delete h\.dataset\.skin/);
+  assert.match(lees('public/js/leerling-thema.js'), /html\.dataset\.bordskin = skin/);
+  assert.match(lees('public/js/ui.js'), /socket\.on\('skin', id => \{ if \(id && id !== bordSkin\(\)\)/);
+});

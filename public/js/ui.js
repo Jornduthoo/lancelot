@@ -649,7 +649,9 @@
       socket.on('uitleg', u => u && toonUitleg(u));
       socket.on('thema', zetThema);
       // Een andere skin gekozen: andere beelden, dus dit scherm opnieuw laden.
-      socket.on('skin', id => { if (id && id !== skinNu()) location.reload(); });
+      // Een leerling met een eigen thema heeft geen data-skin: dan telt de skin van het bord (data-bordskin, leerling-thema.js).
+      const bordSkin = () => document.documentElement.dataset.skin || document.documentElement.dataset.bordskin || 'klassiek';
+      socket.on('skin', id => { if (id && id !== bordSkin()) location.reload(); });
       // Een andere indeling gekozen (nieuw of zoals vroeger): dit scherm opnieuw laden.
       socket.on('indeling', id => { if (id && id !== document.documentElement.dataset.indeling) location.reload(); });
       // De eerste Chromebook met de extensie is verbonden: de Chromebook-knoppen verschijnen (html[data-cb]).
