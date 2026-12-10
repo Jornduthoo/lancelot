@@ -3487,3 +3487,23 @@ html[data-skin="zonnig"]:not([data-achter]), html[data-skin="zonnig"][data-achte
   html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)) { background: var(--zs-l) left top / auto 100% no-repeat fixed, var(--zs-r) right top / auto 100% no-repeat fixed, var(--zs-m) center / 100% 100% no-repeat fixed, #ffde00 !important; }
   html[data-skin="zonnig"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: var(--z-l) left top / auto 100% no-repeat fixed, var(--z-r) right top / auto 100% no-repeat fixed, var(--z-m) center / 100% 100% no-repeat fixed !important; }
 }
+
+/* ---------- Leesbaarheid in de skins (Jorn 10 dec: "check eens leesbaarheid overal") ----------
+   Goud/geel als tekstkleur is onleesbaar op wit en geel: in de lichte skins wordt het donkere inkt of donker oranje. */
+html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) { --k-op-goud: 29 29 31; --s-goud-tekst: #b45000; }
+html[data-skin="zonnig"] { --s-goud-tekst: #241c15; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) :is(.hs-bron.on, .op-modus button.on, .kr-kruimel:last-child, .lz-tabel thead th.vandaag, .rn-niveau.eigen small, .doel-rij .tag.plus, .avg-num, .gok-pauze small, .bu-teller b, .bu-item .prijs, .hb-tip) { color: var(--s-goud-tekst); text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .ke-doel .kop { color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .lb-chip.on { background: #6b2bb8; color: #fff; }
+html[data-skin="zonnig"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #5c5047; }
+html[data-skin="aluminium"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #6e6e73; }
+/* Glas: witte letters op knoppen met genoeg contrast (dieper violet/blauw), donkere letters op de warme knop */
+:where(html[data-skin="glas"]) button, :where(html[data-skin="glas"]) a.button, :where(html[data-skin="glas"]) label.button { background-image: linear-gradient(135deg, #6d3df0, #2563e0); }
+:where(html[data-skin="glas"]) button.secondary, :where(html[data-skin="glas"]) .button.secondary { background-image: none; }
+:where(html[data-skin="glas"]) button.gold, :where(html[data-skin="glas"]) .button.gold { background-image: linear-gradient(135deg, #ffc27a, #ff7aa8); color: #2a0d1c; }
+html[data-skin="zonnig"]:not([data-thema]) .wk-rek small { color: #5c5047; }
+html[data-skin="aluminium"]:not([data-thema]) .wk-rek small { color: #6e6e73; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .rnh-teller { color: #1f7a4a; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .jr-ochtend-knop.jr-eigen { color: #fff; }
+/* Zonnig: grijze hulpteksten donkerder, zodat ze op geel papier ook van op afstand leesbaar blijven. */
+html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) { --k-muted: 78 64 52; }
