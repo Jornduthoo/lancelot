@@ -22,7 +22,8 @@
     try { localStorage.setItem('lancelot-thema', id); } catch { /* geen opslag */ }
     for (const b of document.querySelectorAll('.thema-keuze')) b.setAttribute('aria-pressed', String(b.dataset.thema === id));
   }
-  try { zetThema(localStorage.getItem('lancelot-thema')); } catch { /* geen opslag */ }
+  // Kleurthema's kiezen is weg (Jorn 10 dec: "skins vangen dit op"): elk scherm staat op Nachtburcht, ook wie vroeger iets anders koos.
+  zetThema('nachtburcht');
   // Bij een licht thema: zodra er een speelveld open staat (bord of leerling), terug naar donker.
   const SPELVELD = 'section#play:not(.hidden), [id$="-game"]:not(.hidden), .ak-game:not(.hidden), #vr-meeting:not(.hidden), #bb-dragon:not(.hidden), #du-wait:not(.hidden)';
   setInterval(() => {
@@ -31,27 +32,12 @@
     if (spel !== html.hasAttribute('data-spel')) html.toggleAttribute('data-spel', spel);
   }, 400);
 
-  // Vult een leeg <div id="thema-kiezer"> met de keuzes (alleen op het leerkrachtenscherm).
+  // Maakt van het lege <div id="thema-kiezer"> het vak Uiterlijk; de Skin-keuze komt erin (alleen op het leerkrachtenscherm).
   function themaKiezer() {
     const vak = document.getElementById('thema-kiezer');
     if (!vak || vak.dataset.klaar) return;
     vak.dataset.klaar = '1';
     vak.classList.add('panel', 'form');
-    vak.innerHTML = '<h3>Thema</h3><p class="muted small">Kies de kleuren van LANcelot. Het thema geldt voor het bord en voor de schermen van de leerlingen. Is het bord moeilijk leesbaar in een lichte klas, kies dan Daglicht, IJspaleis of Hoog contrast. De games zelf houden hun eigen kleuren.</p><div class="thema-raster"></div>';
-    const raster = vak.querySelector('.thema-raster');
-    for (const t of THEMAS) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'secondary thema-keuze';
-      b.dataset.thema = t.id;
-      b.setAttribute('aria-pressed', String(t.id === thema));
-      b.innerHTML = `<span class="thema-staal">${t.kleuren.map(k => `<i style="background:${k}"></i>`).join('')}</span><strong>${t.naam}</strong><small>${t.uitleg}</small>`;
-      b.addEventListener('click', () => {
-        zetThema(t.id);
-        if (window.Ui.hostSocket) window.Ui.hostSocket.emit('thema-zet', t.id);
-      });
-      raster.appendChild(b);
-    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', themaKiezer);
   else themaKiezer();
@@ -623,7 +609,7 @@
       const isHost = !!(opts.query && opts.query.role === 'host');
       Pauze.volg(socket, isHost);
       socket.on('uitleg', u => u && toonUitleg(u));
-      socket.on('thema', zetThema);
+      socket.on('thema', () => zetThema('nachtburcht'));
       // Een andere skin gekozen: andere beelden, dus dit scherm opnieuw laden.
       // Een leerling met een eigen thema heeft geen data-skin: dan telt de skin van het bord (data-bordskin, leerling-thema.js).
       const bordSkin = () => document.documentElement.dataset.skin || document.documentElement.dataset.bordskin || 'klassiek';
