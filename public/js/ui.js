@@ -824,6 +824,39 @@
     return kies;
   }
 
+  // ---------- Caps Lock = cijfers ----------
+  // Op een azerty-toetsenbord (Chromebook, Belgisch Windows) geeft de bovenste rij zonder Shift &é"'(§è!çà.
+  // Leerlingen zetten Caps Lock aan om vlot cijfers te typen: in elk tekstvak geeft die rij dan de cijfers.
+  // e.code zegt welke toets het is, los van de indeling; op qwerty verandert er dus niets.
+  function typVak(t) {
+    if (!t || t.readOnly || t.disabled) return false;
+    if (t.isContentEditable) return true;
+    if (t.tagName === 'TEXTAREA') return true;
+    return t.tagName === 'INPUT' && /^(text|search|number|tel|url|email|)$/.test(t.type || '');
+  }
+  function capsCijfer(e) {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return '';
+    const m = /^Digit(\d)$/.exec(e.code || '');
+    if (!m || e.key === m[1] || e.key.length !== 1) return '';
+    if (!e.getModifierState || !e.getModifierState('CapsLock')) return '';
+    return m[1];
+  }
+  document.addEventListener('keydown', e => {
+    const cijfer = capsCijfer(e);
+    if (!cijfer || !typVak(e.target)) return;
+    e.preventDefault();
+    const t = e.target;
+    // insertText houdt Ongedaan maken en het gewone input-event; lukt het niet, dan zelf invoegen.
+    if (document.execCommand && document.execCommand('insertText', false, cijfer)) return;
+    if (t.isContentEditable || typeof t.setRangeText !== 'function') return;
+    try {
+      const max = t.maxLength > 0 ? t.maxLength : Infinity;
+      if (t.value.length - (t.selectionEnd - t.selectionStart) >= max) return;
+      t.setRangeText(cijfer, t.selectionStart, t.selectionEnd, 'end');
+    } catch { t.value += cijfer; }
+    t.dispatchEvent(new Event('input', { bubbles: true }));
+  }, true);
+
   // ---------- Spatiebalk ----------
   // Op het bord drukt de spatiebalk de knop die nu de volgende stap zet (starten, antwoord tonen,
   // volgende ronde). Zo'n knop krijgt data-spatie; is er geen zichtbaar, dan doet de spatie gewoon niets bijzonders.
