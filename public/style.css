@@ -3211,7 +3211,7 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .a
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-stage::before { display: none; }
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-platform { background: radial-gradient(ellipse, rgb(0 0 0 / .16), rgb(0 0 0 / 0) 70%); box-shadow: none; animation: none; }
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-name { font-family: var(--s-kop); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: rgb(118 118 128 / .12); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: rgb(118 118 128 / .12); }
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tab { padding: 7px 6px; border-radius: 9px; font-size: .85rem; font-weight: 600; background: transparent; color: var(--s-ink); box-shadow: none; }
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tab.on { background: #fff; color: var(--s-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 0 0 .5px rgb(0 0 0 / .04); }
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-label { font-family: var(--s-kop); font-size: .82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #86868b; }
@@ -3422,7 +3422,7 @@ html[data-skin="glas"] .player .welcome img { border-radius: 24%; filter: drop-s
 /* Riddermaker: glazen plaat en tabbladen. */
 html[data-skin="glas"] .av-maker { background: rgb(8 9 22 / .55); backdrop-filter: blur(14px); }
 html[data-skin="glas"] .av-stage { background: radial-gradient(ellipse at 50% 30%, rgb(140 110 255 / .35), rgb(255 255 255 / .04) 70%); border: 1px solid var(--gl-rand); border-radius: 20px; }
-html[data-skin="glas"] .av-tabs { background: rgb(255 255 255 / .06); border-radius: 999px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .15); }
+html[data-skin="glas"] .av-tabs { background: rgb(255 255 255 / .06); border-radius: 18px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .15); }
 html[data-skin="glas"] .av-tab.on { background: rgb(255 255 255 / .18); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
 html[data-skin="glas"] .av-tile { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); border-radius: 16px; clip-path: none; }
 html[data-skin="glas"] .av-tile.on { border-color: rgb(170 214 255 / .7); box-shadow: 0 0 22px rgb(120 160 255 / .35); }
