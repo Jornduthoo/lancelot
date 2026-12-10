@@ -311,6 +311,7 @@ const KgTafel = (() => {
   const STRAK = {
     aluminium: { blad: '#ffffff', hart: '#f5f5f7', rand: 'rgb(0 0 0 / .08)', lijn: 1, ring: 'rgb(0 113 227 / .55)', stoel: '#d1d1d6', stoelRand: 'rgb(0 0 0 / .06)', schaduw: 'rgb(0 0 0 / .16)', hard: false },
     zonnig: { blad: '#ffde00', hart: '#ffffff', rand: '#241c15', lijn: 4, ring: '#241c15', stoel: '#ffffff', stoelRand: '#241c15', schaduw: '#241c15', hard: true },
+    vanilla: { blad: '#fbe9a6', hart: '#ffffff', rand: '#2b3a67', lijn: 2, ring: '#2b3a67', stoel: '#ffffff', stoelRand: '#2b3a67', schaduw: 'rgb(43 58 103 / .14)', hard: true },
     glas: { blad: 'rgb(255 255 255 / .1)', hart: 'rgb(10 12 30 / .55)', rand: 'rgb(255 255 255 / .35)', lijn: 1.5, ring: 'rgb(170 150 255 / .7)', stoel: 'rgb(255 255 255 / .14)', stoelRand: 'rgb(255 255 255 / .4)', schaduw: 'rgb(110 90 255 / .45)', hard: false },
   };
   const strakSkin = () => {

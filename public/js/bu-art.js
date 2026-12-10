@@ -2062,7 +2062,7 @@ const BuArt = (() => {
   let hemelSkinImg = null;
   function hemelSkin() {
     const sk = typeof document !== 'undefined' && document.documentElement.dataset.skin;
-    if (!['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(sk)) return false;
+    if (!['neonburcht', 'aluminium', 'zonnig', 'glas', 'vanilla'].includes(sk)) return false;
     const p = location.pathname.replace(/^\/+|\.html$/g, '');
     if (!['klaseiland', 'burcht', 'ontdek'].includes(p)) return false;
     if (!hemelSkinImg) {

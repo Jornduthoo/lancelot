@@ -194,9 +194,13 @@ body[data-nd-team="1"] #nd-game { --me: var(--nd1); --them: var(--nd0); }
 }
 
 /* Lichte skins (Aluminium, Zonnig): het speelveld van Neon Duel en Leraar-baas blijft donker, dus de tekst erop wit. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) :is(#lb-game, #nd-game) { color: #fff; --text: #fff; --muted: rgb(220 220 235); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .nd-q-text { color: #fff; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .lb-controls h3 { color: var(--s-ink); text-shadow: none; font-family: var(--s-kop); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) :is(.lb-preview, .lb-stage) { border-radius: 22px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) :is(#lb-game, #nd-game) { color: #fff; --text: #fff; --muted: rgb(220 220 235); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .nd-q-text { color: #fff; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .lb-controls h3 { color: var(--s-ink); text-shadow: none; font-family: var(--s-kop); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) :is(.lb-preview, .lb-stage) { border-radius: 22px; }
 html[data-skin="zonnig"]:not([data-thema]) :is(.lb-preview, .lb-stage) { box-shadow: 0 0 0 3px #241c15, 6px 6px 0 3px #241c15; }
 html[data-skin="aluminium"]:not([data-thema]) :is(.lb-preview, .lb-stage) { box-shadow: 0 14px 40px rgb(0 0 0 / .18); }
+
+/* ---------- Skin Vanilla (Jorn 10 dec): rustige kinderlijke pentekeningen op vanillepapier ----------
+   Volgt de getekende opbouw van Zonnig, maar kalm: dunne blauwe penlijn, zachte pastel, nauwelijks schaduw. */
+html[data-skin="vanilla"]:not([data-thema]) :is(.lb-preview, .lb-stage) { box-shadow: 0 0 0 1.8px #2b3a67, 3px 3px 0 1.8px rgb(43 58 103 / .12); }

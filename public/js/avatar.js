@@ -1007,7 +1007,7 @@ const Avatar = (() => {
     g.save();
     g.scale(k, k);
     // Skin Neonburcht: een chibi-ridder zoals de mascotte. Lichaam iets kleiner, hoofd groter (rond de hals).
-    const chibi = ['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(skinNu());
+    const chibi = ['neonburcht', 'aluminium', 'zonnig', 'glas', 'vanilla'].includes(skinNu());
     const hoofd = fn => {
       if (!chibi) return fn();
       g.save(); g.translate(6, 8); g.scale(1.4, 1.4); g.translate(-6, -8); fn(); g.restore();
@@ -1138,6 +1138,7 @@ const Avatar = (() => {
   }
   // Skin Aluminium (Jorn 9 dec, 'Apple-stijl'): de ridder als een strakke sticker. Zacht studiolicht,
   // een witte rand rond het figuurtje en een lichte schaduw eronder, geen donkere contour.
+  // Skin Vanilla (inkt = [r, g, b]): een dunne blauwe penlijn met een zachte schaduw.
   // Skin Zonnig (inkt = true): geen glans, een dikke zwarte inktlijn rond de ridder, zoals een tekening.
   function sticker(c, k, inkt = false) {
     const g = c.getContext('2d');
@@ -1156,17 +1157,17 @@ const Avatar = (() => {
     const px = data.data;
     for (let i = 3; i < px.length; i += 4) {
       const on = px[i] > 120;
-      const v = inkt ? [36, 28, 21] : [255, 255, 255];
+      const v = inkt ? (Array.isArray(inkt) ? inkt : [36, 28, 21]) : [255, 255, 255];
       px[i - 3] = v[0]; px[i - 2] = v[1]; px[i - 1] = v[2]; px[i] = on ? 255 : 0;
     }
     const m = document.createElement('canvas');
     m.width = w; m.height = h;
     m.getContext('2d').putImageData(data, 0, 0);
-    const r = Math.max(1, k * (inkt ? .26 : .32));
+    const r = Math.max(1, k * (Array.isArray(inkt) ? .16 : inkt ? .26 : .32));
     const o = document.createElement('canvas');
     o.width = w; o.height = h;
     const og = o.getContext('2d');
-    og.filter = inkt ? `drop-shadow(${Math.max(1, k * .3)}px ${Math.max(1, k * .3)}px 0 rgba(36,28,21,.35))` : `drop-shadow(0 ${Math.max(1, k * .25)}px ${Math.max(1, k * .35)}px rgba(0,0,0,.22))`;
+    og.filter = Array.isArray(inkt) ? `drop-shadow(0 ${Math.max(1, k * .2)}px ${Math.max(1, k * .3)}px rgba(43,58,103,.18))` : inkt ? `drop-shadow(${Math.max(1, k * .3)}px ${Math.max(1, k * .3)}px 0 rgba(36,28,21,.35))` : `drop-shadow(0 ${Math.max(1, k * .25)}px ${Math.max(1, k * .35)}px rgba(0,0,0,.22))`;
     const rand = document.createElement('canvas');
     rand.width = w; rand.height = h;
     const rg = rand.getContext('2d');
@@ -1193,6 +1194,7 @@ const Avatar = (() => {
     if (skinNu() === 'neonburcht') vinyl(c, k);
     else if (['aluminium', 'glas'].includes(skinNu())) sticker(c, k);
     else if (skinNu() === 'zonnig') sticker(c, k, true);
+    else if (skinNu() === 'vanilla') sticker(c, k, [43, 58, 103]);
     if (cache.size > 400) cache.clear();
     cache.set(key, c);
     return c;
@@ -1205,7 +1207,7 @@ const Avatar = (() => {
     const full = sprite(av, { k });
     const c = document.createElement('canvas');
     c.width = full.width;
-    c.height = Math.round((['neonburcht', 'aluminium', 'zonnig', 'glas'].includes(skinNu()) ? 9.8 : 8) * k);
+    c.height = Math.round((['neonburcht', 'aluminium', 'zonnig', 'glas', 'vanilla'].includes(skinNu()) ? 9.8 : 8) * k);
     c.getContext('2d').drawImage(full, 0, 0);
     cache.set(key, c);
     return c;
@@ -1227,6 +1229,7 @@ const Avatar = (() => {
     if (skinNu() === 'neonburcht') vinyl(c, k);
     else if (['aluminium', 'glas'].includes(skinNu())) sticker(c, k);
     else if (skinNu() === 'zonnig') sticker(c, k, true);
+    else if (skinNu() === 'vanilla') sticker(c, k, [43, 58, 103]);
     cache.set(key, c);
     return c;
   }

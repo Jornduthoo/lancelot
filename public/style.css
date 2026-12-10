@@ -3078,8 +3078,8 @@ html[data-cb="nee"] :is([data-nieuw-tab="/chromebooks?schermen"], .lv-cb, .lv-le
 html[data-skin="aluminium"] { --s-acc: 0 113 227; --s-ink: #1d1d1f; --s-kop: Inter, 'Segoe UI', system-ui, sans-serif; }
 html[data-skin="zonnig"] { --s-acc: 36 28 21; --s-ink: #241c15; --s-kop: 'DM Serif Display', Georgia, serif; }
 html[data-skin="glas"] { --s-acc: 170 150 255; --s-ink: #ffffff; --s-kop: Inter, 'Segoe UI', system-ui, sans-serif; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) { --head: var(--s-kop); --body: Inter, 'Segoe UI', system-ui, sans-serif; --tech: Inter, 'Segoe UI', system-ui, sans-serif; --cut: 0px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) {
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) { --head: var(--s-kop); --body: Inter, 'Segoe UI', system-ui, sans-serif; --tech: Inter, 'Segoe UI', system-ui, sans-serif; --cut: 0px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) {
   color-scheme: light;
   --k-bg: 245 245 247; --k-bg2: 236 236 240; --k-panel: 255 255 255; --k-rand: 210 210 215;
   --k-tekst: 29 29 31; --k-muted: 110 110 115; --k-wit: 29 29 31; --k-zwart: 60 60 70;
@@ -3090,11 +3090,11 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([da
   --panel: rgb(255 255 255 / .78); --line: rgb(0 0 0 / .08); --cyan-glow: rgb(var(--s-acc) / .18); --logo-tint: none;
 }
 /* Letters: geen hoofdletters met wijde spatiëring meer, maar rustige, iets strakkere titels. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(h1, h2, h3) { letter-spacing: -.015em; font-weight: 700; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) h1 { letter-spacing: -.025em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(h1, h2, h3) { letter-spacing: -.015em; font-weight: 700; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) h1 { letter-spacing: -.025em; }
 /* Achtergronden (Jorn 9 dec: "grote duidelijke achtergronden, mooi op elke resolutie"): elk deel een eigen licht glasbeeld in 2560 breed,
    altijd 'cover' en vast, zodat het op bord, Chromebook en gsm het hele scherm vult. Weinig overschilderd: de kaarten zijn zelf wit glas. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) { --alu-achter: url('/img/startscherm.webp'); --alu-start: url('/img/startscherm.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) { --alu-achter: url('/img/startscherm.webp'); --alu-start: url('/img/startscherm.webp'); }
 html[data-skin="aluminium"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --alu-achter: url('/skins/aluminium/achter/voorbereiden.webp'); }
 html[data-skin="aluminium"]:is([data-achter="les"], [data-achter="arena"]) { --alu-achter: url('/skins/aluminium/achter/les.webp'); }
 html[data-skin="aluminium"][data-achter="opvolgen"] { --alu-achter: url('/skins/aluminium/achter/opvolgen.webp'); }
@@ -3103,140 +3103,140 @@ html[data-skin="aluminium"][data-achter="tafel"] { --alu-achter: url('/skins/alu
 html[data-skin="aluminium"][data-achter="kronieken"] { --alu-achter: url('/skins/aluminium/achter/kronieken.webp'); }
 html[data-skin="aluminium"][data-achter="wapenkamer"] { --alu-achter: url('/skins/aluminium/achter/klastools.webp'); }
 html[data-skin="aluminium"][data-achter="leerling"] { --alu-achter: url('/skins/aluminium/achter/leerling.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) body { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat fixed, #f5f5f7 !important; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { background: linear-gradient(180deg, rgb(245 245 247 / .15), rgb(245 245 247 / .55) 80%), var(--alu-start) center / cover no-repeat; filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) body:has(#home.in-rijk)::before { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)) { background: linear-gradient(180deg, rgb(245 245 247 / .1), rgb(245 245 247 / .45) 80%), var(--alu-start) center / cover no-repeat fixed, #f5f5f7 !important; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .3)), var(--alu-achter) center / cover no-repeat fixed !important; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel])[data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { background: #f5f5f7 !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) body { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat fixed, #f5f5f7 !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { background: linear-gradient(180deg, rgb(245 245 247 / .15), rgb(245 245 247 / .55) 80%), var(--alu-start) center / cover no-repeat; filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) body:has(#home.in-rijk)::before { background: linear-gradient(rgb(245 245 247 / .3), rgb(245 245 247 / .55)), var(--alu-achter) center / cover no-repeat; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)) { background: linear-gradient(180deg, rgb(245 245 247 / .1), rgb(245 245 247 / .45) 80%), var(--alu-start) center / cover no-repeat fixed, #f5f5f7 !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) body:has(#home:not(.hidden))::before { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .3)), var(--alu-achter) center / cover no-repeat fixed !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel])[data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { background: #f5f5f7 !important; }
 /* Glazen kaarten: wit, doorschijnend, vervaagd, ronde hoeken en een zachte schaduw. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .panel { clip-path: none; border-radius: 18px; border: 1px solid rgb(var(--k-wit) / .07);
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .panel { clip-path: none; border-radius: 18px; border: 1px solid rgb(var(--k-wit) / .07);
   box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 28px rgb(0 0 0 / .07); backdrop-filter: blur(20px) saturate(180%); }
 /* Knoppen: afgeronde rechthoeken zoals op een Mac. Blauw voor de hoofdactie, lichtgrijs met blauwe tekst voor de rest,
    donker grafiet voor 'goud'. Bewust lage specificiteit: eigen kaart-knoppen (tegels, keuzes) houden hun eigen vorm. */
-:where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) button, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) a.button, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) label.button { clip-path: none; border-radius: 12px; font-weight: 600; letter-spacing: 0;
+:where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) button, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) a.button, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) label.button { clip-path: none; border-radius: 12px; font-weight: 600; letter-spacing: 0;
   background: rgb(var(--k-cyan)); color: #fff; box-shadow: none; transition: filter .15s, transform .12s; }
-:where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) button:hover:not(:disabled), :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) a.button:hover, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) label.button:hover { filter: brightness(1.06); }
-:where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) button.secondary, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) .button.secondary { background: rgb(255 255 255 / .75); color: rgb(var(--k-cyan)); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .05); }
-:where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) button.gold, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"])) .button.gold { background: var(--s-ink); color: #fff; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(input, select, textarea) { border-radius: 10px; }
+:where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) button:hover:not(:disabled), :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) a.button:hover, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) label.button:hover { filter: brightness(1.06); }
+:where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) button.secondary, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) .button.secondary { background: rgb(255 255 255 / .75); color: rgb(var(--k-cyan)); box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .05); }
+:where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) button.gold, :where(html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])) .button.gold { background: var(--s-ink); color: #fff; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(input, select, textarea) { border-radius: 10px; }
 /* Logo: het aluminium icoon als afgeronde app-tegel; het woordmerk als gewone strakke letters. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand::before, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .wordmark::after { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand img { width: 54px; height: 54px; border-radius: 13px; box-shadow: 0 4px 12px rgb(0 0 0 / .18); animation: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.brand, .player .mini) .wordmark { aspect-ratio: auto; height: auto; background: none; overflow: visible; filter: none;
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand::before, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .wordmark::after { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand img { width: 54px; height: 54px; border-radius: 13px; box-shadow: 0 4px 12px rgb(0 0 0 / .18); animation: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.brand, .player .mini) .wordmark { aspect-ratio: auto; height: auto; background: none; overflow: visible; filter: none;
   font-family: var(--s-kop); font-weight: 700; font-size: 1.9rem; letter-spacing: -.03em; line-height: 1; color: rgb(var(--k-tekst)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .mini .wordmark { font-size: 1.5rem; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.brand, .player .mini) .wordmark span { display: inline; color: rgb(var(--k-muted)); font-weight: 600; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand small, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .sub { letter-spacing: .02em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .mini .wordmark { font-size: 1.5rem; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.brand, .player .mini) .wordmark span { display: inline; color: rgb(var(--k-muted)); font-weight: 600; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand small, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .sub { letter-spacing: .02em; }
 /* Groot logo op het startscherm: de aluminium tegel met de naam eronder. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .hero img { width: min(168px, 34vw); border-radius: 22.5%; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .22)); animation: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .hero::after { content: 'LANcelot'; order: 1; font: 700 clamp(2.2rem, 4vw, 3.2rem)/1.05 Inter, sans-serif; letter-spacing: -.035em; color: var(--s-ink); margin-top: 10px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .hero p { order: 2; font-family: var(--s-kop); font-size: 1.1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgb(var(--k-muted)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .hero img { width: min(168px, 34vw); border-radius: 22.5%; filter: drop-shadow(0 18px 30px rgb(0 0 0 / .22)); animation: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .hero::after { content: 'LANcelot'; order: 1; font: 700 clamp(2.2rem, 4vw, 3.2rem)/1.05 Inter, sans-serif; letter-spacing: -.035em; color: var(--s-ink); margin-top: 10px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .hero p { order: 2; font-family: var(--s-kop); font-size: 1.1rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgb(var(--k-muted)); }
 /* Kopbalk: één glazen strook met grijze lijniconen, de gekozen knop in blauw. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.kop-vast-rij, .snelmenu, .vandaag) { background: rgb(255 255 255 / .72); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 6px 20px rgb(0 0 0 / .06); backdrop-filter: blur(20px) saturate(180%); border-radius: 16px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu { border-radius: 16px 0 0 16px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu + .kop-vast-rij { border-radius: 0 16px 16px 0; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.kop-vast-rij, .snelmenu) :is(button, a) { background: transparent; color: #3a3a3c; border-radius: 12px; font-weight: 600; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: rgb(0 0 0 / .05); color: rgb(var(--k-cyan)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current], html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.kop-vast-rij, .snelmenu) :is(button, a).on { color: rgb(var(--k-cyan)); background: rgb(var(--s-acc) / .08); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .vandaag h3 { font-family: var(--s-kop); text-transform: none; letter-spacing: 0; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .vandaag li { border-top-color: rgb(0 0 0 / .06); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.kop-vast-rij, .snelmenu, .vandaag) { background: rgb(255 255 255 / .72); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 6px 20px rgb(0 0 0 / .06); backdrop-filter: blur(20px) saturate(180%); border-radius: 16px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu { border-radius: 16px 0 0 16px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu + .kop-vast-rij { border-radius: 0 16px 16px 0; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.kop-vast-rij, .snelmenu) :is(button, a) { background: transparent; color: #3a3a3c; border-radius: 12px; font-weight: 600; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: rgb(0 0 0 / .05); color: rgb(var(--k-cyan)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current], html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.kop-vast-rij, .snelmenu) :is(button, a).on { color: rgb(var(--k-cyan)); background: rgb(var(--s-acc) / .08); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .vandaag h3 { font-family: var(--s-kop); text-transform: none; letter-spacing: 0; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .vandaag li { border-top-color: rgb(0 0 0 / .06); }
 /* Startdeuren en tegels: witte kaarten met het aluminium icoon groot, zonder gloed of animatie. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm { clip-path: none; border-radius: 22px; border: 0; padding: 26px 18px 22px;
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm { clip-path: none; border-radius: 22px; border: 0; padding: 26px 18px 22px;
   background: rgb(255 255 255 / .8); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm::before, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm::after { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 18px 40px rgb(0 0 0 / .12); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm.on { background: #fff; box-shadow: 0 0 0 2px rgb(var(--k-cyan)), 0 14px 34px rgb(var(--s-acc) / .18); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.realm, .module) .tile-icon, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .rijk-kop-icoon { clip-path: none; border-radius: 22.5%; box-shadow: 0 6px 16px rgb(0 0 0 / .16); animation: none; filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm strong { font-family: var(--s-kop); font-weight: 700; font-size: clamp(1.1rem, 1.4vw, 1.3rem); letter-spacing: -.015em; color: var(--s-ink); text-shadow: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm span { color: rgb(var(--k-muted)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm .tag, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .module .tag { color: rgb(var(--k-cyan)); font-family: var(--s-kop); letter-spacing: .02em; text-transform: none; font-size: .8rem; font-weight: 600; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .module { clip-path: none; border-radius: 20px; background: rgb(255 255 255 / .82); backdrop-filter: blur(20px) saturate(180%);
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm::before, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm::after { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 18px 40px rgb(0 0 0 / .12); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm.on { background: #fff; box-shadow: 0 0 0 2px rgb(var(--k-cyan)), 0 14px 34px rgb(var(--s-acc) / .18); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.realm, .module) .tile-icon, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .rijk-kop-icoon { clip-path: none; border-radius: 22.5%; box-shadow: 0 6px 16px rgb(0 0 0 / .16); animation: none; filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm strong { font-family: var(--s-kop); font-weight: 700; font-size: clamp(1.1rem, 1.4vw, 1.3rem); letter-spacing: -.015em; color: var(--s-ink); text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm span { color: rgb(var(--k-muted)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm .tag, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .module .tag { color: rgb(var(--k-cyan)); font-family: var(--s-kop); letter-spacing: .02em; text-transform: none; font-size: .8rem; font-weight: 600; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .module { clip-path: none; border-radius: 20px; background: rgb(255 255 255 / .82); backdrop-filter: blur(20px) saturate(180%);
   box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 26px rgb(0 0 0 / .07); transition: transform .15s ease, box-shadow .15s ease; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .module:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 16px 36px rgb(0 0 0 / .11); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .module strong { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.01em; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .module span { color: rgb(var(--k-muted)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.realm, .module) svg { color: rgb(var(--k-cyan)); filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .module:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 0 / .05), 0 16px 36px rgb(0 0 0 / .11); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .module strong { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.01em; color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .module span { color: rgb(var(--k-muted)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.realm, .module) svg { color: rgb(var(--k-cyan)); filter: none; }
 /* In een rijk: tegels als app-kaarten, icoon groot in het midden. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm-panel .modules { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm-panel .module { align-items: center; text-align: center; padding: 24px 16px 20px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm-panel .module .tile-icon { width: 104px; height: 104px; margin: 0 0 6px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm-panel .module span { font-size: .88rem; line-height: 1.4; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm-panel .modules { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm-panel .module { align-items: center; text-align: center; padding: 24px 16px 20px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm-panel .module .tile-icon { width: 104px; height: 104px; margin: 0 0 6px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm-panel .module span { font-size: .88rem; line-height: 1.4; }
 /* Spellen blijven donker: de spelwerelden zijn donker getekend. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"])[data-spel]:not([data-thema]) { --head: Inter, 'Segoe UI', system-ui, sans-serif; }
-@media (max-width: 760px) { html:is([data-skin="aluminium"], [data-skin="zonnig"]) .realm { border-radius: 18px; padding: 18px 12px 14px; } }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) :where(input, select, textarea) { color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]):not([data-spel]) :where(select) { background-color: #fff; border: 1px solid rgb(0 0 0 / .14); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .subtitle { font-family: var(--s-kop); letter-spacing: .01em; text-transform: none; font-size: .85rem; font-weight: 600; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .subtitle { color: rgb(var(--k-muted)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .subtitle::before { width: 7px; height: 7px; border-radius: 50%; transform: none; background: #34c759; box-shadow: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .eerste-start { border: 0; border-radius: 20px; background: rgb(255 255 255 / .8); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"])[data-spel]:not([data-thema]) { --head: Inter, 'Segoe UI', system-ui, sans-serif; }
+@media (max-width: 760px) { html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .realm { border-radius: 18px; padding: 18px 12px 14px; } }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) :where(input, select, textarea) { color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) :where(select) { background-color: #fff; border: 1px solid rgb(0 0 0 / .14); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .subtitle { font-family: var(--s-kop); letter-spacing: .01em; text-transform: none; font-size: .85rem; font-weight: 600; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .subtitle { color: rgb(var(--k-muted)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .subtitle::before { width: 7px; height: 7px; border-radius: 50%; transform: none; background: #34c759; box-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .eerste-start { border: 0; border-radius: 20px; background: rgb(255 255 255 / .8); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 10px 30px rgb(0 0 0 / .08); }
 /* Kopbalk: grafiet lijniconen zonder gloed; het gekozen rijk blauw. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.topbar > .snelmenu, .kop-vast-rij) .ic { color: var(--s-ink); filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu a.on, html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu a.on .ic { color: rgb(var(--k-cyan)); filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu a.on { box-shadow: none; border: 0; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .kop-vast-rij > .pauze-knop .ic { color: #ff9500; filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .subtitle { letter-spacing: .01em; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .topbar > .snelmenu a.on { background: rgb(var(--s-acc) / .1); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.topbar > .snelmenu, .kop-vast-rij) .ic { color: var(--s-ink); filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu a.on, html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu a.on .ic { color: rgb(var(--k-cyan)); filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu a.on { box-shadow: none; border: 0; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .kop-vast-rij > .pauze-knop .ic { color: #ff9500; filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .subtitle { letter-spacing: .01em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .topbar > .snelmenu a.on { background: rgb(var(--s-acc) / .1); }
 /* Leerlingenscherm (Aluminium): het logo als app-tegel en de knoppen als een nette lijst witte kaarten met een aluminium icoon en een pijltje. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .welcome img { width: min(150px, 40vw); border-radius: 22.5%; filter: drop-shadow(0 14px 26px rgb(0 0 0 / .22)); animation: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .mini img { border-radius: 10px; box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .title { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .rn-knop { justify-content: flex-start; gap: 14px; padding: 10px 16px 10px 10px; min-height: 64px; text-align: left; border: 0; border-radius: 16px;
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .welcome img { width: min(150px, 40vw); border-radius: 22.5%; filter: drop-shadow(0 14px 26px rgb(0 0 0 / .22)); animation: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .mini img { border-radius: 10px; box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .title { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .rn-knop { justify-content: flex-start; gap: 14px; padding: 10px 16px 10px 10px; min-height: 64px; text-align: left; border: 0; border-radius: 16px;
   font-family: var(--s-kop); font-weight: 600; letter-spacing: -.01em; font-size: 1.08rem; color: var(--s-ink);
   background: rgb(255 255 255 / .82); backdrop-filter: blur(20px) saturate(180%); box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 24px rgb(0 0 0 / .08); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .rn-knop::before { content: ''; flex: none; width: 44px; height: 44px; border-radius: 22.5%; background: var(--alu-ic, url('/img/icons/runenraadsel.webp')) center / cover no-repeat; box-shadow: 0 3px 8px rgb(0 0 0 / .18); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .rn-knop::after { content: '›'; margin-left: auto; font-size: 1.6rem; font-weight: 400; color: #c7c7cc; line-height: 1; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .rn-knop:hover { transform: translateY(-1px); filter: none; box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 12px 30px rgb(0 0 0 / .12); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .bu-knop { --alu-ic: url('/img/icons/klaseiland.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .hd-knop { --alu-ic: url('/img/icons/huisdier.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .od-knop-start { --alu-ic: url('/img/icons/ontdek.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .lz-knop { --alu-ic: url('/img/icons/kronieken.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .tk-knop { --alu-ic: url('/img/icons/taken.webp'); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .tk-teller { background: #ff3b30; color: #fff; font-family: var(--s-kop); font-weight: 700; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player .welcome .rn-knop img { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player :is(input#name, input) { border-radius: 12px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .rn-knop::before { content: ''; flex: none; width: 44px; height: 44px; border-radius: 22.5%; background: var(--alu-ic, url('/img/icons/runenraadsel.webp')) center / cover no-repeat; box-shadow: 0 3px 8px rgb(0 0 0 / .18); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .rn-knop::after { content: '›'; margin-left: auto; font-size: 1.6rem; font-weight: 400; color: #c7c7cc; line-height: 1; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .rn-knop:hover { transform: translateY(-1px); filter: none; box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 12px 30px rgb(0 0 0 / .12); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .bu-knop { --alu-ic: url('/img/icons/klaseiland.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .hd-knop { --alu-ic: url('/img/icons/huisdier.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .od-knop-start { --alu-ic: url('/img/icons/ontdek.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .lz-knop { --alu-ic: url('/img/icons/kronieken.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .tk-knop { --alu-ic: url('/img/icons/taken.webp'); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .tk-teller { background: #ff3b30; color: #fff; font-family: var(--s-kop); font-weight: 700; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player .welcome .rn-knop img { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player :is(input#name, input) { border-radius: 12px; }
 /* Aluminium: nergens gloed of schaduw achter letters; alle app-iconen dezelfde afgeronde vorm met een zachte schaduw. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-spel]) body * { text-shadow: none !important; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-spel]) img[src*="/img/icons/"] { filter: none !important; border-radius: 22.5%; box-shadow: 0 3px 10px rgb(0 0 0 / .16); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .kg-titel span { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .brand .wordmark { color: var(--s-ink) !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-spel]) body * { text-shadow: none !important; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-spel]) img[src*="/img/icons/"] { filter: none !important; border-radius: 22.5%; box-shadow: 0 3px 10px rgb(0 0 0 / .16); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .kg-titel span { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .brand .wordmark { color: var(--s-ink) !important; }
 /* Aluminium: de riddermaker als een strak instellingenvenster (Jorn 9 dec: "Apple-stijl builder"). Witte plaat, gesegmenteerde tabbladen,
    witte tegels met een blauwe rand als keuze, kleurbolletjes met een witte ring. De ridder staat op een zachte lichtvlek. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-maker { background: rgb(245 245 247 / .55); backdrop-filter: blur(24px) saturate(180%); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-maker-box { padding: 22px; border-radius: 28px; background: rgb(255 255 255 / .92); box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 30px 80px rgb(0 0 0 / .18); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-maker-box > .title { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.025em; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-stage { border: 0; border-radius: 22px; background: radial-gradient(ellipse 70% 45% at 50% 85%, rgb(var(--s-acc) / .12), transparent 70%), linear-gradient(180deg, #fbfbfd, #eef0f5); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-stage::before { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-platform { background: radial-gradient(ellipse, rgb(0 0 0 / .16), rgb(0 0 0 / 0) 70%); box-shadow: none; animation: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-name { font-family: var(--s-kop); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: rgb(118 118 128 / .12); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tab { padding: 7px 6px; border-radius: 9px; font-size: .85rem; font-weight: 600; background: transparent; color: var(--s-ink); box-shadow: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tab.on { background: #fff; color: var(--s-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 0 0 .5px rgb(0 0 0 / .04); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-label { font-family: var(--s-kop); font-size: .82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #86868b; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tile { position: relative; border-radius: 16px; background: #f5f5f7; box-shadow: none; color: var(--s-ink); font-weight: 600; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tile:hover { background: #ececf0; box-shadow: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tile.on { background: #fff; box-shadow: 0 0 0 2.5px rgb(var(--s-acc)), 0 6px 16px rgb(var(--s-acc) / .18); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-tile.on::after { content: '✓'; position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; background: rgb(var(--s-acc)); box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-swatch { width: 38px; height: 38px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-swatch.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(var(--s-acc)); transform: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-buttons button { min-height: 48px; border-radius: 14px; font-size: 1.05rem; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-mine canvas { filter: none; animation: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .av-chip { filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-maker { background: rgb(245 245 247 / .55); backdrop-filter: blur(24px) saturate(180%); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-maker-box { padding: 22px; border-radius: 28px; background: rgb(255 255 255 / .92); box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 30px 80px rgb(0 0 0 / .18); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-maker-box > .title { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.025em; color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-stage { border: 0; border-radius: 22px; background: radial-gradient(ellipse 70% 45% at 50% 85%, rgb(var(--s-acc) / .12), transparent 70%), linear-gradient(180deg, #fbfbfd, #eef0f5); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .05); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-stage::before { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-platform { background: radial-gradient(ellipse, rgb(0 0 0 / .16), rgb(0 0 0 / 0) 70%); box-shadow: none; animation: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-name { font-family: var(--s-kop); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: rgb(118 118 128 / .12); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tab { padding: 7px 6px; border-radius: 9px; font-size: .85rem; font-weight: 600; background: transparent; color: var(--s-ink); box-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tab.on { background: #fff; color: var(--s-ink); box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 0 0 .5px rgb(0 0 0 / .04); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-label { font-family: var(--s-kop); font-size: .82rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #86868b; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tile { position: relative; border-radius: 16px; background: #f5f5f7; box-shadow: none; color: var(--s-ink); font-weight: 600; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tile:hover { background: #ececf0; box-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tile.on { background: #fff; box-shadow: 0 0 0 2.5px rgb(var(--s-acc)), 0 6px 16px rgb(var(--s-acc) / .18); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-tile.on::after { content: '✓'; position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #fff; background: rgb(var(--s-acc)); box-shadow: 0 2px 6px rgb(0 0 0 / .2); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-swatch { width: 38px; height: 38px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-swatch.on { box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgb(var(--s-acc)); transform: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-buttons button { min-height: 48px; border-radius: 14px; font-size: 1.05rem; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-mine canvas { filter: none; animation: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .av-chip { filter: none; }
 /* Aluminium: titels op de leerlingenpagina's en het Klaseiland als gewone strakke letters, geen goudverloop. */
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.bu-naam-spel, .rn-naam-spel, .ke-titel h1, .od-titel b) { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.bu-naam-spel, .rn-naam-spel, .ke-titel h1, .od-titel b) { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
   -webkit-text-fill-color: var(--s-ink) !important; color: var(--s-ink) !important; font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .ke-titel p { color: #6e6e73; letter-spacing: .01em; text-transform: none; font-family: var(--s-kop); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.ke-doel, .ke-join, .ke-tour, .ke-leeg, .ke-paneel) { color: var(--s-ink); border: 0 !important; border-radius: 20px; background: rgb(255 255 255 / .82) !important; backdrop-filter: blur(20px) saturate(180%);
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .ke-titel p { color: #6e6e73; letter-spacing: .01em; text-transform: none; font-family: var(--s-kop); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.ke-doel, .ke-join, .ke-tour, .ke-leeg, .ke-paneel) { color: var(--s-ink); border: 0 !important; border-radius: 20px; background: rgb(255 255 255 / .82) !important; backdrop-filter: blur(20px) saturate(180%);
   box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 12px 34px rgb(0 0 0 / .12) !important; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .12); border-radius: 12px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-spel]) :is(input, textarea)::placeholder { color: #8e8e93; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player :is(input#name, .welcome input:not([type])) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .12); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .player :is(input#name, .welcome input:not([type]))::placeholder { color: #8e8e93; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .klaskiezer .kk-klas { background: #fff; color: var(--s-ink); border: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) .klaskiezer .kk-klas.on { background: rgb(var(--s-acc) / .1); box-shadow: 0 0 0 2px rgb(var(--s-acc)); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]) :is(.rt-text input, .rt-text textarea, .ui-getal input) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .14); box-shadow: none; border-radius: 14px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .12); border-radius: 12px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-spel]) :is(input, textarea)::placeholder { color: #8e8e93; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player :is(input#name, .welcome input:not([type])) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .12); box-shadow: 0 1px 2px rgb(0 0 0 / .05); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .player :is(input#name, .welcome input:not([type]))::placeholder { color: #8e8e93; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .klaskiezer .kk-klas { background: #fff; color: var(--s-ink); border: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) .klaskiezer .kk-klas.on { background: rgb(var(--s-acc) / .1); box-shadow: 0 0 0 2px rgb(var(--s-acc)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]) :is(.rt-text input, .rt-text textarea, .ui-getal input) { background: #fff; color: var(--s-ink); border: 1px solid rgb(0 0 0 / .14); box-shadow: none; border-radius: 14px; }
 
 /* ---------- Skin Zonnig (Jorn 9 dec): vrolijk getekend, zonnig geel, dikke inktlijnen, rooms papier ----------
    Bouwt op de lichte basis van Aluminium (zelfde opbouw), maar alles is plat en getekend: geen glas of vervaging,
@@ -3433,12 +3433,12 @@ html[data-skin="glas"] .wk-dialoog { background: rgb(20 21 44 / .75); backdrop-f
 html[data-skin="zonnig"]:not([data-thema]) .topbar .brand { background: #ffde00; padding: 4px 16px 4px 4px; border-radius: 18px; box-shadow: 0 0 0 2.5px #241c15, 4px 4px 0 2.5px #241c15; position: relative; z-index: 1; }
 /* ---------- Antwoordblokken in de nieuwe skins (Jorn 10 dec: "alles moet anders") ----------
    Geen metalen plaat met klinknagels: een vlak blok in de antwoordkleur (Aluminium), een sticker met inktrand (Zonnig), of getint glas (Glas). */
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer { clip-path: none; border-radius: 22px; text-shadow: none; font-family: var(--body); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer::before { display: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer svg { background: rgb(255 255 255 / .25); box-shadow: none; filter: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer .rune { clip-path: none; border-radius: 50%; filter: none; font-family: var(--body); font-weight: 800; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer .fillbar { box-shadow: none; height: 5px; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .answer.right::after { text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer { clip-path: none; border-radius: 22px; text-shadow: none; font-family: var(--body); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer::before { display: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer svg { background: rgb(255 255 255 / .25); box-shadow: none; filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer .rune { clip-path: none; border-radius: 50%; filter: none; font-family: var(--body); font-weight: 800; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer .fillbar { box-shadow: none; height: 5px; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"], [data-skin="glas"]):not([data-thema]) .answer.right::after { text-shadow: none; }
 html[data-skin="aluminium"]:not([data-thema]) { --a0: #ff3b30; --a1: #0071e3; --a2: #ff9500; --a3: #34c759; }
 html[data-skin="aluminium"]:not([data-thema]) .answer { color: #fff; background: var(--c); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 10px 24px color-mix(in srgb, var(--c) 35%, transparent); }
 html[data-skin="aluminium"]:not([data-thema]) .answer.neutral { --c: #0071e3; }
@@ -3494,9 +3494,9 @@ html[data-skin="zonnig"]:not([data-achter]), html[data-skin="zonnig"][data-achte
    Goud/geel als tekstkleur is onleesbaar op wit en geel: in de lichte skins wordt het donkere inkt of donker oranje. */
 html[data-skin="aluminium"]:not([data-thema]):not([data-spel]) { --k-op-goud: 29 29 31; --s-goud-tekst: #b45000; }
 html[data-skin="zonnig"] { --s-goud-tekst: #241c15; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) :is(.hs-bron.on, .op-modus button.on, .kr-kruimel:last-child, .lz-tabel thead th.vandaag, .rn-niveau.eigen small, .doel-rij .tag.plus, .avg-num, .gok-pauze small, .bu-teller b, .bu-item .prijs, .hb-tip) { color: var(--s-goud-tekst); text-shadow: none; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .ke-doel .kop { color: var(--s-ink); }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .lb-chip.on { background: #6b2bb8; color: #fff; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) :is(.hs-bron.on, .op-modus button.on, .kr-kruimel:last-child, .lz-tabel thead th.vandaag, .rn-niveau.eigen small, .doel-rij .tag.plus, .avg-num, .gok-pauze small, .bu-teller b, .bu-item .prijs, .hb-tip) { color: var(--s-goud-tekst); text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .ke-doel .kop { color: var(--s-ink); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .lb-chip.on { background: #6b2bb8; color: #fff; }
 html[data-skin="zonnig"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #5c5047; }
 html[data-skin="aluminium"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #6e6e73; }
 /* Glas: witte letters op knoppen met genoeg contrast (dieper violet/blauw), donkere letters op de warme knop */
@@ -3505,8 +3505,8 @@ html[data-skin="aluminium"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a sma
 :where(html[data-skin="glas"]) button.gold, :where(html[data-skin="glas"]) .button.gold { background-image: linear-gradient(135deg, #ffc27a, #ff7aa8); color: #2a0d1c; }
 html[data-skin="zonnig"]:not([data-thema]) .wk-rek small { color: #5c5047; }
 html[data-skin="aluminium"]:not([data-thema]) .wk-rek small { color: #6e6e73; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .rnh-teller { color: #1f7a4a; }
-html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .jr-ochtend-knop.jr-eigen { color: #fff; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .rnh-teller { color: #1f7a4a; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]) .jr-ochtend-knop.jr-eigen { color: #fff; }
 /* Zonnig: grijze hulpteksten donkerder, zodat ze op geel papier ook van op afstand leesbaar blijven. */
 html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) { --k-muted: 78 64 52; }
 
@@ -3517,3 +3517,134 @@ html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) { --k-muted: 78 64 5
 .answer.neutral.p1 { --c: #a275ff !important; }
 .answer.neutral.p2 { --c: #1cc6b4 !important; }
 .answer.neutral.p3 { --c: #5b6cff !important; }
+
+/* ---------- Skin Vanilla (Jorn 10 dec): rustige kinderlijke pentekeningen op vanillepapier ----------
+   Volgt de getekende opbouw van Zonnig, maar kalm: dunne blauwe penlijn, zachte pastel, nauwelijks schaduw. */
+html[data-skin="vanilla"] { --s-acc: 43 58 103; --s-ink: #2b3a67; --s-kop: Mali, 'Segoe UI', system-ui, sans-serif; }
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) {
+  --k-bg: 247 241 230; --k-bg2: 253 248 236; --k-panel: 255 255 255; --k-rand: 43 58 103;
+  --k-tekst: 43 58 103; --k-muted: 95 104 130; --k-wit: 43 58 103; --k-zwart: 43 58 103;
+  --k-cyan: 43 58 103; --k-cyan-l: 43 58 103; --k-blauw: 43 58 103;
+  --k-goud: 251 233 166; --k-goud-l: 43 58 103; --k-goud-d: 214 170 70;
+  --k-rood: 230 70 52; --k-rood-l: 200 50 35; --k-groen: 47 158 107; --k-oranje: 230 110 40; --k-paars: 140 100 210;
+  --k-op-goud: 43 58 103; --k-op-cyan: 255 255 255;
+  --panel: #ffffff; --line: rgb(43 58 103 / .9); --cyan-glow: rgb(43 58 103 / .2);
+  --zon-ink: #2b3a67; --zon-geel: #fbe9a6; --zon-room: #ffffff;
+}
+html[data-skin="vanilla"] { --body: 'Segoe UI', Inter, system-ui, sans-serif; }
+html[data-skin="vanilla"] :is(h1, h2, h3) { font-family: var(--s-kop); font-weight: 400; letter-spacing: -.005em; }
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:is(:has(#ob-work:not(.hidden)), :has(#pf-werk:not(.hidden)), :has(#pf-intro:not(.hidden)), .tk-page:has(.ob-paper)) { background: #f7f1e6 !important; }
+html[data-skin="vanilla"] :is(.panel, .realm, .module, .eerste-start, .vandaag, .wk-lijst, .wk-bediening, .wk-rek, .av-maker-box, .ke-doel, .ke-join, .ke-tour, .ke-leeg, .ke-paneel) {
+  background: #ffffff !important; backdrop-filter: none !important; border: 0 !important; box-shadow: 0 0 0 1.5px #2b3a67, 2.5px 2.5px 0 1.5px rgb(43 58 103 / .12) !important; }
+html[data-skin="vanilla"] .realm { border-radius: 26px; }
+html[data-skin="vanilla"] .realm:hover { transform: translate(-2px, -3px) rotate(-.6deg); box-shadow: 0 0 0 1.5px #2b3a67, 4px 4.5px 0 1.5px rgb(43 58 103 / .12) !important; }
+html[data-skin="vanilla"] .realm.on { background: #fbe9a6 !important; }
+html[data-skin="vanilla"] .module:hover { transform: translate(-2px, -3px); box-shadow: 0 0 0 1.5px #2b3a67, 4px 4.5px 0 1.5px rgb(43 58 103 / .12) !important; }
+html[data-skin="vanilla"] :is(.realm, .module) .tile-icon, html[data-skin="vanilla"] .rijk-kop-icoon { box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"]:not([data-spel]) img[src*="/img/icons/"] { box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] :is(.realm, .module) strong { font-weight: 400; font-size: clamp(1.2rem, 1.5vw, 1.45rem); letter-spacing: 0; }
+html[data-skin="vanilla"] :is(.realm, .module) .tag { color: #2b3a67; font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; }
+:where(html[data-skin="vanilla"]) button, :where(html[data-skin="vanilla"]) a.button, :where(html[data-skin="vanilla"]) label.button { border-radius: 999px; background: #2b3a67; color: #fff;
+  box-shadow: 0 0 0 1.5px #2b3a67; font-family: var(--body); font-weight: 700; transition: transform .12s, box-shadow .12s; }
+:where(html[data-skin="vanilla"]) button:hover:not(:disabled), :where(html[data-skin="vanilla"]) a.button:hover, :where(html[data-skin="vanilla"]) label.button:hover { filter: none; transform: translate(-1px, -2px); box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 2px 0 1.5px rgb(43 58 103 / .12); }
+:where(html[data-skin="vanilla"]) button.secondary, :where(html[data-skin="vanilla"]) .button.secondary { background: #ffffff; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67; }
+:where(html[data-skin="vanilla"]) button.gold, :where(html[data-skin="vanilla"]) .button.gold { background: #fbe9a6; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 1.5px 0 1.5px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"]:not([data-spel]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), textarea, select) { background: #fff; border: 1.5px solid #2b3a67 !important; border-radius: 12px; box-shadow: none; }
+html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) { background: #fbe9a6 !important; box-shadow: 0 0 0 1.5px #2b3a67, 2px 2px 0 1.5px rgb(43 58 103 / .12) !important; backdrop-filter: none; }
+html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a) { color: #2b3a67; box-shadow: none; background: transparent; }
+html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: rgb(255 255 255 / .55); color: #2b3a67; transform: none; box-shadow: none; }
+html[data-skin="vanilla"] .topbar > .snelmenu a.on, html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current] { background: #ffffff; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .topbar > .snelmenu a.on .ic { color: #2b3a67; }
+html[data-skin="vanilla"] .kop-vast-rij > .pauze-knop .ic { color: #e8737a; }
+html[data-skin="vanilla"] .vandaag { background: #ffffff !important; }
+html[data-skin="vanilla"] .brand img { border-radius: 14px; box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 1.5px 0 1.5px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark { font-weight: 400; letter-spacing: 0; font-size: 2.1rem; }
+html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark span { color: #2b3a67; font-weight: 400; }
+html[data-skin="vanilla"] .hero img { filter: none; box-shadow: 0 0 0 2.4px #2b3a67, 4.5px 4.5px 0 2.4px rgb(43 58 103 / .12); transform: rotate(-3deg); }
+html[data-skin="vanilla"] .hero::after { font: 400 clamp(2.8rem, 5vw, 4.2rem)/1 Mali, 'Segoe UI', system-ui, sans-serif; letter-spacing: 0; margin-top: 18px; }
+html[data-skin="vanilla"] .hero p { font-family: var(--body); font-weight: 700; color: #2b3a67; }
+html[data-skin="vanilla"] .brand .subtitle::before { background: #4fae84; }
+html[data-skin="vanilla"] .player .rn-knop { background: #ffffff; backdrop-filter: none; box-shadow: 0 0 0 1.5px #2b3a67, 2px 2px 0 1.5px rgb(43 58 103 / .12); font-family: var(--s-kop); font-weight: 400; font-size: 1.25rem; }
+html[data-skin="vanilla"] .player .rn-knop:hover { transform: translate(-1px, -2px); box-shadow: 0 0 0 1.5px #2b3a67, 3px 3.5px 0 1.5px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"] .player .rn-knop::before { box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .player .rn-knop::after { color: #2b3a67; }
+html[data-skin="vanilla"] .player .welcome img { filter: none; box-shadow: 0 0 0 2.4px #2b3a67, 3.5px 3.5px 0 2.4px rgb(43 58 103 / .12); transform: rotate(-3deg); }
+html[data-skin="vanilla"] .player .title { font-weight: 400; letter-spacing: 0; }
+html[data-skin="vanilla"] .player .tk-teller { background: #e8737a; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] :is(.bu-naam-spel, .rn-naam-spel, .ke-titel h1, .od-titel b, .kg-titel span, .av-maker-box > .title, .wk-titel span, .zl-tijd, .hr-klok, .lot-naam, .st-tekst, .wl-titel) { font-weight: 400 !important; letter-spacing: 0 !important; }
+html[data-skin="vanilla"] .av-maker { background: rgb(251 233 166 / .6); backdrop-filter: none; }
+html[data-skin="vanilla"] .av-stage { background: #fbe9a6; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-platform { background: radial-gradient(ellipse, rgb(43 58 103 / .3), rgb(43 58 103 / 0) 70%); }
+html[data-skin="vanilla"] .av-tabs { background: #fdf8ec; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-tab.on { background: #fbe9a6; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-tile { background: #ffffff; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-tile:hover { background: #fdf8ec; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-tile.on { background: #fdf8ec; box-shadow: 0 0 0 1.8px #2b3a67, 2px 2px 0 1.8px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"] .av-tile.on::after { background: #4fae84; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-swatch { box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .av-swatch.on { box-shadow: 0 0 0 1.5px #2b3a67, 0 0 0 5px #ffffff, 0 0 0 6.5px #2b3a67; }
+html[data-skin="vanilla"] .klaskiezer .kk-klas { box-shadow: 0 0 0 1.5px #2b3a67; background: #ffffff; }
+html[data-skin="vanilla"] .klaskiezer .kk-klas.on { background: #fbe9a6; box-shadow: 0 0 0 1.5px #2b3a67, 1.5px 1.5px 0 1.5px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"] .wk-rek a.on { background: #fbe9a6; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .wk-rek a.on img { box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .wk-chip { background: #fdf8ec; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"] .wk-dialoog { box-shadow: 0 0 0 1.8px #2b3a67, 4px 4px 0 1.8px rgb(43 58 103 / .12); background: #ffffff; }
+@media (max-width: 1699px), (max-height: 640px) {
+html[data-skin="vanilla"] body:has(#home:not(.hidden):not(.in-rijk))::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+html[data-skin="vanilla"] body::after { animation: none; }
+}
+html[data-skin="vanilla"]:not([data-thema]) .topbar .brand { background: #fbe9a6; padding: 4px 16px 4px 4px; border-radius: 18px; box-shadow: 0 0 0 1.5px #2b3a67, 2px 2px 0 1.5px rgb(43 58 103 / .12); position: relative; z-index: 1; }
+html[data-skin="vanilla"]:not([data-thema]) { --a0: #f2a7a0; --a1: #8cc4ec; --a2: #fbe9a6; --a3: #4fae84; }
+html[data-skin="vanilla"]:not([data-thema]) .answer { color: #2b3a67; background: var(--c); box-shadow: 0 0 0 1.8px #2b3a67, 2.5px 2.5px 0 1.8px rgb(43 58 103 / .12); font-weight: 800; }
+html[data-skin="vanilla"]:not([data-thema]) .answer.neutral { --c: #ffffff; }
+html[data-skin="vanilla"]:not([data-thema]) .answer svg { background: #fff; box-shadow: 0 0 0 1.5px #2b3a67; color: #2b3a67; }
+html[data-skin="vanilla"]:not([data-thema]) .answer .rune { background: #fff; color: #2b3a67; box-shadow: 0 0 0 1.5px #2b3a67; }
+html[data-skin="vanilla"]:not([data-thema]) .answer:not(:disabled):hover { filter: none; transform: translate(-2px, -2px); box-shadow: 0 0 0 1.8px #2b3a67, 4px 4px 0 1.8px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"]:not([data-thema]) .answer.right, html[data-skin="vanilla"]:not([data-thema]) .answer.right:disabled { box-shadow: 0 0 0 3px #2b3a67, 0 0 0 10px #4fae84, 3px 3px 0 6px rgb(43 58 103 / .12); }
+html[data-skin="vanilla"]:not([data-thema]) .answer.right::after { color: #2b3a67; }
+html[data-skin="vanilla"]:not([data-thema]) .answer .fillbar { background: #2b3a67; }
+html[data-skin="vanilla"]:not([data-thema]) body:has(:is(section#play:not(.hidden), section#lobby:not(.hidden), section#podium:not(.hidden), .ak-game:not(.hidden), [id$="-game"]:not(.hidden))) { background: #f7f1e6 !important; }
+html[data-skin="vanilla"]:not([data-thema]) :is(.hud, .ry-big) :is(b, span, strong) { color: #2b3a67; text-shadow: none; }
+html[data-skin="vanilla"] { --s-goud-tekst: #2b3a67; }
+html[data-skin="vanilla"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #4f5a7a; }
+html[data-skin="vanilla"]:not([data-thema]) .wk-rek small { color: #4f5a7a; }
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) { --k-muted: 79 90 122; }
+/* Vanilla: eigen regels bovenop de getekende basis. */
+@font-face { font-family: Mali; font-weight: 400; font-display: swap; src: url(/fonts/mali-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Mali; font-weight: 600; font-display: swap; src: url(/fonts/mali-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Mali; font-weight: 700; font-display: swap; src: url(/fonts/mali-latin-700-normal.woff2) format('woff2'); }
+html[data-skin="vanilla"] :is(h1, h2, h3), html[data-skin="vanilla"] :is(.realm, .module) strong { font-weight: 600; }
+html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark, html[data-skin="vanilla"] :is(.brand, .player .mini) .wordmark span { font-weight: 600; }
+/* Achtergrond: effen vanillepapier. Enkel in de hoeken onderaan een klein pentekeningetje: links het slakje, rechts een tekening per deel.
+   Zo blijft het midden altijd leeg en rustig, en past het op elk scherm (gsm, Chromebook, bord, 21:9) zonder bijsnijden of vervagen. */
+html[data-skin="vanilla"] { --alu-achter: none; --alu-start: none; --v-l: url('/skins/vanilla/achter/links.webp'); --v-r: url('/skins/vanilla/achter/start.webp'); --v-h: min(34vh, 400px); }
+html[data-skin="vanilla"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --v-r: url('/skins/vanilla/achter/voorbereiden.webp'); }
+html[data-skin="vanilla"]:is([data-achter="les"], [data-achter="arena"]) { --v-r: url('/skins/vanilla/achter/les.webp'); }
+html[data-skin="vanilla"][data-achter="opvolgen"] { --v-r: url('/skins/vanilla/achter/opvolgen.webp'); }
+html[data-skin="vanilla"][data-achter="klas"] { --v-r: url('/skins/vanilla/achter/klas.webp'); }
+html[data-skin="vanilla"][data-achter="tafel"] { --v-r: url('/skins/vanilla/achter/tafel.webp'); }
+html[data-skin="vanilla"][data-achter="kronieken"] { --v-r: url('/skins/vanilla/achter/kronieken.webp'); }
+html[data-skin="vanilla"][data-achter="wapenkamer"] { --v-r: url('/skins/vanilla/achter/klastools.webp'); }
+html[data-skin="vanilla"][data-achter="leerling"] { --v-r: url('/skins/vanilla/achter/leerling.webp'); }
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body,
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)),
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) {
+  background: var(--v-l) left max(10px, 1.5vw) bottom 0 / auto calc(var(--v-h) * .62) no-repeat fixed, var(--v-r) right max(10px, 1.5vw) bottom 0 / auto var(--v-h) no-repeat fixed, #f7f1e6 !important; }
+html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) body:is(:has(#home.in-rijk), :has(#home:not(.hidden)))::before { display: none; }
+@media (max-width: 760px), (max-height: 560px) { html[data-skin="vanilla"] { --v-h: 22vh; } }
+/* Rustiger dan Zonnig: de kopbalk en het logo op wit papier, de iconen zonder kader (het zijn losse pentekeningen). */
+html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) { background: #fffdf8 !important; }
+html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a):hover { background: #fdf3d6; }
+html[data-skin="vanilla"] .topbar > .snelmenu a.on, html[data-skin="vanilla"] :is(.kop-vast-rij, .snelmenu) :is(button, a)[aria-current] { background: #fbe9a6; }
+html[data-skin="vanilla"]:not([data-thema]) .topbar .brand { background: #fffdf8; }
+html[data-skin="vanilla"]:not([data-spel]) img[src*="/img/icons/"], html[data-skin="vanilla"] :is(.realm, .module) .tile-icon, html[data-skin="vanilla"] .rijk-kop-icoon, html[data-skin="vanilla"] .player .rn-knop::before, html[data-skin="vanilla"] .wk-rek a.on img { box-shadow: none; border-radius: 0; background-color: transparent; }
+html[data-skin="vanilla"] .brand img { box-shadow: none; border-radius: 0; }
+html[data-skin="vanilla"] .hero img, html[data-skin="vanilla"] .player .welcome img { box-shadow: none; transform: rotate(-3deg); border-radius: 0; }
+html[data-skin="vanilla"] .realm.on { background: #fdf3d6 !important; }
+html[data-skin="vanilla"] .realm:hover { transform: translateY(-2px) rotate(-.4deg); }
+/* Een zachte, iets onregelmatige 'pen'-rand: de hoeken zijn net niet gelijk, zoals met de hand getekend. */
+html[data-skin="vanilla"] :is(.realm, .module, .player .rn-knop) { border-radius: 26px 22px 28px 20px / 22px 28px 20px 26px; }
+html[data-skin="vanilla"] .panel { border-radius: 22px 18px 24px 18px / 18px 24px 18px 22px; }
+
