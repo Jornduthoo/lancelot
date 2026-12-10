@@ -100,6 +100,7 @@ const { ProefLive } = require('./src/proef-live');
 const niveaus = require('./src/niveaus');
 const settings = require('./src/settings');
 const skin = require('./src/skin');
+const leerlingThema = require('./src/leerling-thema');
 const vastAdres = require('./src/vast-adres');
 const taal = require('./src/taal');
 const klas = require('./src/klas');
@@ -229,9 +230,25 @@ function paginaMetVersie(file) {
   paginaCache.set(file, out);
   return out;
 }
+// Leerlingen kiezen zelf hun thema (src/leerling-thema.js): elke pagina die naar een leerling gaat, krijgt
+// vóór de eerste tekening het gekozen thema (uit de browser, de server bevestigt het daarna) en de stijl ervan.
+// Het bord en de bureau-pc van de leerkracht krijgen dit nooit: die houden de skin van de leerkracht.
+function leerlingVersie(p) {
+  const css = bestandStempel('/leerling-thema.css');
+  const js = bestandStempel('/js/leerling-thema.js');
+  const sleutel = `${css}|${js}`;
+  if (p.leerling && p.leerling.sleutel === sleutel) return p.leerling;
+  const lijst = leerlingThema.THEMAS.join('|');
+  const kop = `<script>(function(){try{var t=localStorage.getItem('lancelot-lthema');if(/^(${lijst})$/.test(t)){var h=document.documentElement;h.dataset.lthema=t;delete h.dataset.skin;}}catch(e){}})();</script>`;
+  const staart = `<link rel="stylesheet" href="/leerling-thema.css?v=${css}"><script src="/js/leerling-thema.js?v=${js}" defer></script>`;
+  const html = p.html.replace(/<head>/, `<head>${kop}`).replace(/<\/head>/, `${staart}</head>`);
+  p.leerling = { sleutel, html, gz: zlib.gzipSync(html) };
+  return p.leerling;
+}
 function stuurPagina(req, res, file) {
   let p;
   try { p = paginaMetVersie(file); } catch { return false; }
+  if (!isLeerkracht(req) && /<\/head>/.test(p.html)) p = leerlingVersie(p);
   res.set({ 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8', Vary: 'Accept-Encoding' });
   if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) res.set('Content-Encoding', 'gzip').send(p.gz);
   else res.send(p.html);
@@ -1104,6 +1121,18 @@ app.get('/chromebooks/extensie.zip', (req, res) => {
 app.get('/runen', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'public', 'runen.html'));
+});
+// Het eigen thema van een leerling (src/leerling-thema.js), op naam bewaard op deze pc.
+app.get('/api/lthema', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ thema: leerlingThema.get(req.query.naam), themas: leerlingThema.THEMAS });
+});
+app.post('/api/lthema', express.json({ limit: '1kb' }), (req, res) => {
+  const { naam, thema } = req.body || {};
+  if (!leerlingThema.sleutel(naam)) return res.status(400).json({ error: 'naam' });
+  if (thema && !leerlingThema.THEMAS.includes(thema)) return res.status(400).json({ error: 'thema' });
+  leerlingThema.set(naam, thema);
+  res.json({ ok: true, thema: leerlingThema.get(naam) });
 });
 // De Leescheck voor leerlingen: in één minuut tonen dat je las (alleen als de leerkracht hem aanzette).
 app.get('/leescheck', (req, res) => {

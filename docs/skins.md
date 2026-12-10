@@ -65,3 +65,14 @@ Controleer een nieuwe skin altijd door elke pagina te fotograferen (alle `public
 
 ### Brede schermen in Zonnig (10 dec 2026)
 Vanaf 16:9 en breder tekent Zonnig de achtergrond in twee helften (`achter/<naam>-l.webp` en `-r.webp`, elk tegen de rand op schermhoogte) met een strook echt papier (`-m.webp`) ertussen. Zo blijft elke tekening heel en scherp op elk bord. Op grote schermen (vanaf 1700 px) staat de getekende Lancelot rechtsonder, dus dan geen grote draak in de startprent (`start-leeg`). Aluminium gebruikt gewoon `cover`: de golven mogen bijgesneden worden.
+
+## Leerlingthema's (10 dec 2026)
+Idee van de klas: elke leerling kiest zelf zijn wereld op zijn eigen toestel. Het bord en de bureau-pc houden altijd de skin van de leerkracht.
+- Vijf thema's: **Drakenvulkaan**, **Onderwaterburcht**, **Ruimtestation Camelot**, **Pixelrijk**, **Toverbos bij nacht** (`src/leerling-thema.js` `THEMAS`).
+- Kiezen: knop 🎨 **Mijn thema** op het wachtscherm van de leerling (`index.html`), of elke knop met `data-lthema-knop`.
+- Bewaard op naam in `leerling-themas.json` bij de gegevens (zoals de ridder), via `GET/POST /api/lthema`. De browser onthoudt het enkel om meteen juist te openen; de pc wint.
+- `server.js stuurPagina`: enkel als `!isLeerkracht(req)` komt er een klein script vooraan (zet `html[data-lthema]` en haalt `data-skin` weg) en achteraan `leerling-thema.css` + `js/leerling-thema.js`.
+- Stijl: `public/leerling-thema.css` (eigen `--k-*`, letter, kaders, knoppen, antwoordblokken, achtergrond, mascotte, kleine animatie). Enkel op `body.player` en `body.pf-leerling`; Junior krijgt nooit een thema.
+- Beelden: `public/leerling-themas/<thema>/achter.webp` (1600 breed), `mascotte.webp` (Lancelot in die wereld, rechtsonder op de wachtschermen), `kaart.webp` (kiezer).
+  Gemaakt met Canva; originelen in de projectmap `lancelot/leerling-themas/originelen/`. Lettertype Pixelrijk: Pixelify Sans (`public/fonts`).
+- De spelvelden zelf blijven zoals ze zijn; alles errond (wachten, vragen, knoppen, Runenraadsel, Mijn taken, burcht, huisdier, toets) krijgt het thema.
