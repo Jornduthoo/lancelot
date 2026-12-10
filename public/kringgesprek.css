@@ -127,3 +127,47 @@
   .kg-toetsen { display: none; }
   .kg-eigen { flex-direction: column; align-items: stretch; }
 }
+
+/* ---------- Skins Aluminium, Zonnig en Glas (Jorn 10 dec: "alles moet anders") ----------
+   De tafel is dan vlak getekend (kg-tafel.js tekenStrak); hier de zaal, de balk, de naamschildjes en de tekst in het midden. */
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-host { background: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-zaal { border-radius: 28px; box-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-titel img { filter: none; border-radius: 22%; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-titel span { font-family: var(--s-kop); font-weight: 700; letter-spacing: -.02em; color: var(--s-ink); text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-knop { border-radius: 16px; clip-path: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-knop span { font-family: var(--body); letter-spacing: .06em; color: rgb(var(--k-muted)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-stoel { clip-path: none; border-radius: 999px; font-family: var(--body); font-weight: 700; text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-vraag { font-family: var(--s-kop); color: var(--s-ink); text-shadow: none; letter-spacing: -.01em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-naam { font-family: var(--s-kop); letter-spacing: -.03em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-info { font-family: var(--body); letter-spacing: .02em; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-klok-rest { stroke: rgb(var(--s-acc)); filter: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"]):not([data-thema]) .kg-klok-baan { stroke: rgb(0 0 0 / .08); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-tijd { font-family: var(--s-kop); color: rgb(var(--s-acc)); }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="glas"]):not([data-thema]) .kg-toetsen kbd { border-radius: 6px; }
+/* Aluminium: witte pillen met zachte schaduw, de spreker in blauw. */
+html[data-skin="aluminium"]:not([data-thema]) .kg-stoel { color: #1d1d1f; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 4px 12px rgb(0 0 0 / .12); }
+html[data-skin="aluminium"]:not([data-thema]) .kg-stoel.gehad { color: #86868b; background: #f2f2f7; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+html[data-skin="aluminium"]:not([data-thema]) .kg-stoel.pas { color: #0071e3; box-shadow: 0 0 0 1.5px rgb(0 113 227 / .5); }
+html[data-skin="aluminium"]:not([data-thema]) .kg-stoel.nu { color: #fff; background: #0071e3; box-shadow: 0 8px 22px rgb(0 113 227 / .4); }
+html[data-skin="aluminium"]:not([data-thema]) .kg-naam { color: #1d1d1f; text-shadow: none; }
+html[data-skin="aluminium"]:not([data-thema]) .kg-steen i { background: linear-gradient(135deg, #fff, #5ac8fa 45%, #0071e3); box-shadow: 0 0 0 2px #fff, 0 6px 16px rgb(0 113 227 / .45); }
+html[data-skin="aluminium"]:not([data-thema]) .kg-steen::before { background: radial-gradient(circle, rgb(0 113 227 / .25), rgb(0 113 227 / 0) 65%); }
+/* Zonnig: stickers met inktrand, de spreker geel. */
+html[data-skin="zonnig"]:not([data-thema]) .kg-stoel { color: #241c15; background: #fff; box-shadow: 0 0 0 2.5px #241c15, 3px 3px 0 2.5px #241c15; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-stoel.gehad { color: #8a7a68; background: #fff6c2; box-shadow: 0 0 0 2px #241c15; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-stoel.gehad::before { color: #1fb85a; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-stoel.pas { color: #241c15; box-shadow: 0 0 0 2.5px #241c15; background: #ffd1e6; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-stoel.nu { color: #241c15; background: #ffde00; box-shadow: 0 0 0 3px #241c15, 5px 5px 0 3px #241c15; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-vraag { font-weight: 400; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-naam { color: #241c15; text-shadow: none; font-weight: 400; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-steen i { background: #ff4fa3; box-shadow: 0 0 0 3px #241c15, 3px 3px 0 3px #241c15; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-steen::before { display: none; }
+html[data-skin="zonnig"]:not([data-thema]) .kg-titel span { font-weight: 400; }
+/* Glas: glazen pillen met lichtrand, de spreker licht op in violet. */
+html[data-skin="glas"]:not([data-thema]) .kg-stoel { color: #fff; background: rgb(255 255 255 / .12); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 0 0 1px rgb(255 255 255 / .2), 0 6px 18px rgb(2 3 12 / .45); }
+html[data-skin="glas"]:not([data-thema]) .kg-stoel.gehad { color: rgb(168 172 206); background: rgb(255 255 255 / .05); }
+html[data-skin="glas"]:not([data-thema]) .kg-stoel.pas { color: #9fd2ff; }
+html[data-skin="glas"]:not([data-thema]) .kg-stoel.nu { color: #fff; background: linear-gradient(135deg, #8b5cff, #3d8bff); box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 0 30px rgb(110 90 255 / .6); }
+html[data-skin="glas"]:not([data-thema]) .kg-naam { color: #fff; text-shadow: 0 0 30px rgb(140 110 255 / .8); }
+html[data-skin="glas"]:not([data-thema]) .kg-steen i { background: linear-gradient(135deg, #fff, #c9b8ff 40%, #7c4dff); box-shadow: 0 0 0 1px rgb(255 255 255 / .6), 0 0 24px 6px rgb(140 110 255 / .7); }
+html[data-skin="glas"]:not([data-thema]) .kg-steen::before { background: radial-gradient(circle, rgb(140 110 255 / .5), rgb(140 110 255 / 0) 65%); }
