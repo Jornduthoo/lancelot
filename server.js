@@ -193,8 +193,9 @@ function beeldVersies() {
   loop(path.join(PUBLIC_MAP, 'img'), 'img');
   const json = JSON.stringify(mappen);
   const sk = skin.nu();
-  // Nieuwe indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. 'oud' = zoals vroeger (Instellingen › Uiterlijk).
-  const ind = settings.read().indeling === 'oud' ? 'oud' : 'nieuw';
+  // Indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. Zoals vroeger is weg (Jorn 10 dec, "beter zo"):
+  // ook wie vroeger 'oud' koos krijgt de nieuwe indeling; de oude instelling in settings wordt genegeerd.
+  const ind = 'nieuw';
   // Vóór elk ander script: zet een script img.src = '/img/map/x.webp', dan komt de stempel van de map erbij.
   // Chromebooks pas tonen als er ooit een Chromebook met de extensie verbonden was (Jorn 4 dec).
   const cb = chromebooks.ooitVerbonden();
@@ -2180,14 +2181,6 @@ io.on('connection', socket => {
       beeldMemo = null;
       paginaCache.clear();
       io.emit('skin', skin.nu());
-    });
-    // De indeling kiezen (Instellingen › Uiterlijk): nieuw (vier deuren) of zoals vroeger. Elk scherm laadt zich opnieuw.
-    socket.on('indeling-zet', id => {
-      if (!['nieuw', 'oud'].includes(id)) return;
-      settings.write({ indeling: id });
-      beeldMemo = null;
-      paginaCache.clear();
-      io.to('host').emit('indeling', id);
     });
     socket.on('thema-zet', id => {
       if (!THEMAS.includes(id)) return;

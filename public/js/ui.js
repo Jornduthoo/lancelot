@@ -89,30 +89,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', skinKiezer);
   else skinKiezer();
 
-  // ---------- Indeling ----------
-  // Nieuw: vier deuren in de volgorde van je dag (Voorbereiden, Les, Opvolgen, Klas) en zoeken in de kopbalk.
-  // Zoals vroeger: de vijf rijken. Niets aan je lessen, toetsen of taken verandert: alleen de weg ernaartoe.
-  function indelingKiezer() {
-    const vak = document.getElementById('thema-kiezer');
-    if (!vak || vak.querySelector('.indeling-raster')) return;
-    const nu = document.documentElement.dataset.indeling === 'oud' ? 'oud' : 'nieuw';
-    const kop = document.createElement('div');
-    kop.innerHTML = '<h3>Indeling</h3><p class="muted small">Hoe het startscherm en de kopbalk geordend zijn. Je lessen, toetsen en taken blijven altijd hetzelfde.</p><div class="thema-raster indeling-raster"></div>';
-    vak.prepend(...kop.childNodes);
-    const raster = vak.querySelector('.indeling-raster');
-    for (const k of [{ id: 'nieuw', naam: 'Nieuw', uitleg: 'Voorbereiden, Les, Opvolgen en Klas' }, { id: 'oud', naam: 'Zoals vroeger', uitleg: 'Spelen, Peilen, Maken, Klastools en Lesgeven' }]) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'secondary thema-keuze indeling-keuze';
-      b.setAttribute('aria-pressed', String(k.id === nu));
-      b.innerHTML = `<strong>${k.naam}</strong><small>${k.uitleg}</small>`;
-      b.addEventListener('click', () => { if (window.Ui.hostSocket && k.id !== nu) window.Ui.hostSocket.emit('indeling-zet', k.id); });
-      raster.appendChild(b);
-    }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', indelingKiezer);
-  else indelingKiezer();
-
   // ---------- Taal ----------
   // Vult een leeg <div id="taal-kiezer"> met de talen (alleen op het leerkrachtenscherm). De taal geldt voor alle schermen.
   const TALEN = [{ id: 'nl', naam: 'Nederlands', vlag: '<svg viewBox="0 0 3 2"><path fill="#000" d="M0 0h1v2H0z"/><path fill="#fdda24" d="M1 0h1v2H1z"/><path fill="#ef3340" d="M2 0h1v2H2z"/></svg>' }, { id: 'en', naam: 'English', vlag: '<svg viewBox="0 0 60 30"><clipPath id="vlag-uk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#vlag-uk)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>' }, { id: 'fr', naam: 'Français', vlag: '<svg viewBox="0 0 3 2"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#ce1126" d="M2 0h1v2H2z"/></svg>' }, { id: 'es', naam: 'Español', vlag: '<svg viewBox="0 0 3 2"><path fill="#aa151b" d="M0 0h3v2H0z"/><path fill="#f1bf00" d="M0 .5h3v1H0z"/></svg>' }, { id: 'de', naam: 'Deutsch', vlag: '<svg viewBox="0 0 5 3"><path fill="#000" d="M0 0h5v1H0z"/><path fill="#d00" d="M0 1h5v1H0z"/><path fill="#ffce00" d="M0 2h5v1H0z"/></svg>' }];
@@ -652,8 +628,6 @@
       // Een leerling met een eigen thema heeft geen data-skin: dan telt de skin van het bord (data-bordskin, leerling-thema.js).
       const bordSkin = () => document.documentElement.dataset.skin || document.documentElement.dataset.bordskin || 'klassiek';
       socket.on('skin', id => { if (id && id !== bordSkin()) location.reload(); });
-      // Een andere indeling gekozen (nieuw of zoals vroeger): dit scherm opnieuw laden.
-      socket.on('indeling', id => { if (id && id !== document.documentElement.dataset.indeling) location.reload(); });
       // De eerste Chromebook met de extensie is verbonden: de Chromebook-knoppen verschijnen (html[data-cb]).
       socket.on('cb-verbonden', () => { document.documentElement.dataset.cb = 'ja'; });
       // Een andere taal gekozen: dit scherm opnieuw laden, dan komt het woordenboek mee.

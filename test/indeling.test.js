@@ -1,4 +1,4 @@
-// Nieuwe indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. Zoals vroeger blijft altijd mogelijk.
+// Nieuwe indeling (Jorn 4 dec): vier deuren Voorbereiden, Les, Opvolgen, Klas. Zoals vroeger is weg sinds 10 dec (Jorn: "beter zo").
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -33,11 +33,13 @@ test('elke tegel in de deuren gaat naar een plek die bestaat', () => {
   for (const m of host.matchAll(/data-rijk-link="(\w+)"/g)) assert.match(host, new RegExp(`id="realm-${m[1]}"`));
 });
 
-test('de server zet de indeling in elke pagina, standaard nieuw, en Zoals vroeger kan altijd', () => {
+test('de server zet altijd de nieuwe indeling, ook wie vroeger Zoals vroeger koos (Jorn 10 dec)', () => {
   const server = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
-  assert.match(server, /settings\.read\(\)\.indeling === 'oud' \? 'oud' : 'nieuw'/);
+  assert.match(server, /const ind = 'nieuw';/);
   assert.match(server, /dataset\.indeling=/);
-  assert.match(server, /socket\.on\('indeling-zet'/);
+  assert.ok(!server.includes("socket.on('indeling-zet'"));
+  const ui = fs.readFileSync(path.join(ROOT, 'public', 'js', 'ui.js'), 'utf8');
+  assert.ok(!ui.includes('indeling-raster') && !ui.includes('Zoals vroeger'));
   const css = fs.readFileSync(path.join(ROOT, 'public', 'style.css'), 'utf8');
   assert.match(css, /html\[data-indeling="nieuw"\] \.realms \.realm\.oud-blok/);
 });
