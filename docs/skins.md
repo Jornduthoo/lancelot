@@ -62,3 +62,6 @@ kaarten van doorschijnend glas met vervaging en een flinterdunne lichtrand, knop
 Een skin geldt voor elke pagina, ook Runenraadsel, Kringgesprek, Live, Chromebooks, wachtschermen en lobby's van de spellen.
 Controleer een nieuwe skin altijd door elke pagina te fotograferen (alle `public/*.html`) en elk spel kort te spelen.
 `data-spel` wordt alleen bij de lichte thema's gezet, niet bij skins: in een skin krijgen ook de spelschermen de skinkleuren.
+
+### Brede schermen in Zonnig (10 dec 2026)
+Vanaf 16:9 en breder tekent Zonnig de achtergrond in twee helften (`achter/<naam>-l.webp` en `-r.webp`, elk tegen de rand op schermhoogte) met een strook echt papier (`-m.webp`) ertussen. Zo blijft elke tekening heel en scherp op elk bord. Op grote schermen (vanaf 1700 px) staat de getekende Lancelot rechtsonder, dus dan geen grote draak in de startprent (`start-leeg`). Aluminium gebruikt gewoon `cover`: de golven mogen bijgesneden worden.
