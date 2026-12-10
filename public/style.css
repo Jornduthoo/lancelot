@@ -3464,24 +3464,26 @@ html[data-skin="aluminium"]:not([data-thema]) body:has(:is(section#play:not(.hid
 html[data-skin="zonnig"]:not([data-thema]) :is(.hud, .ry-big) :is(b, span, strong) { color: #241c15; text-shadow: none; }
 html[data-skin="aluminium"]:not([data-thema]) .ry-big b { color: #1d1d1f; text-shadow: none; }
 
-/* Brede schermen (21:9, Jorn 10 dec "achtergrond schaalt niet"): bredere versies zodat de tekeningen heel blijven */
-@media (min-aspect-ratio: 2/1) {
-  html[data-skin="aluminium"] { --alu-achter: url('/skins/aluminium/achter/start-breed.webp'); --alu-start: url('/skins/aluminium/achter/start-breed.webp'); }
-  html[data-skin="aluminium"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --alu-achter: url('/skins/aluminium/achter/voorbereiden-breed.webp'); }
-  html[data-skin="aluminium"]:is([data-achter="les"], [data-achter="arena"]) { --alu-achter: url('/skins/aluminium/achter/les-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="opvolgen"] { --alu-achter: url('/skins/aluminium/achter/opvolgen-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="klas"] { --alu-achter: url('/skins/aluminium/achter/klas-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="tafel"] { --alu-achter: url('/skins/aluminium/achter/tafel-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="kronieken"] { --alu-achter: url('/skins/aluminium/achter/kronieken-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="wapenkamer"] { --alu-achter: url('/skins/aluminium/achter/klastools-breed.webp'); }
-  html[data-skin="aluminium"][data-achter="leerling"] { --alu-achter: url('/skins/aluminium/achter/leerling-breed.webp'); }
-  html[data-skin="zonnig"] { --alu-achter: url('/skins/zonnig/achter/start-breed.webp'); --alu-start: url('/skins/zonnig/achter/start-breed.webp'); }
-  html[data-skin="zonnig"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --alu-achter: url('/skins/zonnig/achter/voorbereiden-breed.webp'); }
-  html[data-skin="zonnig"]:is([data-achter="les"], [data-achter="arena"]) { --alu-achter: url('/skins/zonnig/achter/les-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="opvolgen"] { --alu-achter: url('/skins/zonnig/achter/opvolgen-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="klas"] { --alu-achter: url('/skins/zonnig/achter/klas-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="tafel"] { --alu-achter: url('/skins/zonnig/achter/tafel-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="kronieken"] { --alu-achter: url('/skins/zonnig/achter/kronieken-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="wapenkamer"] { --alu-achter: url('/skins/zonnig/achter/klastools-breed.webp'); }
-  html[data-skin="zonnig"][data-achter="leerling"] { --alu-achter: url('/skins/zonnig/achter/leerling-breed.webp'); }
+/* Zonnig op brede schermen (Jorn 10 dec: "achtergrond schaalt niet", "blurt aan zijkanten"):
+   de tekening in twee helften, links en rechts tegen de rand op schermhoogte, met echt papier ertussen.
+   Zo blijft elke tekening heel en scherp, op 16:9, 16:10-bord met balk, 21:9 en alles daartussen. */
+html[data-skin="zonnig"] { --z-n: start; --z-start: start; }
+html[data-skin="zonnig"]:is([data-achter="voorbereiden"], [data-achter="smidse"]) { --z-l: url('/skins/zonnig/achter/voorbereiden-l.webp'); --z-r: url('/skins/zonnig/achter/voorbereiden-r.webp'); --z-m: url('/skins/zonnig/achter/voorbereiden-m.webp'); }
+html[data-skin="zonnig"]:is([data-achter="les"], [data-achter="arena"]) { --z-l: url('/skins/zonnig/achter/les-l.webp'); --z-r: url('/skins/zonnig/achter/les-r.webp'); --z-m: url('/skins/zonnig/achter/les-m.webp'); }
+html[data-skin="zonnig"][data-achter="opvolgen"] { --z-l: url('/skins/zonnig/achter/opvolgen-l.webp'); --z-r: url('/skins/zonnig/achter/opvolgen-r.webp'); --z-m: url('/skins/zonnig/achter/opvolgen-m.webp'); }
+html[data-skin="zonnig"][data-achter="klas"] { --z-l: url('/skins/zonnig/achter/klas-l.webp'); --z-r: url('/skins/zonnig/achter/klas-r.webp'); --z-m: url('/skins/zonnig/achter/klas-m.webp'); }
+html[data-skin="zonnig"][data-achter="tafel"] { --z-l: url('/skins/zonnig/achter/tafel-l.webp'); --z-r: url('/skins/zonnig/achter/tafel-r.webp'); --z-m: url('/skins/zonnig/achter/tafel-m.webp'); }
+html[data-skin="zonnig"][data-achter="kronieken"] { --z-l: url('/skins/zonnig/achter/kronieken-l.webp'); --z-r: url('/skins/zonnig/achter/kronieken-r.webp'); --z-m: url('/skins/zonnig/achter/kronieken-m.webp'); }
+html[data-skin="zonnig"][data-achter="wapenkamer"] { --z-l: url('/skins/zonnig/achter/klastools-l.webp'); --z-r: url('/skins/zonnig/achter/klastools-r.webp'); --z-m: url('/skins/zonnig/achter/klastools-m.webp'); }
+html[data-skin="zonnig"][data-achter="leerling"] { --z-l: url('/skins/zonnig/achter/leerling-l.webp'); --z-r: url('/skins/zonnig/achter/leerling-r.webp'); --z-m: url('/skins/zonnig/achter/leerling-m.webp'); }
+html[data-skin="zonnig"] { --zs-l: url('/skins/zonnig/achter/start-l.webp'); --zs-r: url('/skins/zonnig/achter/start-r.webp'); --zs-m: url('/skins/zonnig/achter/start-m.webp'); }
+html[data-skin="zonnig"]:not([data-achter]), html[data-skin="zonnig"][data-achter="start"] { --z-l: var(--zs-l); --z-r: var(--zs-r); --z-m: var(--zs-m); }
+/* Op grote schermen staat de getekende Lancelot met draakje rechtsonder: daar de startprent zonder de grote draak ("niks achter ridder op eilandje"). */
+@media (min-width: 1700px) and (min-height: 641px) {
+  html[data-skin="zonnig"] { --alu-start: url('/skins/zonnig/achter/start-leeg.webp'); --zs-l: url('/skins/zonnig/achter/start-leeg-l.webp'); --zs-r: url('/skins/zonnig/achter/start-leeg-r.webp'); --zs-m: url('/skins/zonnig/achter/start-leeg-m.webp'); }
+}
+@media (min-aspect-ratio: 16/9) {
+  html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) body { background: linear-gradient(rgb(255 255 255 / .3), rgb(255 255 255 / .3)), var(--z-l, var(--zs-l)) left top / auto 100% no-repeat fixed, var(--z-r, var(--zs-r)) right top / auto 100% no-repeat fixed, var(--z-m, var(--zs-m)) center / 100% 100% no-repeat fixed, #ffe24a !important; }
+  html[data-skin="zonnig"]:not([data-thema]):not([data-spel]) body:has(#home:not(.hidden):not(.in-rijk)) { background: var(--zs-l) left top / auto 100% no-repeat fixed, var(--zs-r) right top / auto 100% no-repeat fixed, var(--zs-m) center / 100% 100% no-repeat fixed, #ffde00 !important; }
+  html[data-skin="zonnig"]:not([data-thema]):not([data-spel])[data-achter="leerling"] body:not([data-wacht]) { background: var(--z-l) left top / auto 100% no-repeat fixed, var(--z-r) right top / auto 100% no-repeat fixed, var(--z-m) center / 100% 100% no-repeat fixed !important; }
 }
