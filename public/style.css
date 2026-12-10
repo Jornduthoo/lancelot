@@ -494,6 +494,8 @@ span.play { padding: 13px 22px; display: flex; align-items: center; }
 .player .tk-knop { --kl: var(--good); }
 .player .lz-knop { --kl: var(--cyan); }
 .player .lz-knop.hidden { display: none; }
+/* Mijn thema: enkel zichtbaar op het toestel van een leerling (leerling-thema.css, src/leerling-thema.js). */
+.player .lt-knop { display: none; }
 .player .od-knop-start { --kl: var(--cyan); }
 .player .rn-knop[href="/runen"] { --kl: #b07cff; }
 .tk-teller { min-width: 1.7em; padding: 2px 8px; border-radius: 999px; background: var(--gold); color: rgb(var(--k-op-goud)); font-family: var(--tech); font-size: .85rem; }
