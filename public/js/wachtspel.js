@@ -9,7 +9,7 @@
   if (typeof document === 'undefined') return;
   const t = s => (window.I18n ? I18n.t(s) : s);
   const BESTE = 'lancelot-muurloper-beste';
-  const BEELDEN = ['ren', 'ren2', 'spring', 'buk', 'krat', 'vuur', 'vaten', 'drone', 'burcht'];
+  const BEELDEN = ['ren', 'spring', 'buk', 'krat', 'vuur', 'vaten', 'drone', 'burcht'];
   const img = {};
   let geladen = null;
   function laad() {
@@ -162,9 +162,9 @@
   const SOORTEN = [
     { n: 'krat', b: 34, h: 34, lucht: 0 },
     { n: 'vuur', b: 30, h: 46, lucht: 0 },
-    { n: 'vaten', b: 44, h: 50, lucht: 0 },
-    { n: 'drone', b: 50, h: 32, lucht: 6, vanaf: 25 }, // laag: springen
-    { n: 'drone', b: 50, h: 32, lucht: 30, vanaf: 50 }, // hoog: bukken
+    { n: 'vaten', b: 28, h: 52, lucht: 0 },
+    { n: 'drone', b: 58, h: 28, lucht: 6, vanaf: 25 }, // laag: springen
+    { n: 'drone', b: 58, h: 28, lucht: 32, vanaf: 50 }, // hoog: bukken
   ];
   function nieuweHindernis() {
     const s = spel;
@@ -260,10 +260,6 @@
       let y = grond - h.lucht - h.h;
       if (h.n === 'drone') y += Math.sin(s.tijd * 9 + h.fase) * 3;
       if (c) g.drawImage(c, h.x, y, h.b, h.h);
-      if (h.n === 'drone') { // het oog gloeit in de kleur van de wachtzaal
-        g.fillStyle = s.accent;
-        g.beginPath(); g.arc(h.x + h.b * 0.28, y + h.h * 0.5, 2.6, 0, 7); g.fill();
-      }
       if (h.n === 'vuur') { // vonkjes
         g.fillStyle = s.accent;
         for (let i = 0; i < 3; i++) {
@@ -277,7 +273,7 @@
     // de ridder
     const lucht = s.y > 0;
     const bukt = s.buk && !lucht;
-    let naam = lucht ? 'spring' : bukt ? 'buk' : (Math.floor(s.afstand / 38) % 2 ? 'ren2' : 'ren');
+    let naam = lucht ? 'spring' : bukt ? 'buk' : 'ren';
     if (!img[naam]) naam = 'ren';
     const r = getint(naam, s.kleur);
     if (r) {
@@ -317,5 +313,5 @@
   }
   setInterval(zoek, 800);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zoek); else zoek();
-  window.Muurloper = { stop, actief: () => !!spel };
+  window.Muurloper = { stop, actief: () => !!spel, _spel: () => spel, _actie: actie };
 })();
