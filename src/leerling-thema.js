@@ -5,7 +5,7 @@
 const fs = require('fs');
 const gegevens = require('./gegevens');
 
-const THEMAS = ['drakenvulkaan', 'onderwater', 'ruimte', 'pixel', 'toverbos'];
+const THEMAS = ['drakenvulkaan', 'onderwater', 'ruimte', 'pixel', 'toverbos', 'neonkust', 'sterrensaga'];
 const FILE = gegevens.pad('leerling-themas.json');
 const MAX = 2000;
 

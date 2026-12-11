@@ -107,6 +107,45 @@ html[data-lthema="toverbos"] {
   --lt-titel-gloed: 0 0 16px rgb(190 120 255 / .7), 0 2px 2px #000;
 }
 
+html[data-lthema="neonkust"] {
+  --k-bg: 26 10 40; --k-bg2: 40 14 58; --k-panel: 52 20 74; --k-rand: 120 60 140;
+  --k-tekst: 255 246 252; --k-muted: 255 196 226;
+  --k-cyan: 40 232 220; --k-cyan-l: 140 250 240; --k-blauw: 60 170 255;
+  --k-goud: 255 92 180; --k-goud-l: 255 170 214; --k-goud-d: 220 60 150;
+  --k-paars: 190 90 255; --k-op-cyan: 0 36 40; --k-op-goud: 50 0 30;
+  --head: 'Lilita One', 'Exo 2', system-ui, sans-serif;
+  --lt-achter: url('/leerling-themas/neonkust/achter.webp');
+  --lt-dim: 30 8 42;
+  --lt-paneel: linear-gradient(180deg, rgb(70 24 90 / .78), rgb(30 10 46 / .86));
+  --lt-rand: 2px solid rgb(255 110 200 / .75);
+  --lt-gloed: 0 0 22px rgb(255 80 180 / .35), inset 0 0 0 1px rgb(60 240 230 / .35);
+  --lt-radius: 16px;
+  --lt-knop: linear-gradient(90deg, #ff5cb4, #ff9a5c 55%, #ffd35c);
+  --lt-knop-tekst: #3a0026;
+  --lt-knop-rand: 0 4px 0 #a01e6e, 0 0 20px rgb(255 90 180 / .6);
+  --lt-titel: #fff2fa;
+  --lt-titel-gloed: 0 0 10px #ff5cb4, 0 0 22px rgb(40 232 220 / .7), 0 2px 2px rgb(40 0 40 / .8);
+}
+html[data-lthema="sterrensaga"] {
+  --k-bg: 8 10 26; --k-bg2: 16 18 40; --k-panel: 26 26 50; --k-rand: 110 84 50;
+  --k-tekst: 255 246 228; --k-muted: 226 200 160;
+  --k-cyan: 80 240 140; --k-cyan-l: 160 255 196; --k-blauw: 70 130 220;
+  --k-goud: 255 190 80; --k-goud-l: 255 222 150; --k-goud-d: 200 130 40;
+  --k-paars: 230 120 60; --k-op-cyan: 0 34 14; --k-op-goud: 40 20 0;
+  --head: Cinzel, Georgia, serif;
+  --lt-achter: url('/leerling-themas/sterrensaga/achter.webp');
+  --lt-dim: 10 10 24;
+  --lt-paneel: linear-gradient(180deg, rgb(36 32 52 / .82), rgb(12 12 28 / .9));
+  --lt-rand: 1px solid rgb(255 200 110 / .6);
+  --lt-gloed: 0 0 0 1px rgb(0 0 0 / .4), 0 10px 30px rgb(0 0 0 / .5), inset 0 0 22px rgb(255 180 80 / .08);
+  --lt-radius: 6px;
+  --lt-knop: linear-gradient(180deg, #ffe3a0, #ffbe50 55%, #d88a22);
+  --lt-knop-tekst: #2a1600;
+  --lt-knop-rand: 0 3px 0 #6e4310, 0 0 18px rgb(255 190 80 / .45);
+  --lt-titel: #ffe2a0;
+  --lt-titel-gloed: 0 0 16px rgb(255 170 60 / .55), 0 2px 2px #000;
+}
+
 /* ---------- Achtergrond en mascotte ---------- */
 html[data-lthema] { background: rgb(var(--k-bg)); --cut: 0px; --logo-tint: none; }
 html[data-lthema] body.player, html[data-lthema] body.pf-leerling {
@@ -125,6 +164,8 @@ html[data-lthema="onderwater"] { --lt-mascotte: url('/leerling-themas/onderwater
 html[data-lthema="ruimte"] { --lt-mascotte: url('/leerling-themas/ruimte/mascotte.webp'); }
 html[data-lthema="pixel"] { --lt-mascotte: url('/leerling-themas/pixel/mascotte.webp'); }
 html[data-lthema="toverbos"] { --lt-mascotte: url('/leerling-themas/toverbos/mascotte.webp'); }
+html[data-lthema="neonkust"] { --lt-mascotte: url('/leerling-themas/neonkust/mascotte.webp'); }
+html[data-lthema="sterrensaga"] { --lt-mascotte: url('/leerling-themas/sterrensaga/mascotte.webp'); }
 html[data-lthema="pixel"] body.player::after { animation: lt-hup 1.2s steps(2) infinite; }
 @keyframes lt-zweef { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes lt-hup { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -173,6 +214,19 @@ html[data-lthema="onderwater"] body.player::before {
   background-size: 100% 100%; animation: lt-bel 9s linear infinite;
 }
 @keyframes lt-bel { from { transform: translateY(12vh); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-70vh); opacity: 0; } }
+/* Neonkust: de neon zoemt zacht aan en uit, met een roze-turquoise zonsondergang onderaan. */
+html[data-lthema="neonkust"] body.player::before {
+  content: ''; position: fixed; inset: auto 0 0 0; height: 34vh; z-index: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgb(255 90 180 / .26), rgb(40 232 220 / .08) 60%, transparent);
+  animation: lt-lava 2.8s ease-in-out infinite alternate;
+}
+/* Sterrensaga: een ster die af en toe langs de hemel schiet. */
+html[data-lthema="sterrensaga"] body.player::before {
+  content: ''; position: fixed; top: 12vh; left: -20vw; width: 18vw; height: 2px; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 236 190 / .9)); border-radius: 2px;
+  transform: rotate(-12deg); animation: lt-vallend 7s ease-in infinite;
+}
+@keyframes lt-vallend { 0%, 70% { translate: 0 0; opacity: 0; } 72% { opacity: 1; } 100% { translate: 140vw 30vh; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html[data-lthema] body::before, html[data-lthema] body::after { animation: none !important; } }
 
 /* ---------- Kaders en tekst ---------- */
@@ -186,6 +240,7 @@ html[data-lthema] body.pf-leerling h1, html[data-lthema] body.pf-leerling h2 {
 }
 html[data-lthema="pixel"] body.player .title { font-weight: 700; letter-spacing: .02em; }
 html[data-lthema="ruimte"] body.player .title { font-size: 1.6rem; letter-spacing: .06em; }
+html[data-lthema="sterrensaga"] body.player .title { letter-spacing: .08em; text-transform: uppercase; }
 html[data-lthema] body.player .muted { color: rgb(var(--k-muted)); text-shadow: 0 1px 3px rgb(0 0 0 / .8); }
 html[data-lthema] body.player .welcome > p.muted { background: rgb(var(--lt-dim) / .55); border-radius: 999px; padding: 4px 14px; align-self: center; }
 html[data-lthema="pixel"] body.player .welcome > p.muted { border-radius: 0; }
@@ -205,7 +260,7 @@ html[data-lthema] body.player .rn-knop {
 }
 html[data-lthema="pixel"] body.player .rn-knop { border-left-width: 10px; box-shadow: 4px 4px 0 #000; font-weight: 700; letter-spacing: .03em; }
 html[data-lthema="ruimte"] body.player .rn-knop { font-size: .92rem; }
-html[data-lthema="onderwater"] body.player .rn-knop, html[data-lthema="toverbos"] body.player .rn-knop { font-weight: 400; letter-spacing: .03em; font-size: 1.15rem; }
+html[data-lthema="onderwater"] body.player .rn-knop, html[data-lthema="toverbos"] body.player .rn-knop, html[data-lthema="neonkust"] body.player .rn-knop { font-weight: 400; letter-spacing: .03em; font-size: 1.15rem; }
 html[data-lthema] body.player input#name, html[data-lthema] body.player .welcome input:not([type]) {
   border-radius: var(--lt-radius); border: var(--lt-rand); background: rgb(var(--k-bg2) / .92);
 }
@@ -224,6 +279,8 @@ html[data-lthema="drakenvulkaan"] body.player .answer { box-shadow: inset 0 0 0 
 html[data-lthema="onderwater"] body.player .answer { box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 0 0 2px rgb(255 255 255 / .25), 0 6px 18px rgb(0 20 40 / .45); }
 html[data-lthema="ruimte"] body.player .answer { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55), 0 0 20px color-mix(in srgb, var(--c) 55%, transparent); }
 html[data-lthema="toverbos"] body.player .answer { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3), 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+html[data-lthema="neonkust"] body.player .answer { box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 0 0 2px color-mix(in srgb, var(--c) 50%, #fff), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
+html[data-lthema="sterrensaga"] body.player .answer { box-shadow: inset 0 0 0 1px rgb(255 220 160 / .5), inset 0 -20px 36px rgb(0 0 0 / .35), 0 0 16px color-mix(in srgb, var(--c) 40%, transparent); }
 html[data-lthema] body.player .countdown { color: var(--lt-titel); text-shadow: var(--lt-titel-gloed); font-family: var(--head); }
 html[data-lthema] body.player .result { border-radius: var(--lt-radius); }
 

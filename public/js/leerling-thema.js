@@ -10,6 +10,8 @@
     { id: 'ruimte', naam: 'Ruimtestation Camelot', zin: 'Een burcht die tussen de planeten zweeft.' },
     { id: 'pixel', naam: 'Pixelrijk', zin: 'Alles in blokjes, zoals een oud spelletje.' },
     { id: 'toverbos', naam: 'Toverbos bij nacht', zin: 'Reuzepaddenstoelen, vuurvliegjes en runen.' },
+    { id: 'neonkust', naam: 'Neonkust', zin: 'Palmbomen, neonlicht en een zonsondergang aan zee.' },
+    { id: 'sterrensaga', naam: 'Sterrensaga', zin: 'Een woestijnplaneet met twee zonnen en ruimteschepen.' },
   ];
   const html = document.documentElement;
   const lees = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } };
@@ -73,7 +75,7 @@
     fetch('/api/lthema', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ naam: n, thema: t }) }).catch(() => {});
   }
 
-  // De kiezer: één groot venster met zes kaarten (een prent en één zin).
+  // De kiezer: één groot venster met acht kaarten (een prent en één zin).
   function kiezer() {
     let v = document.getElementById('lt-venster');
     if (!v) {
