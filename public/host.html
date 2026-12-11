@@ -975,8 +975,31 @@
     </div>
     <!-- De connector voor Claude (wens 25 nov): src/connector.js, docs/connector.md. -->
     <div class="panel form" id="connector-panel" data-tab="connector">
-      <h3>🔌 Connector voor Claude<details class="hulp"><summary aria-label="Uitleg">?</summary><p>Met de connector werkt Claude (of een andere AI-assistent) rechtstreeks met LANcelot: toetsen klaarzetten, taken geven en intrekken, resultaten lezen en een dagpresentatie op het bord zetten. Eén vraag vervangt tientallen klikken. Je maakt hier zelf een sleutel en zet die in Claude bij Instellingen › Connectors. Intrekken kan altijd. Niets wordt ooit verwijderd: een taak intrekken sluit ze af, het werk van de leerlingen blijft. Alles wat er gebeurt, staat in het logboek hieronder.</p></details></h3>
+      <h3>🔌 Connector voor Claude<details class="hulp"><summary aria-label="Uitleg">?</summary><p>Met de connector werkt Claude (of een andere AI-assistent) rechtstreeks met LANcelot: toetsen klaarzetten, taken geven en intrekken, resultaten lezen en een dagpresentatie op het bord zetten. Eén vraag vervangt tientallen klikken. Je maakt hier zelf een sleutel en zet die in Claude bij Connectors (de stappen staan hieronder). Intrekken kan altijd. Niets wordt ooit verwijderd: een taak intrekken sluit ze af, het werk van de leerlingen blijft. Alles wat er gebeurt, staat in het logboek hieronder.</p></details></h3>
       <p class="muted small">Claude werkt rechtstreeks met LANcelot, zonder op het scherm te klikken.</p>
+      <!-- Stap voor stap (Jorn 2026-12-11: "de uitleg is magertjes"): een collega zonder technische kennis moet het alleen kunnen. -->
+      <details class="cn-gids" id="cn-gids" open>
+        <summary><strong>Stap voor stap: Claude koppelen</strong> <span class="muted small">ongeveer 5 minuten</span></summary>
+        <ol class="cn-stappen">
+          <li id="cn-stap-aan"><span class="cn-stap-ic" aria-hidden="true">🔌</span><div><strong>Zet hieronder "Connector aan" aan.</strong> <span class="muted small">Laat "Claude mag ook klaarzetten" eerst uit: dan kan Claude alleen lezen.</span></div></li>
+          <li id="cn-stap-tunnel"><span class="cn-stap-ic" aria-hidden="true">🌐</span><div><strong>Zet "Bereikbaar via internet" aan.</strong> <span class="muted small">Wacht tot er een groen vinkje staat met "Bereikbaar op". De eerste keer duurt dat even.</span></div></li>
+          <li id="cn-stap-sleutel"><span class="cn-stap-ic" aria-hidden="true">🔑</span><div><strong>Druk op "Nieuwe sleutel" en dan op "Kopieer".</strong> <span class="muted small">Je kopieert zo het adres voor Claude. Je ziet het maar één keer: plak het meteen in stap 4.</span></div></li>
+          <li id="cn-stap-claude"><span class="cn-stap-ic" aria-hidden="true">🤖</span><div><strong>Voeg LANcelot toe in Claude.</strong> <span class="muted small">Open Claude › Connectors › "Aangepaste connector toevoegen" (Add custom connector). Naam: LANcelot. Plak bij URL het adres en druk op Toevoegen. Bij inloggen of OAuth vul je niets in.</span>
+            <div class="actions"><a class="button secondary" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">↗ Open Connectors in Claude</a></div></div></li>
+          <li id="cn-stap-test"><span class="cn-stap-ic" aria-hidden="true">✅</span><div><strong>Test het.</strong> <span class="muted small">Begin een nieuw gesprek in Claude, zet LANcelot aan bij + › Connectors en stel deze vraag. Onderaan in het logboek zie je dan "Gelezen: toetsen".</span>
+            <div class="actions"><code id="cn-testvraag">Welke toetsen staan er in LANcelot?</code> <button type="button" class="secondary" id="cn-kopieer-test">Kopieer</button></div></div></li>
+        </ol>
+        <details class="small cn-tips"><summary>Goed om te weten</summary>
+          <ul>
+            <li>🔒 Het adres met de sleutel is een wachtwoord. Deel het met niemand, ook niet in een mail of chat.</li>
+            <li>👀 Wil je dat Claude ook toetsen bewaart en taken geeft? Vink dan "Claude mag ook klaarzetten" aan. Wissen kan Claude nooit.</li>
+            <li>💻 Deze pc moet aanstaan en LANcelot moet draaien. Staat de pc uit, dan krijgt Claude geen antwoord.</li>
+            <li>🔄 Zonder vast adres verandert het adres als deze pc herstart. Maak dan een nieuwe sleutel en pas in Claude de URL aan (⋯ › Bewerken). Met een vast adres hoeft dat niet (onderaan, "Vast adres").</li>
+            <li>⚠ Vraagt Claude om in te loggen? Dan ontbreekt het stuk /mcp/lnc_… achteraan het adres. Kopieer het adres opnieuw met de knop.</li>
+            <li>🚫 Iets niet pluis? Druk bij de sleutel op "Intrekken" of zet de connector uit. Claude kan dan meteen niets meer.</li>
+          </ul>
+        </details>
+      </details>
       <label class="inline check"><input type="checkbox" id="cn-aan"> <strong>Connector aan</strong></label>
       <label class="inline check"><input type="checkbox" id="cn-schrijven"> <strong>Claude mag ook klaarzetten</strong> <span class="muted small">toetsen bewaren, taken geven en intrekken, dagpresentatie. Uit = alleen lezen.</span></label>
       <p class="notice small">Wat Claude opvraagt (ook namen en punten), gaat naar Claude. Daarvoor is internet nodig.</p>
