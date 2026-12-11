@@ -3665,3 +3665,18 @@ html[data-skin="vanilla"] .panel { border-radius: 22px 18px 24px 18px / 18px 24p
 .cn-stappen .actions { margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .cn-tips ul { margin: 6px 0; padding-left: 4px; list-style: none; }
 .cn-tips li { margin: 6px 0; }
+
+/* Muurloper: loopspelletje in de wachtzaal (public/js/wachtspel.js). Kleuren komen van de wachtzaal zelf. */
+.ml-vak { margin-top: 14px; text-align: center; }
+.ml-spel { margin: 0 auto; max-width: 720px; }
+.ml-kop { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-bottom: 6px; }
+.ml-kop strong { letter-spacing: .04em; }
+.ml-beste { margin-left: auto; opacity: .85; }
+.ml-dicht { min-width: 36px; padding: 4px 10px; }
+.ml-doek { display: block; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  border-radius: 10px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: color-mix(in srgb, currentColor 5%, transparent); cursor: pointer; }
+.ml-knoppen { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+.ml-knoppen button { flex: 1; max-width: 200px; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (hover: none) { .ml-toetsen { display: none; } }
+.ml-speelt .spinner { display: none; }
