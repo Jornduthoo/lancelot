@@ -38,8 +38,13 @@ leerkrachtschermen zijn via de tunnel nooit bereikbaar (ook niet als ze voor LAN
 
 ## In Claude toevoegen
 
-1. Claude › Instellingen › Connectors › *Aangepaste connector toevoegen*.
-2. Naam: `LANcelot`. URL: het adres dat LANcelot toont na *Nieuwe sleutel* (`https://…/mcp/lnc_…`).
+Instellingen › Connector heeft bovenaan een uitleg *Stap voor stap* (5 stappen met vinkjes die vanzelf verschijnen,
+een knop naar https://claude.ai/customize/connectors en een testvraag om te kopiëren), zodat een collega zonder
+technische kennis het alleen kan. Werkt alles al (een sleutel is gebruikt), dan staat die uitleg dicht.
+
+1. Claude › Connectors (claude.ai/customize/connectors) › *Aangepaste connector toevoegen* (*Add custom connector*).
+2. Naam: `LANcelot`. URL: het adres dat LANcelot toont na *Nieuwe sleutel* (`https://…/mcp/lnc_…`). Geen OAuth.
+   Zonder `/mcp/lnc_…` vraagt Claude om in te loggen.
 3. Claude Code op de klas-pc: `claude mcp add --transport http lancelot http://localhost:3000/mcp --header "Authorization: Bearer lnc_…"`.
 
 ## Tools

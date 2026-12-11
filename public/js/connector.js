@@ -143,6 +143,22 @@
     }));
     $('cn-log').replaceChildren(...(v.logboek.length ? v.logboek.map(logLijn) : [maak('li', '', 'Nog niets gebeurd.')]));
     toonNieuwe();
+    stappen(v);
+  }
+
+  // Stap voor stap: een vinkje bij wat al klaar is. Werkt alles al, dan klapt de uitleg dicht.
+  let gidsGezet = false;
+  function stappen(v) {
+    const actief = v.sleutels.filter(s => !s.ingetrokken);
+    const klaar = {
+      'cn-stap-aan': v.aan,
+      'cn-stap-tunnel': v.aan && v.tunnel.aan && v.tunnel.status === 'aan',
+      'cn-stap-sleutel': actief.length > 0,
+      'cn-stap-claude': actief.some(s => s.laatst),
+      'cn-stap-test': actief.some(s => s.laatst),
+    };
+    for (const [id, ok] of Object.entries(klaar)) $(id).classList.toggle('klaar', !!ok);
+    if (!gidsGezet) { gidsGezet = true; $('cn-gids').open = !klaar['cn-stap-test']; }
   }
 
   function zend(event, arg, na) {
@@ -174,6 +190,7 @@
     toonNieuwe();
   }));
   $('cn-kopieer-tunnel').addEventListener('click', e => kopieer(adresVoorClaude(), e.target));
+  $('cn-kopieer-test').addEventListener('click', e => kopieer($('cn-testvraag').textContent, e.target));
   $('cn-kopieer-lan').addEventListener('click', e => kopieer($('cn-adres-lan').textContent, e.target));
   $('cn-vast-bewaar').addEventListener('click', () => {
     const arg = { tunnelAdres: $('cn-vastadres').value };
