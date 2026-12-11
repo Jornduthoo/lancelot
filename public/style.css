@@ -3609,7 +3609,7 @@ html[data-skin="vanilla"]:not([data-thema]) .answer.right::after { color: #2b3a6
 html[data-skin="vanilla"]:not([data-thema]) .answer .fillbar { background: #2b3a67; }
 html[data-skin="vanilla"]:not([data-thema]) body:has(:is(section#play:not(.hidden), section#lobby:not(.hidden), section#podium:not(.hidden), .ak-game:not(.hidden), [id$="-game"]:not(.hidden))) { background: #f7f1e6 !important; }
 html[data-skin="vanilla"]:not([data-thema]) :is(.hud, .ry-big) :is(b, span, strong) { color: #2b3a67; text-shadow: none; }
-html[data-skin="vanilla"] { --s-goud-tekst: #2b3a67; }
+html[data-skin="vanilla"] { --s-goud-tekst: #8a5200; }
 html[data-skin="vanilla"]:not([data-thema]) :is(.wk-lijst-label, .wk-rek a small) { color: #4f5a7a; }
 html[data-skin="vanilla"]:not([data-thema]) .wk-rek small { color: #4f5a7a; }
 html[data-skin="vanilla"]:not([data-thema]):not([data-spel]) { --k-muted: 79 90 122; }
@@ -3680,3 +3680,27 @@ html[data-skin="vanilla"] .panel { border-radius: 22px 18px 24px 18px / 18px 24p
 .ml-knoppen button { flex: 1; max-width: 200px; touch-action: none; user-select: none; -webkit-user-select: none; }
 @media (hover: none) { .ml-toetsen { display: none; } }
 .ml-speelt .spinner { display: none; }
+
+/* ---------- Goud als letterkleur in de lichte skins (Jorn 11 dec: "gele letters moeilijk leesbaar") ----------
+   In Aluminium, Zonnig en Vanilla is goud een lichte kleur: als letter op wit of geel papier lees je het niet.
+   Elke regel die letters goud of lichtgeel kleurt, krijgt hier de donkere goudtint van de skin (--s-goud-tekst).
+   test/skin-leesbaar.test.js controleert dat een nieuwe gouden letterkleur ook in deze lijst komt. */
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) :is(
+  .lib-chip strong, .lib-node.on .lib-open, .lib-path .crumb:hover, .lib-path .crumb.on, .lib-kies strong, .lib-info.dubbel,
+  .quiz-tools .kies-knop.on, .module.balk .tag, .type-badge, .realm.on svg, .r-chip.nu, .ui-uitleg b, .tk-tip strong,
+  .pauze-knop:not(.kop-vast-rij > *), .pauze-scherm h2, .storm-kop, .storm-knop, .rt-locked, .word.w1, .end-icon, .ranking li:first-child .pos,
+  .answers.getal:not(:has(.right))::before, .q-uitleg::before, .hulp-bord-kop, .hulp-rij li::marker, .ow-vraag .ow-nr,
+  .ob-score strong, .ob-num, .ob-choice.on b, .ob-edit-head strong, .ob-stat .pct.mid, .pf-keuze.on b, .ov-block h4,
+  .lv-kader .tk-live-ll.bezig .tk-live-wat, .tk-live-ll.bezig .tk-live-wat,
+  .tk-naam.on::before, .tk-telling .bezig, .tk-ll.bezig .tk-ll-stand, .tk-kaart-tekst em, .tk-pijl, .tk-eindscore strong,
+  .tk-terug-kop, .tk-vb-vraag > p b, .tk-taak-les, .tk-kaart-doel, .tk-doel-label, .tk-al-info, .tk-tabjes button.on,
+  .tk-groep > summary, .tk-taak-tot, .tk-taak-tijd, .tk-ll-tijd, .tk-kaart-tijd, .tk-klok,
+  .zw-uur.nu .zw-tijd, .zw-af, .zw-doel-label, .zw-wk-kop.vandaag, .zw-ed-voorstel-info, .zw-wk-kop.eigen::after, .zw-wk-vrij,
+  .zg-teller.oranje b, .zg-sig li.oranje::before, .zg-detail h4, .zr-domrij th, .zr-gemrij td,
+  .lz-top-ic, .lz-vraag, .lz-gedaan-ster, .lz-antw-sig, .kr-tel, .kr-submap .ic, .kr-les-nr, .ki-menu strong,
+  .cb-schakel[aria-pressed="true"] b::after, .hd-kop, .ib-weekteken, .ib-woord, .kg-knop span, .kg-dialoog h3,
+  .bu-tijd, .bu-rang-naam, .ke-tour .wie, .ke-boek td.n, .bu-zicht button:hover:not(:disabled)
+) { color: var(--s-goud-tekst); text-shadow: none; }
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) .zr-auto { color: var(--s-goud-tekst) !important; }
+/* Zonnewijzer: de vaknaam in de weekcel staat in donkere inkt; de kleur van het vak zit al in de cel zelf. */
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) .zw-cel-vak { color: rgb(var(--k-tekst)); }
