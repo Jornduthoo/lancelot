@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LANcelot · Quizzen, peilingen en klasgames op je eigen klasnetwerk</title>
-  <meta name="description" content="Klas-app voor leerkrachten: live quizzen, peilingen, 40+ spellen, AI-oefenbladen en toetsen. Draait op de pc in je klas, leerlingen spelen mee via de browser.">
+  <meta name="description" content="Klas-app voor leerkrachten: live quizzen, peilingen, 40+ spellen, AI-oefenbladen, toetsen, Live tijdens de les en Chromebooks in de hand. Draait op de pc in je klas, leerlingen spelen mee via de browser.">
   <link rel="canonical" href="https://lancelot.network/">
   <link rel="alternate" hreflang="nl" href="https://lancelot.network/">
   <link rel="alternate" hreflang="en" href="https://lancelot.network/en/">
@@ -14,26 +14,27 @@
   <link rel="alternate" hreflang="x-default" href="https://lancelot.network/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LANcelot · Quizzen, peilingen en klasgames op je eigen klasnetwerk">
-  <meta property="og:description" content="Klas-app voor leerkrachten: live quizzen, peilingen, 40+ spellen, AI-oefenbladen en toetsen. Draait op de pc in je klas, leerlingen spelen mee via de browser.">
+  <meta property="og:description" content="Klas-app voor leerkrachten: live quizzen, peilingen, 40+ spellen, AI-oefenbladen, toetsen, Live tijdens de les en Chromebooks in de hand. Draait op de pc in je klas, leerlingen spelen mee via de browser.">
   <meta property="og:url" content="https://lancelot.network/">
   <meta property="og:image" content="https://lancelot.network/shots/nl-host.webp">
   <meta name="theme-color" content="#060a13">
   <link rel="icon" href="img/favicon.png?v=37a71544">
   <link rel="preload" href="fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=51e669ca">
+  <link rel="stylesheet" href="site.css?v=247096ad">
 </head>
 <body>
   <a class="skip" href="#inhoud">Wat zit erin</a>
   <header class="kop">
     <a class="merk" href="./" aria-label="LANcelot"><img src="img/mark.webp?v=7d6fe4bf" alt="" width="40" height="40"><img class="woord" src="img/wordmark.webp?v=766b0d32" alt="LANcelot" width="113" height="40"></a>
     <nav class="menu" aria-label="Menu">
-      <a href="#werkt">Zo werkt het</a>
-      <a href="#hallen">Wat zit erin</a>
+      <a href="#indeling">Indeling</a>
+      <a href="#skins">Skins</a>
+      <a href="#les">In de les</a>
+      <a href="#chromebooks">Chromebooks</a>
       <a href="#spellen">Spellen</a>
       <a href="#ai">AI</a>
-      <a href="#opvolgen">Opvolgen</a>
       <a href="#toetsen">Toetsen</a>
-      <a href="#privacy">Privacy</a>
+      <a href="#opvolgen">Opvolgen</a>
       <a href="#faq">Vragen</a>
     </nav>
     <details class="talen">
@@ -84,21 +85,64 @@
         <li><h3>Spelen en leren</h3><p>Jij kiest de quiz en het spel. De klas speelt mee, jij volgt alles live.</p></li>
       </ol>
       <div class="schermen">
-        <figure class="scherm-bord"><img src="shots/nl-host.webp?v=bf74bd20" alt="Het bord: alles start vanuit vijf zalen" width="1200" height="833" loading="lazy" decoding="async"><figcaption>Het bord: alles start vanuit vijf zalen</figcaption></figure>
-        <figure class="scherm-gsm"><img src="shots/nl-gsm.webp?v=33a01edd" alt="Het scherm van de leerling" width="390" height="844" loading="lazy" decoding="async"><figcaption>Het scherm van de leerling</figcaption></figure>
+        <figure class="scherm-bord"><img src="shots/nl-host.webp?v=9489ed37" alt="Het bord: vier deuren, in de volgorde van je dag" width="1200" height="833" loading="lazy" decoding="async"><figcaption>Het bord: vier deuren, in de volgorde van je dag</figcaption></figure>
+        <figure class="scherm-gsm"><img src="shots/nl-gsm.webp?v=7937c4ca" alt="Het scherm van de leerling" width="390" height="844" loading="lazy" decoding="async"><figcaption>Het scherm van de leerling</figcaption></figure>
       </div>
     </section>
 
-    <section class="blok" id="hallen">
-      <h2 class="titel">Vijf zalen, één manier van werken</h2>
-      <p class="intro">Elk onderdeel heeft een icoon en één zin uitleg. Wie de ene zaal kent, kent ze allemaal.</p>
-      <ul class="hallen">
-        <li class="hal"><img src="img/spellen/arena.webp?v=045636e9" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Spelen</h3><p>Spelend oefenen met je eigen quizzen: snelle quizzen, duels, ploegspellen en avonturen.</p></li>
-        <li class="hal"><img src="img/spellen/ronde-tafel.webp?v=3fb10295" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Peilen</h3><p>Peilen met de hele klas: polls, stellingen, woordwolken, open vragen en kringgesprekken.</p></li>
-        <li class="hal"><img src="img/spellen/smidse.webp?v=dfec7937" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Maken</h3><p>Maak quizzen, oefenbladen en toetsen, met AI of zelf. Live spelen of op papier met verbeterblad.</p></li>
-        <li class="hal"><img src="img/spellen/wapenkamer.webp?v=c689adac" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Klastools</h3><p>Op het bord: leerling kiezen, groepjes, timer, geluidsmeter, stoplicht, dobbelstenen, klastaken en klasindeling.</p></li>
-        <li class="hal"><img src="img/spellen/burcht.webp?v=5d089f56" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Mijn klas</h3><p>Volg je klas op: taken en toetsen per leerling, punten, zorg en de doelen van je land.</p></li>
+    <section class="blok" id="indeling">
+      <h2 class="titel">Vier deuren, in de volgorde van je dag</h2>
+      <p class="intro">Je bereidt voor, je geeft les, je volgt op en je beheert je klas. Achter elke deur staat alles op één plek, met een icoon en één zin uitleg.</p>
+      <ul class="hallen vier deuren">
+        <li class="hal"><img src="img/spellen/smidse.webp?v=dfec7937" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Voorbereiden</h3><p>Quizzen, oefenbladen en toetsen maken, met AI of zelf. Een reeks per les en taken klaarzetten.</p></li>
+        <li class="hal"><img src="img/spellen/les.webp?v=0827bd1e" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Les</h3><p>Live, Schermen, je dagplanning, spelen, peilen en de klastools.</p></li>
+        <li class="hal"><img src="img/spellen/resultaten.webp?v=f857b260" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Opvolgen</h3><p>Verbeteren, resultaten, zorg, doelen, lezen, rapporten en een brief voor thuis.</p></li>
+        <li class="hal"><img src="img/spellen/mijn-klas.webp?v=e5007526" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Klas</h3><p>Je klaslijst, niveaus per vak, meerdere klassen en toetsen mailen.</p></li>
       </ul>
+      <p class="balk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Bovenaan staat op elk scherm dezelfde balk: de vier deuren, Instellingen, Pauze voor alle schermen, Namen, de QR-code en het geluid. Zoek er meteen een leerling of een toets.</span></p>
+    </section>
+
+    <section class="blok" id="skins">
+      <h2 class="titel">Zes skins, één LANcelot</h2>
+      <p class="intro">Kies bij Instellingen het uiterlijk dat bij je klas past. De skin verandert alles: het startscherm, de iconen, de knoppen, de klastools en de schermen van je leerlingen. Wisselen kan altijd, in één klik.</p>
+      <div class="skinkiezer" data-skins>
+        <div class="skin-knoppen" role="tablist" aria-label="Zes skins, één LANcelot">
+          <button type="button" role="tab" class="skin-knop sk-klassiek" data-beeld="shots/nl-skin-klassiek.webp?v=ca03b1ff" data-zin="Klassiek: een burcht uit de toekomst, met neon, runen en lasers." aria-selected="true"><span class="skin-stip" aria-hidden="true"></span>Klassiek</button>
+          <button type="button" role="tab" class="skin-knop sk-neonburcht" data-beeld="shots/nl-skin-neonburcht.webp?v=c3052b59" data-zin="Neonburcht: glanzend en kleurrijk, zoals speelgoed uit een sterrenstelsel." aria-selected="false"><span class="skin-stip" aria-hidden="true"></span>Neonburcht</button>
+          <button type="button" role="tab" class="skin-knop sk-aluminium" data-beeld="shots/nl-skin-aluminium.webp?v=4b5bf50f" data-zin="Aluminium: strak, licht en rustig. Zilverwit met één blauwe kleur." aria-selected="false"><span class="skin-stip" aria-hidden="true"></span>Aluminium</button>
+          <button type="button" role="tab" class="skin-knop sk-zonnig" data-beeld="shots/nl-skin-zonnig.webp?v=e3944d36" data-zin="Zonnig: zwarte inkttekeningen op felgeel, vrolijk en duidelijk." aria-selected="false"><span class="skin-stip" aria-hidden="true"></span>Zonnig</button>
+          <button type="button" role="tab" class="skin-knop sk-glas" data-beeld="shots/nl-skin-glas.webp?v=752c51cd" data-zin="Glas: donkere modus met kaarten van glas en zachte, zwevende lichtjes." aria-selected="false"><span class="skin-stip" aria-hidden="true"></span>Glas</button>
+          <button type="button" role="tab" class="skin-knop sk-vanilla" data-beeld="shots/nl-skin-vanilla.webp?v=83aec5d2" data-zin="Vanilla: rustige pentekeningen op crèmekleurig papier." aria-selected="false"><span class="skin-stip" aria-hidden="true"></span>Vanilla</button>
+        </div>
+        <figure class="skin-beeld"><img src="shots/nl-skin-klassiek.webp?v=ca03b1ff" alt="Zes skins, één LANcelot: Klassiek" width="1200" height="750" loading="lazy" decoding="async"><figcaption data-skin-zin>Klassiek: een burcht uit de toekomst, met neon, runen en lasers.</figcaption></figure>
+      </div>
+      <h3 class="sub">Leerlingen kiezen hun eigen wereld</h3>
+      <p class="intro">Op hun eigen Chromebook of gsm kiest elke leerling een thema. Het bord houdt jouw skin, de leerling ziet LANcelot in zijn eigen wereld. LANcelot onthoudt het op naam.</p>
+      <div class="galerij themas">
+        <figure><img src="shots/nl-thema-drakenvulkaan.webp?v=d4175f68" alt="Drakenvulkaan" width="800" height="450" loading="lazy" decoding="async"><figcaption>Drakenvulkaan</figcaption></figure>
+        <figure><img src="shots/nl-thema-onderwater.webp?v=fa0db7c2" alt="Onderwaterburcht" width="800" height="450" loading="lazy" decoding="async"><figcaption>Onderwaterburcht</figcaption></figure>
+        <figure><img src="shots/nl-thema-ruimte.webp?v=d346c298" alt="Ruimtestation Camelot" width="800" height="450" loading="lazy" decoding="async"><figcaption>Ruimtestation Camelot</figcaption></figure>
+        <figure><img src="shots/nl-thema-pixel.webp?v=06aa7ea9" alt="Pixelrijk" width="800" height="450" loading="lazy" decoding="async"><figcaption>Pixelrijk</figcaption></figure>
+        <figure><img src="shots/nl-thema-toverbos.webp?v=c883536a" alt="Toverbos bij nacht" width="800" height="450" loading="lazy" decoding="async"><figcaption>Toverbos bij nacht</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="blok" id="les">
+      <h2 class="titel">Tijdens de les zie je alles</h2>
+      <p class="intro">Live geeft elke leerling een kaartje: met welke taak bezig, bij welke vraag en hoe lang al. De kleur zegt meteen wie jou nodig heeft. Tik op een kaartje en je helpt, geeft een tip of zet de volgende taak klaar.</p>
+      <div class="lesgalerij">
+        <figure class="groot"><img src="shots/nl-les-live.webp?v=07d8b4e9" alt="Live: rood vraagt hulp, oranje zit buiten LANcelot, goud zit lang op één vraag of op slot, groen is klaar" width="1200" height="750" loading="lazy" decoding="async"><figcaption>Live: rood vraagt hulp, oranje zit buiten LANcelot, goud zit lang op één vraag of op slot, groen is klaar</figcaption></figure>
+        <figure><img src="shots/nl-les-dagplanning.webp?v=47eec107" alt="Je dagplanning op het bord, met het doel van elke les" width="1200" height="675" loading="lazy" decoding="async"><figcaption>Je dagplanning op het bord, met het doel van elke les</figcaption></figure>
+      </div>
+      <ul class="vinken twee"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Hulpknop.</strong> Een leerling vraagt stil hulp vanaf zijn eigen toestel. Jij ziet de wachtrij in volgorde, de klas ziet niets.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Tip of extra tijd.</strong> Stuur één leerling een korte tip, geef extra minuten of open een toets opnieuw.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Dagplanning.</strong> Wat er vandaag op het programma staat, per lesuur, met het doel en de onderdelen van elke les.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Voorlezen.</strong> Vragen worden voorgelezen, voor één leerling of voor iedereen, en ook trager als dat helpt.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Pauze voor alle schermen.</strong> Eén knop en elk scherm van de klas staat stil. Iedereen kijkt naar jou.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Twee schermen.</strong> Koppel de pc op je bureau aan het bord. Wat je op het ene doet, zie je op het andere.</span></li></ul>
+    </section>
+
+    <section class="blok" id="chromebooks">
+      <h2 class="titel">De Chromebooks van je klas in de hand</h2>
+      <p class="intro">Met de LANcelot-extensie voor Chromebooks zie je van op het bord wie waar zit en breng je de klas met één tik terug bij de les.</p>
+      <figure class="breed-beeld"><img src="shots/nl-les-schermen.webp?v=61922a44" alt="Schermen: alle Chromebooks klein op één scherm. Tijdens een toets blijven ze wazig tot je zelf kijkt." width="1200" height="810" loading="lazy" decoding="async"><figcaption>Schermen: alle Chromebooks klein op één scherm. Tijdens een toets blijven ze wazig tot je zelf kijkt.</figcaption></figure>
+      <ul class="cb-kaarten"><li><h3>Wie zit waar</h3><p>Wie op een andere site zit, verschijnt op het bord met de site die openstaat.</p></li><li><h3>Iedereen terug</h3><p>Eén tik en elke Chromebook gaat terug naar LANcelot. Of open een link bij iedereen.</p></li><li><h3>Vastzetten</h3><p>Alleen LANcelot mag nog open, plus de sites die jij toelaat. Leerlingen bij een andere leerkracht laat je vrij.</p></li><li><h3>Kijk naar het bord</h3><p>Alle schermen tonen even een rustig beeld of een zin van jou.</p></li><li><h3>Schermen</h3><p>Bekijk alle Chromebooks klein, of één groot op het bord.</p></li><li><h3>Mijn scherm sturen</h3><p>Jouw scherm verschijnt op elke Chromebook, tot je stopt.</p></li><li><h3>Wazig tijdens een toets</h3><p>Wie een toets maakt, blijft wazig in het overzicht. Niemand kijkt zomaar mee.</p></li><li><h3>Surfgeschiedenis</h3><p>Wie welke site opende, per dag, op de pc van je klas. Jij kiest hoelang het blijft.</p></li></ul>
+      <p class="noot cb-noot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>De extensie zet de ICT-verantwoordelijke van je school klaar op de Chromebooks van de leerlingen. LANcelot volgt een Chromebook alleen op school, op het netwerk van de klas. Schermbeelden komen enkel door zolang jij kijkt en worden nooit bewaard.</span></p>
     </section>
 
     <section class="blok" id="spellen">
@@ -172,11 +216,26 @@
       <h2 class="titel">Werken met AI</h2>
       <p class="intro">Geef een onderwerp en het leerjaar, of sleep een foto van je bordboek erbij. De AI maakt een quiz, een oefenblad, een toets of een hele reeks per les. Jij kijkt na, past aan en speelt.</p>
       <div class="galerij drie">
-        <figure><img src="shots/nl-ai-maker.webp?v=349f4050" alt="Onderwerp en leerjaar kiezen, en de opdracht kopiëren" width="1000" height="760" loading="lazy" decoding="async"><figcaption>Onderwerp en leerjaar kiezen, en de opdracht kopiëren</figcaption></figure>
-        <figure><img src="shots/nl-ai-reeks.webp?v=929ebdf1" alt="Een reeks per les voor een heel hoofdstuk" width="800" height="670" loading="lazy" decoding="async"><figcaption>Een reeks per les voor een heel hoofdstuk</figcaption></figure>
+        <figure><img src="shots/nl-ai-maker.webp?v=37f4ae2c" alt="Onderwerp en leerjaar kiezen, en de opdracht kopiëren" width="1000" height="760" loading="lazy" decoding="async"><figcaption>Onderwerp en leerjaar kiezen, en de opdracht kopiëren</figcaption></figure>
+        <figure><img src="shots/nl-ai-reeks.webp?v=cfb63f5b" alt="Een reeks per les voor een heel hoofdstuk" width="800" height="670" loading="lazy" decoding="async"><figcaption>Een reeks per les voor een heel hoofdstuk</figcaption></figure>
         <figure><img src="shots/nl-ai-oefenblad.webp?v=f58de0b4" alt="Een oefenblad, klaar om te printen" width="800" height="880" loading="lazy" decoding="async"><figcaption>Een oefenblad, klaar om te printen</figcaption></figure>
       </div>
-      <ul class="vinken twee"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Quiz: vragen met uitleg, meteen speelbaar in de Arena.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Oefenblad: op drie niveaus, live in de klas of geprint met verbeterblad.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reeks per les: kies je vak en lessen, LANcelot maakt per les een quiz en een oefenblad.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Toets: laat de AI er een maken, of sleep je eigen toets op papier erin en hij wordt digitaal. Daarna werk je hem af met knoppen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Werkt met Gemini, ChatGPT of Claude: LANcelot kopieert de opdracht, jij plakt het antwoord terug. Of vul je eigen sleutel in en alles gebeurt met één klik.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Alleen het maken met AI heeft internet nodig. Spelen loopt over het klasnetwerk.</span></li></ul>
+      <ul class="vinken twee"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Quiz: vragen met uitleg, meteen speelbaar in de Arena.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Oefenblad: op drie niveaus, live in de klas of geprint met verbeterblad.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reeks per les: kies je vak en lessen, LANcelot maakt per les een quiz en een oefenblad.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Toets: laat de AI er een maken, of sleep je eigen toets op papier erin en hij wordt digitaal. Daarna werk je hem af met knoppen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Werkt met Gemini, ChatGPT of Claude: LANcelot kopieert de opdracht, jij plakt het antwoord terug. Of vul je eigen sleutel in en alles gebeurt met één klik.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Het maken met AI gebruikt internet. Spelen loopt over het klasnetwerk.</span></li></ul>
+    </section>
+
+    <section class="blok duo" id="connector">
+      <div>
+        <h2 class="titel">Je AI-assistent werkt mee</h2>
+        <p class="intro">Met de connector werkt Claude, of een andere AI-assistent die connectoren ondersteunt, rechtstreeks met LANcelot. Eén vraag vervangt tientallen klikken.</p>
+        <ul class="vinken"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Toetsen maken en aanpassen, taken geven, resultaten lezen, je weekplanning vullen en een herkansing klaarzetten.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Staat standaard uit en mag eerst alleen lezen. Klaarzetten zet jij zelf aan.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Jij maakt de sleutel en trekt hem in wanneer je wil. Alles wat de assistent doet, staat in een logboek.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Niets wordt ooit verwijderd: een taak intrekken sluit ze af, het werk van de leerlingen blijft.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>De connector gebruikt internet. Wat je assistent leest, ook namen en resultaten, gaat naar de AI-dienst die jij gebruikt.</span></li></ul>
+      </div>
+      <div class="chat" role="img" aria-label="Zo werkt het">
+        <p class="chat-kop">Zo werkt het</p>
+        <div class="chat-lk"><p>Maak van deze toets op papier een toets in LANcelot en geef hem morgen om 8.30 uur aan de hele klas.</p></div>
+        <div class="chat-ai"><span class="chat-tool">LANcelot · toets bewaren · taak geven</span><p>Klaar. De toets ‘Breuken’ staat in je toetsen met 14 vragen. Morgen om 8.30 uur verschijnt hij bij 12 leerlingen, met voorlezen aan.</p></div>
+        <div class="chat-lk"><p>Hoe deed de klas het op de toets van vrijdag?</p></div>
+        <div class="chat-ai"><span class="chat-tool">LANcelot · resultaten</span><p>Gemiddeld 7,4 op 10. Drie leerlingen halen minder dan de helft bij ‘breuken vergelijken’. Zal ik voor hen een herhalingsblad klaarzetten?</p></div>
+      </div>
     </section>
 
     <section class="blok" id="niveaus">
@@ -191,9 +250,9 @@
 
     <section class="blok" id="opvolgen">
       <h2 class="titel">Opvolgen, zorg en punten</h2>
-      <p class="intro">Mijn klas opent op Opvolgen: elke leerling naast elke taak en toets. Op het startscherm zie je wat vandaag klaarstaat en wat je nog moet verbeteren.</p>
+      <p class="intro">Achter de deur Opvolgen staat elke leerling naast elke taak en toets. Op het startscherm zie je wat vandaag klaarstaat en wat je nog moet verbeteren.</p>
       <ul class="hallen drie">
-        <li class="hal"><img src="img/spellen/resultaten.webp?v=f857b260" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Eén overzicht</h3><p>Per leerling zie je meteen wat af is, wat nog bezig is en wat niet lukte. Wie afwezig was of het vak niet volgt, telt niet mee.</p></li>
+        <li class="hal"><img src="img/spellen/resultaten.webp?v=f857b260" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Eén overzicht</h3><p>Per leerling zie je meteen wat af is, wat nog bezig is en wat niet lukte. Een weekrapport per leerling maak je met één knop.</p></li>
         <li class="hal"><img src="img/spellen/toren.webp?v=38ec90cb" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Zorgoverzicht</h3><p>Wie het meest aandacht vraagt, staat bovenaan. Je ziet welke doelen de hele klas opnieuw moet zien, wie naar de instructietafel moet en welke denkfouten vaak terugkomen.</p></li>
         <li class="hal"><img src="img/spellen/taken.webp?v=17b9198e" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Taken per leerling</h3><p>Geef een quiz, oefenblad of toets aan één leerling, een groepje of de klas, elk op zijn niveau. Meteen, bij het begin van de les of op een dag en uur die jij kiest.</p></li>
         <li class="hal"><img src="img/spellen/zegelrol.webp?v=8ae9c29d" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>Punten en herkansing</h3><p>De punten van toetsen komen vanzelf in een puntenlijst, op 10, 20 of 100, klaar voor je rapport. Een herkansing geef je met één knop, en jij kiest wat telt.</p></li>
@@ -209,23 +268,23 @@
         <figure class="groot"><img src="shots/nl-toets-blad.webp?v=865a5b00" alt="Een eigen blad: kleuren, tekenen op stippen en cijferen in een rooster" width="1200" height="772" loading="lazy" decoding="async"><figcaption>Een eigen blad: kleuren, tekenen op stippen en cijferen in een rooster</figcaption></figure>
         <div class="stroken">
           <figure><img src="shots/nl-toets-markeren.webp?v=e7bae81c" alt="Aanduiden in een tekst, met twee kleuren" width="800" height="339" loading="lazy" decoding="async"><figcaption>Aanduiden in een tekst, met twee kleuren</figcaption></figure>
-          <figure><img src="shots/nl-toets-groeperen.webp?v=3dfde818" alt="Groeperen: wat hoort bij elkaar?" width="800" height="530" loading="lazy" decoding="async"><figcaption>Groeperen: wat hoort bij elkaar?</figcaption></figure>
+          <figure><img src="shots/nl-toets-groeperen.webp?v=4f747c48" alt="Groeperen: wat hoort bij elkaar?" width="800" height="530" loading="lazy" decoding="async"><figcaption>Groeperen: wat hoort bij elkaar?</figcaption></figure>
           <figure><img src="shots/nl-toets-getallenas.webp?v=421adaf6" alt="Een getal plaatsen op de getallenas" width="800" height="253" loading="lazy" decoding="async"><figcaption>Een getal plaatsen op de getallenas</figcaption></figure>
         </div>
       </div>
-      <ul class="vinken twee"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Meerkeuze, juist of fout, invullen, verbinden, ordenen, sorteren, groeperen, aanduiden in een tekst en dictee.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ook voor wiskunde: tekenen op een rooster, meten met een gradenboog, veelhoeken en rekenroosters die vanzelf nagekeken worden.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Voorlezen per vraag of per leerling, ook trager, en luistervragen met je eigen geluidsfragment.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Probeer de toets eerst zelf zoals een leerling, en kijk live mee terwijl de klas werkt.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Na het verbeteren komt er per leerling een pdf in je lesmap. Wil je, dan gaat die vanzelf per mail naar een zorgbegeleider of de ouders, via je eigen mailbox.</span></li></ul>
+      <ul class="vinken twee"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Meerkeuze, juist of fout, invullen, verbinden, ordenen, sorteren, groeperen, aanduiden in een tekst en dictee.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Ook voor wiskunde: tekenen op een rooster, meten met een gradenboog, veelhoeken en rekenroosters die vanzelf nagekeken worden.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Voorlezen per vraag of per leerling, ook trager, en luistervragen met je eigen geluidsfragment.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Beveiligd afnemen: volledig scherm, en wie de toets verlaat, staat op slot tot jij hem weer opent.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Een einddatum en een tijdslimiet als je wil, per leerling aan te passen. Een herkansing geef je met één klik.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Na het verbeteren komt er per leerling een pdf in je lesmap, en elke toets in een archief per schooljaar. Wil je, dan gaat de pdf per mail naar een zorgbegeleider of de ouders, via je eigen mailbox.</span></li></ul>
     </section>
 
     <section class="blok" id="klastools">
       <h2 class="titel">Klastools voor elke dag</h2>
       <p class="intro">Alles wat je in de klas nodig hebt, groot op het bord en met je eigen klaslijst.</p>
       <div class="galerij drie">
-        <figure><img src="shots/nl-kt-lot.webp?v=739412b5" alt="Leerling kiezen met het rad" width="960" height="540" loading="lazy" decoding="async"><figcaption>Leerling kiezen met het rad</figcaption></figure>
-        <figure><img src="shots/nl-kt-banieren.webp?v=5e530948" alt="Groepjes in één klik" width="960" height="540" loading="lazy" decoding="async"><figcaption>Groepjes in één klik</figcaption></figure>
-        <figure><img src="shots/nl-kt-zandloper.webp?v=9b2cd6f9" alt="Timer met zandloper" width="960" height="540" loading="lazy" decoding="async"><figcaption>Timer met zandloper</figcaption></figure>
-        <figure><img src="shots/nl-kt-runensteen.webp?v=f868b123" alt="Dobbelstenen" width="960" height="540" loading="lazy" decoding="async"><figcaption>Dobbelstenen</figcaption></figure>
-        <figure><img src="shots/nl-kt-indeling.webp?v=3d6003bb" alt="Klasindeling" width="960" height="540" loading="lazy" decoding="async"><figcaption>Klasindeling</figcaption></figure>
-        <figure><img src="shots/nl-kt-wachtlijst.webp?v=2ec819e7" alt="Klastaken die elke week doorschuiven" width="960" height="540" loading="lazy" decoding="async"><figcaption>Klastaken die elke week doorschuiven</figcaption></figure>
+        <figure><img src="shots/nl-kt-lot.webp?v=72e27ed9" alt="Leerling kiezen met het rad" width="960" height="540" loading="lazy" decoding="async"><figcaption>Leerling kiezen met het rad</figcaption></figure>
+        <figure><img src="shots/nl-kt-banieren.webp?v=1ff759f4" alt="Groepjes in één klik" width="960" height="540" loading="lazy" decoding="async"><figcaption>Groepjes in één klik</figcaption></figure>
+        <figure><img src="shots/nl-kt-zandloper.webp?v=8c5088ff" alt="Timer met zandloper" width="960" height="540" loading="lazy" decoding="async"><figcaption>Timer met zandloper</figcaption></figure>
+        <figure><img src="shots/nl-kt-runensteen.webp?v=0b17e701" alt="Dobbelstenen" width="960" height="540" loading="lazy" decoding="async"><figcaption>Dobbelstenen</figcaption></figure>
+        <figure><img src="shots/nl-kt-indeling.webp?v=dad5c307" alt="Klasindeling" width="960" height="540" loading="lazy" decoding="async"><figcaption>Klasindeling</figcaption></figure>
+        <figure><img src="shots/nl-kt-wachtlijst.webp?v=4f8a50b7" alt="Klastaken die elke week doorschuiven" width="960" height="540" loading="lazy" decoding="async"><figcaption>Klastaken die elke week doorschuiven</figcaption></figure>
       </div>
     </section>
 
@@ -242,7 +301,7 @@
     <section class="blok duo" id="privacy">
       <div>
         <h2 class="titel">Leerlinggegevens blijven in je klas</h2>
-        <ul class="vinken"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>LANcelot draait op je eigen pc. Er is geen cloud van LANcelot en geen account voor leerlingen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Namen, antwoorden en resultaten staan in een map op die pc. Jij beslist wat ermee gebeurt.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Geen reclame en geen tracking.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Wil je AI gebruiken, dan gaat enkel je opdracht (onderwerp of lesmateriaal) naar de AI die jij kiest. Geen leerlingnamen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mijn lesmap en toetsen mailen zet je zelf aan. Dan gaan je lesmap via je eigen OneDrive of Google Drive en de mails via je eigen mailbox. Dat gebruikt internet.</span></li></ul>
+        <ul class="vinken"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>LANcelot draait op je eigen pc. Er is geen cloud van LANcelot en geen account voor leerlingen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Namen, antwoorden en resultaten staan in een map op die pc. Jij beslist wat ermee gebeurt.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Geen reclame en geen tracking.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Maak je iets met AI, dan gaat enkel je opdracht (onderwerp of lesmateriaal) naar de AI die jij kiest. Geen leerlingnamen.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mijn lesmap, toetsen mailen en de connector zet je zelf aan. Je lesmap gaat via je eigen OneDrive of Google Drive, de mails via je eigen mailbox. Dat gebruikt internet.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>De Chromebook-extensie meldt alleen aan de pc van je klas welke sites openstaan. De surfgeschiedenis blijft op die pc.</span></li></ul>
       </div>
       <div>
         <h2 class="titel">Werkt op wat je klas al heeft</h2>
@@ -280,10 +339,13 @@
       <div class="faq">
         <details><summary>Wanneer kan ik LANcelot gebruiken?</summary><p>LANcelot is binnenkort beschikbaar. Op deze website lees je als eerste wanneer het zover is.</p></details>
         <details><summary>Werkt LANcelot met de doelen van mijn land?</summary><p>Ja. Kies in Mijn klas de leerplandoelen van je land, zet je eigen doelen, of werk zonder doelen. Elk antwoord komt dan bij het juiste doel in je overzicht.</p></details>
-        <details><summary>Heb ik internet nodig?</summary><p>Het spelen loopt over het lokale netwerk van de school: de pc en de toestellen van de leerlingen moeten op hetzelfde netwerk zitten. Internet is alleen nodig voor wat je zelf aanzet: lesmateriaal maken met AI, Mijn lesmap via OneDrive of Google Drive en toetsen mailen.</p></details>
+        <details><summary>Heb ik internet nodig?</summary><p>Het spelen loopt over het lokale netwerk van de school: de pc en de toestellen van de leerlingen moeten op hetzelfde netwerk zitten. Internet is alleen nodig voor wat je zelf aanzet: lesmateriaal maken met AI, Mijn lesmap via OneDrive of Google Drive, toetsen mailen en de connector voor je AI-assistent.</p></details>
         <details><summary>Kan ik thuis voorbereiden en op meer dan één pc werken?</summary><p>Ja. Koppel Mijn lesmap aan je OneDrive of Google Drive, thuis en op de pc in de klas. Quizzen, toetsen, taken en resultaten staan dan op beide pc's, en een taak die je thuis plant, staat de volgende ochtend klaar op het bord.</p></details>
         <details><summary>Moeten leerlingen een account maken?</summary><p>Nee. Ze vullen hun naam in en spelen. LANcelot onthoudt hun ridder en resultaten op de pc van de klas.</p></details>
         <details><summary>Hoeveel leerlingen kunnen meespelen?</summary><p>Er is geen limiet. Een hele klas van dertig speelt vlot mee, op Chromebooks, tablets en gsm's door elkaar.</p></details>
+        <details><summary>Werkt LANcelot met de Chromebooks van onze school?</summary><p>Ja. Leerlingen spelen gewoon in de browser. Met de LANcelot-extensie, die de ICT-verantwoordelijke via de beheerconsole van de school installeert, zie je ook wie op een andere site zit, zet je de Chromebooks vast en bekijk je de schermen.</p></details>
+        <details><summary>Kan ik het uiterlijk van LANcelot veranderen?</summary><p>Ja. Kies een van de zes skins bij Instellingen. Leerlingen kiezen op hun eigen toestel bovendien een eigen thema, het bord houdt jouw skin.</p></details>
+        <details><summary>Werkt LANcelot met Claude of een andere AI-assistent?</summary><p>Ja, via de connector bij Instellingen. Die staat standaard uit, mag eerst alleen lezen en gebruikt internet. Jij maakt de sleutel en kan hem altijd intrekken.</p></details>
         <details><summary>Wat heb ik nodig?</summary><p>Een Windows-pc (meestal die van het digibord), het netwerk van de school en toestellen met een browser voor de leerlingen.</p></details>
         <details><summary>Kan ik mijn eigen lesstof gebruiken?</summary><p>Zeker. Maak quizzen zelf, laat de AI ze maken uit je eigen bordboek of pdf, en orden alles in mappen per vak en les.</p></details>
       </div>
@@ -320,6 +382,16 @@
       f.src = v.getAttribute('data-src'); f.controls = true; f.autoplay = true; f.playsInline = true;
       f.poster = v.querySelector('img').src;
       v.innerHTML = ''; v.appendChild(f);
+    });
+  });
+  // Skins: één beeld tegelijk, de andere laden pas als je erop tikt.
+  document.querySelectorAll('[data-skins]').forEach(function (k) {
+    var img = k.querySelector('.skin-beeld img'), zin = k.querySelector('[data-skin-zin]');
+    k.querySelectorAll('.skin-knop').forEach(function (b) {
+      b.addEventListener('click', function () {
+        k.querySelectorAll('.skin-knop').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        img.src = b.getAttribute('data-beeld'); img.alt = b.textContent; zin.textContent = b.getAttribute('data-zin');
+      });
     });
   });
   document.querySelectorAll('.talen-lijst a, .voet-talen a').forEach(function (a) {

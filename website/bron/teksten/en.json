@@ -2,7 +2,7 @@
   "taalNaam": "English",
   "taalWenk": "This page is also available in English →",
   "titel": "LANcelot · Quizzes, polls and class games on your own classroom network",
-  "omschrijving": "Classroom app for teachers: live quizzes, polls, {n} games, AI worksheets and tests. Runs on the PC in your classroom, students join in their browser.",
+  "omschrijving": "Classroom app for teachers: live quizzes, polls, {n} games, AI worksheets, tests, Live during the lesson and Chromebooks under control. Runs on the PC in your classroom, students join in the browser.",
   "nav": {
     "hallen": "What's inside",
     "spellen": "Games",
@@ -11,7 +11,11 @@
     "toetsen": "Tests",
     "privacy": "Privacy",
     "faq": "FAQ",
-    "download": "Coming soon"
+    "download": "Coming soon",
+    "indeling": "Layout",
+    "skins": "Skins",
+    "les": "In class",
+    "chromebooks": "Chromebooks"
   },
   "hero": {
     "kicker": "Made by a teacher, for the classroom",
@@ -59,37 +63,33 @@
   },
   "schermen": {
     "titel": "Real screens from LANcelot",
-    "bord": "The board: everything starts from five halls",
+    "bord": "The board: four doors, in the order of your day",
     "gsm": "The student screen"
   },
   "hallen": {
-    "titel": "Five halls, one way of working",
-    "tekst": "Every part has an icon and one sentence of explanation. Know one hall and you know them all.",
+    "titel": "Four doors, in the order of your day",
+    "tekst": "You prepare, you teach, you follow up and you manage your class. Behind each door everything is in one place, with an icon and one sentence of explanation.",
+    "balk": "Every screen has the same bar at the top: the four doors, Settings, Pause for all screens, Names, the QR code and sound. Search for a student or a test straight away.",
     "lijst": [
       {
-        "id": "arena",
-        "naam": "Play",
-        "tekst": "Practise through play with your own quizzes: quick quizzes, duels, team games and adventures."
-      },
-      {
-        "id": "ronde-tafel",
-        "naam": "Poll",
-        "tekst": "Ask the whole class: polls, statements, word clouds, open questions and circle time."
-      },
-      {
         "id": "smidse",
-        "naam": "Create",
-        "tekst": "Make quizzes, worksheets and tests, with AI or by hand. Play them live or print them with an answer key."
+        "naam": "Prepare",
+        "tekst": "Make quizzes, worksheets and tests, with AI or yourself. A series per lesson, and tasks ready to go."
       },
       {
-        "id": "wapenkamer",
-        "naam": "Class tools",
-        "tekst": "On the board: pick a student, groups, timer, noise meter, traffic light, dice, class jobs and seating plan."
+        "id": "les",
+        "naam": "Lesson",
+        "tekst": "Live, Screens, today's plan, games, polls and the class tools."
       },
       {
-        "id": "burcht",
-        "naam": "My class",
-        "tekst": "Follow your class: tasks and tests per student, marks, support and your country's standards."
+        "id": "resultaten",
+        "naam": "Follow-up",
+        "tekst": "Marking, results, support, goals, reading, reports and a letter for home."
+      },
+      {
+        "id": "mijn-klas",
+        "naam": "Class",
+        "tekst": "Your class list, levels per subject, more than one class and emailing tests."
       }
     ]
   },
@@ -135,7 +135,7 @@
       "Series per lesson: choose your subject and lessons, LANcelot makes a quiz and a worksheet for each lesson.",
       "Test: let the AI make one, or drop in your own paper test and it becomes digital. Then you finish it with buttons.",
       "Works with Gemini, ChatGPT or Claude: LANcelot copies the prompt, you paste the answer back. Or enter your own key and everything happens in one click.",
-      "Only creating with AI needs internet. Playing runs over the classroom network."
+      "Creating with AI uses the internet. Playing runs over the classroom network."
     ],
     "beelden": {
       "maker": "Choose topic and grade, then copy the prompt",
@@ -163,12 +163,12 @@
   },
   "opvolgen": {
     "titel": "Follow-up, support and marks",
-    "tekst": "My class opens on Follow-up: every student next to every task and test. The home screen shows what is ready for today and what you still need to mark.",
+    "tekst": "Behind the Follow-up door every student sits next to every task and test. The home screen shows what is ready for today and what you still need to mark.",
     "lijst": [
       {
         "id": "overzicht",
         "naam": "One overview",
-        "tekst": "For each student you see at once what is finished, what is still in progress and what went wrong. Anyone who was absent or doesn't take the subject doesn't count."
+        "tekst": "For every student you see at once what is finished, what is still in progress and what did not work out. A weekly report per student takes one click."
       },
       {
         "id": "zorg",
@@ -202,10 +202,11 @@
     "tekst": "Build your test with buttons, no code. Students take it on their device or on paper. LANcelot marks what it can, you check the rest and the marks appear in your overview straight away.",
     "lijst": [
       "Multiple choice, true or false, fill in, matching, ordering, sorting, grouping, highlighting in a text and dictation.",
-      "Maths too: drawing on a grid, measuring with a protractor, polygons and calculation grids that mark themselves.",
-      "Read aloud per question or per student, slower if needed, and listening questions with your own audio clip.",
-      "Try the test yourself as a student first, and watch live while the class works.",
-      "After marking, each student gets a PDF in your lesson folder. If you like, it is emailed automatically to a support teacher or the parents, from your own mailbox."
+      "For maths too: drawing on a grid, measuring with a protractor, polygons and calculation grids that are marked automatically.",
+      "Read aloud per question or per student, slower too, and listening questions with your own audio clip.",
+      "Secure tests: full screen, and anyone who leaves the test is locked until you reopen it.",
+      "An end date and a time limit if you want, adjustable per student. A retake takes one click.",
+      "After marking, every student gets a PDF in your lesson folder, and every test goes into an archive per school year. If you like, the PDF is emailed to a support teacher or the parents through your own mailbox."
     ],
     "beelden": {
       "blad": "Your own sheet: colouring, drawing on dots and column sums in a grid",
@@ -255,10 +256,11 @@
     "titel": "Student data stays in your classroom",
     "lijst": [
       "LANcelot runs on your own PC. There is no LANcelot cloud and no student accounts.",
-      "Names, answers and results live in a folder on that PC. You decide what happens to them.",
+      "Names, answers and results are stored in a folder on that PC. You decide what happens to them.",
       "No ads and no tracking.",
-      "If you use AI, only your prompt (topic or lesson material) goes to the AI you choose. No student names.",
-      "You switch on My lesson folder and emailing tests yourself. Your lesson folder then goes through your own OneDrive or Google Drive and the emails through your own mailbox. That uses the internet."
+      "When you create something with AI, only your prompt (topic or lesson material) goes to the AI you choose. No student names.",
+      "You switch on My lesson folder, emailing tests and the connector yourself. Your lesson folder goes through your own OneDrive or Google Drive, the emails through your own mailbox. That uses the internet.",
+      "The Chromebook extension only tells your classroom PC which sites are open. The browsing history stays on that PC."
     ]
   },
   "toestellen": {
@@ -342,7 +344,7 @@
       },
       {
         "v": "Do I need the internet?",
-        "a": "Playing runs over the school's local network: the PC and the students' devices need to be on the same network. The internet is only needed for what you switch on yourself: creating material with AI, My lesson folder through OneDrive or Google Drive, and emailing tests."
+        "a": "Playing runs over the school's local network: the PC and the students' devices need to be on the same network. The internet is only needed for what you switch on yourself: creating material with AI, My lesson folder through OneDrive or Google Drive, emailing tests and the connector for your AI assistant."
       },
       {
         "v": "Can I prepare at home and use more than one PC?",
@@ -355,6 +357,18 @@
       {
         "v": "How many students can play?",
         "a": "There is no limit. A whole class of thirty plays smoothly, on Chromebooks, tablets and phones mixed."
+      },
+      {
+        "v": "Does LANcelot work with our school's Chromebooks?",
+        "a": "Yes. Students simply play in the browser. With the LANcelot extension, which your IT coordinator installs through the school's admin console, you also see who is on another site, lock the Chromebooks and view their screens."
+      },
+      {
+        "v": "Can I change how LANcelot looks?",
+        "a": "Yes. Choose one of the six skins in Settings. Students can also pick their own theme on their own device; the board keeps your skin."
+      },
+      {
+        "v": "Does LANcelot work with Claude or another AI assistant?",
+        "a": "Yes, through the connector in Settings. It is off by default, read-only at first and uses the internet. You create the key and can revoke it at any time."
       },
       {
         "v": "What do I need?",
@@ -371,5 +385,173 @@
     "rechten": "© 2026 Jorn Duthoo. All rights reserved.",
     "taal": "Language",
     "contact": "Questions or interested? Email"
+  },
+  "skins": {
+    "titel": "Six skins, one LANcelot",
+    "tekst": "Choose the look that suits your class in Settings. A skin changes everything: the home screen, the icons, the buttons, the class tools and your students' screens. Switch any time, in one click.",
+    "lijst": [
+      {
+        "id": "klassiek",
+        "naam": "Classic",
+        "tekst": "Classic: a castle from the future, with neon, runes and lasers."
+      },
+      {
+        "id": "neonburcht",
+        "naam": "Neon Castle",
+        "tekst": "Neon Castle: glossy and colourful, like toys from another galaxy."
+      },
+      {
+        "id": "aluminium",
+        "naam": "Aluminium",
+        "tekst": "Aluminium: clean, light and calm. Silver white with a single blue."
+      },
+      {
+        "id": "zonnig",
+        "naam": "Sunny",
+        "tekst": "Sunny: black ink drawings on bright yellow, cheerful and clear."
+      },
+      {
+        "id": "glas",
+        "naam": "Glass",
+        "tekst": "Glass: dark mode with glass cards and soft, floating lights."
+      },
+      {
+        "id": "vanilla",
+        "naam": "Vanilla",
+        "tekst": "Vanilla: calm pen drawings on cream paper."
+      }
+    ],
+    "themas": {
+      "titel": "Students choose their own world",
+      "tekst": "On their own Chromebook or phone, every student picks a theme. The board keeps your skin, the student sees LANcelot in their own world. LANcelot remembers it by name.",
+      "lijst": [
+        {
+          "id": "drakenvulkaan",
+          "naam": "Dragon Volcano"
+        },
+        {
+          "id": "onderwater",
+          "naam": "Underwater Castle"
+        },
+        {
+          "id": "ruimte",
+          "naam": "Space Station Camelot"
+        },
+        {
+          "id": "pixel",
+          "naam": "Pixel Kingdom"
+        },
+        {
+          "id": "toverbos",
+          "naam": "Enchanted Forest at Night"
+        }
+      ]
+    }
+  },
+  "les": {
+    "titel": "See everything during the lesson",
+    "tekst": "Live gives every student a card: which task, which question and for how long. The colour tells you at once who needs you. Tap a card to help, send a tip or set up the next task.",
+    "beelden": {
+      "live": "Live: red asks for help, orange is outside LANcelot, gold is stuck on one question or locked, green is done",
+      "dagplanning": "Today's plan on the board, with the goal of every lesson"
+    },
+    "lijst": [
+      {
+        "naam": "Help button.",
+        "tekst": "A student quietly asks for help from their own device. You see the queue in order, the class sees nothing."
+      },
+      {
+        "naam": "Tip or extra time.",
+        "tekst": "Send one student a short tip, give extra minutes or reopen a test."
+      },
+      {
+        "naam": "Today's plan.",
+        "tekst": "What is on today, lesson by lesson, with the goal and the steps of each lesson."
+      },
+      {
+        "naam": "Read aloud.",
+        "tekst": "Questions are read aloud, for one student or for everyone, and slower when that helps."
+      },
+      {
+        "naam": "Pause all screens.",
+        "tekst": "One button and every screen in the class freezes. Everyone looks at you."
+      },
+      {
+        "naam": "Two screens.",
+        "tekst": "Pair the PC on your desk with the board. What you do on one, you see on the other."
+      }
+    ]
+  },
+  "chromebooks": {
+    "titel": "Your class's Chromebooks under control",
+    "tekst": "With the LANcelot extension for Chromebooks you see from the board who is where, and bring the class back to the lesson with one tap.",
+    "beeld": "Screens: every Chromebook small on one screen. During a test they stay blurred until you choose to look.",
+    "lijst": [
+      {
+        "naam": "Who is where",
+        "tekst": "Anyone on another site appears on the board, with the site they have open."
+      },
+      {
+        "naam": "Everyone back",
+        "tekst": "One tap and every Chromebook returns to LANcelot. Or open a link for everyone."
+      },
+      {
+        "naam": "Lock",
+        "tekst": "Only LANcelot can stay open, plus the sites you allow. Students who are with another teacher are left out."
+      },
+      {
+        "naam": "Look at the board",
+        "tekst": "Every screen shows a calm picture or a sentence of yours for a moment."
+      },
+      {
+        "naam": "Screens",
+        "tekst": "See every Chromebook small, or one large on the board."
+      },
+      {
+        "naam": "Send my screen",
+        "tekst": "Your screen appears on every Chromebook until you stop."
+      },
+      {
+        "naam": "Blurred during a test",
+        "tekst": "Students taking a test stay blurred in the overview. Nobody just looks along."
+      },
+      {
+        "naam": "Browsing history",
+        "tekst": "Who opened which site, per day, on your classroom PC. You choose how long it is kept."
+      }
+    ],
+    "noot": "Your school's IT coordinator sets the extension up on the students' Chromebooks. LANcelot only follows a Chromebook at school, on the classroom network. Screen images only come through while you are watching and are never stored."
+  },
+  "connector": {
+    "titel": "Your AI assistant lends a hand",
+    "tekst": "With the connector, Claude, or another AI assistant that supports connectors, works directly with LANcelot. One question replaces dozens of clicks.",
+    "voorbeeld": "How it works",
+    "chat": [
+      {
+        "wie": "lk",
+        "tekst": "Turn this paper test into a test in LANcelot and give it to the whole class tomorrow at 8.30."
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · save test · give task",
+        "tekst": "Done. The test ‘Fractions’ is in your tests with 14 questions. Tomorrow at 8.30 it appears for 12 students, with read aloud on."
+      },
+      {
+        "wie": "lk",
+        "tekst": "How did the class do on Friday's test?"
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · results",
+        "tekst": "An average of 7.4 out of 10. Three students score less than half on ‘comparing fractions’. Shall I set up a review worksheet for them?"
+      }
+    ],
+    "lijst": [
+      "Make and edit tests, give tasks, read results, fill in your weekly plan and set up a retake.",
+      "Off by default, and read-only at first. You switch on setting things up yourself.",
+      "You create the key and revoke it whenever you like. Everything the assistant does is kept in a log.",
+      "Nothing is ever deleted: withdrawing a task closes it, the students' work stays.",
+      "The connector uses the internet. What your assistant reads, names and results included, goes to the AI service you use."
+    ]
   }
 }

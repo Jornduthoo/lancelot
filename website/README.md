@@ -9,7 +9,10 @@ een bezoeker laadt per taal zo'n 1,5 MB, de beelden pas als hij ernaar scrolt).
 - `bron/bouw.js` maakt `site/` opnieuw: `node website/bron/bouw.js`. De spellen (naam, uitleg, icoon) komen
   rechtstreeks uit de app: `public/host.html` en de vertalingen in `lang/`. Een nieuw spel staat na een nieuwe
   bouw dus vanzelf op de site. Spellen in `nietOpSite` (`bron/site.json`) blijven weg.
-- `bron/schermen.js` maakt de schermafbeeldingen in elke taal opnieuw: het start zelf LANcelot (Store-modus) met de demoklas en toetsen uit `bron/demo.json`.
+- `bron/schermen.js` maakt de schermafbeeldingen in elke taal opnieuw: het start zelf LANcelot (Store-modus) met de demoklas, toetsen en de dagplanning uit `bron/demo.json`.
+  Sinds december 2026 ook het startscherm in elke skin (`skin-*`), de vijf leerlingthema's op een Chromebook (`thema-*`, via het netwerkadres want de pc zelf krijgt nooit een leerlingthema)
+  en een les in volle gang (`les-live`, `les-schermen`, `les-dagplanning`): twaalf nagebootste Chromebooks met de extensie, en Live met taken en hulpvragen.
+  Eén deel opnieuw: `ALLEEN="les skins themas" node website/bron/schermen.js` (delen: `start`, `les`, `skins`, `themas`); één taal: `TALEN=nl`.
 - `bron/spelbeelden.js <id>...` maakt de beelden van een spelpagina (bord, Chromebook, gsm) met proefleerlingen en de demoquiz uit `bron/demo.json`.
 - `bron/site.json`: het adres van de site (voor Google). `store.live` op `true` zet overal de knop naar de Microsoft Store (pas doen als de app echt te koop is), daarna opnieuw bouwen.
 

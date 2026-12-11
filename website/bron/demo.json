@@ -248,7 +248,43 @@
         "Les 2 - Ridders | page, schildknaap, ridderslag",
         "Les 3 - Kloosters | monniken, abdij, boeken overschrijven"
       ]
-    }
+    },
+    "dag": [
+      {
+        "titel": "Breuken vergelijken",
+        "doel": "Ik kan breuken met een verschillende noemer vergelijken.",
+        "onderdelen": [
+          {
+            "titel": "Instructie aan de instructietafel"
+          },
+          {
+            "titel": "Oefenblad op niveau"
+          },
+          {
+            "titel": "Quiz in de Arena"
+          }
+        ]
+      },
+      {
+        "titel": "Een verslag schrijven",
+        "doel": "Ik schrijf een verslag met een duidelijke opbouw."
+      },
+      {
+        "titel": "Werkwoorden in de verleden tijd"
+      },
+      {
+        "titel": "Leesmoment: kastelen"
+      },
+      {
+        "titel": "Het leven in een burcht",
+        "doel": "Ik ken de delen van een middeleeuwse burcht."
+      }
+    ],
+    "web": {
+      "titel": "Kastelen in Vlaanderen",
+      "tekst": "Het Gravensteen in Gent is een burcht uit de middeleeuwen. Graaf Filips van de Elzas liet hem in 1180 bouwen."
+    },
+    "blad_live": "Breuken vergelijken"
   },
   "en": {
     "klas": "Year 6",
@@ -485,7 +521,43 @@
         "Lesson 2 - Knights | page, squire, knighting",
         "Lesson 3 - Monasteries | monks, abbeys, copying books"
       ]
-    }
+    },
+    "dag": [
+      {
+        "titel": "Comparing fractions",
+        "doel": "I can compare fractions with different denominators.",
+        "onderdelen": [
+          {
+            "titel": "Instruction at the teaching table"
+          },
+          {
+            "titel": "Worksheet at my level"
+          },
+          {
+            "titel": "Quiz in the Arena"
+          }
+        ]
+      },
+      {
+        "titel": "Writing a report",
+        "doel": "I write a report with a clear structure."
+      },
+      {
+        "titel": "Past tense verbs"
+      },
+      {
+        "titel": "Reading time: castles"
+      },
+      {
+        "titel": "Life in a castle",
+        "doel": "I know the parts of a medieval castle."
+      }
+    ],
+    "web": {
+      "titel": "Castles of Europe",
+      "tekst": "Many castles in Europe were built in the Middle Ages to protect the land around them."
+    },
+    "blad_live": "Comparing fractions"
   },
   "fr": {
     "klas": "6e A",
@@ -722,7 +794,43 @@
         "Leçon 2 - Les chevaliers | page, écuyer, adoubement",
         "Leçon 3 - Les monastères | moines, abbayes, copier les livres"
       ]
-    }
+    },
+    "dag": [
+      {
+        "titel": "Comparer des fractions",
+        "doel": "Je sais comparer des fractions de dénominateurs différents.",
+        "onderdelen": [
+          {
+            "titel": "Instruction à la table d’instruction"
+          },
+          {
+            "titel": "Fiche à mon niveau"
+          },
+          {
+            "titel": "Quiz dans l’Arène"
+          }
+        ]
+      },
+      {
+        "titel": "Écrire un compte rendu",
+        "doel": "J’écris un compte rendu bien structuré."
+      },
+      {
+        "titel": "Les verbes au passé composé"
+      },
+      {
+        "titel": "Moment de lecture : les châteaux"
+      },
+      {
+        "titel": "La vie dans un château fort",
+        "doel": "Je connais les parties d’un château fort."
+      }
+    ],
+    "web": {
+      "titel": "Châteaux forts d’Europe",
+      "tekst": "Beaucoup de châteaux forts ont été construits au Moyen Âge pour protéger les terres autour."
+    },
+    "blad_live": "Comparer des fractions"
   },
   "es": {
     "klas": "6.º B",
@@ -959,7 +1067,43 @@
         "Lección 2 - Los caballeros | paje, escudero, investidura",
         "Lección 3 - Los monasterios | monjes, abadías, copiar libros"
       ]
-    }
+    },
+    "dag": [
+      {
+        "titel": "Comparar fracciones",
+        "doel": "Sé comparar fracciones con distinto denominador.",
+        "onderdelen": [
+          {
+            "titel": "Explicación en la mesa de instrucción"
+          },
+          {
+            "titel": "Ficha a mi nivel"
+          },
+          {
+            "titel": "Quiz en la Arena"
+          }
+        ]
+      },
+      {
+        "titel": "Escribir un informe",
+        "doel": "Escribo un informe con una estructura clara."
+      },
+      {
+        "titel": "Verbos en pasado"
+      },
+      {
+        "titel": "Momento de lectura: castillos"
+      },
+      {
+        "titel": "La vida en un castillo",
+        "doel": "Conozco las partes de un castillo medieval."
+      }
+    ],
+    "web": {
+      "titel": "Castillos de Europa",
+      "tekst": "Muchos castillos de Europa se construyeron en la Edad Media para proteger las tierras de alrededor."
+    },
+    "blad_live": "Comparar fracciones"
   },
   "de": {
     "klas": "Klasse 4b",
@@ -1196,6 +1340,42 @@
         "Stunde 2 - Ritter | Page, Knappe, Ritterschlag",
         "Stunde 3 - Klöster | Mönche, Abteien, Bücher abschreiben"
       ]
-    }
+    },
+    "dag": [
+      {
+        "titel": "Brüche vergleichen",
+        "doel": "Ich kann Brüche mit verschiedenen Nennern vergleichen.",
+        "onderdelen": [
+          {
+            "titel": "Erklärung am Instruktionstisch"
+          },
+          {
+            "titel": "Arbeitsblatt auf meinem Niveau"
+          },
+          {
+            "titel": "Quiz in der Arena"
+          }
+        ]
+      },
+      {
+        "titel": "Einen Bericht schreiben",
+        "doel": "Ich schreibe einen Bericht mit klarem Aufbau."
+      },
+      {
+        "titel": "Verben in der Vergangenheit"
+      },
+      {
+        "titel": "Lesezeit: Burgen"
+      },
+      {
+        "titel": "Das Leben auf einer Burg",
+        "doel": "Ich kenne die Teile einer mittelalterlichen Burg."
+      }
+    ],
+    "web": {
+      "titel": "Burgen in Europa",
+      "tekst": "Viele Burgen in Europa wurden im Mittelalter gebaut, um das Land ringsum zu schützen."
+    },
+    "blad_live": "Brüche vergleichen"
   }
 }

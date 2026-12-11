@@ -229,7 +229,7 @@ figcaption { color: rgb(var(--k-muted)); font-size: 14px; margin-top: 10px; text
 .voet .klein { font-size: 13px; }
 
 /* Chromebook en kleiner: het menu wordt een rij onder de kopbalk die je kan schuiven */
-@media (max-width: 1240px) {
+@media (max-width: 1320px) {
   .kop { flex-wrap: wrap; row-gap: 6px; }
   .menu { order: 5; width: 100%; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .menu::-webkit-scrollbar { display: none; }
@@ -355,3 +355,66 @@ figcaption { color: rgb(var(--k-muted)); font-size: 14px; margin-top: 10px; text
 .video-noot { margin-top: 10px; font-size: 14px; color: rgb(var(--k-muted)); }
 .contact { margin-top: 10px; color: rgb(var(--k-muted)); }
 .contact a { font-weight: 600; }
+
+/* Sinds december 2026: de vier deuren, skins, de les, Chromebooks en de connector */
+.deuren .hal { padding-top: 24px; }
+.balk { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; padding: 14px 18px; color: rgb(var(--k-muted)); background: rgb(var(--k-panel) / .45); border: 1px solid rgb(var(--k-rand)); border-radius: 8px; }
+.balk svg { color: rgb(var(--k-goud)); margin-top: 1px; }
+
+.skinkiezer { display: grid; gap: 18px; }
+.skin-knoppen { display: flex; flex-wrap: wrap; gap: 10px; }
+.skin-knop { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px 8px 10px; border-radius: 999px; border: 1px solid rgb(var(--k-rand)); background: rgb(var(--k-bg2)); color: rgb(var(--k-tekst)); font: 700 15px var(--body); cursor: pointer; transition: border-color .15s, background .15s; }
+.skin-knop:hover { border-color: rgb(var(--k-cyan) / .7); }
+.skin-knop[aria-selected="true"] { border-color: rgb(var(--k-goud)); background: rgb(var(--k-goud) / .14); }
+.skin-stip { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
+.sk-klassiek .skin-stip { background: linear-gradient(135deg, #0b1a33, #2c8fd6); }
+.sk-neonburcht .skin-stip { background: linear-gradient(135deg, #3b1d8f, #ffb52e); }
+.sk-aluminium .skin-stip { background: linear-gradient(135deg, #f4f6f8, #9aa4ae); }
+.sk-zonnig .skin-stip { background: linear-gradient(135deg, #ffd60a, #111); }
+.sk-glas .skin-stip { background: linear-gradient(135deg, #7c3aed, #0ea5e9 60%, #0b1020); }
+.sk-vanilla .skin-stip { background: linear-gradient(135deg, #fbf3df, #4a6fd1); }
+.skin-beeld img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: rgb(var(--k-bg2)); }
+.skin-beeld figcaption { font-size: 16px; }
+.galerij.themas { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.galerij.themas figcaption { font-size: 14px; margin-top: 8px; }
+
+.lesgalerij { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; align-items: start; }
+.lesgalerij img, .breed-beeld img { width: 100%; height: auto; }
+.vinken strong { color: rgb(var(--k-tekst)); }
+.vinken.twee span { color: rgb(var(--k-muted)); }
+
+.breed-beeld { margin-bottom: 26px; }
+.cb-kaarten { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.cb-kaarten li { padding: 18px; background: rgb(var(--k-bg2)); border: 1px solid rgb(var(--k-rand)); border-top: 3px solid rgb(var(--k-cyan)); border-radius: 8px; }
+.cb-kaarten h3 { font-size: 17px; margin-bottom: 6px; }
+.cb-kaarten p { color: rgb(var(--k-muted)); font-size: 15px; }
+.cb-noot { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; max-width: 900px; }
+.cb-noot svg { width: 20px; height: 20px; color: rgb(var(--k-goud)); flex: none; margin-top: 1px; }
+
+#connector { align-items: start; }
+#connector .vinken span { color: rgb(var(--k-muted)); }
+.chat { display: grid; gap: 12px; padding: 22px; background: rgb(var(--k-bg2)); border: 1px solid rgb(var(--k-rand)); border-radius: 14px; box-shadow: 0 20px 50px rgb(0 0 0 / .45); }
+.chat-kop { font: 600 12px var(--tech); letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--k-cyan-l)); margin-bottom: 4px; }
+.chat-lk, .chat-ai { max-width: 88%; padding: 12px 16px; border-radius: 14px; line-height: 1.5; }
+.chat-lk { justify-self: end; background: rgb(var(--k-goud) / .16); border: 1px solid rgb(var(--k-goud) / .4); border-bottom-right-radius: 4px; }
+.chat-ai { justify-self: start; background: rgb(var(--k-panel)); border: 1px solid rgb(var(--k-rand)); border-bottom-left-radius: 4px; }
+.chat-tool { display: inline-block; margin-bottom: 6px; padding: 2px 9px; border-radius: 999px; font: 600 12px var(--body); color: rgb(var(--k-cyan-l)); background: rgb(var(--k-cyan) / .12); border: 1px solid rgb(var(--k-cyan) / .35); }
+
+@media (max-width: 1080px) {
+  .galerij.themas { grid-template-columns: repeat(3, 1fr); }
+  .lesgalerij { grid-template-columns: 1fr; }
+  .cb-kaarten { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .skin-knoppen { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .skin-knoppen::-webkit-scrollbar { display: none; }
+  .skin-knop { flex: none; font-size: 14px; }
+  .galerij.themas { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .galerij.themas figure:first-child { grid-column: 1 / -1; }
+  .cb-kaarten { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cb-kaarten li { padding: 12px; }
+  .cb-kaarten h3 { font-size: 14.5px; }
+  .cb-kaarten p { font-size: 13.5px; line-height: 1.45; }
+  .chat { padding: 16px; }
+  .chat-lk, .chat-ai { max-width: 96%; }
+}

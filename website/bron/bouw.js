@@ -129,13 +129,14 @@ function omhulsel({ taal, t, alle, root, thuis, links, adressen, titel, omschrij
   <header class="kop">
     <a class="merk" href="${thuis || './'}" aria-label="LANcelot"><img src="${root}img/mark.webp" alt="" width="40" height="40"><img class="woord" src="${root}img/wordmark.webp" alt="LANcelot" width="113" height="40"></a>
     <nav class="menu" aria-label="Menu">
-      <a href="${thuis}#werkt">${esc(t.stappen.titel)}</a>
-      <a href="${thuis}#hallen">${esc(t.nav.hallen)}</a>
+      <a href="${thuis}#indeling">${esc(t.nav.indeling)}</a>
+      <a href="${thuis}#skins">${esc(t.nav.skins)}</a>
+      <a href="${thuis}#les">${esc(t.nav.les)}</a>
+      <a href="${thuis}#chromebooks">${esc(t.nav.chromebooks)}</a>
       <a href="${thuis}#spellen">${esc(t.nav.spellen)}</a>
       <a href="${thuis}#ai">${esc(t.nav.ai)}</a>
-      <a href="${thuis}#opvolgen">${esc(t.nav.opvolgen)}</a>
       <a href="${thuis}#toetsen">${esc(t.nav.toetsen)}</a>
-      <a href="${thuis}#privacy">${esc(t.nav.privacy)}</a>
+      <a href="${thuis}#opvolgen">${esc(t.nav.opvolgen)}</a>
       <a href="${thuis}#faq">${esc(t.nav.faq)}</a>
     </nav>
     <details class="talen">
@@ -180,6 +181,16 @@ ${main}
       f.src = v.getAttribute('data-src'); f.controls = true; f.autoplay = true; f.playsInline = true;
       f.poster = v.querySelector('img').src;
       v.innerHTML = ''; v.appendChild(f);
+    });
+  });
+  // Skins: één beeld tegelijk, de andere laden pas als je erop tikt.
+  document.querySelectorAll('[data-skins]').forEach(function (k) {
+    var img = k.querySelector('.skin-beeld img'), zin = k.querySelector('[data-skin-zin]');
+    k.querySelectorAll('.skin-knop').forEach(function (b) {
+      b.addEventListener('click', function () {
+        k.querySelectorAll('.skin-knop').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        img.src = b.getAttribute('data-beeld'); img.alt = b.textContent; zin.textContent = b.getAttribute('data-zin');
+      });
     });
   });
   document.querySelectorAll('.talen-lijst a, .voet-talen a').forEach(function (a) {
@@ -244,12 +255,47 @@ ${videoBlok(rel, taal, taal, t)}
       </div>
     </section>
 
-    <section class="blok" id="hallen">
+    <section class="blok" id="indeling">
       <h2 class="titel">${esc(t.hallen.titel)}</h2>
       <p class="intro">${esc(t.hallen.tekst)}</p>
-      <ul class="hallen">
+      <ul class="hallen vier deuren">
         ${t.hallen.lijst.map(h => `<li class="hal"><img src="${rel}img/spellen/${h.id}.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><h3>${esc(h.naam)}</h3><p>${esc(h.tekst)}</p></li>`).join('\n        ')}
       </ul>
+      <p class="balk">${SVG.tegels}<span>${esc(t.hallen.balk)}</span></p>
+    </section>
+
+    <section class="blok" id="skins">
+      <h2 class="titel">${esc(t.skins.titel)}</h2>
+      <p class="intro">${esc(t.skins.tekst)}</p>
+      <div class="skinkiezer" data-skins>
+        <div class="skin-knoppen" role="tablist" aria-label="${esc(t.skins.titel)}">
+          ${t.skins.lijst.map((x, i) => `<button type="button" role="tab" class="skin-knop sk-${x.id}" data-beeld="${shot(`skin-${x.id}`)}" data-zin="${esc(x.tekst)}" aria-selected="${i === 0}"><span class="skin-stip" aria-hidden="true"></span>${esc(x.naam)}</button>`).join('\n          ')}
+        </div>
+        <figure class="skin-beeld"><img src="${shot(`skin-${t.skins.lijst[0].id}`)}" alt="${esc(t.skins.titel)}: ${esc(t.skins.lijst[0].naam)}" width="1200" height="750" loading="lazy" decoding="async"><figcaption data-skin-zin>${esc(t.skins.lijst[0].tekst)}</figcaption></figure>
+      </div>
+      <h3 class="sub">${esc(t.skins.themas.titel)}</h3>
+      <p class="intro">${esc(t.skins.themas.tekst)}</p>
+      <div class="galerij themas">
+        ${t.skins.themas.lijst.map(x => fig(`thema-${x.id}`, x.naam)).join('\n        ')}
+      </div>
+    </section>
+
+    <section class="blok" id="les">
+      <h2 class="titel">${esc(t.les.titel)}</h2>
+      <p class="intro">${esc(t.les.tekst)}</p>
+      <div class="lesgalerij">
+        ${fig('les-live', t.les.beelden.live, 'groot')}
+        ${fig('les-dagplanning', t.les.beelden.dagplanning)}
+      </div>
+      <ul class="vinken twee">${t.les.lijst.map(x => `<li>${SVG.vink}<span><strong>${esc(x.naam)}</strong> ${esc(x.tekst)}</span></li>`).join('')}</ul>
+    </section>
+
+    <section class="blok" id="chromebooks">
+      <h2 class="titel">${esc(t.chromebooks.titel)}</h2>
+      <p class="intro">${esc(t.chromebooks.tekst)}</p>
+      ${fig('les-schermen', t.chromebooks.beeld, 'breed-beeld')}
+      <ul class="cb-kaarten">${t.chromebooks.lijst.map(x => `<li><h3>${esc(x.naam)}</h3><p>${esc(x.tekst)}</p></li>`).join('')}</ul>
+      <p class="noot cb-noot">${SVG.slot}<span>${esc(t.chromebooks.noot)}</span></p>
     </section>
 
     <section class="blok" id="spellen">
@@ -266,6 +312,18 @@ ${heeftVideo(`spellen-${taal}`) ? videoBlok(rel, `spellen-${taal}`, `spellen-${t
         ${['maker', 'reeks', 'oefenblad'].map(n => fig(`ai-${n}`, t.ai.beelden[n])).join('\n        ')}
       </div>
       <ul class="vinken twee">${t.ai.lijst.map(x => `<li>${SVG.vink}<span>${esc(x)}</span></li>`).join('')}</ul>
+    </section>
+
+    <section class="blok duo" id="connector">
+      <div>
+        <h2 class="titel">${esc(t.connector.titel)}</h2>
+        <p class="intro">${esc(t.connector.tekst)}</p>
+        <ul class="vinken">${t.connector.lijst.map(x => `<li>${SVG.vink}<span>${esc(x)}</span></li>`).join('')}</ul>
+      </div>
+      <div class="chat" role="img" aria-label="${esc(t.connector.voorbeeld)}">
+        <p class="chat-kop">${esc(t.connector.voorbeeld)}</p>
+        ${t.connector.chat.map(x => `<div class="chat-${x.wie}">${x.tool ? `<span class="chat-tool">${esc(x.tool)}</span>` : ''}<p>${esc(x.tekst)}</p></div>`).join('\n        ')}
+      </div>
     </section>
 
     <section class="blok" id="niveaus">
@@ -436,7 +494,7 @@ function bouw() {
   const data = spellen();
   const alle = Object.fromEntries(TALEN.map(x => [x, JSON.parse(fs.readFileSync(path.join(BRON, 'teksten', `${x}.json`), 'utf8'))]));
   // Beelden uit de app: iconen van spellen en zalen, het merk en de lettertypes.
-  const iconen = new Set(['arena', 'ronde-tafel', 'smidse', 'wapenkamer', 'burcht', ...Object.values(MOTIVATIE_ICOON), ...Object.values(OPVOLGEN_ICOON)].map(x => x + '.webp'));
+  const iconen = new Set(['arena', 'ronde-tafel', 'smidse', 'wapenkamer', 'burcht', 'les', 'resultaten', 'mijn-klas', ...Object.values(MOTIVATIE_ICOON), ...Object.values(OPVOLGEN_ICOON)].map(x => x + '.webp'));
   const bron = {};
   for (const g of data.groepen) for (const s of g.spellen) { iconen.add(s.icoon); bron[s.icoon] = s.icoonBron; }
   fs.rmSync(path.join(SITE, 'img', 'spellen'), { recursive: true, force: true });

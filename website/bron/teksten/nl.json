@@ -2,7 +2,7 @@
   "taalNaam": "Nederlands",
   "taalWenk": "Deze pagina bestaat ook in het Nederlands →",
   "titel": "LANcelot · Quizzen, peilingen en klasgames op je eigen klasnetwerk",
-  "omschrijving": "Klas-app voor leerkrachten: live quizzen, peilingen, {n} spellen, AI-oefenbladen en toetsen. Draait op de pc in je klas, leerlingen spelen mee via de browser.",
+  "omschrijving": "Klas-app voor leerkrachten: live quizzen, peilingen, {n} spellen, AI-oefenbladen, toetsen, Live tijdens de les en Chromebooks in de hand. Draait op de pc in je klas, leerlingen spelen mee via de browser.",
   "nav": {
     "hallen": "Wat zit erin",
     "spellen": "Spellen",
@@ -11,7 +11,11 @@
     "toetsen": "Toetsen",
     "privacy": "Privacy",
     "faq": "Vragen",
-    "download": "Binnenkort"
+    "download": "Binnenkort",
+    "indeling": "Indeling",
+    "skins": "Skins",
+    "les": "In de les",
+    "chromebooks": "Chromebooks"
   },
   "hero": {
     "kicker": "Gemaakt door een leerkracht, voor de klas",
@@ -59,37 +63,33 @@
   },
   "schermen": {
     "titel": "Echte schermen uit LANcelot",
-    "bord": "Het bord: alles start vanuit vijf zalen",
+    "bord": "Het bord: vier deuren, in de volgorde van je dag",
     "gsm": "Het scherm van de leerling"
   },
   "hallen": {
-    "titel": "Vijf zalen, één manier van werken",
-    "tekst": "Elk onderdeel heeft een icoon en één zin uitleg. Wie de ene zaal kent, kent ze allemaal.",
+    "titel": "Vier deuren, in de volgorde van je dag",
+    "tekst": "Je bereidt voor, je geeft les, je volgt op en je beheert je klas. Achter elke deur staat alles op één plek, met een icoon en één zin uitleg.",
+    "balk": "Bovenaan staat op elk scherm dezelfde balk: de vier deuren, Instellingen, Pauze voor alle schermen, Namen, de QR-code en het geluid. Zoek er meteen een leerling of een toets.",
     "lijst": [
       {
-        "id": "arena",
-        "naam": "Spelen",
-        "tekst": "Spelend oefenen met je eigen quizzen: snelle quizzen, duels, ploegspellen en avonturen."
-      },
-      {
-        "id": "ronde-tafel",
-        "naam": "Peilen",
-        "tekst": "Peilen met de hele klas: polls, stellingen, woordwolken, open vragen en kringgesprekken."
-      },
-      {
         "id": "smidse",
-        "naam": "Maken",
-        "tekst": "Maak quizzen, oefenbladen en toetsen, met AI of zelf. Live spelen of op papier met verbeterblad."
+        "naam": "Voorbereiden",
+        "tekst": "Quizzen, oefenbladen en toetsen maken, met AI of zelf. Een reeks per les en taken klaarzetten."
       },
       {
-        "id": "wapenkamer",
-        "naam": "Klastools",
-        "tekst": "Op het bord: leerling kiezen, groepjes, timer, geluidsmeter, stoplicht, dobbelstenen, klastaken en klasindeling."
+        "id": "les",
+        "naam": "Les",
+        "tekst": "Live, Schermen, je dagplanning, spelen, peilen en de klastools."
       },
       {
-        "id": "burcht",
-        "naam": "Mijn klas",
-        "tekst": "Volg je klas op: taken en toetsen per leerling, punten, zorg en de doelen van je land."
+        "id": "resultaten",
+        "naam": "Opvolgen",
+        "tekst": "Verbeteren, resultaten, zorg, doelen, lezen, rapporten en een brief voor thuis."
+      },
+      {
+        "id": "mijn-klas",
+        "naam": "Klas",
+        "tekst": "Je klaslijst, niveaus per vak, meerdere klassen en toetsen mailen."
       }
     ]
   },
@@ -135,7 +135,7 @@
       "Reeks per les: kies je vak en lessen, LANcelot maakt per les een quiz en een oefenblad.",
       "Toets: laat de AI er een maken, of sleep je eigen toets op papier erin en hij wordt digitaal. Daarna werk je hem af met knoppen.",
       "Werkt met Gemini, ChatGPT of Claude: LANcelot kopieert de opdracht, jij plakt het antwoord terug. Of vul je eigen sleutel in en alles gebeurt met één klik.",
-      "Alleen het maken met AI heeft internet nodig. Spelen loopt over het klasnetwerk."
+      "Het maken met AI gebruikt internet. Spelen loopt over het klasnetwerk."
     ],
     "beelden": {
       "maker": "Onderwerp en leerjaar kiezen, en de opdracht kopiëren",
@@ -163,12 +163,12 @@
   },
   "opvolgen": {
     "titel": "Opvolgen, zorg en punten",
-    "tekst": "Mijn klas opent op Opvolgen: elke leerling naast elke taak en toets. Op het startscherm zie je wat vandaag klaarstaat en wat je nog moet verbeteren.",
+    "tekst": "Achter de deur Opvolgen staat elke leerling naast elke taak en toets. Op het startscherm zie je wat vandaag klaarstaat en wat je nog moet verbeteren.",
     "lijst": [
       {
         "id": "overzicht",
         "naam": "Eén overzicht",
-        "tekst": "Per leerling zie je meteen wat af is, wat nog bezig is en wat niet lukte. Wie afwezig was of het vak niet volgt, telt niet mee."
+        "tekst": "Per leerling zie je meteen wat af is, wat nog bezig is en wat niet lukte. Een weekrapport per leerling maak je met één knop."
       },
       {
         "id": "zorg",
@@ -204,8 +204,9 @@
       "Meerkeuze, juist of fout, invullen, verbinden, ordenen, sorteren, groeperen, aanduiden in een tekst en dictee.",
       "Ook voor wiskunde: tekenen op een rooster, meten met een gradenboog, veelhoeken en rekenroosters die vanzelf nagekeken worden.",
       "Voorlezen per vraag of per leerling, ook trager, en luistervragen met je eigen geluidsfragment.",
-      "Probeer de toets eerst zelf zoals een leerling, en kijk live mee terwijl de klas werkt.",
-      "Na het verbeteren komt er per leerling een pdf in je lesmap. Wil je, dan gaat die vanzelf per mail naar een zorgbegeleider of de ouders, via je eigen mailbox."
+      "Beveiligd afnemen: volledig scherm, en wie de toets verlaat, staat op slot tot jij hem weer opent.",
+      "Een einddatum en een tijdslimiet als je wil, per leerling aan te passen. Een herkansing geef je met één klik.",
+      "Na het verbeteren komt er per leerling een pdf in je lesmap, en elke toets in een archief per schooljaar. Wil je, dan gaat de pdf per mail naar een zorgbegeleider of de ouders, via je eigen mailbox."
     ],
     "beelden": {
       "blad": "Een eigen blad: kleuren, tekenen op stippen en cijferen in een rooster",
@@ -257,8 +258,9 @@
       "LANcelot draait op je eigen pc. Er is geen cloud van LANcelot en geen account voor leerlingen.",
       "Namen, antwoorden en resultaten staan in een map op die pc. Jij beslist wat ermee gebeurt.",
       "Geen reclame en geen tracking.",
-      "Wil je AI gebruiken, dan gaat enkel je opdracht (onderwerp of lesmateriaal) naar de AI die jij kiest. Geen leerlingnamen.",
-      "Mijn lesmap en toetsen mailen zet je zelf aan. Dan gaan je lesmap via je eigen OneDrive of Google Drive en de mails via je eigen mailbox. Dat gebruikt internet."
+      "Maak je iets met AI, dan gaat enkel je opdracht (onderwerp of lesmateriaal) naar de AI die jij kiest. Geen leerlingnamen.",
+      "Mijn lesmap, toetsen mailen en de connector zet je zelf aan. Je lesmap gaat via je eigen OneDrive of Google Drive, de mails via je eigen mailbox. Dat gebruikt internet.",
+      "De Chromebook-extensie meldt alleen aan de pc van je klas welke sites openstaan. De surfgeschiedenis blijft op die pc."
     ]
   },
   "toestellen": {
@@ -342,7 +344,7 @@
       },
       {
         "v": "Heb ik internet nodig?",
-        "a": "Het spelen loopt over het lokale netwerk van de school: de pc en de toestellen van de leerlingen moeten op hetzelfde netwerk zitten. Internet is alleen nodig voor wat je zelf aanzet: lesmateriaal maken met AI, Mijn lesmap via OneDrive of Google Drive en toetsen mailen."
+        "a": "Het spelen loopt over het lokale netwerk van de school: de pc en de toestellen van de leerlingen moeten op hetzelfde netwerk zitten. Internet is alleen nodig voor wat je zelf aanzet: lesmateriaal maken met AI, Mijn lesmap via OneDrive of Google Drive, toetsen mailen en de connector voor je AI-assistent."
       },
       {
         "v": "Kan ik thuis voorbereiden en op meer dan één pc werken?",
@@ -355,6 +357,18 @@
       {
         "v": "Hoeveel leerlingen kunnen meespelen?",
         "a": "Er is geen limiet. Een hele klas van dertig speelt vlot mee, op Chromebooks, tablets en gsm's door elkaar."
+      },
+      {
+        "v": "Werkt LANcelot met de Chromebooks van onze school?",
+        "a": "Ja. Leerlingen spelen gewoon in de browser. Met de LANcelot-extensie, die de ICT-verantwoordelijke via de beheerconsole van de school installeert, zie je ook wie op een andere site zit, zet je de Chromebooks vast en bekijk je de schermen."
+      },
+      {
+        "v": "Kan ik het uiterlijk van LANcelot veranderen?",
+        "a": "Ja. Kies een van de zes skins bij Instellingen. Leerlingen kiezen op hun eigen toestel bovendien een eigen thema, het bord houdt jouw skin."
+      },
+      {
+        "v": "Werkt LANcelot met Claude of een andere AI-assistent?",
+        "a": "Ja, via de connector bij Instellingen. Die staat standaard uit, mag eerst alleen lezen en gebruikt internet. Jij maakt de sleutel en kan hem altijd intrekken."
       },
       {
         "v": "Wat heb ik nodig?",
@@ -371,5 +385,173 @@
     "rechten": "© 2026 Jorn Duthoo. Alle rechten voorbehouden.",
     "taal": "Taal",
     "contact": "Vragen of interesse? Mail naar"
+  },
+  "skins": {
+    "titel": "Zes skins, één LANcelot",
+    "tekst": "Kies bij Instellingen het uiterlijk dat bij je klas past. De skin verandert alles: het startscherm, de iconen, de knoppen, de klastools en de schermen van je leerlingen. Wisselen kan altijd, in één klik.",
+    "lijst": [
+      {
+        "id": "klassiek",
+        "naam": "Klassiek",
+        "tekst": "Klassiek: een burcht uit de toekomst, met neon, runen en lasers."
+      },
+      {
+        "id": "neonburcht",
+        "naam": "Neonburcht",
+        "tekst": "Neonburcht: glanzend en kleurrijk, zoals speelgoed uit een sterrenstelsel."
+      },
+      {
+        "id": "aluminium",
+        "naam": "Aluminium",
+        "tekst": "Aluminium: strak, licht en rustig. Zilverwit met één blauwe kleur."
+      },
+      {
+        "id": "zonnig",
+        "naam": "Zonnig",
+        "tekst": "Zonnig: zwarte inkttekeningen op felgeel, vrolijk en duidelijk."
+      },
+      {
+        "id": "glas",
+        "naam": "Glas",
+        "tekst": "Glas: donkere modus met kaarten van glas en zachte, zwevende lichtjes."
+      },
+      {
+        "id": "vanilla",
+        "naam": "Vanilla",
+        "tekst": "Vanilla: rustige pentekeningen op crèmekleurig papier."
+      }
+    ],
+    "themas": {
+      "titel": "Leerlingen kiezen hun eigen wereld",
+      "tekst": "Op hun eigen Chromebook of gsm kiest elke leerling een thema. Het bord houdt jouw skin, de leerling ziet LANcelot in zijn eigen wereld. LANcelot onthoudt het op naam.",
+      "lijst": [
+        {
+          "id": "drakenvulkaan",
+          "naam": "Drakenvulkaan"
+        },
+        {
+          "id": "onderwater",
+          "naam": "Onderwaterburcht"
+        },
+        {
+          "id": "ruimte",
+          "naam": "Ruimtestation Camelot"
+        },
+        {
+          "id": "pixel",
+          "naam": "Pixelrijk"
+        },
+        {
+          "id": "toverbos",
+          "naam": "Toverbos bij nacht"
+        }
+      ]
+    }
+  },
+  "les": {
+    "titel": "Tijdens de les zie je alles",
+    "tekst": "Live geeft elke leerling een kaartje: met welke taak bezig, bij welke vraag en hoe lang al. De kleur zegt meteen wie jou nodig heeft. Tik op een kaartje en je helpt, geeft een tip of zet de volgende taak klaar.",
+    "beelden": {
+      "live": "Live: rood vraagt hulp, oranje zit buiten LANcelot, goud zit lang op één vraag of op slot, groen is klaar",
+      "dagplanning": "Je dagplanning op het bord, met het doel van elke les"
+    },
+    "lijst": [
+      {
+        "naam": "Hulpknop.",
+        "tekst": "Een leerling vraagt stil hulp vanaf zijn eigen toestel. Jij ziet de wachtrij in volgorde, de klas ziet niets."
+      },
+      {
+        "naam": "Tip of extra tijd.",
+        "tekst": "Stuur één leerling een korte tip, geef extra minuten of open een toets opnieuw."
+      },
+      {
+        "naam": "Dagplanning.",
+        "tekst": "Wat er vandaag op het programma staat, per lesuur, met het doel en de onderdelen van elke les."
+      },
+      {
+        "naam": "Voorlezen.",
+        "tekst": "Vragen worden voorgelezen, voor één leerling of voor iedereen, en ook trager als dat helpt."
+      },
+      {
+        "naam": "Pauze voor alle schermen.",
+        "tekst": "Eén knop en elk scherm van de klas staat stil. Iedereen kijkt naar jou."
+      },
+      {
+        "naam": "Twee schermen.",
+        "tekst": "Koppel de pc op je bureau aan het bord. Wat je op het ene doet, zie je op het andere."
+      }
+    ]
+  },
+  "chromebooks": {
+    "titel": "De Chromebooks van je klas in de hand",
+    "tekst": "Met de LANcelot-extensie voor Chromebooks zie je van op het bord wie waar zit en breng je de klas met één tik terug bij de les.",
+    "beeld": "Schermen: alle Chromebooks klein op één scherm. Tijdens een toets blijven ze wazig tot je zelf kijkt.",
+    "lijst": [
+      {
+        "naam": "Wie zit waar",
+        "tekst": "Wie op een andere site zit, verschijnt op het bord met de site die openstaat."
+      },
+      {
+        "naam": "Iedereen terug",
+        "tekst": "Eén tik en elke Chromebook gaat terug naar LANcelot. Of open een link bij iedereen."
+      },
+      {
+        "naam": "Vastzetten",
+        "tekst": "Alleen LANcelot mag nog open, plus de sites die jij toelaat. Leerlingen bij een andere leerkracht laat je vrij."
+      },
+      {
+        "naam": "Kijk naar het bord",
+        "tekst": "Alle schermen tonen even een rustig beeld of een zin van jou."
+      },
+      {
+        "naam": "Schermen",
+        "tekst": "Bekijk alle Chromebooks klein, of één groot op het bord."
+      },
+      {
+        "naam": "Mijn scherm sturen",
+        "tekst": "Jouw scherm verschijnt op elke Chromebook, tot je stopt."
+      },
+      {
+        "naam": "Wazig tijdens een toets",
+        "tekst": "Wie een toets maakt, blijft wazig in het overzicht. Niemand kijkt zomaar mee."
+      },
+      {
+        "naam": "Surfgeschiedenis",
+        "tekst": "Wie welke site opende, per dag, op de pc van je klas. Jij kiest hoelang het blijft."
+      }
+    ],
+    "noot": "De extensie zet de ICT-verantwoordelijke van je school klaar op de Chromebooks van de leerlingen. LANcelot volgt een Chromebook alleen op school, op het netwerk van de klas. Schermbeelden komen enkel door zolang jij kijkt en worden nooit bewaard."
+  },
+  "connector": {
+    "titel": "Je AI-assistent werkt mee",
+    "tekst": "Met de connector werkt Claude, of een andere AI-assistent die connectoren ondersteunt, rechtstreeks met LANcelot. Eén vraag vervangt tientallen klikken.",
+    "voorbeeld": "Zo werkt het",
+    "chat": [
+      {
+        "wie": "lk",
+        "tekst": "Maak van deze toets op papier een toets in LANcelot en geef hem morgen om 8.30 uur aan de hele klas."
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · toets bewaren · taak geven",
+        "tekst": "Klaar. De toets ‘Breuken’ staat in je toetsen met 14 vragen. Morgen om 8.30 uur verschijnt hij bij 12 leerlingen, met voorlezen aan."
+      },
+      {
+        "wie": "lk",
+        "tekst": "Hoe deed de klas het op de toets van vrijdag?"
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · resultaten",
+        "tekst": "Gemiddeld 7,4 op 10. Drie leerlingen halen minder dan de helft bij ‘breuken vergelijken’. Zal ik voor hen een herhalingsblad klaarzetten?"
+      }
+    ],
+    "lijst": [
+      "Toetsen maken en aanpassen, taken geven, resultaten lezen, je weekplanning vullen en een herkansing klaarzetten.",
+      "Staat standaard uit en mag eerst alleen lezen. Klaarzetten zet jij zelf aan.",
+      "Jij maakt de sleutel en trekt hem in wanneer je wil. Alles wat de assistent doet, staat in een logboek.",
+      "Niets wordt ooit verwijderd: een taak intrekken sluit ze af, het werk van de leerlingen blijft.",
+      "De connector gebruikt internet. Wat je assistent leest, ook namen en resultaten, gaat naar de AI-dienst die jij gebruikt."
+    ]
   }
 }
