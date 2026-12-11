@@ -1123,14 +1123,21 @@ app.get('/runen', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'runen.html'));
 });
 // Het eigen thema van een leerling (src/leerling-thema.js), op naam bewaard op deze pc.
+// Alle Eer die een leerling ooit kreeg (0 als de naam niet op de klaslijst staat): nodig om thema's vrij te spelen.
+function eerVanLeerling(naam) {
+  try { return burchten.view(naam).eer || 0; } catch { return 0; }
+}
 app.get('/api/lthema', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.json({ thema: leerlingThema.get(req.query.naam), themas: leerlingThema.THEMAS });
+  const eer = eerVanLeerling(req.query.naam);
+  res.json({ thema: leerlingThema.get(req.query.naam), themas: leerlingThema.THEMAS, eer, slot: leerlingThema.slot(eer), seizoen: leerlingThema.seizoen() });
 });
 app.post('/api/lthema', express.json({ limit: '1kb' }), (req, res) => {
   const { naam, thema } = req.body || {};
   if (!leerlingThema.sleutel(naam)) return res.status(400).json({ error: 'naam' });
   if (thema && !leerlingThema.THEMAS.includes(thema)) return res.status(400).json({ error: 'thema' });
+  const nodig = thema && thema !== leerlingThema.get(naam) ? leerlingThema.vanaf(thema, eerVanLeerling(naam)) : 0;
+  if (nodig) return res.status(403).json({ error: 'slot', vanaf: nodig });
   leerlingThema.set(naam, thema);
   res.json({ ok: true, thema: leerlingThema.get(naam) });
 });

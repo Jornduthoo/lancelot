@@ -53,3 +53,18 @@ test('eigen thema laat het leerlingscherm niet eindeloos herladen', () => {
   assert.match(lees('public/js/leerling-thema.js'), /html\.dataset\.bordskin = skin/);
   assert.match(lees('public/js/ui.js'), /socket\.on\('skin', id => \{ if \(id && id !== bordSkin\(\)\)/);
 });
+
+test("thema's verdienen: seizoensthema open voor iedereen, andere vanaf genoeg Eer", () => {
+  const dec = new Date(2026, 11, 11);
+  assert.equal(lt.seizoen(dec), 'winter');
+  assert.equal(lt.seizoen(new Date(2027, 2, 1)), 'lente');
+  assert.equal(lt.seizoen(new Date(2027, 6, 1)), 'zomer');
+  assert.equal(lt.seizoen(new Date(2027, 9, 1)), 'herfst');
+  assert.equal(lt.vanaf('winter', 0, dec), 0);
+  assert.equal(lt.vanaf('drakenvulkaan', 0, dec), 0);
+  assert.ok(lt.vanaf('zomer', 0, dec) > 0);
+  assert.equal(lt.vanaf('zomer', 10000, dec), 0);
+  const s = lt.slot(0, dec);
+  assert.ok(!('winter' in s) && 'neonkust' in s && 'sterrensaga' in s);
+  for (const t of Object.keys(lt.VERDIENEN)) assert.ok(lt.THEMAS.includes(t), t);
+});
