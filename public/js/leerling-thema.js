@@ -10,6 +10,10 @@
     { id: 'ruimte', naam: 'Ruimtestation Camelot', zin: 'Een burcht die tussen de planeten zweeft.' },
     { id: 'pixel', naam: 'Pixelrijk', zin: 'Alles in blokjes, zoals een oud spelletje.' },
     { id: 'toverbos', naam: 'Toverbos bij nacht', zin: 'Reuzepaddenstoelen, vuurvliegjes en runen.' },
+    { id: 'winter', naam: 'Winterpret', zin: 'Schaatsen, sneeuwpoppen en noorderlicht.' },
+    { id: 'lente', naam: 'Lentefeest', zin: 'Bloesems, tulpen, lammetjes en een regenboog.' },
+    { id: 'zomer', naam: 'Zomerzot', zin: 'Zandkastelen, glijbanen en zwembanden.' },
+    { id: 'herfst', naam: 'Herfststorm', zin: 'Vliegers, pompoenen en bergen bladeren.' },
     { id: 'neonkust', naam: 'Neonkust', zin: 'Palmbomen, neonlicht en een zonsondergang aan zee.' },
     { id: 'sterrensaga', naam: 'Sterrensaga', zin: 'Een woestijnplaneet met twee zonnen en ruimteschepen.' },
   ];
@@ -51,15 +55,21 @@
 
   // Wat de pc van de leerkracht bewaarde, wint. Heeft die nog niets en koos deze leerling hier al, dan gaat het naar de pc.
   let gevraagd = '';
+  // Thema's die deze leerling nog moet verdienen met Eer: { id: Eer nodig }. Zonder antwoord van de pc: niets op slot.
+  let slot = {};
+  let eer = 0;
   function haal() {
     const n = naam();
     if (!n || n === gevraagd) return;
     gevraagd = n;
     fetch(`/api/lthema?naam=${encodeURIComponent(n)}`).then(r => r.json()).then(res => {
+      slot = (res && res.slot) || {};
+      eer = (res && res.eer) || 0;
+      toonSlot();
       const server = geldig(res && res.thema);
       const hier = geldig(lees(SLEUTEL));
       const eigenaar = lees('lancelot-lthema-naam');
-      if (!server && hier && (!eigenaar || eigenaar === n)) return bewaar(hier);
+      if (!server && hier && !slot[hier] && (!eigenaar || eigenaar === n)) return bewaar(hier);
       schrijf(SLEUTEL, server);
       schrijf('lancelot-lthema-naam', n);
       cookie(server);
@@ -82,24 +92,51 @@
   }
   function bewaar(t) {
     t = geldig(t);
+    if (slot[t]) return;
     schrijf(SLEUTEL, t);
     cookie(t);
     zet(t);
     const n = naam();
     if (!n) return;
     schrijf('lancelot-lthema-naam', n);
-    fetch('/api/lthema', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ naam: n, thema: t }) }).catch(() => {});
+    fetch('/api/lthema', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ naam: n, thema: t }) })
+      .then(r => r.json()).then(res => {
+        if (!res || res.error !== 'slot') return;
+        // De pc zegt: nog niet genoeg Eer. Terug naar wat de pc bewaarde.
+        slot[t] = res.vanaf;
+        gevraagd = '';
+        schrijf(SLEUTEL, '');
+        haal();
+        toonSlot();
+      }).catch(() => {});
+  }
+  // Een thema op slot: een slotje op de kaart en hoeveel Eer je nodig hebt.
+  function toonSlot() {
+    for (const b of document.querySelectorAll('.lt-keuze')) {
+      const n = slot[b.dataset.id] || 0;
+      b.classList.toggle('lt-dicht', !!n);
+      b.setAttribute('aria-disabled', String(!!n));
+      const s = b.querySelector('.lt-slot');
+      if (s) s.textContent = n ? `🔒 ${n} Eer` : '';
+    }
+    const u = document.querySelector('#lt-venster .lt-eer');
+    if (u) {
+      u.classList.toggle('hidden', !Object.keys(slot).length);
+      u.textContent = `Jij hebt ${eer} Eer. Met meer Eer speel je de thema's met een slotje vrij.`;
+    }
   }
 
-  // De kiezer: één groot venster met acht kaarten (een prent en één zin).
+  // De kiezer: één groot venster met een kaart per thema (een prent en één zin).
   function kiezer() {
+    gevraagd = '';
+    haal();
     let v = document.getElementById('lt-venster');
     if (!v) {
       v = document.createElement('div');
       v.id = 'lt-venster';
       v.setAttribute('role', 'dialog');
       v.setAttribute('aria-modal', 'true');
-      v.innerHTML = '<div class="lt-doos"><h2 class="lt-kop"></h2><p class="lt-uitleg"></p><div class="lt-lijst"></div><button type="button" class="secondary lt-sluit"></button></div>';
+      v.innerHTML = '<div class="lt-doos"><h2 class="lt-kop"></h2><p class="lt-uitleg"></p><p class="lt-eer hidden"></p><div class="lt-lijst"></div><button type="button" class="secondary lt-sluit"></button></div>';
       v.querySelector('.lt-kop').textContent = 'Kies je thema';
       v.querySelector('.lt-uitleg').textContent = 'Zo ziet LANcelot eruit op jouw scherm. Het bord verandert niet.';
       v.querySelector('.lt-sluit').textContent = 'Klaar';
@@ -109,7 +146,7 @@
         b.type = 'button';
         b.className = 'lt-keuze';
         b.dataset.id = t.id;
-        b.innerHTML = '<span class="lt-prent"></span><strong></strong><span class="lt-zin"></span>';
+        b.innerHTML = '<span class="lt-prent"><span class="lt-slot"></span></span><strong></strong><span class="lt-zin"></span>';
         b.querySelector('.lt-prent').style.backgroundImage = t.id ? `url('/leerling-themas/${t.id}/kaart.webp')` : '';
         b.querySelector('strong').textContent = t.naam;
         b.querySelector('.lt-zin').textContent = t.zin;
@@ -121,7 +158,43 @@
       document.body.appendChild(v);
     }
     zet(html.dataset.lthema || '');
+    toonSlot();
     v.classList.remove('hidden');
+  }
+
+  // Lancelot leeft mee (Jorn 11 dec 2026): bij een goed antwoord juicht de ridder van je thema, bij een fout troost hij.
+  // Werkt in elk spel dat zijn uitslag toont met .result / .tw-q-result / .kr-result en de klasse good of bad.
+  const JUICH = ['Super!', 'Knap gedaan!', 'Ja, raak!', 'Wat een ridder!', 'Top!'];
+  const TROOST = ['Geen nood, volgende keer!', 'Niet erg, je leert ervan!', 'Kop op, ridder!', 'Bijna! Volgende vraag.'];
+  const UITSLAG = '.result, .tw-q-result, .kr-result';
+  let meeTimer = 0;
+  let laatste = new WeakMap();
+  function leefMee(goed) {
+    if (!html.dataset.lthema) return;
+    let m = document.getElementById('lt-mee');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'lt-mee';
+      m.setAttribute('aria-hidden', 'true');
+      m.innerHTML = '<span class="lt-mee-wolk"></span><span class="lt-mee-ridder"></span>';
+      document.body.appendChild(m);
+    }
+    const lijst = goed ? JUICH : TROOST;
+    m.querySelector('.lt-mee-wolk').textContent = lijst[Math.floor(Math.random() * lijst.length)];
+    m.className = '';
+    void m.offsetWidth;
+    m.className = goed ? 'lt-juich' : 'lt-troost';
+    clearTimeout(meeTimer);
+    meeTimer = setTimeout(() => { m.className = ''; }, 2600);
+  }
+  function bekijkUitslag(el) {
+    if (!el.matches || !el.matches(UITSLAG)) return;
+    const k = el.classList.contains('good') ? 'good' : el.classList.contains('bad') ? 'bad' : '';
+    const vorige = laatste.get(el);
+    laatste.set(el, k);
+    if (!k || k === vorige) return;
+    // Pas tonen als de uitslag ook echt op het scherm staat.
+    requestAnimationFrame(() => { if (el.getClientRects().length && el.classList.contains(k)) leefMee(k === 'good'); });
   }
 
   function start() {
@@ -132,6 +205,12 @@
     // De naam komt soms pas na het aanmelden: dan alsnog bij de pc navragen.
     setInterval(haal, 3000);
     document.addEventListener('click', e => { if (e.target.closest('[data-lthema-knop]')) { e.preventDefault(); kiezer(); } });
+    new MutationObserver(lijst => {
+      for (const r of lijst) {
+        if (r.type === 'attributes') { bekijkUitslag(r.target); continue; }
+        for (const n of r.addedNodes) if (n.nodeType === 1) { bekijkUitslag(n); n.querySelectorAll && n.querySelectorAll(UITSLAG).forEach(bekijkUitslag); }
+      }
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

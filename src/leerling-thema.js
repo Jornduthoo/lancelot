@@ -5,7 +5,27 @@
 const fs = require('fs');
 const gegevens = require('./gegevens');
 
-const THEMAS = ['drakenvulkaan', 'onderwater', 'ruimte', 'pixel', 'toverbos', 'neonkust', 'sterrensaga'];
+const THEMAS = ['drakenvulkaan', 'onderwater', 'ruimte', 'pixel', 'toverbos', 'winter', 'lente', 'zomer', 'herfst', 'neonkust', 'sterrensaga'];
+
+// Thema's verdienen (Jorn 11 dec 2026): sommige thema's speel je vrij met Eer (alle Eer die je ooit kreeg, uitgeven
+// in je burcht telt niet af). Het seizoensthema van nu is open voor iedereen.
+const VERDIENEN = { neonkust: 150, sterrensaga: 400, winter: 400, lente: 400, zomer: 400, herfst: 400 };
+// December tot februari winter, maart tot mei lente, juni tot augustus zomer, september tot november herfst.
+function seizoen(datum = new Date()) {
+  return ['winter', 'lente', 'zomer', 'herfst'][Math.floor(((datum.getMonth() + 1) % 12) / 3)];
+}
+// Hoeveel Eer een thema vraagt voor deze leerling nu: 0 = open.
+function vanaf(thema, eer = 0, datum = new Date()) {
+  const n = VERDIENEN[thema] || 0;
+  if (!n || thema === seizoen(datum) || (Number(eer) || 0) >= n) return 0;
+  return n;
+}
+// Welke thema's nog op slot zitten: { id: Eer nodig }.
+function slot(eer, datum = new Date()) {
+  const uit = {};
+  for (const t of THEMAS) { const n = vanaf(t, eer, datum); if (n) uit[t] = n; }
+  return uit;
+}
 const FILE = gegevens.pad('leerling-themas.json');
 const MAX = 2000;
 
@@ -49,4 +69,4 @@ function set(name, thema) {
   return true;
 }
 
-module.exports = { THEMAS, get, set, sleutel };
+module.exports = { THEMAS, VERDIENEN, seizoen, vanaf, slot, get, set, sleutel };
