@@ -52,6 +52,10 @@ function vul(data, t, blad) {
       { type: 'getallenas', vraag: L.getallenas, min: '0', max: '2', stap: '0.25', antwoord: '0.75', breuk: true, getallen: 'alle', blijft: true },
     ] }), 'demo-taal.json');
     require(R + 'oefenbladen').save(d.oefenblad, 'demo-oefenblad.json');
+    // De dagplanning van vandaag (Les › Dagplanning): vijf lessen met een doel, de eerste met onderdelen.
+    const z = require(R + 'zonnewijzer');
+    const nu = new Date(), wd = nu.getDay();
+    z.zetDag({ week: z.weekVan(nu), dag: wd >= 1 && wd <= 5 ? wd : 1, lessen: d.dag.map((les, i) => ({ plek: (wd >= 1 && wd <= 5 ? wd : 1) + '-' + i, ...les })) });
   `;
   execFileSync(process.execPath, ['-e', code], { cwd: ROOT, env: { ...process.env, LANCELOT_DATA: data }, stdio: 'ignore' });
 }
@@ -174,6 +178,135 @@ async function aiBeelden(b, t) {
   await p.close();
 }
 
+// ---------- Sinds december 2026: skins, leerlingthema's en de les (Live, Schermen, Dagplanning) ----------
+const SKINS = ['klassiek', 'neonburcht', 'aluminium', 'zonnig', 'glas', 'vanilla'];
+const THEMAS = { drakenvulkaan: 'Noor', onderwater: 'Lucas', ruimte: 'Sara', pixel: 'Finn', toverbos: 'Lina' };
+const zetSkin = id => new Promise(r => {
+  const s = io(ADRES, { query: { role: 'host' } });
+  s.on('connect', () => { s.emit('skin-zet', id); setTimeout(() => { s.close(); r(); }, 700); });
+});
+// Leerlingpagina's krijgen hun eigen thema alleen als ze niet van de pc zelf komen: dus via het netwerkadres.
+const lanAdres = () => {
+  for (const l of Object.values(os.networkInterfaces())) for (const a of l || []) if (a.family === 'IPv4' && !a.internal) return `http://${a.address}:${POORT}`;
+  throw new Error('Geen netwerkadres gevonden voor de leerlingthema\'s');
+};
+const VERBERG = '#welkom-tip,#eerste-start{display:none!important}';
+// Het blok Vandaag ingeklapt, zodat de vier deuren in beeld staan.
+const klapVandaag = p => p.evaluate(() => { const k = document.getElementById('vandaag-klap'); if (k && k.getAttribute('aria-expanded') === 'true') k.click(); });
+
+// Het startscherm in elke skin (het bord kiest één skin voor heel LANcelot).
+async function skins(b) {
+  for (const sk of SKINS) {
+    await zetSkin(sk);
+    const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
+    await p.goto(ADRES + '/host'); await p.waitForTimeout(2600);
+    await p.addStyleTag({ content: VERBERG }); await klapVandaag(p); await p.mouse.move(2, 2); await p.waitForTimeout(500);
+    await p.screenshot({ path: png(`skin-${sk}`) });
+    await p.close();
+  }
+  await zetSkin('klassiek');
+}
+
+// Elke leerling kiest zijn eigen wereld op zijn eigen Chromebook.
+async function themas(b) {
+  const lan = lanAdres();
+  for (const [t, naam] of Object.entries(THEMAS)) {
+    const c = await b.newContext({ viewport: { width: 1366, height: 768 } });
+    await c.addInitScript(([t, n]) => { localStorage.setItem('lancelot-name', n); localStorage.setItem('lancelot-lthema', t); localStorage.setItem('lancelot-lthema-naam', n); }, [t, naam]);
+    const p = await c.newPage();
+    await p.goto(lan + '/'); await p.waitForTimeout(3000);
+    await p.screenshot({ path: png(`thema-${t}`) });
+    await c.close();
+  }
+}
+
+// Een les in volle gang: twaalf Chromebooks met de LANcelot-extensie (nagebootst), Live, Schermen en de dagplanning.
+async function les(b, t) {
+  const D = DEMO[t];
+  const p0 = await b.newPage({ viewport: { width: 1600, height: 900 } });
+  await p0.goto(ADRES + '/zonnewijzer'); await p0.waitForTimeout(2500); await p0.mouse.move(2, 2);
+  await p0.screenshot({ path: png('les-dagplanning') });
+  await p0.close();
+
+  // Wat de Chromebooks tonen: echte leerlingschermen van LANcelot, en één leerling op een andere site.
+  const beeld = async (url, html) => {
+    const p = await b.newPage({ viewport: { width: 1366, height: 768 } });
+    if (url) await p.goto(ADRES + url); else await p.setContent(html);
+    await p.waitForTimeout(2200);
+    const j = await p.screenshot({ type: 'jpeg', quality: 62 });
+    await p.close();
+    return j;
+  };
+  const W = D.web;
+  const beelden = {
+    toets: await beeld('/proef-proberen?scherm=1&file=demo-toets.json'),
+    blad: await beeld('/proef-proberen?scherm=1&file=demo-taal.json'),
+    taken: await beeld('/'),
+    web: await beeld(null, `<body style="margin:0;font-family:Georgia,serif;background:#fff;color:#202122">
+      <div style="height:64px;border-bottom:1px solid #c8ccd1;display:flex;align-items:center;padding:0 40px;font:600 22px sans-serif;color:#54595d">◎ Encyclopedie</div>
+      <div style="display:flex;gap:40px;padding:34px 40px"><div style="flex:1"><h1 style="font-weight:400;font-size:44px;margin:0 0 14px;border-bottom:1px solid #a2a9b1">${W.titel}</h1>
+      <p style="font-size:22px;line-height:1.6">${W.tekst}</p><p style="font-size:22px;line-height:1.6;color:#555">${W.tekst}</p></div>
+      <div style="width:330px;height:420px;background:linear-gradient(160deg,#8fa7b8,#5c6f60 60%,#3d4a3a);border:1px solid #c8ccd1"></div></div></body>`),
+  };
+  const host = io(ADRES, { query: { role: 'host' } });
+  await new Promise(r => host.on('connect', r));
+  const vraag = (ev, d) => new Promise(r => host.emit(ev, d, r));
+  await vraag('cb-zet', { tonen: true });
+  const toets = 'LANcelot · Toets';
+  const TAB = {
+    toets: [{ id: 1, host: 'lancelot', titel: toets, soort: 'lancelot', pad: '/', actief: true }],
+    blad: [{ id: 1, host: 'lancelot', titel: 'LANcelot', soort: 'lancelot', pad: '/', actief: true }],
+    taken: [{ id: 1, host: 'lancelot', titel: 'LANcelot', soort: 'lancelot', pad: '/', actief: true }],
+    web: [{ id: 1, host: 'encyclopedie.org', titel: W.titel, soort: 'web', actief: true }, { id: 2, host: 'lancelot', titel: 'LANcelot', soort: 'lancelot', pad: '/', actief: false }],
+  };
+  // Wie wat doet: een toets voor acht leerlingen, een oefenblad voor vier.
+  const namen = DEMO.namen;
+  const wat = { Noor: 'taken', Lucas: 'web', Emma: 'taken', Milan: 'toets', Lina: 'toets', Adam: 'blad', Sara: 'toets', Finn: 'toets', Mila: 'blad', Yusuf: 'toets', Lotte: 'blad', Jonas: 'taken' };
+  const cbs = namen.map((n, i) => {
+    const s = io(ADRES + '/cb', { localAddress: `127.0.0.${30 + i}`, transports: ['websocket'], forceNew: true });
+    const email = `${n.toLowerCase()}@school.example`;
+    s.on('connect', () => s.emit('meld', { email, versie: '1.4.0', tabs: TAB[wat[n]] }));
+    let klok = null;
+    s.on('kijk', k => { clearInterval(klok); if (k && k.stap) { const f = () => s.emit('beeld', beelden[wat[n]]); f(); klok = setInterval(f, Math.min(k.stap, 1500)); } });
+    return { s, email, n, stop: () => { clearInterval(klok); s.close(); } };
+  });
+  await wacht(1500);
+  for (const c of cbs) await vraag('cb-koppel', { email: c.email, naam: c.n });
+  await wacht(800);
+
+  // Live: de taken en de hulpvragen zoals ze tijdens een les binnenkomen.
+  const min = m => new Date(Date.now() - m * 60000).toISOString();
+  const T = { id: 'demo-t', titel: D.toets.titel, soort: 'proef' }, O = { id: 'demo-o', titel: D.blad_live, soort: 'oefenblad' };
+  const tk = (status, pos, x = {}) => ({ status, pos, paginas: 6, gedaan: pos, totaal: 6, actief: min(1), posSinds: min(2), ...x });
+  T.leerlingen = [
+    { naam: 'Noor', ...tk('klaar', 6, { klaar: min(4) }) }, { naam: 'Emma', ...tk('klaar', 6, { klaar: min(9) }) },
+    { naam: 'Milan', ...tk('bezig', 3) }, { naam: 'Lina', ...tk('bezig', 4) }, { naam: 'Sara', ...tk('bezig', 2, { opSlot: true }) },
+    { naam: 'Finn', ...tk('bezig', 1, { posSinds: min(8) }) }, { naam: 'Yusuf', ...tk('bezig', 5) }, { naam: 'Jonas', ...tk('klaar', 6, { klaar: min(2) }) },
+  ];
+  O.leerlingen = [
+    { naam: 'Adam', status: 'bezig', gedaan: 3, totaal: 8, actief: min(1) }, { naam: 'Mila', status: 'bezig', gedaan: 5, totaal: 8, actief: min(1) },
+    { naam: 'Lotte', status: 'bezig', gedaan: 2, totaal: 8, actief: min(1) }, { naam: 'Lucas', status: 'bezig', gedaan: 1, totaal: 8, actief: min(6) },
+  ];
+  const hulp = [{ naam: 'Adam', sinds: min(3), waar: D.blad_live, plaats: 1 }, { naam: 'Milan', sinds: min(1), waar: D.toets.titel, plaats: 2 }];
+
+  let p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
+  await p.goto(ADRES + '/live'); await p.waitForTimeout(3500);
+  await p.evaluate(([taken, hulp]) => { st.taken = taken; st.hulp = hulp; teken(); }, [[T, O], hulp]);
+  await p.waitForTimeout(3500); await p.mouse.move(2, 2);
+  await p.screenshot({ path: png('les-live') });
+  await p.close();
+
+  p = await b.newPage({ viewport: { width: 1600, height: 1080 } });
+  await p.goto(ADRES + '/chromebooks?schermen'); await p.waitForTimeout(5000); await p.mouse.move(2, 2);
+  await p.screenshot({ path: png('les-schermen') });
+  await p.close();
+
+  for (const c of cbs) c.stop();
+  await vraag('cb-zet', { tonen: false });
+  host.close();
+  await wacht(500);
+}
+
 (async () => {
   const b = await chromium.launch();
   for (const t of TALEN) {
@@ -184,20 +317,30 @@ async function aiBeelden(b, t) {
     TAAL = t;
     try {
       await zetTaal(t);
-      const verberg = '#welkom-tip,#eerste-start{display:none!important}';
-      const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
-      await p.goto(ADRES + '/host'); await p.waitForTimeout(2500);
-      await p.addStyleTag({ content: verberg }); await p.waitForTimeout(300);
-      await p.screenshot({ path: path.join(TMP, `${t}-host.png`) });
-      await p.click('[data-realm=arena]'); await p.waitForTimeout(1000);
-      await p.screenshot({ path: path.join(TMP, `${t}-arena.png`) });
-      const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-      await m.goto(ADRES + '/'); await m.waitForTimeout(2500);
-      await m.screenshot({ path: path.join(TMP, `${t}-gsm.png`) });
-      await p.close(); await m.close();
-      await toetsGalerij(b, t);
-      await klastools(b);
-      await aiBeelden(b, t);
+      // ALLEEN="les skins" maakt alleen die delen opnieuw (de andere beelden blijven zoals ze zijn).
+      const alleen = (process.env.ALLEEN || '').split(' ').filter(Boolean);
+      const doe = d => !alleen.length || alleen.includes(d);
+      if (doe('start')) {
+        const verberg = '#welkom-tip,#eerste-start{display:none!important}';
+        const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+        await p.goto(ADRES + '/host'); await p.waitForTimeout(2500);
+        await p.addStyleTag({ content: verberg }); await klapVandaag(p); await p.waitForTimeout(500);
+        await p.screenshot({ path: path.join(TMP, `${t}-host.png`) });
+        await p.click('[data-realm=les]'); await p.waitForTimeout(600);
+        await p.click('#realm-les [data-rijk-link=arena]'); await p.waitForTimeout(1200);
+        await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
+        await p.screenshot({ path: path.join(TMP, `${t}-arena.png`) });
+        const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+        await m.goto(ADRES + '/'); await m.waitForTimeout(2500);
+        await m.screenshot({ path: path.join(TMP, `${t}-gsm.png`) });
+        await p.close(); await m.close();
+        await toetsGalerij(b, t);
+        await klastools(b);
+        await aiBeelden(b, t);
+      }
+      if (doe('les')) await les(b, t);
+      if (doe('skins')) await skins(b);
+      if (doe('themas')) await themas(b);
     } finally { server.kill(); await wacht(500); }
   }
   await b.close();
@@ -207,12 +350,17 @@ import json, os
 from PIL import Image
 S, O = ${JSON.stringify(TMP + '/')}, ${JSON.stringify(UIT + '/')}
 maten = json.load(open(O+'maten.json')) if os.path.exists(O+'maten.json') else {}
+# Wat niet opnieuw gemaakt werd (ALLEEN=...), blijft zoals het was.
+def bewaar(n, doe):
+  if os.path.exists(S+n+'.png'): doe(Image.open(S+n+'.png').convert('RGB'))
 for t in ${JSON.stringify(TALEN)}:
-  Image.open(S+t+'-host.png').convert('RGB').resize((1200,833),Image.LANCZOS).save(O+t+'-host.webp',quality=78,method=6)
-  Image.open(S+t+'-arena.png').convert('RGB').crop((0,0,1440,560)).resize((1200,467),Image.LANCZOS).save(O+t+'-arena.webp',quality=78,method=6)
-  Image.open(S+t+'-gsm.png').convert('RGB').resize((390,844),Image.LANCZOS).save(O+t+'-gsm.webp',quality=80,method=6)
+  bewaar(t+'-host', lambda im: im.resize((1200,833),Image.LANCZOS).save(O+t+'-host.webp',quality=78,method=6))
+  bewaar(t+'-arena', lambda im: im.crop((0,0,1440,560)).resize((1200,467),Image.LANCZOS).save(O+t+'-arena.webp',quality=78,method=6))
+  bewaar(t+'-gsm', lambda im: im.resize((390,844),Image.LANCZOS).save(O+t+'-gsm.webp',quality=80,method=6))
   # Galerijen: de breedte vast, de hoogte zoals het beeld; de maten gaan naar maten.json voor bouw.js.
-  for n, w in [('toets-blad',1200),('toets-markeren',800),('toets-groeperen',800),('toets-getallenas',800),('kt-lot',960),('kt-banieren',960),('kt-zandloper',960),('kt-runensteen',960),('kt-indeling',960),('kt-wachtlijst',960),('ai-maker',1000),('ai-reeks',800),('ai-oefenblad',800)]:
+  for n, w in [('toets-blad',1200),('toets-markeren',800),('toets-groeperen',800),('toets-getallenas',800),('kt-lot',960),('kt-banieren',960),('kt-zandloper',960),('kt-runensteen',960),('kt-indeling',960),('kt-wachtlijst',960),('ai-maker',1000),('ai-reeks',800),('ai-oefenblad',800),('les-dagplanning',1200),('les-live',1200),('les-schermen',1200),
+      *[('skin-'+x,1200) for x in ${JSON.stringify(SKINS)}], *[('thema-'+x,800) for x in ${JSON.stringify(Object.keys(THEMAS))}]]:
+    if not os.path.exists(S+t+'-'+n+'.png'): continue
     im = Image.open(S+t+'-'+n+'.png').convert('RGB')
     h = round(im.height * w / im.width)
     im.resize((w,h),Image.LANCZOS).save(O+t+'-'+n+'.webp',quality=76,method=6)

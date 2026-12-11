@@ -2,7 +2,7 @@
   "taalNaam": "Español",
   "taalWenk": "Esta página también está en español →",
   "titel": "LANcelot · Cuestionarios, encuestas y juegos de clase en tu propia red del aula",
-  "omschrijving": "App de clase para profesores: cuestionarios en directo, encuestas, {n} juegos, fichas con IA y exámenes. Funciona en el PC de tu aula y los alumnos juegan desde el navegador.",
+  "omschrijving": "App de aula para docentes: quizzes en directo, encuestas, {n} juegos, fichas con IA, exámenes, el directo durante la clase y los Chromebooks bajo control. Funciona en el PC de tu aula, los alumnos participan desde el navegador.",
   "nav": {
     "hallen": "Qué incluye",
     "spellen": "Juegos",
@@ -11,7 +11,11 @@
     "toetsen": "Exámenes",
     "privacy": "Privacidad",
     "faq": "Preguntas",
-    "download": "Próximamente"
+    "download": "Próximamente",
+    "indeling": "Organización",
+    "skins": "Skins",
+    "les": "En clase",
+    "chromebooks": "Chromebooks"
   },
   "hero": {
     "kicker": "Hecho por un profesor, para el aula",
@@ -59,37 +63,33 @@
   },
   "schermen": {
     "titel": "Pantallas reales de LANcelot",
-    "bord": "La pizarra: todo empieza desde cinco salas",
+    "bord": "La pizarra: cuatro puertas, en el orden de tu día",
     "gsm": "La pantalla del alumno"
   },
   "hallen": {
-    "titel": "Cinco salas, una sola forma de trabajar",
-    "tekst": "Cada parte tiene un icono y una frase de explicación. Si conoces una sala, las conoces todas.",
+    "titel": "Cuatro puertas, en el orden de tu día",
+    "tekst": "Preparas, das clase, haces el seguimiento y gestionas tu grupo. Detrás de cada puerta está todo en un solo lugar, con un icono y una frase de explicación.",
+    "balk": "Arriba de cada pantalla, la misma barra: las cuatro puertas, Ajustes, Pausa para todas las pantallas, Nombres, el código QR y el sonido. Busca al momento un alumno o un examen.",
     "lijst": [
       {
-        "id": "arena",
-        "naam": "Jugar",
-        "tekst": "Practicar jugando con tus propios cuestionarios: cuestionarios rápidos, duelos, juegos en equipo y aventuras."
-      },
-      {
-        "id": "ronde-tafel",
-        "naam": "Sondear",
-        "tekst": "Pregunta a toda la clase: encuestas, afirmaciones, nubes de palabras, preguntas abiertas y asambleas."
-      },
-      {
         "id": "smidse",
-        "naam": "Crear",
-        "tekst": "Crea cuestionarios, fichas y exámenes, con IA o tú mismo. En directo o en papel con solucionario."
+        "naam": "Preparar",
+        "tekst": "Crea quizzes, fichas y exámenes, con IA o tú mismo. Una serie por lección y tareas listas."
       },
       {
-        "id": "wapenkamer",
-        "naam": "Herramientas de clase",
-        "tekst": "En la pizarra: elegir alumno, grupos, temporizador, medidor de ruido, semáforo, dados, tareas de clase y plano de clase."
+        "id": "les",
+        "naam": "Clase",
+        "tekst": "En directo, Pantallas, el plan del día, juegos, encuestas y las herramientas de aula."
       },
       {
-        "id": "burcht",
-        "naam": "Mi clase",
-        "tekst": "Sigue a tu clase: tareas y exámenes por alumno, notas, apoyo y los objetivos de tu país."
+        "id": "resultaten",
+        "naam": "Seguimiento",
+        "tekst": "Corregir, resultados, apoyo, objetivos, lectura, boletines y una carta para casa."
+      },
+      {
+        "id": "mijn-klas",
+        "naam": "Grupo",
+        "tekst": "Tu lista de clase, niveles por asignatura, varios grupos y el envío de exámenes por correo."
       }
     ]
   },
@@ -135,7 +135,7 @@
       "Serie por clase: elige tu asignatura y tus clases, LANcelot crea un quiz y una ficha para cada clase.",
       "Examen: deja que la IA cree uno, o arrastra tu propio examen en papel y se vuelve digital. Luego lo terminas con botones.",
       "Funciona con Gemini, ChatGPT o Claude: LANcelot copia la instrucción y tú pegas la respuesta. O introduce tu propia clave y todo se hace con un clic.",
-      "Solo crear con IA necesita internet. El juego va por la red del aula."
+      "Crear con IA usa internet. El juego va por la red del aula."
     ],
     "beelden": {
       "maker": "Elegir tema y curso, y copiar la instrucción",
@@ -163,12 +163,12 @@
   },
   "opvolgen": {
     "titel": "Seguimiento, apoyo y notas",
-    "tekst": "Mi clase se abre en Seguimiento: cada alumno junto a cada tarea y examen. La pantalla de inicio muestra lo que está listo para hoy y lo que aún tienes que corregir.",
+    "tekst": "Detrás de la puerta Seguimiento, cada alumno está junto a cada tarea y examen. La pantalla de inicio muestra lo que está listo para hoy y lo que aún tienes que corregir.",
     "lijst": [
       {
         "id": "overzicht",
         "naam": "Una sola vista",
-        "tekst": "De cada alumno ves enseguida qué ha terminado, qué sigue en curso y qué no salió bien. Quien estuvo ausente o no cursa la asignatura no cuenta."
+        "tekst": "De cada alumno ves al momento qué ha terminado, qué sigue en curso y qué no ha salido bien. Un informe semanal por alumno se hace con un clic."
       },
       {
         "id": "zorg",
@@ -203,9 +203,10 @@
     "lijst": [
       "Opción múltiple, verdadero o falso, completar, relacionar, ordenar, clasificar, agrupar, marcar en un texto y dictado.",
       "También para matemáticas: dibujar en una cuadrícula, medir con un transportador, polígonos y cuadrículas de cálculo que se corrigen solas.",
-      "Lectura en voz alta por pregunta o por alumno, también más lenta, y preguntas de escucha con tu propio audio.",
-      "Prueba primero el examen tú mismo como un alumno, y míralo en directo mientras la clase trabaja.",
-      "Tras corregir, cada alumno tiene un PDF en tu carpeta de clase. Si quieres, se envía solo por correo a un profesor de apoyo o a los padres, desde tu propio buzón."
+      "Lectura en voz alta por pregunta o por alumno, también más despacio, y preguntas de escucha con tu propio audio.",
+      "Examen seguro: pantalla completa, y quien sale del examen queda bloqueado hasta que tú lo vuelvas a abrir.",
+      "Una fecha límite y un tiempo máximo si quieres, ajustables por alumno. Una recuperación se da con un clic.",
+      "Tras corregir, cada alumno tiene un PDF en tu carpeta de clase, y cada examen va a un archivo por curso escolar. Si quieres, el PDF va por correo a un docente de apoyo o a las familias, desde tu propio buzón."
     ],
     "beelden": {
       "blad": "Tu propia hoja: colorear, dibujar sobre puntos y sumar en columnas",
@@ -255,10 +256,11 @@
     "titel": "Los datos de los alumnos se quedan en tu aula",
     "lijst": [
       "LANcelot funciona en tu propio PC. No hay nube de LANcelot ni cuentas de alumnos.",
-      "Los nombres, respuestas y resultados están en una carpeta de ese PC. Tú decides qué pasa con ellos.",
-      "Sin anuncios y sin rastreo.",
-      "Si usas IA, solo tu instrucción (tema o material de clase) va a la IA que elijas. Ningún nombre de alumno.",
-      "Mi carpeta de clase y el envío de exámenes por correo los activas tú. Entonces tu carpeta pasa por tu propio OneDrive o Google Drive y los correos por tu propio buzón. Eso usa internet."
+      "Nombres, respuestas y resultados están en una carpeta de ese PC. Tú decides qué se hace con ellos.",
+      "Sin publicidad y sin rastreo.",
+      "Si creas algo con IA, solo tu instrucción (tema o material de clase) va a la IA que elijas. Ningún nombre de alumno.",
+      "Mi carpeta de clase, el envío de exámenes por correo y el conector los activas tú. Tu carpeta pasa por tu propio OneDrive o Google Drive, los correos por tu propio buzón. Eso usa internet.",
+      "La extensión para Chromebook solo indica al PC de tu aula qué webs están abiertas. El historial se queda en ese PC."
     ]
   },
   "toestellen": {
@@ -342,7 +344,7 @@
       },
       {
         "v": "¿Necesito internet?",
-        "a": "El juego funciona por la red local del colegio: el PC y los dispositivos de los alumnos tienen que estar en la misma red. Internet solo hace falta para lo que activas tú: crear material con IA, Mi carpeta de clase con OneDrive o Google Drive, y enviar exámenes por correo."
+        "a": "El juego funciona por la red local del colegio: el PC y los dispositivos de los alumnos tienen que estar en la misma red. Internet solo hace falta para lo que activas tú: crear material con IA, Mi carpeta de clase con OneDrive o Google Drive, enviar exámenes por correo y el conector para tu asistente de IA."
       },
       {
         "v": "¿Puedo preparar en casa y usar más de un PC?",
@@ -355,6 +357,18 @@
       {
         "v": "¿Cuántos alumnos pueden jugar?",
         "a": "No hay límite. Una clase de treinta juega con fluidez, con Chromebooks, tabletas y móviles mezclados."
+      },
+      {
+        "v": "¿Funciona LANcelot con los Chromebooks de nuestro colegio?",
+        "a": "Sí. Los alumnos juegan simplemente en el navegador. Con la extensión LANcelot, que el responsable de informática instala desde la consola de administración del colegio, ves además quién está en otra web, bloqueas los Chromebooks y miras sus pantallas."
+      },
+      {
+        "v": "¿Puedo cambiar el aspecto de LANcelot?",
+        "a": "Sí. Elige uno de los seis skins en Ajustes. Además, los alumnos pueden elegir su propio tema en su dispositivo; la pizarra mantiene tu skin."
+      },
+      {
+        "v": "¿Funciona LANcelot con Claude u otro asistente de IA?",
+        "a": "Sí, con el conector de Ajustes. Está desactivado por defecto, al principio solo lee y usa internet. Tú creas la clave y puedes retirarla en cualquier momento."
       },
       {
         "v": "¿Qué necesito?",
@@ -371,5 +385,173 @@
     "rechten": "© 2026 Jorn Duthoo. Todos los derechos reservados.",
     "taal": "Idioma",
     "contact": "¿Preguntas o interés? Escribe a"
+  },
+  "skins": {
+    "titel": "Seis skins, un solo LANcelot",
+    "tekst": "Elige en Ajustes el aspecto que va con tu clase. El skin lo cambia todo: la pantalla de inicio, los iconos, los botones, las herramientas de aula y las pantallas de los alumnos. Cambia cuando quieras, con un clic.",
+    "lijst": [
+      {
+        "id": "klassiek",
+        "naam": "Clásico",
+        "tekst": "Clásico: un castillo del futuro, con neón, runas y láseres."
+      },
+      {
+        "id": "neonburcht",
+        "naam": "Castillo neón",
+        "tekst": "Castillo neón: brillante y colorido, como juguetes de otra galaxia."
+      },
+      {
+        "id": "aluminium",
+        "naam": "Aluminio",
+        "tekst": "Aluminio: limpio, claro y tranquilo. Blanco plateado con un solo azul."
+      },
+      {
+        "id": "zonnig",
+        "naam": "Soleado",
+        "tekst": "Soleado: dibujos de tinta negra sobre amarillo vivo, alegre y claro."
+      },
+      {
+        "id": "glas",
+        "naam": "Cristal",
+        "tekst": "Cristal: modo oscuro con tarjetas de cristal y luces suaves que flotan."
+      },
+      {
+        "id": "vanilla",
+        "naam": "Vainilla",
+        "tekst": "Vainilla: dibujos tranquilos a bolígrafo sobre papel crema."
+      }
+    ],
+    "themas": {
+      "titel": "Los alumnos eligen su propio mundo",
+      "tekst": "En su propio Chromebook o móvil, cada alumno elige un tema. La pizarra mantiene tu skin, el alumno ve LANcelot en su propio mundo. LANcelot lo recuerda por nombre.",
+      "lijst": [
+        {
+          "id": "drakenvulkaan",
+          "naam": "Volcán del dragón"
+        },
+        {
+          "id": "onderwater",
+          "naam": "Castillo submarino"
+        },
+        {
+          "id": "ruimte",
+          "naam": "Estación espacial Camelot"
+        },
+        {
+          "id": "pixel",
+          "naam": "Reino píxel"
+        },
+        {
+          "id": "toverbos",
+          "naam": "Bosque encantado de noche"
+        }
+      ]
+    }
+  },
+  "les": {
+    "titel": "Durante la clase lo ves todo",
+    "tekst": "El directo da a cada alumno una tarjeta: qué tarea, qué pregunta y desde hace cuánto. El color te dice al instante quién te necesita. Toca una tarjeta para ayudar, enviar una pista o preparar la siguiente tarea.",
+    "beelden": {
+      "live": "En directo: rojo pide ayuda, naranja está fuera de LANcelot, dorado lleva mucho en una pregunta o está bloqueado, verde ha terminado",
+      "dagplanning": "El plan del día en la pizarra, con el objetivo de cada lección"
+    },
+    "lijst": [
+      {
+        "naam": "Botón de ayuda.",
+        "tekst": "Un alumno pide ayuda en silencio desde su dispositivo. Tú ves la cola en orden, la clase no ve nada."
+      },
+      {
+        "naam": "Pista o más tiempo.",
+        "tekst": "Envía una pista corta a un alumno, da minutos extra o vuelve a abrir un examen."
+      },
+      {
+        "naam": "Plan del día.",
+        "tekst": "Lo que toca hoy, hora por hora, con el objetivo y los pasos de cada lección."
+      },
+      {
+        "naam": "Lectura en voz alta.",
+        "tekst": "Las preguntas se leen en voz alta, para un alumno o para todos, y más despacio si ayuda."
+      },
+      {
+        "naam": "Pausa para todas las pantallas.",
+        "tekst": "Un botón y todas las pantallas de la clase se detienen. Todos te miran a ti."
+      },
+      {
+        "naam": "Dos pantallas.",
+        "tekst": "Vincula el PC de tu mesa con la pizarra. Lo que haces en uno, lo ves en el otro."
+      }
+    ]
+  },
+  "chromebooks": {
+    "titel": "Los Chromebooks de tu clase bajo control",
+    "tekst": "Con la extensión LANcelot para Chromebooks ves desde la pizarra quién está dónde, y devuelves a la clase a la lección con un toque.",
+    "beeld": "Pantallas: todos los Chromebooks en pequeño en una sola pantalla. Durante un examen se ven borrosos hasta que tú decidas mirar.",
+    "lijst": [
+      {
+        "naam": "Quién está dónde",
+        "tekst": "Quien está en otra web aparece en la pizarra, con la web que tiene abierta."
+      },
+      {
+        "naam": "Todos de vuelta",
+        "tekst": "Un toque y cada Chromebook vuelve a LANcelot. O abre un enlace en todos."
+      },
+      {
+        "naam": "Bloquear",
+        "tekst": "Solo LANcelot puede seguir abierto, más las webs que tú permitas. Los alumnos con otro docente quedan libres."
+      },
+      {
+        "naam": "Mirad la pizarra",
+        "tekst": "Todas las pantallas muestran un momento una imagen tranquila o una frase tuya."
+      },
+      {
+        "naam": "Pantallas",
+        "tekst": "Ve todos los Chromebooks en pequeño, o uno en grande en la pizarra."
+      },
+      {
+        "naam": "Enviar mi pantalla",
+        "tekst": "Tu pantalla aparece en cada Chromebook hasta que pares."
+      },
+      {
+        "naam": "Borroso durante un examen",
+        "tekst": "Quien hace un examen se ve borroso en el resumen. Nadie mira sin querer."
+      },
+      {
+        "naam": "Historial de navegación",
+        "tekst": "Quién abrió qué web, por día, en el PC de tu aula. Tú eliges cuánto tiempo se guarda."
+      }
+    ],
+    "noot": "El responsable de informática de tu colegio instala la extensión en los Chromebooks de los alumnos. LANcelot solo sigue un Chromebook en el colegio, en la red del aula. Las imágenes de pantalla solo llegan mientras tú miras y nunca se guardan."
+  },
+  "connector": {
+    "titel": "Tu asistente de IA echa una mano",
+    "tekst": "Con el conector, Claude, u otro asistente de IA compatible con conectores, trabaja directamente con LANcelot. Una pregunta sustituye a decenas de clics.",
+    "voorbeeld": "Así funciona",
+    "chat": [
+      {
+        "wie": "lk",
+        "tekst": "Convierte este examen en papel en un examen de LANcelot y dáselo mañana a las 8:30 a toda la clase."
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · guardar examen · dar tarea",
+        "tekst": "Hecho. El examen «Fracciones» está en tus exámenes con 14 preguntas. Mañana a las 8:30 aparece para 12 alumnos, con lectura en voz alta."
+      },
+      {
+        "wie": "lk",
+        "tekst": "¿Qué tal le fue a la clase en el examen del viernes?"
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · resultados",
+        "tekst": "Una media de 7,4 sobre 10. Tres alumnos sacan menos de la mitad en «comparar fracciones». ¿Les preparo una ficha de repaso?"
+      }
+    ],
+    "lijst": [
+      "Crear y editar exámenes, dar tareas, leer resultados, rellenar tu plan semanal y preparar una recuperación.",
+      "Desactivado por defecto, y al principio solo lectura. Preparar cosas lo activas tú.",
+      "Tú creas la clave y la retiras cuando quieras. Todo lo que hace el asistente queda en un registro.",
+      "Nunca se borra nada: retirar una tarea la cierra, el trabajo de los alumnos se queda.",
+      "El conector usa internet. Lo que lee tu asistente, nombres y resultados incluidos, va al servicio de IA que usas."
+    ]
   }
 }

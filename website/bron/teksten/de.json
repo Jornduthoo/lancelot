@@ -2,7 +2,7 @@
   "taalNaam": "Deutsch",
   "taalWenk": "Diese Seite gibt es auch auf Deutsch →",
   "titel": "LANcelot · Quiz, Umfragen und Klassenspiele im eigenen Klassennetz",
-  "omschrijving": "Klassen-App für Lehrkräfte: Live-Quiz, Umfragen, {n} Spiele, Arbeitsblätter mit KI und Tests. Läuft auf dem PC in deiner Klasse, die Kinder spielen im Browser mit.",
+  "omschrijving": "Klassen-App für Lehrkräfte: Live-Quiz, Umfragen, {n} Spiele, KI-Arbeitsblätter, Tests, Live während der Stunde und Chromebooks im Griff. Läuft auf dem PC in deiner Klasse, die Kinder spielen im Browser mit.",
   "nav": {
     "hallen": "Was drin ist",
     "spellen": "Spiele",
@@ -11,7 +11,11 @@
     "toetsen": "Tests",
     "privacy": "Datenschutz",
     "faq": "Fragen",
-    "download": "Bald"
+    "download": "Bald",
+    "indeling": "Aufbau",
+    "skins": "Skins",
+    "les": "Im Unterricht",
+    "chromebooks": "Chromebooks"
   },
   "hero": {
     "kicker": "Von einer Lehrkraft gemacht, für die Klasse",
@@ -59,37 +63,33 @@
   },
   "schermen": {
     "titel": "Echte Bildschirme aus LANcelot",
-    "bord": "Die Tafel: alles beginnt in fünf Hallen",
+    "bord": "Die Tafel: vier Türen, in der Reihenfolge deines Tages",
     "gsm": "Der Bildschirm der Kinder"
   },
   "hallen": {
-    "titel": "Fünf Hallen, eine Arbeitsweise",
-    "tekst": "Jeder Teil hat ein Symbol und einen Satz Erklärung. Wer eine Halle kennt, kennt alle.",
+    "titel": "Vier Türen, in der Reihenfolge deines Tages",
+    "tekst": "Du bereitest vor, du unterrichtest, du begleitest und du verwaltest deine Klasse. Hinter jeder Tür ist alles an einem Ort, mit einem Symbol und einem Satz Erklärung.",
+    "balk": "Oben auf jedem Bildschirm steht dieselbe Leiste: die vier Türen, Einstellungen, Pause für alle Bildschirme, Namen, der QR-Code und der Ton. Such dort sofort ein Kind oder einen Test.",
     "lijst": [
       {
-        "id": "arena",
-        "naam": "Spielen",
-        "tekst": "Spielend üben mit deinen eigenen Quiz: schnelle Quiz, Duelle, Teamspiele und Abenteuer."
-      },
-      {
-        "id": "ronde-tafel",
-        "naam": "Umfragen",
-        "tekst": "Die ganze Klasse befragen: Umfragen, Aussagen, Wortwolken, offene Fragen und Gesprächskreise."
-      },
-      {
         "id": "smidse",
-        "naam": "Erstellen",
-        "tekst": "Erstelle Quiz, Arbeitsblätter und Tests, mit KI oder selbst. Live spielen oder auf Papier mit Lösungsblatt."
+        "naam": "Vorbereiten",
+        "tekst": "Quiz, Arbeitsblätter und Tests erstellen, mit KI oder selbst. Eine Reihe pro Stunde und Aufgaben bereitstellen."
       },
       {
-        "id": "wapenkamer",
-        "naam": "Klassenwerkzeuge",
-        "tekst": "An der Tafel: Kind auslosen, Gruppen, Timer, Lautstärkemesser, Ampel, Würfel, Klassendienste und Sitzplan."
+        "id": "les",
+        "naam": "Stunde",
+        "tekst": "Live, Bildschirme, der Tagesplan, Spiele, Umfragen und die Klassenwerkzeuge."
       },
       {
-        "id": "burcht",
-        "naam": "Meine Klasse",
-        "tekst": "Begleite deine Klasse: Aufgaben und Tests pro Kind, Punkte, Förderung und die Lehrplanziele deines Landes."
+        "id": "resultaten",
+        "naam": "Übersicht",
+        "tekst": "Korrigieren, Ergebnisse, Förderung, Ziele, Lesen, Zeugnisse und ein Brief für zu Hause."
+      },
+      {
+        "id": "mijn-klas",
+        "naam": "Klasse",
+        "tekst": "Deine Klassenliste, Niveaus pro Fach, mehrere Klassen und Tests mailen."
       }
     ]
   },
@@ -135,7 +135,7 @@
       "Reihe pro Stunde: Wähle Fach und Stunden, LANcelot erstellt für jede Stunde ein Quiz und ein Arbeitsblatt.",
       "Test: Lass die KI einen erstellen oder zieh deinen eigenen Papiertest hinein und er wird digital. Danach stellst du ihn mit Knöpfen fertig.",
       "Funktioniert mit Gemini, ChatGPT oder Claude: LANcelot kopiert den Auftrag, du fügst die Antwort wieder ein. Oder trag deinen eigenen Schlüssel ein und alles geht mit einem Klick.",
-      "Nur das Erstellen mit KI braucht Internet. Gespielt wird über das Klassennetz."
+      "Das Erstellen mit KI nutzt das Internet. Gespielt wird über das Klassennetz."
     ],
     "beelden": {
       "maker": "Thema und Klassenstufe wählen, dann den Auftrag kopieren",
@@ -163,12 +163,12 @@
   },
   "opvolgen": {
     "titel": "Übersicht, Förderung und Punkte",
-    "tekst": "Meine Klasse öffnet mit der Übersicht: jedes Kind neben jeder Aufgabe und jedem Test. Der Startbildschirm zeigt, was heute bereitsteht und was du noch korrigieren musst.",
+    "tekst": "Hinter der Tür Übersicht steht jedes Kind neben jeder Aufgabe und jedem Test. Der Startbildschirm zeigt, was heute bereitsteht und was du noch korrigieren musst.",
     "lijst": [
       {
         "id": "overzicht",
         "naam": "Alles auf einen Blick",
-        "tekst": "Bei jedem Kind siehst du sofort, was fertig ist, was noch läuft und was nicht geklappt hat. Wer gefehlt hat oder das Fach nicht belegt, zählt nicht mit."
+        "tekst": "Für jedes Kind siehst du sofort, was fertig ist, was noch läuft und was nicht geklappt hat. Einen Wochenbericht pro Kind machst du mit einem Klick."
       },
       {
         "id": "zorg",
@@ -201,11 +201,12 @@
     "titel": "Tests am Chromebook oder auf Papier",
     "tekst": "Baue deinen Test mit Knöpfen, ohne Code. Die Kinder machen ihn auf ihrem Gerät oder auf Papier. LANcelot korrigiert, was geht, du schaust den Rest nach und die Punkte stehen sofort in deiner Übersicht.",
     "lijst": [
-      "Multiple Choice, richtig oder falsch, Lückentext, Zuordnen, Ordnen, Sortieren, Gruppieren, Markieren im Text und Diktat.",
-      "Auch für Mathe: Zeichnen auf einem Raster, Messen mit dem Winkelmesser, Vielecke und Rechenraster, die sich selbst korrigieren.",
-      "Vorlesen pro Frage oder pro Kind, auch langsamer, und Hörfragen mit deinem eigenen Audioausschnitt.",
-      "Probiere den Test zuerst selbst wie ein Kind aus und schau live zu, während die Klasse arbeitet.",
-      "Nach dem Korrigieren liegt für jedes Kind ein PDF in deinem Unterrichtsordner. Wenn du willst, geht es automatisch per Mail an eine Förderlehrkraft oder die Eltern, über dein eigenes Postfach."
+      "Multiple Choice, richtig oder falsch, Lücken füllen, verbinden, ordnen, sortieren, gruppieren, im Text markieren und Diktat.",
+      "Auch für Mathe: auf einem Raster zeichnen, mit dem Geodreieck messen, Vielecke und Rechenraster, die sich selbst korrigieren.",
+      "Vorlesen pro Frage oder pro Kind, auch langsamer, und Hörfragen mit deinem eigenen Tonausschnitt.",
+      "Sicher schreiben: Vollbild, und wer den Test verlässt, ist gesperrt, bis du ihn wieder öffnest.",
+      "Ein Enddatum und ein Zeitlimit, wenn du willst, pro Kind anpassbar. Eine Wiederholung gibst du mit einem Klick.",
+      "Nach dem Korrigieren bekommt jedes Kind ein PDF in deinem Unterrichtsordner, und jeder Test kommt in ein Archiv pro Schuljahr. Wenn du willst, geht das PDF per Mail an eine Förderlehrkraft oder die Eltern, über dein eigenes Postfach."
     ],
     "beelden": {
       "blad": "Ein eigenes Blatt: ausmalen, auf Punkten zeichnen und schriftlich rechnen im Raster",
@@ -255,10 +256,11 @@
     "titel": "Die Daten der Kinder bleiben in deiner Klasse",
     "lijst": [
       "LANcelot läuft auf deinem eigenen PC. Es gibt keine LANcelot-Cloud und keine Konten für Kinder.",
-      "Namen, Antworten und Ergebnisse liegen in einem Ordner auf diesem PC. Du entscheidest, was damit passiert.",
+      "Namen, Antworten und Ergebnisse liegen in einem Ordner auf diesem PC. Du entscheidest, was damit geschieht.",
       "Keine Werbung und kein Tracking.",
-      "Nutzt du KI, geht nur dein Auftrag (Thema oder Unterrichtsmaterial) an die KI deiner Wahl. Keine Namen der Kinder.",
-      "Mein Unterrichtsordner und das Mailen von Tests schaltest du selbst ein. Dann läuft dein Ordner über dein eigenes OneDrive oder Google Drive und die Mails über dein eigenes Postfach. Das nutzt das Internet."
+      "Erstellst du etwas mit KI, geht nur dein Auftrag (Thema oder Unterrichtsmaterial) an die KI deiner Wahl. Keine Namen der Kinder.",
+      "Mein Unterrichtsordner, Tests mailen und den Connector schaltest du selbst ein. Dein Ordner läuft über dein eigenes OneDrive oder Google Drive, die Mails über dein eigenes Postfach. Das nutzt das Internet.",
+      "Die Chromebook-Erweiterung meldet nur dem PC deiner Klasse, welche Seiten offen sind. Der Surfverlauf bleibt auf diesem PC."
     ]
   },
   "toestellen": {
@@ -342,7 +344,7 @@
       },
       {
         "v": "Brauche ich Internet?",
-        "a": "Gespielt wird über das lokale Netzwerk der Schule: Der PC und die Geräte der Kinder müssen im selben Netzwerk sein. Internet brauchst du nur für das, was du selbst einschaltest: Material mit KI erstellen, Mein Unterrichtsordner über OneDrive oder Google Drive und Tests mailen."
+        "a": "Gespielt wird über das lokale Netzwerk der Schule: Der PC und die Geräte der Kinder müssen im selben Netzwerk sein. Internet brauchst du nur für das, was du selbst einschaltest: Material mit KI erstellen, Mein Unterrichtsordner über OneDrive oder Google Drive, Tests mailen und den Connector für deinen KI-Assistenten."
       },
       {
         "v": "Kann ich zu Hause vorbereiten und mehr als einen PC nutzen?",
@@ -355,6 +357,18 @@
       {
         "v": "Wie viele Kinder können mitspielen?",
         "a": "Es gibt keine Grenze. Eine ganze Klasse mit dreißig Kindern spielt flüssig, auf Chromebooks, Tablets und Handys gemischt."
+      },
+      {
+        "v": "Funktioniert LANcelot mit den Chromebooks unserer Schule?",
+        "a": "Ja. Die Kinder spielen einfach im Browser. Mit der LANcelot-Erweiterung, die die IT-Verantwortlichen über die Verwaltungskonsole der Schule installieren, siehst du außerdem, wer auf einer anderen Seite ist, setzt die Chromebooks fest und siehst ihre Bildschirme."
+      },
+      {
+        "v": "Kann ich das Aussehen von LANcelot ändern?",
+        "a": "Ja. Wähle einen der sechs Skins in den Einstellungen. Die Kinder können zusätzlich auf ihrem eigenen Gerät ein eigenes Thema wählen; die Tafel behält deinen Skin."
+      },
+      {
+        "v": "Funktioniert LANcelot mit Claude oder einem anderen KI-Assistenten?",
+        "a": "Ja, über den Connector in den Einstellungen. Er ist standardmäßig aus, darf zuerst nur lesen und nutzt das Internet. Du erstellst den Schlüssel und kannst ihn jederzeit zurückziehen."
       },
       {
         "v": "Was brauche ich?",
@@ -371,5 +385,173 @@
     "rechten": "© 2026 Jorn Duthoo. Alle Rechte vorbehalten.",
     "taal": "Sprache",
     "contact": "Fragen oder Interesse? Schreib an"
+  },
+  "skins": {
+    "titel": "Sechs Skins, ein LANcelot",
+    "tekst": "Wähle in den Einstellungen das Aussehen, das zu deiner Klasse passt. Ein Skin verändert alles: den Startbildschirm, die Symbole, die Knöpfe, die Klassenwerkzeuge und die Bildschirme der Kinder. Wechseln geht jederzeit, mit einem Klick.",
+    "lijst": [
+      {
+        "id": "klassiek",
+        "naam": "Klassisch",
+        "tekst": "Klassisch: eine Burg aus der Zukunft, mit Neon, Runen und Lasern."
+      },
+      {
+        "id": "neonburcht",
+        "naam": "Neonburg",
+        "tekst": "Neonburg: glänzend und bunt, wie Spielzeug aus einer anderen Galaxie."
+      },
+      {
+        "id": "aluminium",
+        "naam": "Aluminium",
+        "tekst": "Aluminium: klar, hell und ruhig. Silberweiß mit einem einzigen Blau."
+      },
+      {
+        "id": "zonnig",
+        "naam": "Sonnig",
+        "tekst": "Sonnig: schwarze Tuschezeichnungen auf kräftigem Gelb, fröhlich und deutlich."
+      },
+      {
+        "id": "glas",
+        "naam": "Glas",
+        "tekst": "Glas: dunkler Modus mit Glaskarten und sanften, schwebenden Lichtern."
+      },
+      {
+        "id": "vanilla",
+        "naam": "Vanille",
+        "tekst": "Vanille: ruhige Stiftzeichnungen auf cremefarbenem Papier."
+      }
+    ],
+    "themas": {
+      "titel": "Kinder wählen ihre eigene Welt",
+      "tekst": "Auf dem eigenen Chromebook oder Handy wählt jedes Kind ein Thema. Die Tafel behält deinen Skin, das Kind sieht LANcelot in seiner eigenen Welt. LANcelot merkt es sich pro Name.",
+      "lijst": [
+        {
+          "id": "drakenvulkaan",
+          "naam": "Drachenvulkan"
+        },
+        {
+          "id": "onderwater",
+          "naam": "Unterwasserburg"
+        },
+        {
+          "id": "ruimte",
+          "naam": "Raumstation Camelot"
+        },
+        {
+          "id": "pixel",
+          "naam": "Pixelreich"
+        },
+        {
+          "id": "toverbos",
+          "naam": "Zauberwald bei Nacht"
+        }
+      ]
+    }
+  },
+  "les": {
+    "titel": "Während der Stunde siehst du alles",
+    "tekst": "Live gibt jedem Kind eine Karte: welche Aufgabe, welche Frage und seit wann. Die Farbe zeigt dir sofort, wer dich braucht. Tippe auf eine Karte, um zu helfen, einen Tipp zu schicken oder die nächste Aufgabe bereitzustellen.",
+    "beelden": {
+      "live": "Live: Rot bittet um Hilfe, Orange ist außerhalb von LANcelot, Gold hängt an einer Frage oder ist gesperrt, Grün ist fertig",
+      "dagplanning": "Der Tagesplan an der Tafel, mit dem Ziel jeder Stunde"
+    },
+    "lijst": [
+      {
+        "naam": "Hilfeknopf.",
+        "tekst": "Ein Kind bittet still vom eigenen Gerät um Hilfe. Du siehst die Warteschlange der Reihe nach, die Klasse sieht nichts."
+      },
+      {
+        "naam": "Tipp oder mehr Zeit.",
+        "tekst": "Schick einem Kind einen kurzen Tipp, gib zusätzliche Minuten oder öffne einen Test wieder."
+      },
+      {
+        "naam": "Tagesplan.",
+        "tekst": "Was heute dran ist, Stunde für Stunde, mit dem Ziel und den Schritten jeder Stunde."
+      },
+      {
+        "naam": "Vorlesen.",
+        "tekst": "Fragen werden vorgelesen, für ein Kind oder für alle, und langsamer, wenn das hilft."
+      },
+      {
+        "naam": "Pause für alle Bildschirme.",
+        "tekst": "Ein Knopf und jeder Bildschirm der Klasse steht still. Alle schauen zu dir."
+      },
+      {
+        "naam": "Zwei Bildschirme.",
+        "tekst": "Verbinde den PC an deinem Pult mit der Tafel. Was du auf dem einen tust, siehst du auf dem anderen."
+      }
+    ]
+  },
+  "chromebooks": {
+    "titel": "Die Chromebooks deiner Klasse im Griff",
+    "tekst": "Mit der LANcelot-Erweiterung für Chromebooks siehst du von der Tafel aus, wer wo ist, und holst die Klasse mit einem Tipp zurück in die Stunde.",
+    "beeld": "Bildschirme: alle Chromebooks klein auf einem Bildschirm. Während eines Tests bleiben sie unscharf, bis du selbst hinschaust.",
+    "lijst": [
+      {
+        "naam": "Wer ist wo",
+        "tekst": "Wer auf einer anderen Seite ist, erscheint an der Tafel, mit der geöffneten Seite."
+      },
+      {
+        "naam": "Alle zurück",
+        "tekst": "Ein Tipp und jedes Chromebook kehrt zu LANcelot zurück. Oder öffne einen Link bei allen."
+      },
+      {
+        "naam": "Festsetzen",
+        "tekst": "Nur LANcelot darf offen bleiben, plus die Seiten, die du erlaubst. Kinder bei einer anderen Lehrkraft bleiben frei."
+      },
+      {
+        "naam": "Schaut zur Tafel",
+        "tekst": "Jeder Bildschirm zeigt kurz ein ruhiges Bild oder einen Satz von dir."
+      },
+      {
+        "naam": "Bildschirme",
+        "tekst": "Sieh alle Chromebooks klein oder eines groß an der Tafel."
+      },
+      {
+        "naam": "Meinen Bildschirm senden",
+        "tekst": "Dein Bildschirm erscheint auf jedem Chromebook, bis du aufhörst."
+      },
+      {
+        "naam": "Unscharf während eines Tests",
+        "tekst": "Wer einen Test schreibt, bleibt in der Übersicht unscharf. Niemand schaut einfach mit."
+      },
+      {
+        "naam": "Surfverlauf",
+        "tekst": "Wer welche Seite öffnete, pro Tag, auf dem PC deiner Klasse. Du wählst, wie lange er bleibt."
+      }
+    ],
+    "noot": "Die IT-Verantwortlichen deiner Schule richten die Erweiterung auf den Chromebooks der Kinder ein. LANcelot folgt einem Chromebook nur in der Schule, im Netzwerk der Klasse. Bildschirmbilder kommen nur, solange du hinschaust, und werden nie gespeichert."
+  },
+  "connector": {
+    "titel": "Dein KI-Assistent packt mit an",
+    "tekst": "Mit dem Connector arbeitet Claude, oder ein anderer KI-Assistent, der Connectoren unterstützt, direkt mit LANcelot. Eine Frage ersetzt Dutzende Klicks.",
+    "voorbeeld": "So funktioniert es",
+    "chat": [
+      {
+        "wie": "lk",
+        "tekst": "Mach aus diesem Papiertest einen Test in LANcelot und gib ihn morgen um 8.30 Uhr der ganzen Klasse."
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · Test speichern · Aufgabe geben",
+        "tekst": "Erledigt. Der Test „Brüche“ steht mit 14 Fragen bei deinen Tests. Morgen um 8.30 Uhr erscheint er bei 12 Kindern, mit Vorlesen."
+      },
+      {
+        "wie": "lk",
+        "tekst": "Wie hat die Klasse beim Test vom Freitag abgeschnitten?"
+      },
+      {
+        "wie": "ai",
+        "tool": "LANcelot · Ergebnisse",
+        "tekst": "Im Schnitt 7,4 von 10. Drei Kinder schaffen weniger als die Hälfte bei „Brüche vergleichen“. Soll ich für sie ein Wiederholungsblatt bereitstellen?"
+      }
+    ],
+    "lijst": [
+      "Tests erstellen und bearbeiten, Aufgaben geben, Ergebnisse lesen, deinen Wochenplan füllen und eine Wiederholung bereitstellen.",
+      "Standardmäßig aus und zuerst nur lesend. Das Bereitstellen schaltest du selbst ein.",
+      "Du erstellst den Schlüssel und ziehst ihn zurück, wann du willst. Alles, was der Assistent tut, steht in einem Protokoll.",
+      "Nichts wird je gelöscht: Eine Aufgabe zurückziehen schließt sie, die Arbeit der Kinder bleibt.",
+      "Der Connector nutzt das Internet. Was dein Assistent liest, auch Namen und Ergebnisse, geht an den KI-Dienst, den du nutzt."
+    ]
   }
 }
