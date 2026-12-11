@@ -40,7 +40,7 @@ test('elk thema heeft achtergrond, mascotte, kaart, stijl en een plaats in de ki
 
 test('het bord krijgt nooit een leerlingthema: enkel pagina\'s voor leerlingen', () => {
   const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
-  assert.match(server, /if \(!isLeerkracht\(req\) && [^\n]*leerlingVersie\(p\)/);
+  assert.match(server, /if \(!isLeerkracht\(req\) && [^\n]*leerlingVersie\(p[,)]/);
 });
 
 // Jorn 10 dec: met skin Vanilla laadde een leerling met een eigen thema zich eindeloos opnieuw, want het thema haalt
@@ -52,4 +52,15 @@ test('eigen thema laat het leerlingscherm niet eindeloos herladen', () => {
   assert.match(lees('server.js'), /h\.dataset\.bordskin=h\.dataset\.skin\|\|'';delete h\.dataset\.skin/);
   assert.match(lees('public/js/leerling-thema.js'), /html\.dataset\.bordskin = skin/);
   assert.match(lees('public/js/ui.js'), /socket\.on\('skin', id => \{ if \(id && id !== bordSkin\(\)\)/);
+});
+
+// Jorn 11 dec (foto Neonkust met skin Vanilla op het bord): de getekende beelden van de bord-skin vloekten met het thema.
+// Een leerling met een eigen thema (cookie lthema=1) krijgt de klassieke beelden, met ?lt=1 zodat de browser niets mengt.
+test('eigen thema krijgt de klassieke beelden, niet die van de bord-skin', () => {
+  const server = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
+  assert.match(server, /if \(eigenThema\(req\)\) return next\(\);\n\s*let rel;\n\s*try \{ rel = '\/img'/);
+  assert.match(server, /function eigenThema\(req\) \{\n\s*return [^\n]*lthema=1[^\n]*!isLeerkracht\(req\)/);
+  assert.match(server, /lt=1"`\);/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'leerling-thema.js'), 'utf8');
+  assert.match(js, /cookie\(t\);\n\s*zet\(t\);/);
 });

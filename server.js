@@ -182,6 +182,9 @@ function beeldVersies() {
     let items = [];
     try { items = fs.readdirSync(abs, { withFileTypes: true }); } catch { return; }
     const h = require('crypto').createHash('sha1');
+    // 'lt': sinds de leerlingthema's de klassieke beelden krijgen (Vary: Cookie) zijn alle stempels eenmaal nieuw,
+    // zodat een Chromebook geen oud skinbeeld uit zijn cache blijft tonen.
+    h.update('lt\n');
     let n = 0;
     for (const d of items.sort((a, b) => (a.name < b.name ? -1 : 1))) {
       if (d.isDirectory()) { loop(path.join(abs, d.name), `${rel}/${d.name}`); continue; }
@@ -198,7 +201,7 @@ function beeldVersies() {
   // Vóór elk ander script: zet een script img.src = '/img/map/x.webp', dan komt de stempel van de map erbij.
   // Chromebooks pas tonen als er ooit een Chromebook met de extensie verbonden was (Jorn 4 dec).
   const cb = chromebooks.ooitVerbonden();
-  const script = `<script>document.documentElement.dataset.indeling='${ind}';document.documentElement.dataset.cb='${cb ? 'ja' : 'nee'}';${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}d.set.call(this,u);}});}catch(e){}})();</script>`;
+  const script = `<script>document.documentElement.dataset.indeling='${ind}';document.documentElement.dataset.cb='${cb ? 'ja' : 'nee'}';${sk === 'klassiek' ? '' : `document.documentElement.dataset.skin='${sk}';`}(function(){var V=${json};try{var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(!d||!d.set)return;Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get:d.get,set:function(u){if(typeof u==='string'&&u.charAt(0)==='/'&&u.indexOf('?')<0){var i=u.lastIndexOf('/'),m=V[u.slice(1,i)];if(m&&u.slice(1,4)==='img')u+='?m='+m;}if(typeof u==='string'&&u.slice(0,5)==='/img/'&&u.indexOf('lt=1')<0&&/(^|; )lthema=1/.test(document.cookie))u+=(u.indexOf('?')<0?'?':'&')+'lt=1';d.set.call(this,u);}});}catch(e){}})();</script>`;
   beeldMemo = { t: Date.now(), mappen, cb, sleutel: sk + ind + (cb ? 'cb' : '') + json, script };
   return beeldMemo;
 }
@@ -233,13 +236,22 @@ function paginaMetVersie(file) {
 // Leerlingen kiezen zelf hun thema (src/leerling-thema.js): elke pagina die naar een leerling gaat, krijgt
 // vóór de eerste tekening het gekozen thema (uit de browser, de server bevestigt het daarna) en de stijl ervan.
 // Het bord en de bureau-pc van de leerkracht krijgen dit nooit: die houden de skin van de leerkracht.
-function leerlingVersie(p) {
+// Met een eigen thema (cookie) krijgen de beelden in de pagina ?lt=1: zo haalt de browser nooit het beeld van de
+// bord-skin uit zijn geheugen voor hetzelfde adres.
+function leerlingVersie(p, lt) {
+  if (lt) {
+    const gewoon = leerlingVersie(p, false);
+    if (p.leerlingLt && p.leerlingLt.bron === gewoon) return p.leerlingLt;
+    const html = gewoon.html.replace(/(\ssrc="\/img\/[^"]*)"/g, (a, u) => `${u}${u.includes('?') ? '&amp;' : '?'}lt=1"`);
+    p.leerlingLt = { bron: gewoon, html, gz: zlib.gzipSync(html) };
+    return p.leerlingLt;
+  }
   const css = bestandStempel('/leerling-thema.css');
   const js = bestandStempel('/js/leerling-thema.js');
   const sleutel = `${css}|${js}`;
   if (p.leerling && p.leerling.sleutel === sleutel) return p.leerling;
   const lijst = leerlingThema.THEMAS.join('|');
-  const kop = `<script>(function(){try{var t=localStorage.getItem('lancelot-lthema');if(/^(${lijst})$/.test(t)){var h=document.documentElement;h.dataset.lthema=t;h.dataset.bordskin=h.dataset.skin||'';delete h.dataset.skin;}}catch(e){}})();</script>`;
+  const kop = `<script>(function(){try{var t=localStorage.getItem('lancelot-lthema');if(/^(${lijst})$/.test(t)){var h=document.documentElement;h.dataset.lthema=t;h.dataset.bordskin=h.dataset.skin||'';delete h.dataset.skin;if(!/(^|; )lthema=1/.test(document.cookie)){h.dataset.ltnieuw='1';document.cookie='lthema=1; path=/; max-age=31536000; SameSite=Lax';}}else if(/(^|; )lthema=1/.test(document.cookie)){document.cookie='lthema=; path=/; max-age=0; SameSite=Lax';}}catch(e){}})();</script>`;
   const staart = `<link rel="stylesheet" href="/leerling-thema.css?v=${css}"><script src="/js/leerling-thema.js?v=${js}" defer></script>`;
   const html = p.html.replace(/<head>/, `<head>${kop}`).replace(/<\/head>/, `${staart}</head>`);
   p.leerling = { sleutel, html, gz: zlib.gzipSync(html) };
@@ -248,7 +260,7 @@ function leerlingVersie(p) {
 function stuurPagina(req, res, file) {
   let p;
   try { p = paginaMetVersie(file); } catch { return false; }
-  if (!isLeerkracht(req) && /<\/head>/.test(p.html)) p = leerlingVersie(p);
+  if (!isLeerkracht(req) && /<\/head>/.test(p.html)) p = leerlingVersie(p, eigenThema(req));
   res.set({ 'Cache-Control': 'no-store', 'Content-Type': 'text/html; charset=utf-8', Vary: 'Accept-Encoding' });
   if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) res.set('Content-Encoding', 'gzip').send(p.gz);
   else res.send(p.html);
@@ -1080,6 +1092,10 @@ function isLocal(address) {
 function isLeerkracht(req) {
   return isLocal(req.socket.remoteAddress) || !!schermen.uitCookie(req.headers.cookie);
 }
+// Heeft deze leerling een eigen thema gekozen? De browser zet dan het cookie lthema=1 (leerling-thema.js).
+function eigenThema(req) {
+  return /(?:^|;\s*)lthema=1(?:;|$)/.test(req.headers.cookie || '') && !isLeerkracht(req);
+}
 const GEEN_TOEGANG = '<!doctype html><meta charset="utf-8"><script src="/taal.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>LANcelot</title>'
   + '<body style="font-family:system-ui,sans-serif;background:#0f1424;color:#e8ecf6;display:grid;place-items:center;min-height:90vh;text-align:center;padding:16px">'
   + '<div><h2>Dit is het scherm van de leerkracht</h2><p>Leerlingen spelen via het adres op het bord.</p>'
@@ -1606,6 +1622,10 @@ app.get('/js/ai-json.js', (req, res) => { res.setHeader('Cache-Control', 'no-cac
 app.use('/fonts', (req, res, next) => { res.set({ 'Access-Control-Allow-Origin': '*' }); next(); });
 // Beelden van de gekozen skin (src/skin.js) gaan voor op de klassieke met dezelfde naam.
 app.use('/img', (req, res, next) => {
+  // Een leerling met een eigen thema (cookie lthema, leerling-thema.js) krijgt de klassieke beelden: de getekende
+  // beelden van de bord-skin (Vanilla, Zonnig...) vloeken met de wereld van het thema (Jorn 11 dec, foto Neonkust).
+  res.setHeader('vary', 'cookie');
+  if (eigenThema(req)) return next();
   let rel;
   try { rel = '/img' + decodeURIComponent(req.path); } catch { return next(); }
   const file = skin.bestand(rel);
@@ -1616,7 +1636,7 @@ app.use('/img', (req, res, next) => {
     res.sendFile(file, { cacheControl: false });
   });
 });
-app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html', setHeaders: (res, file, st) => res.setHeader('Cache-Control', cacheVoor(res.req, st)) }));
+app.use(express.static(path.join(__dirname, 'public'), { index: 'index.html', setHeaders: (res, file, st) => { res.setHeader('Cache-Control', cacheVoor(res.req, st)); if (res.req.path.startsWith('/img/')) res.setHeader('vary', 'cookie'); } }));
 
 // Virtuele netwerkkaarten (WSL, VirtualBox, VPN, hotspot, gsm via usb) komen achteraan, want leerlingen kunnen die meestal niet bereiken.
 const VIRTUAL = /vethernet|virtualbox|vmware|wsl|docker|hyper-v|tailscale|zerotier|vpn|nordlynx|wireguard|openvpn|tap-|bluetooth|loopback|lokale verbinding\*|local area connection\*|rndis|remote ndis|tether|hotspot/i;

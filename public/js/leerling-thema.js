@@ -62,12 +62,28 @@
       if (!server && hier && (!eigenaar || eigenaar === n)) return bewaar(hier);
       schrijf(SLEUTEL, server);
       schrijf('lancelot-lthema-naam', n);
+      cookie(server);
       zet(server);
     }).catch(() => {});
+  }
+  // Het cookie lthema=1 vertelt de server dat deze browser de klassieke beelden wil in plaats van die van de bord-skin.
+  // Bij een wissel worden de beelden die al op het scherm staan meteen opnieuw gehaald.
+  // nieuw: het cookie kwam pas bij deze pagina (eerste keer): de browser haalde sommige beelden misschien al vooraf.
+  function cookie(t, nieuw) {
+    const had = /(?:^|; )lthema=1/.test(document.cookie);
+    if (!!t === had && !nieuw) return;
+    document.cookie = t ? 'lthema=1;path=/;max-age=31536000;samesite=lax' : 'lthema=;path=/;max-age=0;samesite=lax';
+    for (const img of document.querySelectorAll('img[src*="/img/"]')) {
+      const u = new URL(img.src, location.href);
+      if (!u.pathname.startsWith('/img/') || u.origin !== location.origin) continue;
+      u.searchParams.set('lt', t ? '1' : '0');
+      img.src = u.pathname + u.search;
+    }
   }
   function bewaar(t) {
     t = geldig(t);
     schrijf(SLEUTEL, t);
+    cookie(t);
     zet(t);
     const n = naam();
     if (!n) return;
@@ -110,6 +126,7 @@
 
   function start() {
     if (!leerlingPagina()) { zet(''); return; }
+    if (html.dataset.ltnieuw) { delete html.dataset.ltnieuw; cookie(geldig(lees(SLEUTEL)), true); }
     zet(lees(SLEUTEL));
     haal();
     // De naam komt soms pas na het aanmelden: dan alsnog bij de pc navragen.
