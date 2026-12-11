@@ -107,6 +107,82 @@ html[data-lthema="toverbos"] {
   --lt-titel-gloed: 0 0 16px rgb(190 120 255 / .7), 0 2px 2px #000;
 }
 
+html[data-lthema="winter"] {
+  --k-bg: 10 20 44; --k-bg2: 16 32 66; --k-panel: 24 46 90; --k-rand: 140 190 240;
+  --k-tekst: 244 250 255; --k-muted: 190 214 240;
+  --k-cyan: 120 230 255; --k-cyan-l: 200 246 255; --k-blauw: 90 150 255;
+  --k-goud: 255 90 90; --k-goud-l: 255 170 170; --k-goud-d: 200 40 50;
+  --k-paars: 170 120 255; --k-op-cyan: 0 30 50; --k-op-goud: 60 0 0;
+  --head: 'Lilita One', 'Exo 2', system-ui, sans-serif;
+  --lt-achter: url('/leerling-themas/winter/achter.webp');
+  --lt-dim: 8 20 46;
+  --lt-paneel: linear-gradient(180deg, rgb(255 255 255 / .2), rgb(30 60 110 / .78) 30%);
+  --lt-rand: 3px solid rgb(255 255 255 / .9);
+  --lt-gloed: 0 0 0 3px rgb(200 40 50 / .55), 0 10px 26px rgb(0 10 40 / .5);
+  --lt-radius: 22px;
+  --lt-knop: repeating-linear-gradient(135deg, #e83a3a 0 14px, #ffffff 14px 28px);
+  --lt-knop-tekst: #4a0006;
+  --lt-knop-rand: 0 4px 0 #8a1018, 0 0 18px rgb(255 255 255 / .55);
+  --lt-titel: #ffffff;
+  --lt-titel-gloed: 0 0 14px rgb(140 230 255 / .9), 0 3px 0 #c8283a;
+}
+html[data-lthema="lente"] {
+  --k-bg: 22 48 30; --k-bg2: 30 66 40; --k-panel: 38 84 52; --k-rand: 255 180 210;
+  --k-tekst: 255 255 250; --k-muted: 226 246 220;
+  --k-cyan: 140 230 120; --k-cyan-l: 200 250 180; --k-blauw: 100 180 255;
+  --k-goud: 255 120 180; --k-goud-l: 255 196 222; --k-goud-d: 220 80 140;
+  --k-paars: 200 130 255; --k-op-cyan: 10 40 6; --k-op-goud: 70 0 30;
+  --head: 'Lilita One', 'Exo 2', system-ui, sans-serif;
+  --lt-achter: url('/leerling-themas/lente/achter.webp');
+  --lt-dim: 20 44 28;
+  --lt-paneel: linear-gradient(180deg, rgb(60 120 70 / .78), rgb(28 60 36 / .86));
+  --lt-rand: 3px dashed rgb(255 190 220 / .9);
+  --lt-gloed: 0 8px 24px rgb(0 30 10 / .45), inset 0 0 0 2px rgb(255 255 255 / .15);
+  --lt-radius: 28px;
+  --lt-knop: linear-gradient(180deg, #ffe066, #ff9ccb 60%, #ff6fae);
+  --lt-knop-tekst: #4a0026;
+  --lt-knop-rand: 0 4px 0 #b83a7a, 0 0 18px rgb(255 160 210 / .6);
+  --lt-titel: #fff8d6;
+  --lt-titel-gloed: 0 0 14px rgb(255 150 200 / .85), 0 3px 0 #3a8a3a;
+}
+html[data-lthema="zomer"] {
+  --k-bg: 0 50 80; --k-bg2: 0 70 108; --k-panel: 0 92 136; --k-rand: 255 220 120;
+  --k-tekst: 255 255 255; --k-muted: 210 244 255;
+  --k-cyan: 40 230 230; --k-cyan-l: 160 250 246; --k-blauw: 40 160 255;
+  --k-goud: 255 200 40; --k-goud-l: 255 230 140; --k-goud-d: 230 150 0;
+  --k-paars: 255 110 90; --k-op-cyan: 0 40 50; --k-op-goud: 60 30 0;
+  --head: 'Lilita One', 'Exo 2', system-ui, sans-serif;
+  --lt-achter: url('/leerling-themas/zomer/achter.webp');
+  --lt-dim: 0 46 76;
+  --lt-paneel: linear-gradient(180deg, rgb(0 130 170 / .72), rgb(0 60 100 / .84));
+  --lt-rand: 3px solid rgb(255 230 120 / .95);
+  --lt-gloed: 0 0 0 3px rgb(255 110 90 / .6), 0 10px 26px rgb(0 30 50 / .45);
+  --lt-radius: 26px;
+  --lt-knop: linear-gradient(180deg, #fff27a, #ffc21a 55%, #ff8a1a);
+  --lt-knop-tekst: #4a1c00;
+  --lt-knop-rand: 0 4px 0 #b4500a, 0 0 18px rgb(255 200 40 / .6);
+  --lt-titel: #fffbe0;
+  --lt-titel-gloed: 0 0 14px rgb(255 200 40 / .9), 0 3px 0 #ff5a4a;
+}
+html[data-lthema="herfst"] {
+  --k-bg: 36 18 8; --k-bg2: 54 28 12; --k-panel: 74 38 16; --k-rand: 200 110 40;
+  --k-tekst: 255 246 230; --k-muted: 240 206 170;
+  --k-cyan: 255 170 50; --k-cyan-l: 255 210 130; --k-blauw: 220 90 40;
+  --k-goud: 255 216 60; --k-goud-l: 255 234 150; --k-goud-d: 210 150 20;
+  --k-paars: 200 60 40; --k-op-cyan: 50 20 0; --k-op-goud: 50 30 0;
+  --head: 'Lilita One', 'Exo 2', system-ui, sans-serif;
+  --lt-achter: url('/leerling-themas/herfst/achter.webp');
+  --lt-dim: 34 16 6;
+  --lt-paneel: linear-gradient(180deg, rgb(110 54 18 / .8), rgb(50 24 8 / .88));
+  --lt-rand: 3px solid rgb(255 200 60 / .85);
+  --lt-gloed: 0 0 0 3px rgb(180 50 20 / .55), 0 10px 26px rgb(20 6 0 / .55);
+  --lt-radius: 18px;
+  --lt-knop: linear-gradient(180deg, #ffd84a, #ff9a2a 55%, #d8501a);
+  --lt-knop-tekst: #3a1200;
+  --lt-knop-rand: 0 4px 0 #7a2a08, 0 0 18px rgb(255 150 40 / .55);
+  --lt-titel: #fff0c8;
+  --lt-titel-gloed: 0 0 14px rgb(255 150 40 / .85), 0 3px 0 #8a2a0a;
+}
 html[data-lthema="neonkust"] {
   --k-bg: 26 10 40; --k-bg2: 40 14 58; --k-panel: 52 20 74; --k-rand: 120 60 140;
   --k-tekst: 255 246 252; --k-muted: 255 196 226;
@@ -164,6 +240,10 @@ html[data-lthema="onderwater"] { --lt-mascotte: url('/leerling-themas/onderwater
 html[data-lthema="ruimte"] { --lt-mascotte: url('/leerling-themas/ruimte/mascotte.webp'); }
 html[data-lthema="pixel"] { --lt-mascotte: url('/leerling-themas/pixel/mascotte.webp'); }
 html[data-lthema="toverbos"] { --lt-mascotte: url('/leerling-themas/toverbos/mascotte.webp'); }
+html[data-lthema="winter"] { --lt-mascotte: url('/leerling-themas/winter/mascotte.webp'); }
+html[data-lthema="lente"] { --lt-mascotte: url('/leerling-themas/lente/mascotte.webp'); }
+html[data-lthema="zomer"] { --lt-mascotte: url('/leerling-themas/zomer/mascotte.webp'); }
+html[data-lthema="herfst"] { --lt-mascotte: url('/leerling-themas/herfst/mascotte.webp'); }
 html[data-lthema="neonkust"] { --lt-mascotte: url('/leerling-themas/neonkust/mascotte.webp'); }
 html[data-lthema="sterrensaga"] { --lt-mascotte: url('/leerling-themas/sterrensaga/mascotte.webp'); }
 html[data-lthema="pixel"] body.player::after { animation: lt-hup 1.2s steps(2) infinite; }
@@ -227,7 +307,65 @@ html[data-lthema="sterrensaga"] body.player::before {
   transform: rotate(-12deg); animation: lt-vallend 7s ease-in infinite;
 }
 @keyframes lt-vallend { 0%, 70% { translate: 0 0; opacity: 0; } 72% { opacity: 1; } 100% { translate: 140vw 30vh; opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { html[data-lthema] body::before, html[data-lthema] body::after { animation: none !important; } }
+/* Seizoenen, over the top: vallende sneeuw, bloesemblaadjes, zonneglinstering en dwarrelende blaadjes (één laag, enkel transform). */
+html[data-lthema="winter"] body.player::before, html[data-lthema="lente"] body.player::before, html[data-lthema="herfst"] body.player::before {
+  content: ''; position: fixed; inset: -100vh 0 0 0; z-index: 0; pointer-events: none; background-size: 340px 340px;
+  animation: lt-val 14s linear infinite;
+}
+html[data-lthema="winter"] body.player::before { background-image:
+  radial-gradient(circle at 10% 20%, #fff 0 3px, transparent 4px), radial-gradient(circle at 40% 70%, #fff 0 2px, transparent 3px),
+  radial-gradient(circle at 70% 35%, #fff 0 4px, transparent 5px), radial-gradient(circle at 85% 85%, #fff 0 2px, transparent 3px),
+  radial-gradient(circle at 25% 90%, #fff 0 3px, transparent 4px), radial-gradient(circle at 55% 5%, #fff 0 2px, transparent 3px); }
+html[data-lthema="lente"] body.player::before { background-image:
+  radial-gradient(ellipse 6px 3px at 12% 22%, #ffb6d5 0 90%, transparent), radial-gradient(ellipse 5px 3px at 48% 64%, #ffd1e4 0 90%, transparent),
+  radial-gradient(ellipse 6px 4px at 76% 30%, #ff9cc6 0 90%, transparent), radial-gradient(ellipse 4px 3px at 88% 84%, #fff 0 90%, transparent); animation-duration: 18s; background-size: 430px 500px; }
+html[data-lthema="herfst"] body.player::before { background-image:
+  radial-gradient(ellipse 8px 4px at 14% 18%, #e0561c 0 90%, transparent), radial-gradient(ellipse 7px 4px at 52% 66%, #ffb21a 0 90%, transparent),
+  radial-gradient(ellipse 8px 5px at 78% 34%, #c8301a 0 90%, transparent), radial-gradient(ellipse 6px 4px at 30% 88%, #f08a1a 0 90%, transparent); animation-duration: 11s; background-size: 470px 520px; }
+@keyframes lt-val { from { transform: translateY(0); } to { transform: translateY(340px); } }
+html:is([data-lthema="lente"], [data-lthema="herfst"]) body.player::before { animation-name: lt-val-groot; }
+@keyframes lt-val-groot { from { transform: translate(0, 0); } to { transform: translate(-60px, 500px); } }
+html[data-lthema="zomer"] body.player::before {
+  content: ''; position: fixed; top: -20vh; right: -10vw; width: 60vw; height: 60vh; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, rgb(255 240 150 / .45), transparent 65%); animation: lt-lava 3s ease-in-out infinite alternate;
+}
+html[data-lthema="winter"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 255 255 / .85), 0 0 16px rgb(160 230 255 / .6); }
+html[data-lthema="lente"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 255 255 / .55), 0 6px 0 rgb(0 0 0 / .2); }
+html[data-lthema="zomer"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 240 160 / .8), 0 6px 0 rgb(0 40 60 / .35); }
+html[data-lthema="herfst"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 210 90 / .6), 0 6px 0 rgb(40 10 0 / .4); }
+html:is([data-lthema="winter"], [data-lthema="zomer"]) body.player :is(button, a.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) { text-shadow: 0 1px 0 rgb(255 255 255 / .8); }
+html:is([data-lthema="winter"], [data-lthema="lente"], [data-lthema="zomer"], [data-lthema="herfst"]) body.player .rn-knop { font-weight: 400; letter-spacing: .03em; font-size: 1.15rem; }
+
+/* ---------- Lancelot leeft mee: juichen bij goed, troosten bij fout (public/js/leerling-thema.js) ---------- */
+#lt-mee { position: fixed; right: 8px; bottom: 0; z-index: 80; pointer-events: none; display: none; flex-direction: column; align-items: flex-end; gap: 4px; }
+#lt-mee.lt-juich, #lt-mee.lt-troost { display: flex; }
+#lt-mee .lt-mee-ridder { display: block; width: min(40vh, 36vw); aspect-ratio: 1; background: var(--lt-mascotte) right bottom / contain no-repeat; filter: drop-shadow(0 6px 16px rgb(0 0 0 / .55)); }
+#lt-mee .lt-mee-wolk { margin-right: min(10vh, 12vw); padding: 8px 14px; border-radius: 16px; font-family: var(--head); font-size: 1.15rem;
+  background: #fff; color: #222; box-shadow: 0 6px 18px rgb(0 0 0 / .35); position: relative; }
+#lt-mee .lt-mee-wolk::after { content: ''; position: absolute; right: 26px; bottom: -9px; border: 10px solid transparent; border-bottom: 0; border-top-color: #fff; }
+#lt-mee.lt-juich { animation: lt-mee-in .35s ease-out both, lt-mee-uit .4s ease-in 2.2s both; }
+#lt-mee.lt-juich .lt-mee-ridder { animation: lt-juich .5s ease-in-out 3 alternate; }
+#lt-mee.lt-juich::before { content: '✦ ✧ ✦'; position: absolute; right: 12%; top: 20%; color: rgb(var(--k-goud-l)); font-size: 2rem; text-shadow: 0 0 14px rgb(var(--k-goud)); animation: lt-ster .9s ease-out both; }
+#lt-mee.lt-troost { animation: lt-mee-in .35s ease-out both, lt-mee-uit .4s ease-in 2.2s both; }
+#lt-mee.lt-troost .lt-mee-ridder { transform-origin: 70% 100%; animation: lt-troost 1.2s ease-in-out both; }
+@keyframes lt-mee-in { from { transform: translateY(70%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes lt-mee-uit { to { transform: translateY(70%); opacity: 0; } }
+@keyframes lt-juich { from { transform: translateY(0) scale(1); } to { transform: translateY(-18px) scale(1.06) rotate(-3deg); } }
+@keyframes lt-troost { 0% { transform: rotate(0); } 40% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } 100% { transform: rotate(0); } }
+@keyframes lt-ster { from { transform: scale(.3) translateY(20px); opacity: 0; } 50% { opacity: 1; } to { transform: scale(1.2) translateY(-30px); opacity: 0; } }
+html[data-lthema="pixel"] #lt-mee .lt-mee-wolk { border-radius: 0; box-shadow: 4px 4px 0 #000; }
+@media (max-width: 700px) { #lt-mee .lt-mee-ridder { width: 34vw; } #lt-mee .lt-mee-wolk { font-size: 1rem; } }
+
+/* Kaarten op slot (thema's verdienen met Eer). */
+#lt-venster .lt-prent { position: relative; }
+#lt-venster .lt-slot:empty { display: none; }
+#lt-venster .lt-slot { position: absolute; inset: auto 6px 6px auto; padding: 3px 10px; border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; font-size: .85rem; font-weight: 700; }
+#lt-venster .lt-keuze.lt-dicht { cursor: not-allowed; }
+#lt-venster .lt-keuze.lt-dicht .lt-prent { filter: grayscale(.85) brightness(.75); }
+#lt-venster .lt-eer { color: rgb(var(--k-goud-l)); font-weight: 600; }
+#lt-venster .lt-eer.hidden { display: none; }
+
+@media (prefers-reduced-motion: reduce) { html[data-lthema] body::before, html[data-lthema] body::after, #lt-mee, #lt-mee * , #lt-mee::before { animation: none !important; } }
 
 /* ---------- Kaders en tekst ---------- */
 html[data-lthema] :is(body.player, body.pf-leerling) .panel {
