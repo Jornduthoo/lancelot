@@ -120,8 +120,9 @@ html[data-lthema="winter"] {
   --lt-rand: 3px solid rgb(255 255 255 / .9);
   --lt-gloed: 0 0 0 3px rgb(200 40 50 / .55), 0 10px 26px rgb(0 10 40 / .5);
   --lt-radius: 22px;
-  --lt-knop: repeating-linear-gradient(135deg, #e83a3a 0 14px, #ffffff 14px 28px);
-  --lt-knop-tekst: #4a0006;
+  /* Zuurstok als rand, de knop zelf effen: tekst op strepen leest niet (Jorn 11 dec). */
+  --lt-knop: linear-gradient(180deg, #ffffff, #ffe4e6) padding-box, repeating-linear-gradient(135deg, #e83a3a 0 10px, #ffffff 10px 20px) border-box;
+  --lt-knop-tekst: #8a0d18;
   --lt-knop-rand: 0 4px 0 #8a1018, 0 0 18px rgb(255 255 255 / .55);
   --lt-titel: #ffffff;
   --lt-titel-gloed: 0 0 14px rgb(140 230 255 / .9), 0 3px 0 #c8283a;
@@ -333,6 +334,7 @@ html[data-lthema="winter"] body.player .answer { box-shadow: inset 0 0 0 3px rgb
 html[data-lthema="lente"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 255 255 / .55), 0 6px 0 rgb(0 0 0 / .2); }
 html[data-lthema="zomer"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 240 160 / .8), 0 6px 0 rgb(0 40 60 / .35); }
 html[data-lthema="herfst"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 210 90 / .6), 0 6px 0 rgb(40 10 0 / .4); }
+html[data-lthema="winter"] :is(body.player, body.pf-leerling) :is(button, a.button, label.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) { border: 5px solid transparent; }
 html:is([data-lthema="winter"], [data-lthema="zomer"]) body.player :is(button, a.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) { text-shadow: 0 1px 0 rgb(255 255 255 / .8); }
 html:is([data-lthema="winter"], [data-lthema="lente"], [data-lthema="zomer"], [data-lthema="herfst"]) body.player .rn-knop { font-weight: 400; letter-spacing: .03em; font-size: 1.15rem; }
 
