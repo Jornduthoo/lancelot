@@ -13,7 +13,7 @@ const S = {
   N2: {
     kern: { v:'Wat is het verschil tussen teksttype, tekstsoort en tekstdoel? Gebruik een recept als voorbeeld.', m:'Het <b>teksttype</b> is wat het concreet is: een <b>recept</b>. De <b>tekstsoort</b> is de groep: een <b>prescriptieve tekst</b>. Het <b>tekstdoel</b> is waarom het geschreven is: <b>instructies geven, aanzetten tot actie</b>. Het teksttype is specifieker dan de tekstsoort.', k:['type','recept','prescriptie','instructie|actie|doel|waarom'] },
     toep: [
-      { t:'mc', v:'Een filmpje van een youtuber: “Deze 5 skateboards zijn de beste, koop ze via mijn link!”. Belangrijkste doel?', o:['Overtuigen','Ontspannen','Instrueren'], a:0, w:['','Het is misschien leuk om te kijken, maar hij wil vooral dat je koopt.','Hij legt niet stap voor stap uit hoe je iets doet.'] },
+      { t:'mc', v:'Een filmpje van een youtuber: “Deze 5 skateboards zijn de beste, koop ze via mijn link!”. Belangrijkste doel?', o:['Overtuigen','Ontspannen','Instructies geven'], a:0, w:['','Het is misschien leuk om te kijken, maar hij wil vooral dat je koopt.','Hij legt niet stap voor stap uit hoe je iets doet.'] },
       { t:'mc', v:'Een artikel op de site van de krant: “Brugge krijgt in 2027 een overdekt skatepark.” Welke tekstsoort?', o:['Informatieve tekst','Persuasieve tekst','Narratieve tekst'], a:0, w:['','Er wordt niets aangeprezen: het zijn feiten.','Er is geen verhaal met personages of spanning.'] },
     ],
   },
