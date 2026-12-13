@@ -29,12 +29,13 @@ const zin = (delen, titel, onder) => `<div class="vz"><div class="vz-t">${titel}
 const V = {
   N1: stappen([['🔎','Kijk rond het woord','lees de zin ervoor en erna: uitleg, voorbeeld of tegenstelling?'], ['✂️','Knip het woord in stukjes','on|breek|baar · skate|park · verzamel|woede'], ['👯','Lijkt het op een woord dat je kent?','ook Engels of Frans: vintage, collectie'], ['📖','Zoek op of vraag het','pas als 1, 2 en 3 niet lukken']], '4 woordstrategieën: eerst zelf raden, dan pas opzoeken')
     + weetje('✅', 'Controle: past de betekenis die je bedacht <b>in de zin</b>? Zo niet: probeer een andere strategie.'),
-  N2: tabel(['Teksttype','Tekstdoel','Tekstsoorten (voorbeelden)'], [
-      ['📘 informatief', '<b>informeren</b>', 'nieuwsbericht, folder, weerbericht'],
-      ['🛠️ instructief', '<b>instrueren</b>', 'recept, handleiding, spelregels'],
-      ['📣 overtuigend', '<b>overtuigen</b>', 'reclame, affiche, lezersbrief'],
-      ['📚 verhalend', '<b>ontspannen</b>', 'strip, jeugdboek, sprookje, mop']], 'Type → doel → soort')
-    + weetje('🧩', '<b>soort</b> = de vorm die je ziet · <b>type</b> = de groep · <b>doel</b> = waarom de schrijver het schreef'),
+  N2: tabel(['Teksttype = wat is het?','Tekstdoel','Tekstsoort'], [
+      ['tijdschriftartikel, krantenartikel', '<b>informeren</b>', '📘 informatieve tekst'],
+      ['lied, jeugdboek, strip', '<b>vertellen, ontspannen, emoties opwekken</b>', '📚 narratieve tekst'],
+      ['handleiding, stappenplan, recept', '<b>instructies geven, aanzetten tot actie</b>', '🛠️ prescriptieve tekst'],
+      ['recensie, review, filmbeoordeling', '<b>een mening meedelen</b>', '💬 opiniërende tekst'],
+      ['reclameadvertentie, verkiezingsaffiche', '<b>overtuigen</b>', '📣 persuasieve tekst']], 'Type → doel → soort')
+    + weetje('🧩', '<b>type</b> = wat het concreet is (specifieker) · <b>soort</b> = de groep · <b>doel</b> = waarom de schrijver het schreef'),
   N3: tijdlijn([['vóór het lezen','🔮 Voorspellend','titel, foto’s, tussentitels → waarover zal het gaan?', K.paars], ['snel kijken','🧭 Oriënterend','is deze tekst nuttig voor mij?', K.teal], ['1 keer vlot','🌍 Globaal','waarover gaat de tekst? (grote lijn)', K.blauw], ['scannen','🔦 Zoekend','één gegeven zoeken: uur, prijs, naam', K.goud], ['grondig','🔬 Intensief','alles begrijpen en onthouden (studeren!)', K.oranje], ['voor je plezier','😌 Genietend','strip, spannend boek', K.roze]], 'Leesstrategieën: van snel naar grondig'),
   N4: `<div class="vz"><div class="vz-t">Een tekst ontleden</div><svg viewBox="0 0 320 210" class="svg" role="img" aria-label="Tekst met inleiding, midden en slot">
       <rect x="10" y="8" width="150" height="194" rx="10" fill="var(--kaart)" stroke="${K.grijs}" stroke-width="2"/>
