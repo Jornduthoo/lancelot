@@ -64,6 +64,23 @@ textarea{min-height:110px;margin-bottom:10px}
 .mini{font-size:.9rem;color:var(--inkt-zacht);font-weight:700}
 footer{font-size:.85rem;color:var(--inkt-zacht);padding-bottom:30px}
 @media(max-width:640px){.band{grid-template-columns:1fr}nav a{font-size:.95rem;padding:8px}.kaart p.vraag{font-size:1.08rem}}
+.vb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px clamp(36px,9vw,90px);margin-top:6px}
+.vb-kol{display:flex;flex-direction:column;gap:10px;justify-content:space-around}
+.vb-lijnen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.vb-lijnen line{stroke:var(--goed);stroke-width:4;stroke-linecap:round}
+.vb-it{position:relative;font:inherit;font-weight:700;font-size:.92rem;line-height:1.3;text-align:left;min-height:56px;padding:10px 12px;border:2px solid var(--lijn);border-radius:14px;background:var(--kaart);color:var(--inkt);cursor:pointer;transition:background .2s,border-color .2s}
+.vb-it.l{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:var(--paars)}
+.vb-it b{font-family:var(--display);font-size:1rem;line-height:1.15}
+.vb-pic{display:block;width:100%;max-width:120px;background:#fff;border-radius:10px}
+.vb-pic svg{display:block;width:100%;height:auto}
+.vb-foto{display:block;width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.vb-dot{position:absolute;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--kaart);border:3px solid var(--paars)}
+.vb-it.l .vb-dot{right:-8px}.vb-it.r .vb-dot{left:-8px}
+.vb-it.sel{border-color:var(--paars);background:var(--paars-zacht)}
+.vb-it.ok,.vb-it.ok.l{border-color:var(--goed);background:var(--goed-bg);cursor:default;color:var(--inkt);opacity:1}
+.vb-it.ok .vb-dot{border-color:var(--goed);background:var(--goed)}
+.vb-it.mis{border-color:var(--fout);background:var(--fout-bg)}
+@media(max-width:640px){.vb-it{font-size:.84rem;padding:8px 9px}.vb-it b{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -89,7 +106,7 @@ const VAKKEN = [
   {k:'wiskunde', vak:'wis', naam:'Wiskunde deel 2', dag:'ma 14 dec · 8u30–10u10', info:'Natuurlijke getallen, bewerkingen, rekeneigenschappen, machten en volgorde. Zonder rekenmachine!',
    trainers:[['volgorde','Volgorde van bewerkingen'],['machten','Machten en wortels'],['namen','Namen van bewerkingen'],['ordenen','< > = ordenen']]},
   {k:'techniek', vak:'tech', naam:'Techniek', dag:'ma 14 dec · 10u25–12u05', info:'Technisch proces, soorten tekeningen, perspectief, projectie, IVU-systemen en de 27-kubus.',
-   trainers:[['kubus','27-kubus lezen']]},
+   trainers:[['kubus','27-kubus lezen'],['verbind','Verbind: soorten tekeningen'],['beroep','Verbind: tekenberoepen']]},
   {k:'nederlands', vak:'ned', naam:'Nederlands', dag:'di 15 dec · 10u25–12u05', info:'Woord- en leesstrategieën, woordsoorten, zinnen, hoofdletters, OTT, vragen, communicatie, imperatief en verkleinwoord.',
    trainers:[['ott','d/t in de OTT'],['imp','Imperatief'],['verklein','Verkleinwoord']]}
 ];
@@ -113,8 +130,46 @@ const bewaar = () => { try { localStorage.setItem('thor-oef-v1', JSON.stringify(
 const JUIST = ['Kickflip geland!','Clean ollie!','Kampioensgordel!','Mint in box!','Perfecte grind!','Dat zit erin!','Heelflip!','Zeldzaam stuk gevonden!'];
 const FOUT = ['Bail! Opstaan en verder.','Net naast de rail.','Bijna! Lees de uitleg.','Even uit balans.'];
 
+// ---------- verbindoefeningen (techniek: soorten tekeningen + tekenberoepen)
+const TK = s => `<svg viewBox="0 0 120 80" aria-hidden="true" fill="none" stroke="#2b2d42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+const TEKENING = [
+  {naam:'Schets', boek:0, doel:'Hiermee maak ik snel een idee duidelijk, uit de hand en zonder lat.', svg:TK('<path d="M14 52c10-3 30-4 48-3s32 1 44-2" stroke-dasharray="0"/><path d="M16 55c12 2 40 3 62 1 9-1 18-2 26-4"/><circle cx="34" cy="62" r="5"/><circle cx="88" cy="62" r="5"/><path d="M78 18l26-10 4 7-26 11z" fill="#ffd43b"/><path d="M78 18l-6 9 10-1"/>')},
+  {naam:'Perspectieftekening', boek:0, doel:'Een ruimtelijke (3D) tekening: je ziet lengte, breedte én hoogte.', svg:TK('<path d="M60 10l38 18-38 18-38-18z" fill="#fee2e2"/><path d="M22 28v30l38 18V46z" fill="#dbeafe"/><path d="M98 28v30L60 76V46z" fill="#fff3bf"/>')},
+  {naam:'Projectietekening', boek:0, doel:'Een werktekening met minstens twee aanzichten (vooraanzicht, zijaanzicht, bovenaanzicht).', svg:TK('<rect x="14" y="8" width="34" height="30" fill="#fff3bf"/><rect x="62" y="8" width="20" height="30" fill="#dbeafe"/><rect x="14" y="46" width="34" height="20" fill="#fee2e2"/><path d="M55 4v72M6 42h84" stroke-width="1" stroke-dasharray="3 3"/>')},
+  {naam:'Ontvouwing', boek:0, doel:'De uitslag van een voorwerp: plat opengevouwen, zodat je het kan uitknippen en plooien.', svg:TK('<rect x="46" y="4" width="18" height="18"/><rect x="10" y="22" width="18" height="18"/><rect x="28" y="22" width="18" height="18"/><rect x="46" y="22" width="18" height="18" fill="#fff3bf"/><rect x="64" y="22" width="18" height="18"/><rect x="46" y="40" width="18" height="18"/><path d="M82 26l8 3v8l-8 3" stroke-width="1.4"/>')},
+  {naam:'CAD-tekening', boek:0, doel:'Een ontwerp dat je met de computer tekent, bv. in SketchUp.', svg:TK('<rect x="16" y="6" width="88" height="54" rx="4"/><path d="M52 60l-4 12h24l-4-12M40 72h40"/><path d="M60 16l20 9-20 9-20-9zM40 25v16l20 9V34M80 25v16l-20 9" stroke="#3b82f6" stroke-width="1.6"/>')},
+  {naam:'Ploftekening', boek:1, doel:'Deze tekening gebruik ik om een kast gemakkelijk in elkaar te kunnen zetten.', svg:TK('<rect x="12" y="10" width="40" height="10" fill="#fff3bf"/><rect x="12" y="34" width="40" height="10" fill="#fff3bf"/><rect x="12" y="58" width="40" height="10" fill="#fff3bf"/><path d="M80 14v52" stroke-dasharray="4 4" stroke-width="1.4"/><path d="M76 10h8M80 10v12M77 22h6" /><circle cx="80" cy="40" r="5"/><path d="M75 60h10v6H75z"/><text x="98" y="16" font-size="11" fill="#2b2d42" stroke="none" font-family="sans-serif">1</text><text x="98" y="44" font-size="11" fill="#2b2d42" stroke="none" font-family="sans-serif">2</text><text x="98" y="68" font-size="11" fill="#2b2d42" stroke="none" font-family="sans-serif">3</text>')},
+  {naam:'Elektrisch schema', boek:1, doel:'Als elektricien gebruik ik deze tekening om elektrische schakelingen beter te begrijpen.', svg:TK('<path d="M20 22h26M62 22h38v36H20V22"/><path d="M46 22l14-8"/><circle cx="46" cy="22" r="2" fill="#2b2d42"/><path d="M20 34v6M14 40h12M17 46h6M20 46v12" /><circle cx="100" cy="40" r="8" fill="#fff3bf"/><path d="M94 34l12 12M106 34L94 46"/>')},
+  {naam:'Flowchart', boek:1, doel:'Op deze tekening tonen een aantal geschakelde blokken de werking van een systeem.', svg:TK('<rect x="40" y="2" width="40" height="14" rx="7"/><path d="M60 16v6"/><path d="M60 22l16 12-16 12-16-12z" fill="#fff3bf"/><path d="M76 34h14v12M60 46v8"/><rect x="40" y="54" width="40" height="14"/><rect x="78" y="46" width="30" height="14"/><text x="36" y="32" font-size="9" fill="#2b2d42" stroke="none" font-family="sans-serif">ja</text><text x="82" y="30" font-size="9" fill="#2b2d42" stroke="none" font-family="sans-serif">nee</text>')},
+  {naam:'Reclametekening', boek:0, doel:'Hiermee maak ik promotie voor een product, zodat mensen het willen kopen.', svg:TK('<rect x="18" y="6" width="84" height="68" rx="4" fill="#fff"/><path d="M80 10l4 9 10-2-6 8 6 8-10-1-4 9-4-9-10 2 6-8-6-8 10 1z" fill="#ef4444" stroke="#ef4444"/><path d="M28 60h46l-4-16H32z" fill="#ffd43b"/><path d="M28 66h30" stroke-width="3"/>')},
+  {naam:'Patroontekening', boek:1, doel:'Als kleermaker gebruik ik deze tekening om kledingstukken op de juiste maat uit te knippen.', svg:TK('<path d="M30 10l14-4c2 6 8 8 16 8s14-2 16-8l14 4 12 18-12 6-6-6v44H42V28l-6 6-12-6z" stroke-dasharray="5 4" fill="#fee2e2"/><path d="M14 64l12-8M14 56l12 8"/><circle cx="11" cy="66" r="3"/><circle cx="11" cy="54" r="3"/>')},
+  {naam:'3D-tekening', boek:1, doel:'Als ontwerper van het nieuwste defensievliegtuig gebruik ik dit soort tekening om mijn ontwerp zo realistisch mogelijk voor te stellen.', svg:`<svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd8e3"/><stop offset="1" stop-color="#5b6b80"/></linearGradient></defs><path d="M8 44l70-8 30 6-30 6z" fill="url(#vg)"/><path d="M56 40l-18-26h8l26 24zM56 46l-18 24h8l26-22z" fill="#7d8ca0"/><path d="M14 43l-6-14h6l10 13z" fill="#7d8ca0"/><path d="M86 38c6 0 12 2 16 4-4 1-10 2-16 2z" fill="#9fd3f5"/><ellipse cx="60" cy="74" rx="40" ry="3" fill="#2b2d42" opacity=".15"/></svg>`},
+  {naam:'Topografische kaart', boek:0, doel:'Een kaart met hoogtelijnen, gebruikt bij landmeting en cartografie.', svg:TK('<path d="M10 60c20-30 40-40 60-30s30 30 40 20" stroke="#3b82f6" stroke-width="1.6"/><ellipse cx="62" cy="38" rx="34" ry="22" stroke="#8d6e3f" stroke-width="1.6"/><ellipse cx="62" cy="38" rx="22" ry="13" stroke="#8d6e3f" stroke-width="1.6"/><ellipse cx="62" cy="38" rx="10" ry="6" stroke="#8d6e3f" stroke-width="1.6"/><path d="M98 8v12M94 12l4-4 4 4"/>')}
+];
+const BEROEP = [
+  {naam:'Grafisch ontwerper', f:'grafisch', doel:'Verzorgt de grafische vormgeving van drukwerk of multimedia: lay-out, lettertypes, kleuren en de plaats van foto’s.'},
+  {naam:'Illustrator', f:'illustrator', doel:'Maakt illustraties voor boeken, strips, tijdschriften, kranten, folders, advertenties of websites.'},
+  {naam:'Elektrotechnisch tekenaar', f:'elektro', doel:'Tekent schema’s voor elektrische en elektronische installaties.'},
+  {naam:'Technisch ontwerper', f:'technisch', doel:'Bedenkt technische oplossingen op allerlei niveaus, bv. machineonderdelen, een dakconstructie of de elektriciteit in een gebouw.'},
+  {naam:'Architect', f:'architect', doel:'Vertaalt de ideeën van de bouwheer naar een bouwplan en begeleidt het hele bouwproject.'},
+  {naam:'Binnenhuisarchitect', f:'binnenhuis', doel:'Ontwerpt een sfeervol interieur volgens de wensen van de opdrachtgevers.'},
+  {naam:'Landschaps- en tuinarchitect', f:'landschap', doel:'Ontwerpt aantrekkelijke tuinen en parken, met oog voor ruimte en natuur.'},
+  {naam:'Modeontwerper', f:'mode', doel:'Ontwerpt nieuwe modellen en patronen voor kleding.'},
+  {naam:'Textielontwerper', f:'textiel', doel:'Creëert tweedimensionale ontwerpen voor stoffen, bv. gordijnen, handdoeken en tapijten.'},
+  {naam:'3D-computeranimator', f:'animator', doel:'Maakt bewegende beelden met 3D-animatiesoftware: reclamefilmpjes, effecten voor film en computerspellen.'}
+];
+
 // ---------- generatoren (trainers)
 const GEN = {
+  verbind(i) {
+    // Eerste bord = opdracht 3 uit je boek (p. 14), daarna telkens 5 andere tekeningen.
+    const set = i === 0 ? TEKENING.filter(t => t.boek) : schud(TEKENING).slice(0, 5);
+    return {t:'verbind', v:'Verbind elke tekening met waarvoor je ze gebruikt.', paren:schud(set).map(t => ({l:`<span class="vb-pic">${t.svg}</span><b>${t.naam}</b>`, r:t.doel, naam:t.naam})), u: i === 0 ? 'Dit is opdracht 3 van p. 14 in je boek.' : ''};
+  },
+  beroep() {
+    const set = schud(BEROEP).slice(0, 5);
+    return {t:'verbind', v:'Verbind elk tekenberoep met wat die persoon doet.', paren:set.map(b => ({l:`<img class="vb-foto" src="beroep/${b.f}.webp" alt="">` + `<b>${b.naam}</b>`, r:b.doel, naam:b.naam}))};
+  },
   volgorde() {
     const t = rnd(0, 9); let e, st, a;
     if (t === 0) { const x = rnd(2, 40), b = rnd(2, 9), c = rnd(2, 9); e = `${x} + ${b} · ${c}`; st = [`${x} + ${b*c}`]; a = x + b*c; }
@@ -241,7 +296,8 @@ function maakSet(vak, soort, arg) {
   }
   if (soort === 'fouten') return {titel:'Je fouten opnieuw', vragen:schud(arg), sleutel:null};
   const naam = vak.trainers.find(t => t[0] === arg)[1];
-  return {titel:naam, vragen:Array.from({length:10}, () => GEN[arg]()), sleutel:'trainer-' + arg, gen:arg};
+  const aantal = {verbind:4, beroep:2}[arg] || 10;
+  return {titel:naam, vragen:Array.from({length:aantal}, (_, i) => GEN[arg](i)), sleutel:'trainer-' + arg, gen:arg};
 }
 
 function start(vak, soort, arg) {
@@ -264,7 +320,7 @@ function kopHTML() {
   <div class="voortgang" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
 }
 
-const SOORT = {mc:'Meerkeuze', jf:'Juist of fout?', invul:'Vul in', open:'Open vraag'};
+const SOORT = {mc:'Meerkeuze', jf:'Juist of fout?', invul:'Vul in', open:'Open vraag', verbind:'Verbinden · tik links en dan rechts'};
 
 function toonVraag() {
   const q = Q.vragen[Q.i];
@@ -273,6 +329,7 @@ function toonVraag() {
   if (q.t === 'jf') h += `<div class="jf"><button class="opt" data-jf="1">Juist</button><button class="opt" data-jf="0">Fout</button></div>`;
   if (q.t === 'invul') h += `<form class="invoer" id="vorm"><input id="inv" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.getal ? 'inputmode="numeric"' : ''} aria-label="Je antwoord" placeholder="Typ je antwoord"><button class="knop">Check</button></form>`;
   if (q.t === 'open') h += `<textarea id="open" placeholder="Schrijf je antwoord hier (of op papier). Daarna vergelijk je met het modelantwoord."></textarea><button class="knop" id="toonmodel">Toon modelantwoord</button>`;
+  if (q.t === 'verbind') h += `<div class="vb" id="vb"></div>`;
   h += `<div id="fb"></div></div>`;
   $('#quiz').innerHTML = h;
   $('#stop').onclick = naarMenu;
@@ -280,7 +337,46 @@ function toonVraag() {
   if (q.t === 'jf') $('#quiz').querySelectorAll('.opt').forEach(b => b.onclick = () => antwoordJf(b.dataset.jf === '1', b));
   if (q.t === 'invul') { const inp = $('#inv'); inp.focus({preventScroll:true}); $('#vorm').onsubmit = e => { e.preventDefault(); if (inp.value.trim()) antwoordInvul(inp.value); }; }
   if (q.t === 'open') $('#toonmodel').onclick = toonModel;
+  if (q.t === 'verbind') toonVerbind(q);
 }
+function toonVerbind(q) {
+  const L = q.paren.map((p, i) => ({i, h:p.l})), R = schud(q.paren.map((p, i) => ({i, h:esc(p.r)})));
+  const bord = $('#vb');
+  bord.innerHTML = `<svg class="vb-lijnen" aria-hidden="true"></svg><div class="vb-kol">${L.map(o => `<button class="vb-it l" data-i="${o.i}">${o.h}<i class="vb-dot"></i></button>`).join('')}</div><div class="vb-kol">${R.map(o => `<button class="vb-it r" data-i="${o.i}"><i class="vb-dot"></i>${o.h}</button>`).join('')}</div>`;
+  const svg = bord.querySelector('.vb-lijnen'), klaar = [];
+  let sel = null, mis = 0;
+  const teken = () => {
+    const b = bord.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    svg.innerHTML = klaar.map(i => {
+      const p = d => { const r = bord.querySelector(`.vb-it.${d}[data-i="${i}"] .vb-dot`).getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; };
+      const [a, c] = [p('l'), p('r')];
+      return `<line x1="${a[0]}" y1="${a[1]}" x2="${c[0]}" y2="${c[1]}"/>`;
+    }).join('');
+  };
+  const ro = new ResizeObserver(teken); ro.observe(bord);
+  bord.onclick = e => {
+    const b = e.target.closest('.vb-it'); if (!b || b.disabled) return;
+    if (!sel || sel.classList.contains(b.classList.contains('l') ? 'l' : 'r')) {
+      bord.querySelectorAll('.vb-it.sel').forEach(x => x.classList.remove('sel'));
+      b.classList.add('sel'); sel = b; return;
+    }
+    if (sel.dataset.i === b.dataset.i) {
+      const i = +b.dataset.i; klaar.push(i);
+      [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); x.disabled = true; });
+      sel = null; teken();
+      if (klaar.length === q.paren.length) {
+        ro.disconnect();
+        feedback(mis === 0, mis === 0 ? 'Alles in één keer juist verbonden!' : `Alles verbonden, maar ${mis} keer mis.`);
+      }
+    } else {
+      mis++;
+      const a = sel; [a, b].forEach(x => x.classList.add('mis'));
+      setTimeout(() => [a, b].forEach(x => x.classList.remove('mis', 'sel')), 450); sel = null;
+    }
+  };
+}
+
 
 function uitleg(q, ok) {
   let u = '';
@@ -335,7 +431,7 @@ function einde() {
   const n = Q.vragen.length, s = Q.goed, pct = Math.round(s / n * 100);
   if (Q.sleutel) { const oud = opslag[Q.sleutel] || 0; opslag[Q.sleutel] = Math.max(oud, pct); bewaar(); }
   const zin = pct >= 90 ? 'Kampioen! Deze riem is van jou.' : pct >= 70 ? 'Sterk! Nog een paar trucs bijschaven.' : pct >= 50 ? 'Je staat op het board. Oefen je fouten nog eens.' : 'Even terug naar de samenvatting, dan opnieuw!';
-  const fl = Q.fouten.map(q => `<li>${q.v}<small>Juist: ${q.t === 'mc' ? q.o[q.a] : q.t === 'jf' ? (q.a ? 'juist' : 'fout') : q.t === 'invul' ? q.a[0] : 'zie modelantwoord'}</small></li>`).join('');
+  const fl = Q.fouten.map(q => `<li>${q.v}<small>Juist: ${q.t === 'mc' ? q.o[q.a] : q.t === 'jf' ? (q.a ? 'juist' : 'fout') : q.t === 'invul' ? q.a[0] : q.t === 'verbind' ? q.paren.map(p => esc(p.naam + ': ' + p.r)).join(' · ') : 'zie modelantwoord'}</small></li>`).join('');
   $('#quiz').innerHTML = `<div class="kaart score"><div class="uitslag">${s}/${n}</div><h2>${zin}</h2>
   <div class="verder" style="justify-content:center">
     ${Q.fouten.length ? '<button class="knop" id="herfout">Oefen je fouten opnieuw</button>' : ''}
