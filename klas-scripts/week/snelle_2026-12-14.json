@@ -1,0 +1,21 @@
+{
+  "titel": "⚡ Snelle werkers - week 14 december",
+  "onderwerp": "⚡ SNELLE WERKERS",
+  "tekst": "Klaar met je werk? Kies een opdracht! Vink in het blad aan wat je gedaan hebt.\n\n1. TUIN VAN 24 METER (meten): Je hebt 24 meter hekken en maakt er een rechthoekige tuin mee. Alle zijden zijn hele meters. Welke tuinen kun je maken? Zoek bij elke tuin de omtrek en de oppervlakte en zet ze in een tabel. Welke tuin heeft de grootste oppervlakte? Wat valt je op aan die vorm?\n2. KERSTCODE (puzzel): Elke letter is een getal: A = 1, B = 2, C = 3 ... Z = 26. Kraak de code: 6-9-10-14-5 22-1-11-1-14-20-9-5. Maak daarna zelf een code voor een kerstwens en laat een klasgenoot ze kraken.\n3. JOYEUX NOËL (Frans): Maak een kerstkaart voor een vriend. Gebruik minstens 4 woorden: le sapin, le cadeau, la neige, le père Noël, l'étoile. Schrijf eronder: \"Joyeux Noël et bonne année !\" en een zin over wat jij graag doet in de winter.\n4. ZES WOORDEN (taal): Schrijf een heel kort wintersverhaal in precies zes woorden. Het moet toch een begin, een probleem en een einde hebben! Bedenk er drie en kies je favoriet.\n5. KERSTLIEDJE (website): Maak op Song Maker je eigen kerstliedje van minstens 8 maten. Kies een instrument en pas het tempo aan. Speel het voor aan je meester.\n\n⭐ BONUS: Magisch vierkant! Zet de getallen 1 tot en met 9 in een vierkant van 3 bij 3, zodat elke rij, elke kolom en beide diagonalen samen 15 zijn. Kun je het op meer dan één manier?",
+  "punten": 100,
+  "sjabloon": "1ys56v5EldZCEaxW8WWNfq3vTyJBx8QbZLk252nZQp4Q",
+  "sheetTitel": "Snelle werkers - week 14 december",
+  "cellen": {
+    "C2": "Snelle werkers",
+    "D2": "week 14 december",
+    "C4:E8": [
+      ["Meten","Tuin van 24 meter","Zoek alle rechthoekige tuinen met omtrek 24 m en vergelijk de oppervlakte"],
+      ["Puzzel","Kerstcode","Kraak de getallencode en maak zelf een code"],
+      ["Frans","Joyeux Noël","Maak een Franse kerstkaart met 4 woorden en een zin"],
+      ["Taal","Zes woorden","Schrijf een wintersverhaal van precies zes woorden"],
+      ["Website","Kerstliedje","Maak een liedje van 8 maten op Song Maker"]
+    ],
+    "C11:E11": [["BONUS","Magisch vierkant","Zet 1 tot 9 in een vierkant van 3 bij 3, elke rij, kolom en diagonaal is 15"]]
+  },
+  "links": [{ "url": "https://musiclab.chromeexperiments.com/Song-Maker", "titel": "Song Maker" }]
+}
