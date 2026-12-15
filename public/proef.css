@@ -156,7 +156,7 @@ textarea.pf-veld { resize: none; padding: .2em .3em; line-height: 1.25; overflow
 .pf-veld.kruis.rond { border-radius: 50%; color: #1d1d1f; font-weight: 700; }
 .pf-veld.kruis.rond.on { background: #1036a8; color: #fff; }
 .pf-veld.kruis.omkring { background: transparent; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(43, 108, 255, .3); color: transparent; }
-.pf-veld.kruis.omkring.on { background: transparent; box-shadow: inset 0 0 0 2.5px #d6334f; }
+.pf-veld.kruis.omkring.on { background: transparent; box-shadow: inset 0 0 0 3px #d6334f; }
 .pf-veld.kruis.omkring.on.goed { box-shadow: inset 0 0 0 2.5px #1a9e6e; background: transparent; }
 .pf-veld.kruis.omkring:not(.on).goed, .pf-veld.kruis.omkring:not(.on).fout, .pf-veld.kruis.omkring.on.fout { background: transparent; }
 .pf-veld.kleurveld { display: grid; grid-template-columns: repeat(var(--kol), 1fr); grid-template-rows: repeat(var(--rij), 1fr); padding: 0; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(43, 108, 255, .45); }
