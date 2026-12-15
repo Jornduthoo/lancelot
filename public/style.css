@@ -3704,3 +3704,6 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):no
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) .zr-auto { color: var(--s-goud-tekst) !important; }
 /* Zonnewijzer: de vaknaam in de weekcel staat in donkere inkt; de kleur van het vak zit al in de cel zelf. */
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) .zw-cel-vak { color: rgb(var(--k-tekst)); }
+
+/* Gekozen keuzevakje in de lichte skins: de vakjes zelf blijven donker, dus de letter (A, B…) blijft licht goud. */
+html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) :is(.pf-keuze.on, .ob-choice.on) > b { color: #ffd98a !important; }

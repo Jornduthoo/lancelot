@@ -334,8 +334,8 @@ html[data-lthema="winter"] body.player .answer { box-shadow: inset 0 0 0 3px rgb
 html[data-lthema="lente"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 255 255 / .55), 0 6px 0 rgb(0 0 0 / .2); }
 html[data-lthema="zomer"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 240 160 / .8), 0 6px 0 rgb(0 40 60 / .35); }
 html[data-lthema="herfst"] body.player .answer { box-shadow: inset 0 0 0 3px rgb(255 210 90 / .6), 0 6px 0 rgb(40 10 0 / .4); }
-html[data-lthema="winter"] :is(body.player, body.pf-leerling) :is(button, a.button, label.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) { border: 5px solid transparent; }
-html:is([data-lthema="winter"], [data-lthema="zomer"]) body.player :is(button, a.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) { text-shadow: 0 1px 0 rgb(255 255 255 / .8); }
+html[data-lthema="winter"] :is(body.player, body.pf-leerling) :is(button, a.button, label.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze):not(:is(.pf-q, .ob-paper) :not(.link)) { border: 5px solid transparent; }
+html:is([data-lthema="winter"], [data-lthema="zomer"]) body.player :is(button, a.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze):not(:is(.pf-q, .ob-paper) :not(.link)) { text-shadow: 0 1px 0 rgb(255 255 255 / .8); }
 html:is([data-lthema="winter"], [data-lthema="lente"], [data-lthema="zomer"], [data-lthema="herfst"]) body.player .rn-knop { font-weight: 400; letter-spacing: .03em; font-size: 1.15rem; }
 
 /* ---------- Lancelot leeft mee: juichen bij goed, troosten bij fout (public/js/leerling-thema.js) ---------- */
@@ -388,9 +388,13 @@ html[data-lthema] body.player .mini img { box-shadow: 0 0 0 2px rgb(var(--k-cyan
 html[data-lthema] body.player .welcome > img { filter: drop-shadow(0 0 24px rgb(var(--k-cyan) / .45)); }
 
 /* ---------- Knoppen ---------- */
-html[data-lthema] :is(body.player, body.pf-leerling) :is(button, a.button, label.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze) {
+/* Het toets- en oefenblad blijft papier: vakjes, keuzes en stiften in .pf-q/.ob-paper houden hun eigen stijl, zodat een
+   leerling altijd ziet wat die aangeklikt heeft (Jorn 15 dec: alle vakjes waren gelijke themaknoppen). Enkel .link (Groter, Lat) krijgt het thema. */
+html[data-lthema] :is(body.player, body.pf-leerling) :is(button, a.button, label.button):not(.answer):not(.secondary):not(.rn-knop):not(.lt-keuze):not(:is(.pf-q, .ob-paper) :not(.link)) {
   background: var(--lt-knop); color: var(--lt-knop-tekst); clip-path: none; border-radius: var(--lt-radius); box-shadow: var(--lt-knop-rand); text-shadow: none;
 }
+/* Een gekozen knop buiten het blad (klasse kiezen, gom, tabs…) krijgt een dikke rand: de themakleur alleen toont geen keuze. */
+html[data-lthema] :is(body.player, body.pf-leerling) button:is(.on, [aria-pressed="true"]):not(.answer):not(.lt-keuze):not(:is(.pf-q, .ob-paper) *) { outline: 4px solid rgb(var(--k-tekst)); outline-offset: 2px; }
 html[data-lthema] :is(body.player, body.pf-leerling) :is(button, .button).secondary {
   clip-path: none; border-radius: var(--lt-radius); background: rgb(var(--k-panel) / .8); color: rgb(var(--k-tekst)); box-shadow: inset 0 0 0 2px rgb(var(--k-cyan) / .6);
 }
