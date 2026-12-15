@@ -3693,7 +3693,7 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):no
   .ob-score strong, .ob-num, .ob-choice.on b, .ob-edit-head strong, .ob-stat .pct.mid, .pf-keuze.on b, .ov-block h4,
   .lv-kader .tk-live-ll.bezig .tk-live-wat, .tk-live-ll.bezig .tk-live-wat,
   .tk-naam.on::before, .tk-telling .bezig, .tk-ll.bezig .tk-ll-stand, .tk-kaart-tekst em, .tk-pijl, .tk-eindscore strong,
-  .tk-terug-kop, .tk-vb-vraag > p b, .tk-taak-les, .tk-kaart-doel, .tk-doel-label, .tk-al-info, .tk-tabjes button.on,
+  .tk-terug-kop, .tk-verbeterd-kop, .tk-vb-vraag > p b, .tk-taak-les, .tk-kaart-doel, .tk-doel-label, .tk-al-info, .tk-tabjes button.on,
   .tk-groep > summary, .tk-taak-tot, .tk-taak-tijd, .tk-ll-tijd, .tk-kaart-tijd, .tk-klok,
   .zw-uur.nu .zw-tijd, .zw-af, .zw-doel-label, .zw-wk-kop.vandaag, .zw-ed-voorstel-info, .zw-wk-kop.eigen::after, .zw-wk-vrij,
   .zg-teller.oranje b, .zg-sig li.oranje::before, .zg-detail h4, .zr-domrij th, .zr-gemrij td,
