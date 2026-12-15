@@ -347,6 +347,31 @@ document.addEventListener('keydown', e => {
 
 // ---------- Toets ----------
 
+// Na het inleveren: de verbeterde toets (als de leerkracht de punten toont). Groen juist, oranje deels, rood fout,
+// het juiste antwoord erbij; wat de leerkracht nog verbetert staat op ? met een zin erbij.
+function tkVerbeterdTekst(st) {
+  if (!st.open) return `Je haalde <strong>${PfPaper.nl(st.punten)} van de ${PfPaper.nl(st.max)}</strong> punten.`;
+  return `Je haalde al <strong>${PfPaper.nl(st.punten)}</strong> punten. Je leerkracht verbetert nog ${st.open === 1 ? '1 vraag' : `${st.open} vragen`} (met een ?).`;
+}
+function tkVerbeterd(v) {
+  const box = $('tk-toets-verbeterd');
+  box.classList.toggle('hidden', !v);
+  if (!v) return (box.innerHTML = '');
+  box.innerHTML = '<h2 class="tk-verbeterd-kop">Je verbeterde toets</h2><p class="muted tk-verbeterd-uitleg">✔ Groen is juist, oranje is deels juist, rood is fout. Bij een fout staat het juiste antwoord erbij.</p><article class="ob-paper pf-paper tk-verbeterd-blad"></article>';
+  // Het juiste antwoord alleen waar het niet (helemaal) juist was; een blad toont het zelf alleen bij een fout vakje.
+  const sleutel = {};
+  for (const [id, s] of Object.entries(v.sleutel)) {
+    const p = v.punten[id];
+    if (Array.isArray(s) || !p || p[0] === null || p[0] < p[1]) sleutel[id] = s;
+  }
+  PfPaper.render(box.querySelector('.tk-verbeterd-blad'), v.view.pages, { mode: 'view', nummer: true, answers: v.answers, sleutel, zones: v.zones, punten: v.punten, vakken: v.vakken, kleur: true });
+  for (const q of box.querySelectorAll('.pf-q')) {
+    const p = v.punten[q.dataset.id];
+    if (p && p[0] === null) q.insertAdjacentHTML('beforeend', '<p class="tk-nog-verbeteren">✍ Je leerkracht verbetert deze vraag nog.</p>');
+  }
+  for (const b of box.querySelectorAll('.pf-vak-oordeel')) { b.disabled = true; b.removeAttribute('title'); }
+}
+
 // Een toets zoals bij De Proef: eerst de uitleg, dan vraag per vraag (terug mag). Elk antwoord gaat meteen naar de
 // leerkracht; de leerling ziet niet wat juist is. Inleveren zet de toets bij De Proef › Resultaten.
 function tkToets(t) {
@@ -357,8 +382,12 @@ function tkToets(t) {
     tkUitScherm();
     // Toont de leerkracht de punten na het inleveren? Dan wat de computer al verbeterde (de open vragen volgen nog).
     const u = t.uitslag;
-    $('tk-toets-uitslag').innerHTML = u ? `Je haalde <strong>${PfPaper.nl(u.punten)} van de ${PfPaper.nl(u.max - u.hand)}</strong> punten die de computer verbetert.${u.hand ? ` Je leerkracht verbetert nog ${PfPaper.ptn(u.hand)}.` : ''}` : '';
-    $('tk-toets-uitslag').classList.toggle('hidden', !u);
+    const v = t.verbeterd;
+    $('tk-toets-uitslag').innerHTML = v ? tkVerbeterdTekst(v.stand)
+      : u ? `Je haalde <strong>${PfPaper.nl(u.punten)} van de ${PfPaper.nl(u.max - u.hand)}</strong> punten die de computer verbetert.${u.hand ? ` Je leerkracht verbetert nog ${PfPaper.ptn(u.hand)}.` : ''}` : '';
+    $('tk-toets-uitslag').classList.toggle('hidden', !u && !v);
+    $('tk-toets-wacht').classList.toggle('hidden', !!v);
+    tkVerbeterd(v);
     tkNogEensKnop('tk-toets-nogeens', t);
     tkReflectie(t);
     return $('tk-toets-klaar').classList.remove('hidden');

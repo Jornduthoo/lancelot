@@ -502,6 +502,43 @@ function uitslagVoor(t, w) {
   }
   return { punten, max, hand };
 }
+// De verbeterde toets voor de leerling, meteen na het inleveren (als de leerkracht de punten toont): zijn antwoorden,
+// wat juist of fout is, de juiste antwoorden en de punten. Wat de leerkracht nog met de hand verbetert, staat op '?'.
+// Heeft de leerkracht al verbeterd (De Proef › Resultaten), dan tellen die punten en ✔/✘ per vakje.
+function verbeterdVoor(t, w) {
+  if (t.soort !== 'proef' || !t.uitslag || w.status !== 'klaar') return null;
+  const { lijst } = toets(t, w);
+  let s = null;
+  try {
+    const rec = afnameVan(t);
+    s = rec && rec.spelers.find(x => key(x.naam) === key(w.naam));
+  } catch {}
+  const auto = (s && s.auto) || w.auto || {};
+  const hand = (s && s.hand) || {};
+  const over = (s && s.over) || {};
+  const antwoorden = (s && s.antwoorden) || w.answers || {};
+  const sleutel = {}, zones = {}, punten = {}, vakken = {};
+  let tot = 0, max = 0, open = 0;
+  for (const { id, q } of K.vragenVan(lijst)) {
+    sleutel[id] = q.type === 'blad' ? K.veldSleutel(q) : K.oplossing(q) || ' ';
+    if (q.type === 'aanduiden') zones[id] = q.zones;
+    else if (q.type === 'markeren' && (q.per || q.inBron || q.kleuren || q.aantal)) zones[id] = K.markeerSleutel(q);
+    else if (q.type === 'blad') {
+      zones[id] = q.velden;
+      const zelf = (s && s.vak && s.vak[id]) || {};
+      vakken[id] = { goed: K.vakGoed(q, antwoorden[id], zelf), zelf: {} };
+    }
+    const m = K.maxVan(q);
+    max += m;
+    let kreeg;
+    if (over[id] !== undefined && over[id] !== null) kreeg = Number(over[id]) || 0;
+    else if (K.handPunten(q) && (hand[id] === undefined || hand[id] === null)) { kreeg = null; open++; }
+    else kreeg = (Number(auto[id]) || 0) + (Number(hand[id]) || 0);
+    if (kreeg !== null) tot += kreeg;
+    punten[id] = [kreeg, m];
+  }
+  return { view: K.studentView(t.inhoud, lijst, { img: d => d }), answers: antwoorden, sleutel, zones, punten, vakken, stand: { punten: Math.round(tot * 2) / 2, max, open } };
+}
 // Leest de computer de vragen voor (🔊) bij deze leerling? 'page': wie de toets op Page maakt of in Mijn klas Page is.
 function voorleesVoor(t, w) {
   // De leerkracht zette het voor deze leerling aan of uit terwijl hij werkt: dat gaat voor.
@@ -1378,7 +1415,7 @@ function open({ id, naam } = {}) {
   const klaar = t.dicht || w.status === 'klaar';
   const base = { tot: t.tot || null, totRest: totRest(t), ...tijdVoor(t, w), tijdOp: !!w.tijdOp, id, soort: t.soort, titel: t.titel, poging: w.poging || 0, pogingen: pogingenVan(t), nogEens: kanNogEens(t, w), spel: spelVan(t), niveau: niveausVan(t.soort, t.inhoud).length > 1 ? w.niveau : null, klaar, dicht: t.dicht, les: lesVoorLeerling(t), taal: stem.taalVanVak(t.vak), ...voortgang(t, w) };
   if (t.soort === 'proef') {
-    if (klaar) return { ...base, uitslag: uitslagVoor(t, w), ...(w.status === 'klaar' && !t.geenReflectie ? { reflectie: { gedaan: w.reflectie || null } } : {}) };
+    if (klaar) return { ...base, uitslag: uitslagVoor(t, w), verbeterd: verbeterdVoor(t, w), ...(w.status === 'klaar' && !t.geenReflectie ? { reflectie: { gedaan: w.reflectie || null } } : {}) };
     // De toets staat open op zijn scherm: de volgorde ligt vast voor hem, ook als de leerkracht ze nu verandert.
     if (!w.vast) { zetVast(t, w); save(); }
     const { lijst, order, perms } = toets(t, w);
