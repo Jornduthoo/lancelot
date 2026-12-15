@@ -770,5 +770,107 @@ window.WEKEN = [
   }
   ]
 }
+,
+{
+  week: "2027-01-04",
+  label: "Week van 4 januari",
+  toetsen: [
+  {
+    id: "spelling-t4-thema",
+    vak: "Spelling",
+    titel: "Thema 4: het themadictee",
+    datum: "dinsdag 5 januari",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["aktueel", "actueel", "actuweel"], a: 1, u: "Actueel schrijf je met c en met -eel." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["atmosfeer", "atmosfeir", "atmosfear"], a: 0, u: "Atmosfeer: atmo + sfeer." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["intervieuw", "interview", "interviw"], a: 1, u: "Interview." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["nylonkous", "nylonkouse", "nijlonkous"], a: 0, u: "Nylonkous: nylon + kous." },
+          { t: "invul", exact: true, v: "Een … activiteit (cultuur). Schrijf het bijvoeglijk naamwoord: …", a: ["culturele"], u: "Een culturele activiteit: cultureel + e wordt culturele." },
+          { t: "invul", exact: true, v: "De dader pleegde een … overval (wapen). Schrijf het woord: …", a: ["gewapende"], u: "Gewapende overval." },
+          { t: "invul", exact: true, v: "Een … stof laat licht door (doorschijnen). Schrijf het woord: …", a: ["doorschijnende"], u: "Doorschijnende stof." },
+          { t: "mc", v: "Zij … de twee punten. (verbinden, nu)", k: ["verbind", "verbindt", "verbint"], a: 1, u: "Bij zij komt er een t: verbindt." },
+          { t: "mc", v: "De gijzelaar … zich in het huis. (zich bevinden, verleden tijd)", k: ["bevond", "bevont", "bevind"], a: 0, u: "Bevinden – bevond." },
+          { t: "mc", v: "De vijand … de nederlaag niet. (aanvaarden, verleden tijd)", k: ["aanvaartte", "aanvaardde", "aanvaarde"], a: 1, u: "Stam aanvaard: d zit niet in 't kofschip, dus -de." },
+          { t: "mc", v: "Welke zin is juist geschreven?", k: ["Hij houdt eventueel nog een stukje chocoladetaart over.", "Hij houd eventueel nog een stukje chocolade taart over.", "Hij houdt eventueel nog een stukje chokoladetaart over."], a: 0, u: "Hij houdt (stam houd + t); chocoladetaart is één woord." },
+          { t: "invul", exact: true, v: "Schrijf juist: tweeverdienders → …", a: ["tweeverdieners"], u: "Tweeverdieners: twee + verdieners." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Welk woord is juist?", k: ["de trein", "de trijn"], a: 0, u: "De trein." },
+          { t: "mc", v: "Welk woord is juist?", k: ["het ijsje", "het eisje"], a: 0, u: "Het ijsje." },
+          { t: "mc", v: "Welk woord is juist?", k: ["het toernooi", "het toernoy"], a: 0, u: "Het toernooi." },
+          { t: "mc", v: "Welk woord is juist?", k: ["de clown", "de klaun"], a: 0, u: "De clown." },
+          { t: "mc", v: "Ik heb gisteren … (fietsen)", k: ["gefietst", "gefiets"], a: 0, u: "Stam fiets: ge + fiets + t." },
+          { t: "mc", v: "Ik heb een tekening …", k: ["getekend", "getekent"], a: 0, u: "Stam teken: ge + teken + d." },
+          { t: "mc", v: "Dat is een … vraag.", k: ["actuele", "actueele"], a: 0, u: "Een actuele vraag." },
+          { t: "mc", v: "Het nieuws is heel …", k: ["actueel", "actuele"], a: 0, u: "Het nieuws is actueel." }
+        ]
+      }
+    }
+  },
+  {
+    id: "spelling-t5-les10",
+    vak: "Spelling",
+    titel: "Thema 5 les 10: c, cc en tie",
+    datum: "donderdag 7 januari",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["broccoli", "brocoli", "brokkoli"], a: 0, u: "Broccoli met cc." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["akkordeonles", "accordeonles", "acordeonles"], a: 1, u: "Accordeon met cc." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["insektenhotel", "insectenhotel", "insectenhottel"], a: 1, u: "Insecten met c." },
+          { t: "mc", v: "Welk woord is juist geschreven?", k: ["adoptiekind", "adopsiekind", "adoptiekint"], a: 0, u: "Adoptie met tie." },
+          { t: "invul", exact: true, v: "Bij haar is elke … ontzettend groot. (je voelt blij, boos of bang) Schrijf het woord: …", a: ["emotie"], u: "Emotie." },
+          { t: "invul", exact: true, v: "Wil jij nog een tweede … lasagne? Schrijf het woord: …", a: ["portie"], u: "Portie." },
+          { t: "invul", exact: true, v: "Ik ben de … van mijn fietsslot vergeten. Schrijf het woord: …", a: ["cijfercode"], u: "Cijfercode." },
+          { t: "invul", exact: true, v: "De vorige … kende Facebook niet. Schrijf het woord: …", a: ["generatie"], u: "Generatie." },
+          { t: "mc", v: "Welke zin is juist geschreven?", k: ["Er was een matig effect op de wereldeconomie.", "Er was een matig efekt op de wereldekonomie.", "Er was een matich effect op de wereldeconomie."], a: 0, u: "Effect met ff, economie met c." },
+          { t: "mc", v: "Welke zin is juist geschreven?", k: ["Ik wens hen veel sukses in hun prille relatie.", "Ik wens hen veel succes in hun prille relatie.", "Ik wens hen veel succes in hun prille relasie."], a: 1, u: "Succes met cc, relatie met tie." },
+          { t: "mc", v: "Welke zin is juist geschreven?", k: ["De microscoop werd door de politie meegenomen.", "De mikroskoop werd door de politie meegenomen.", "De microscoop werd door de polisie meegenomen."], a: 0, u: "Microscoop met c, politie met tie." }
+        ]
+      },
+      "1b": {
+        vragen: [
+          { t: "mc", v: "Welk woord is juist?", k: ["politie", "polisie"], a: 0, u: "Politie." },
+          { t: "mc", v: "Welk woord is juist?", k: ["portie", "porsie"], a: 0, u: "Portie." },
+          { t: "mc", v: "Welk woord is juist?", k: ["vakantie", "vakansie"], a: 0, u: "Vakantie." },
+          { t: "mc", v: "Welk woord is juist?", k: ["cactus", "kactus"], a: 0, u: "Cactus." },
+          { t: "mc", v: "Welk woord is juist?", k: ["succes", "sukses"], a: 0, u: "Succes." },
+          { t: "mc", v: "Welk woord is juist?", k: ["accordeon", "akkordeon"], a: 0, u: "Accordeon." },
+          { t: "mc", v: "Welk woord is juist?", k: ["broccoli", "brocoli"], a: 0, u: "Broccoli." },
+          { t: "mc", v: "In die film zit veel …", k: ["actie", "aksie"], a: 0, u: "Actie." }
+        ]
+      }
+    }
+  },
+  {
+    id: "frans-mission17",
+    vak: "Frans",
+    titel: "Mission 17: les animaux et le passé composé",
+    datum: "vrijdag 8 januari",
+    niveaus: {
+      gewoon: {
+        vragen: [
+          { t: "mc", v: "Hoe zeg je 'varkens' in het Frans?", k: ["des cochons", "des chevaux", "des vaches"], a: 0, u: "Un cochon, des cochons." },
+          { t: "mc", v: "Hoe zeg je 'paarden' in het Frans?", k: ["des cochons", "des chevaux", "des oiseaux"], a: 1, u: "Un cheval, des chevaux." },
+          { t: "mc", v: "Hoe zeg je 'vogels' in het Frans?", k: ["des oiseaux", "des animaux", "des vaches"], a: 0, u: "Un oiseau, des oiseaux." },
+          { t: "mc", v: "J'… mangé une pomme.", k: ["ai", "as", "a"], a: 0, u: "J'ai mangé." },
+          { t: "mc", v: "Nous … joué au foot.", k: ["avez", "avons", "ont"], a: 1, u: "Nous avons joué." },
+          { t: "mc", v: "Ils … dansé.", k: ["ont", "a", "avons"], a: 0, u: "Ils ont dansé." },
+          { t: "invul", v: "Wat is het voltooid deelwoord van boire?", a: ["bu"], u: "Boire – bu." },
+          { t: "invul", v: "Wat is het voltooid deelwoord van prendre?", a: ["pris"], u: "Prendre – pris." },
+          { t: "invul", v: "Wat is het voltooid deelwoord van faire?", a: ["fait"], u: "Faire – fait." },
+          { t: "invul", v: "Wat is het voltooid deelwoord van lire?", a: ["lu"], u: "Lire – lu." },
+          { t: "invul", exact: true, v: "Maak negatief: J'ai vu ton stylo. → Je n'ai … vu ton stylo.", a: ["pas"], u: "Ne … pas rond avoir: je n'ai pas vu." },
+          { t: "mc", v: "Hoe zeg je 'Wij hebben ons konijn niet gevonden'?", k: ["Nous n'avons pas trouvé notre lapin.", "Nous avons pas trouvé notre lapin.", "Nous n'ai pas trouvé notre lapin."], a: 0, u: "Nous n'avons pas trouvé notre lapin." }
+        ]
+      }
+    }
+  }
+  ]
+}
 
 ];
