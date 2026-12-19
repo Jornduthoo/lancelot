@@ -3952,6 +3952,16 @@ async function herstartVoorUpdate() {
   process.exit(r.status || 0);
 }
 
+// Onbekend adres: een nette pagina met een knop terug, geen kale "Cannot GET" (controle 19 dec, punt 8).
+const NIET_GEVONDEN = '<!doctype html><meta charset="utf-8"><script src="/taal.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>LANcelot</title>'
+  + '<body style="font-family:system-ui,sans-serif;background:#0f1424;color:#e8ecf6;display:grid;place-items:center;min-height:90vh;text-align:center;padding:16px">'
+  + '<div><img src="/img/logo.webp" alt="LANcelot" style="width:min(240px,60vw);height:auto"><h2>Deze pagina bestaat niet</h2><p>Het adres klopt niet of de pagina is verhuisd.</p>'
+  + '<p><a style="display:inline-block;padding:14px 28px;border-radius:10px;background:#4cc3ff;color:#06101f;font-weight:700;text-decoration:none;font-size:1.1rem" href="/">Terug naar de start</a></p></div>';
+app.use((req, res) => {
+  if (req.method === 'GET' && req.accepts(['html', 'json', 'image/*']) === 'html' && !path.extname(req.path)) return res.status(404).send(NIET_GEVONDEN);
+  res.status(404).type('text/plain; charset=utf-8').send('Niet gevonden.');
+});
+
 const EERSTE_POORT = PORT;
 server.once('listening', () => {
   server.removeListener('error', poortBezet);

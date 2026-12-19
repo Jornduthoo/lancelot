@@ -51,7 +51,10 @@ test('runenwoorden, weetjes, niveau, zorg, Eer, Leescheck en weekplanning via de
     const lezen = require('./src/lezen');
     lezen.zet({ aan: true });
     out.lc1 = await roep('leescheck', {});
-    lezen.bewaar({ naam: 'Bram', boek: 'De Gruffalo', blz: 12, antwoord: 'Een muis liep door het bos.' });
+    // In het weekend telt het overzicht alleen schooldagen: dan invullen op de voorbije vrijdag, zodat de test elke dag slaagt.
+    const dag = new Date();
+    while ([0, 6].includes(dag.getDay())) dag.setDate(dag.getDate() - 1);
+    lezen.bewaar({ naam: 'Bram', boek: 'De Gruffalo', blz: 12, antwoord: 'Een muis liep door het bos.' }, dag);
     out.lc2 = (await roep('leescheck', { dagen: 5 })).data;
     out.wp = (await roep('weekplanning', { week: '2026-W48' })).data;
     out.lp = (await roep('les_plannen', { week: '2026-W48', plek: '1-0', les: { vak: 'Rekenen', titel: 'Breuken', criteria: ['Ik vergelijk breuken.'] } })).data;

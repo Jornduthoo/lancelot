@@ -29,12 +29,17 @@ function tabUitAdres() {
 addEventListener('hashchange', tabUitAdres);
 tabUitAdres();
 
+let klasGetypt = false;
+for (const id of ['k-naam', 'k-leerjaar', 'k-namen']) $(id).addEventListener('input', () => { klasGetypt = true; });
 function loadKlas() {
   socket.emit('klas-get', null, res => {
     if (res.error) return ($('k-error').textContent = res.error);
-    $('k-naam').value = res.klas.naam;
-    $('k-leerjaar').value = String(res.klas.leerjaar);
-    $('k-namen').value = res.klas.leerlingen.map(l => l.naam).join('\n');
+    // Wie al aan het typen is, houdt zijn tekst: een trage of latere lading schrijft er niet overheen.
+    if (!klasGetypt) {
+      $('k-naam').value = res.klas.naam;
+      $('k-leerjaar').value = String(res.klas.leerjaar);
+      $('k-namen').value = res.klas.leerlingen.map(l => l.naam).join('\n');
+    }
     vakgroepen = res.vakgroepen || [];
     renderNiveaus(res.klas.leerlingen);
   });
@@ -217,6 +222,7 @@ $('k-save').addEventListener('click', () => {
   const data = { naam: $('k-naam').value, leerjaar: $('k-leerjaar').value, namen: $('k-namen').value.split('\n') };
   socket.emit('klas-save', data, res => {
     if (res.error) return ($('k-error').textContent = res.error);
+    klasGetypt = false;
     $('k-namen').value = res.klas.leerlingen.map(l => l.naam).join('\n');
     $('k-saved').textContent = `Bewaard: ${res.klas.leerlingen.length} leerlingen.`;
     renderNiveaus(res.klas.leerlingen);
