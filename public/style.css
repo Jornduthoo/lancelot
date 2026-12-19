@@ -3712,3 +3712,21 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):no
 .tk-nieuw:not(.tk-meer-open) .tk-meer { display: none !important; }
 .tk-nieuw .tk-meer-knop { margin: 4px 0 8px; width: auto; display: inline-block; align-self: flex-start; padding: 8px 16px; font-size: .9rem; }
 .tk-nieuw.tk-meer-open .tk-meer-uit, .tk-nieuw:not(.tk-meer-open) .tk-meer-aan { display: none; }
+
+/* Spelbord past op het scherm (controle 19 dec). ui.js meet waar het bord begint (--bord-af). */
+html.bord-pas :is(.ak-board, .tw-board, .ls-board, .bb-board, .rk-board, .pk-board) { height: calc(100vh - var(--bord-af)); min-height: 320px; }
+html.bord-pas .du-board { min-height: calc(100vh - var(--bord-af)); }
+/* Compacte kop tijdens een spel: QR-code en Geluid schuiven naast het logo, zodat het bord meer hoogte krijgt. */
+@media (min-width: 1000px) {
+  body.spel-loopt main { padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  body.spel-loopt .topbar:has(> .kop-vast-rij) { row-gap: 6px; }
+  body.spel-loopt .topbar:has(> .snelmenu:not(.open))::after { display: none; }
+  body.spel-loopt .topbar > .snelmenu.open { flex-basis: 100%; }
+  body.spel-loopt .topbar > .kop-vast-rij { order: 0; flex: none; padding: 2px; }
+  body.spel-loopt .topbar > .kop-vast-rij > button { flex: none; flex-direction: row; min-width: 0; padding: 6px 12px; gap: 6px; }
+  body.spel-loopt .topbar > .kop-vast-rij .ic { width: 24px; height: 24px; }
+  body.spel-loopt .brand { --ring: 54px; gap: 12px; }
+  body.spel-loopt .brand img { width: 44px; height: 44px; }
+}
+html.bord-pas .bord-knoppen:not(.in-balk) { bottom: 10px; }
+html.bord-pas .bord-knoppen:not(.in-balk) button { opacity: 1; }
