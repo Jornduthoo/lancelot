@@ -160,6 +160,13 @@ function totKeuze(kies, label, veld, start) {
   if (op && !$(veld).value) $(veld).value = totVoorstel(start);
 }
 $('tk-tot-kies').addEventListener('change', () => totKeuze('tk-tot-kies', 'tk-tot-label', 'tk-tot', vanaf()));
+// Meer keuzes: einddatum, tijdslimiet en pogingen staan dicht tot je ze nodig hebt. Staat er één ingesteld, dan blijft het open.
+function meerKeuzes(open) {
+  const aan = open || !!($('tk-tot-kies').value || $('tk-tijd').value || $('tk-pogingen').value);
+  document.querySelector('.tk-nieuw').classList.toggle('tk-meer-open', aan);
+  $('tk-meer-knop').setAttribute('aria-expanded', aan ? 'true' : 'false');
+}
+$('tk-meer-knop').addEventListener('click', () => meerKeuzes(!document.querySelector('.tk-nieuw').classList.contains('tk-meer-open')));
 function tot() {
   return $('tk-tot-kies').value === 'op' ? $('tk-tot').value : '';
 }
@@ -206,6 +213,7 @@ function vulBron() {
   for (const id of ['tk-vl-label', 'tk-us-label', 'tk-tijd-label']) $(id).classList.toggle('hidden', tk.soort === 'quiz');
   for (const id of ['tk-vv-label', 'tk-bv-label', 'tk-sl-label', 'tk-rf-label']) $(id).classList.toggle('hidden', tk.soort !== 'proef');
   $('tk-vv-blad').classList.toggle('hidden', tk.soort !== 'oefenblad');
+  meerKeuzes(document.querySelector('.tk-nieuw').classList.contains('tk-meer-open'));
   spelKeuze();
   const lijst = tk.soort === 'quiz' ? tk.bronnen.quizzen : tk.soort === 'proef' ? tk.bronnen.toetsen || [] : tk.bronnen.bladen;
   const file = vraag.get('file');
@@ -610,6 +618,7 @@ $('tk-geef').addEventListener('click', async () => {
     totKeuze('tk-tot-kies', 'tk-tot-label', 'tk-tot');
     $('tk-tijd').value = '';
     $('tk-pogingen').value = '';
+    meerKeuzes(false);
     if (start) return Ui.melding(klaar === 1 ? `De taak is gepland voor ${wie}. Ze verschijnt ${wanneerTekst(start)} bij Mijn taken.` : `${klaar} taken zijn gepland voor ${wie}. Ze verschijnen ${wanneerTekst(start)} bij Mijn taken.`);
     Ui.melding(klaar === 1 ? `De taak staat klaar bij ${wie}. Zij vinden ze op hun toestel bij Mijn taken.` : `${klaar} taken staan klaar bij ${wie}. Zij vinden ze op hun toestel bij Mijn taken.`);
   };

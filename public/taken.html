@@ -17,7 +17,7 @@
       <img src="/img/mark.webp" alt="">
       <div>
         <div class="wordmark">LAN<span>celot</span></div>
-        <div class="subtitle">Mijn klas</div>
+        <div class="subtitle">Taken</div>
       </div>
     </div>
     <div class="actions">
@@ -77,7 +77,7 @@
           <option value="alles">Alles in volgorde</option>
         </select>
       </label>
-      <label id="tk-vv-blad" class="hidden" title="Een oefenblad blijft altijd in zijn volgorde">Volgorde
+      <label id="tk-vv-blad" class="hidden tk-meer" title="Een oefenblad blijft altijd in zijn volgorde">Volgorde
         <select disabled><option>Alles in volgorde</option></select>
       </label>
       <label id="tk-us-label" class="inline check hidden"><input type="checkbox" id="tk-uitslag"> Leerling ziet na het inleveren zijn punten en het verbeterde blad</label>
@@ -115,16 +115,16 @@
       <label id="tk-vanaf-label" class="hidden">Vanaf
         <input type="datetime-local" id="tk-vanaf">
       </label>
-      <label title="Met een einddatum sluit de taak vanzelf. Wie dan nog bezig is, levert in wat er staat.">Einddatum
+      <label class="tk-meer" title="Met een einddatum sluit de taak vanzelf. Wie dan nog bezig is, levert in wat er staat.">Einddatum
         <select id="tk-tot-kies">
           <option value="">Geen: ik sluit zelf af</option>
           <option value="op">Sluit vanzelf op een dag en uur</option>
         </select>
       </label>
-      <label id="tk-tot-label" class="hidden">Sluit op
+      <label id="tk-tot-label" class="hidden tk-meer">Sluit op
         <input type="datetime-local" id="tk-tot">
       </label>
-      <label id="tk-tijd-label" class="hidden" title="De tijd loopt vanaf het moment dat de leerling begint. Is ze om, dan levert hij in wat er staat. Per leerling kan je meer tijd geven (klik op zijn naam).">Tijdslimiet ⏱
+      <label id="tk-tijd-label" class="hidden tk-meer" title="De tijd loopt vanaf het moment dat de leerling begint. Is ze om, dan levert hij in wat er staat. Per leerling kan je meer tijd geven (klik op zijn naam).">Tijdslimiet ⏱
         <select id="tk-tijd">
           <option value="">Geen tijdslimiet</option>
           <option value="10">10 minuten</option>
@@ -141,7 +141,7 @@
           <option value="120">120 minuten</option>
         </select>
       </label>
-      <label title="Na het inleveren mag de leerling zelf opnieuw beginnen met een leeg blad, zolang de taak open is. Zijn laatste poging telt.">Pogingen ↻
+      <label class="tk-meer" title="Na het inleveren mag de leerling zelf opnieuw beginnen met een leeg blad, zolang de taak open is. Zijn laatste poging telt.">Pogingen ↻
         <select id="tk-pogingen">
           <option value="">Eén keer (zoals altijd)</option>
           <option value="2">2 pogingen</option>
@@ -158,6 +158,8 @@
         </select>
       </label>
     </div>
+    <!-- Simpel: einddatum, tijdslimiet en pogingen staan achter één knop (controle 19 dec, punt 3). -->
+    <button type="button" class="secondary tk-meer-knop" id="tk-meer-knop" aria-expanded="false"><span class="tk-meer-uit">Meer keuzes</span><span class="tk-meer-aan">Minder keuzes</span></button>
     <p class="muted small" id="tk-bron-info"></p>
     <p class="muted small tk-standaard-info" id="tk-standaard-info"></p>
     <p class="small tk-al-info" id="tk-al-info"></p>

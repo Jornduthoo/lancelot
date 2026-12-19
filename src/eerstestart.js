@@ -50,7 +50,9 @@ function host(socket, handle, sendLibrary) {
   socket.on('eerste-start-proef', handle(() => proefQuiz()));
   socket.on('startquizzen-installeer', handle(({ leerjaar } = {}) => {
     const out = startquizzen.installeer(leerjaar, taal.huidig());
-    settings.write({ startquizzen: true });
+    // Eén aanbod tegelijk: wie de startquizzen nam, krijgt het grote startpakket niet meteen als tweede balk.
+    // Het blijft klaarstaan in Instellingen > Gegevens (zoals na "Nee, bedankt").
+    settings.write({ startquizzen: true, ...(settings.read().startpakketNee === undefined ? { startpakketNee: true } : {}) });
     sendLibrary('quiz');
     return out;
   }));

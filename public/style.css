@@ -3707,3 +3707,8 @@ html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):no
 
 /* Gekozen keuzevakje in de lichte skins: de vakjes zelf blijven donker, dus de letter (A, B…) blijft licht goud. */
 html:is([data-skin="aluminium"], [data-skin="zonnig"], [data-skin="vanilla"]):not([data-thema]):not([data-spel]) :is(.pf-keuze.on, .ob-choice.on) > b { color: #ffd98a !important; }
+
+/* Nieuwe taak: zeldzame keuzes achter "Meer keuzes" (controle 19 dec, punt 3). */
+.tk-nieuw:not(.tk-meer-open) .tk-meer { display: none !important; }
+.tk-nieuw .tk-meer-knop { margin: 4px 0 8px; width: auto; display: inline-block; align-self: flex-start; padding: 8px 16px; font-size: .9rem; }
+.tk-nieuw.tk-meer-open .tk-meer-uit, .tk-nieuw:not(.tk-meer-open) .tk-meer-aan { display: none; }
