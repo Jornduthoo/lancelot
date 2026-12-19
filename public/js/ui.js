@@ -1115,6 +1115,29 @@
     new MutationObserver(zet).observe(stop, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
     setInterval(zet, 1000);
     zet();
+    // Het spelbord past op het scherm (controle 19 dec): de borden rekenden op een kop van 150 tot 210 px, maar de kopbalk
+    // is hoger geworden, zodat de onderkant van elk bord onder de rand viel. We meten waar het bord echt begint en
+    // geven het precies de hoogte die overblijft. Werkt zo in elke skin en bij elke kop.
+    const BORDEN = ['ak', 'tw', 'ls', 'bb', 'rk', 'pk', 'du'].map(k => '.' + k + '-board').join(',');
+    const pas = () => {
+      const html = document.documentElement;
+      const bord = document.body.classList.contains('spel-loopt') && innerWidth > 1000
+        ? [...document.querySelectorAll(BORDEN)].find(el => el.getClientRects().length) : null;
+      if (!bord) {
+        if (html.classList.contains('bord-pas')) { html.classList.remove('bord-pas'); html.style.removeProperty('--bord-af'); }
+        return;
+      }
+      // De knoppen linksonder (Pauze, Namen...) krijgen hun eigen strook, zodat ze niets van het bord bedekken.
+      const knoppen = document.querySelector('.bord-knoppen:not(.in-balk)');
+      const strook = knoppen && knoppen.getClientRects().length ? Math.round(knoppen.getBoundingClientRect().height) + 26 : 12;
+      const af = `${Math.round(bord.getBoundingClientRect().top + scrollY) + strook}px`;
+      if (html.style.getPropertyValue('--bord-af') !== af) html.style.setProperty('--bord-af', af);
+      html.classList.add('bord-pas');
+    };
+    setInterval(pas, 1000);
+    addEventListener('resize', pas);
+    new MutationObserver(() => requestAnimationFrame(pas)).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    pas();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', rustigBord);
   else rustigBord();
