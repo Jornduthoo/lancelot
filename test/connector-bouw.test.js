@@ -112,7 +112,7 @@ test('veel toetsen tegelijk, quizzen, oefenbladen, mappen, quiz plannen en de we
     const naar = await roep('naar_map', { soort: 'toets', file: bulk.data.verslag[0].file, map: 'Archief/Wiskunde/2026-11' });
     const plan = await roep('taak_geven', { soort: 'quiz', file: quiz.data.file, hele_klas: true, vanaf: '${morgen}', spel: 'toren', minuten: 5 });
     const toets = await roep('taak_geven', { file: bulk.data.verslag[2].file, namen: ['Lotte'] });
-    const week = await roep('weekexport', { formaat: 'csv' });
+    const week = await roep('weekexport', { formaat: 'csv', tot: '${morgen}' }); // op zondag valt morgen in de volgende week
     const sync = await roep('sync_starten', {}, false);
     return { bulk: bulk.data, quiz: quiz.data, dubbel, bij: bij.data, lijst: lijst.data, lees: lees.data, ob, mappen: mappen.data, nieuw: nieuw.data, hernoemd: hernoemd.data, naar: naar.data, plan: plan.data, plaats: proeven.lib.places()(bulk.data.verslag[2].file), week: week.data, sync: sync.data, versies: require('fs').readdirSync(require('path').join(quizzes.DIR, '_versies')).length, taak: taken.lijst().find(t => t.id === plan.data.taak_id) };
   `);

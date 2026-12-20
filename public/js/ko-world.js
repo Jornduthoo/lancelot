@@ -50,14 +50,16 @@
   // De stad: blokken van 20 x 20 m met straten van 4 m. In het midden de burcht.
   // Elk blok is een woonwijk, een park, een markt of een torenwijk. Op de straten lantaarns, munten en karren.
   // Geeft [{k, x, y}] terug, gesorteerd van achter naar voor (y), zodat tekenen in volgorde klopt.
-  function city(seed, L) {
+  // De stad is LX meter breed en L meter diep: één blok breder dan diep, zo vult ze een digibord.
+  const breedte = L => L + 20;
+  function city(seed, L, LX = L) {
     const R = rng(seed);
     const out = [];
-    const B = 20, ST = 4, N = Math.floor(L / B), mid = Math.floor(N / 2);
-    const put = (k, x, y) => { if (x > 1 && y > 1 && x < L - 1 && y < L - 1) out.push({ k, x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 }); };
+    const B = 20, ST = 4, N = Math.floor(L / B), NX = Math.floor(LX / B), mid = Math.floor(N / 2), midX = Math.floor(NX / 2);
+    const put = (k, x, y) => { if (x > 1 && y > 1 && x < LX - 1 && y < L - 1) out.push({ k, x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 }); };
     const scatter = (k, x0, y0, w, h, n) => { for (let i = 0; i < n; i++) put(k, x0 + R() * w, y0 + R() * h); };
     for (let by = 0; by < N; by++) {
-      for (let bx = 0; bx < N; bx++) {
+      for (let bx = 0; bx < NX; bx++) {
         const x0 = bx * B + ST / 2, y0 = by * B + ST / 2, w = B - ST;  // het blok binnen de straten
         const cx = x0 + w / 2, cy = y0 + w / 2;
         // Straten: lantaarns op de hoeken, munten en af en toe een kar, robopaard of zweefkar.
@@ -68,7 +70,7 @@
         if (verkeer < .3) put(K.robopaard, bx * B + 6 + R() * 8, by * B + ST / 2);
         else if (verkeer < .5) put(K.zweefkar, bx * B + ST / 2, by * B + 6 + R() * 8);
         else if (verkeer < .65) put(K.kar, bx * B + 6 + R() * 8, by * B + ST / 2);
-        if (bx === mid && by === mid) {
+        if (bx === midX && by === mid) {
           // Het burchtplein
           put(K.burcht, cx, cy);
           for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { put(K.banier, cx + dx * 7.2, cy + dy * 7.2); put(K.ton, cx + dx * 7.4, cy + dy * 5.6); }
@@ -117,8 +119,8 @@
 
   // Een raster om snel de voorwerpen rond een punt te vinden (vakjes van CELL meter).
   const CELL = 8;
-  function grid(list, L) {
-    const n = Math.ceil(L / CELL) + 1;
+  function grid(list, L, LX = L) {
+    const n = Math.ceil(Math.max(L, LX) / CELL) + 1;
     const cells = Array.from({ length: n * n }, () => []);
     list.forEach((o, i) => cells[Math.floor(o.y / CELL) * n + Math.floor(o.x / CELL)].push(i));
     return {
@@ -131,5 +133,5 @@
     };
   }
 
-  return { TILT, START_R, FIT, GROW, PLASMA_S, WRONG_S, ZUIG_S, ZUIG, RESPAWN_MS, SAFE_MS, REGROW_MS, DUEL_BIG, COLORS, KINDS, K, CELL, speed, radius, value, fits, size, rng, city, grid };
+  return { TILT, START_R, FIT, GROW, PLASMA_S, WRONG_S, ZUIG_S, ZUIG, RESPAWN_MS, SAFE_MS, REGROW_MS, DUEL_BIG, COLORS, KINDS, K, CELL, speed, radius, value, fits, size, rng, breedte, city, grid };
 });

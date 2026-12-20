@@ -1,4 +1,4 @@
-// Banierveld: het vierkante toernooiveld, verdeeld in vakjes. Gedeeld door de server, de leerlingen en het bord.
+// Banierveld: het brede toernooiveld (even breed als een digibord), verdeeld in vakjes. Gedeeld door de server, de leerlingen en het bord.
 // Elk vakje is van niemand of van één ridder. Wie buiten zijn land rijdt, laat een lichtspoor achter;
 // komt hij terug in zijn land, dan wordt het spoor en alles wat het insluit van hem.
 (function (root, factory) {
@@ -18,6 +18,10 @@
 
   // Hoe groot het veld is: groter met meer ridders, maar nooit te groot voor een trage Chromebook.
   const size = n => Math.max(44, Math.min(130, Math.round(34 + 15 * Math.sqrt(Math.max(1, n)))));
+
+  // Het veld is breder dan hoog, zodat het een digibord vult. Samen evenveel vakjes als het vroegere vierkant.
+  const breedte = g => Math.round(g * 1.3);
+  const hoogte = g => Math.round(g * .77);
 
   // Lengte-gecodeerd: [waarde, aantal, waarde, aantal, ...]. Zo is het hele veld een klein bericht.
   function rle(arr) {
@@ -39,5 +43,5 @@
     return arr;
   }
 
-  return { STEP_MS, TURBO_MS, TURBO_S, ENERGY, WRONG_ENERGY, RESPAWN_MS, SAFE_MS, START_R, DIRS, COLORS, size, rle, unrle };
+  return { STEP_MS, TURBO_MS, TURBO_S, ENERGY, WRONG_ENERGY, RESPAWN_MS, SAFE_MS, START_R, DIRS, COLORS, size, breedte, hoogte, rle, unrle };
 });

@@ -390,10 +390,10 @@
       g.cam.x += (hole[0] - g.cam.x) * k;
       g.cam.y += (hole[1] - g.cam.y) * k;
     }
-    if (!g.cam) g.cam = { x: scene.L / 2, y: scene.L / 2 };
+    if (!g.cam) g.cam = { x: scene.LX / 2, y: scene.L / 2 };
     // Niet voorbij de rand van de stad kijken: anders zie je aan de kant een zwarte leegte.
-    const binnen = (v, half) => (half * 2 >= scene.L + 3 ? scene.L / 2 : Math.max(half - 1.5, Math.min(scene.L + 1.5 - half, v)));
-    const cam = { x: binnen(g.cam.x, w / 2 / S), y: binnen(g.cam.y, h / 2 / (S * W.TILT)), S, w, h };
+    const binnen = (v, half, n) => (half * 2 >= n + 3 ? n / 2 : Math.max(half - 1.5, Math.min(n + 1.5 - half, v)));
+    const cam = { x: binnen(g.cam.x, w / 2 / S, scene.LX), y: binnen(g.cam.y, h / 2 / (S * W.TILT), scene.L), S, w, h };
     KoDraw.render(ctx, scene, cam, { roster: g.roster, t: sec, now: t, me: g.me.n, fs: Math.max(9, 13 * dpr), fmax: 20 * dpr });
     fx.update(dt);
     fx.draw(ctx);

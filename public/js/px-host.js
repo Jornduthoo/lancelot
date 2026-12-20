@@ -262,7 +262,8 @@ function stepCam(c, dt, time, t) {
 
 function drawCam(c, x, y, w, h, t, time) {
   if (c.n < 0 || !c.world) return;
-  const vw = Math.max(200, Math.min(640, Math.round(Wd.H * w / h)));
+  // Zo breed als het vak: op een breed bord zie je gewoon een groter stuk van de wereld (geen zwarte stroken opzij).
+  const vw = Math.max(200, Math.min(1600, Math.round(Wd.H * w / h)));
   if (c.buf.width !== vw) { c.buf.width = vw; c.buf.height = Wd.H; }
   const b = c.buf.getContext('2d');
   b.imageSmoothingEnabled = false;
