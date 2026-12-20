@@ -144,8 +144,9 @@ function frame(t) {
   const sec = t / 1000;
   const L = scene.L;
   // De hele stad in beeld: schuin van boven is ze minder hoog, maar torens steken boven de bovenrand uit.
-  const S = Math.min(w / (L + 4), h / ((L + 4) * KoWorld.TILT + 10));
-  const cam = { x: L / 2, y: L / 2 - 4 / KoWorld.TILT, S, w, h, bake: true };
+  const LX = scene.LX || L;
+  const S = Math.min(w / (LX + 4), h / ((L + 4) * KoWorld.TILT + 10));
+  const cam = { x: LX / 2, y: L / 2 - 4 / KoWorld.TILT, S, w, h, bake: true };
   KoDraw.render(ctx, scene, cam, { roster, t: sec, small: true, fs: Math.max(11, 13 * dpr / 1.25), fmax: 22 * dpr });
   const sx = x => w / 2 + (x - cam.x) * S, sy = y => h / 2 + (y - cam.y) * S * KoWorld.TILT;
   for (let i = flashes.length - 1; i >= 0; i--) {

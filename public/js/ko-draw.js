@@ -258,14 +258,14 @@ const KoDraw = (() => {
   }
   let patternFor = null, pattern = null;
   // De grond van de stad, met straten om de 20 meter en een gloeiende rand. Alleen wat in beeld is.
-  function paintGround(ctx, L, cam) {
+  function paintGround(ctx, L, LX, cam) {
     const { S, w, h } = cam;
     ctx.fillStyle = '#070912';
     ctx.fillRect(0, 0, w, h);
     const tc = tile();
     if (patternFor !== tc) { pattern = ctx.createPattern(tc, 'repeat'); patternFor = tc; }
     const ox = w / 2 - cam.x * S, oy = h / 2 - cam.y * S * T;
-    const x0 = Math.max(0, -ox / S - 1), x1 = Math.min(L, (w - ox) / S + 1);
+    const x0 = Math.max(0, -ox / S - 1), x1 = Math.min(LX, (w - ox) / S + 1);
     const y0 = Math.max(0, -oy / (S * T) - 1), y1 = Math.min(L, (h - oy) / (S * T) + 1);
     if (x1 <= x0 || y1 <= y0) return;
     ctx.save();
@@ -274,10 +274,10 @@ const KoDraw = (() => {
     // Rand rond de stad: twee zachte neonlijnen
     ctx.strokeStyle = 'rgba(90,230,255,.25)';
     ctx.lineWidth = 1.6;
-    ctx.strokeRect(-.8, -.8, L + 1.6, L + 1.6);
+    ctx.strokeRect(-.8, -.8, LX + 1.6, L + 1.6);
     ctx.strokeStyle = 'rgba(90,230,255,.7)';
     ctx.lineWidth = .35;
-    ctx.strokeRect(-.2, -.2, L + .4, L + .4);
+    ctx.strokeRect(-.2, -.2, LX + .4, L + .4);
     const k = TILE_M / tc.width;
     if (pattern.setTransform) pattern.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0]));
     ctx.fillStyle = pattern;
@@ -304,14 +304,14 @@ const KoDraw = (() => {
     if (!cam.bake) {
       const hw = Math.ceil(cam.w / 2), hh = Math.ceil(cam.h / 2);
       if (!half || half.width !== hw || half.height !== hh) half = mk(hw, hh);
-      paintGround(half.getContext('2d'), scene.L, { x: cam.x, y: cam.y, S: cam.S / 2, w: hw, h: hh });
+      paintGround(half.getContext('2d'), scene.L, scene.LX, { x: cam.x, y: cam.y, S: cam.S / 2, w: hw, h: hh });
       ctx.drawImage(half, 0, 0, cam.w, cam.h);
       return;
     }
-    const key = `${scene.L}|${cam.w}|${cam.h}|${cam.S}|${artGen}`;
+    const key = `${scene.L}|${scene.LX}|${cam.w}|${cam.h}|${cam.S}|${artGen}`;
     if (!baked || baked.key !== key) {
       const c = mk(cam.w, cam.h);
-      paintGround(c.getContext('2d'), scene.L, cam);
+      paintGround(c.getContext('2d'), scene.L, scene.LX, cam);
       baked = { key, c };
     }
     ctx.drawImage(baked.c, 0, 0);
@@ -425,6 +425,7 @@ const KoDraw = (() => {
   class Scene {
     constructor() {
       this.L = 0;
+      this.LX = 0;
       this.objs = [];
       this.ys = null;
       this.alive = new Uint8Array(0);
@@ -450,10 +451,12 @@ const KoDraw = (() => {
       this.version = 0;
     }
     setWorld(msg) {
-      if (msg.seed !== this.seed || msg.L !== this.L) {
+      const LX = msg.LX || msg.L;
+      if (msg.seed !== this.seed || msg.L !== this.L || LX !== this.LX) {
         this.seed = msg.seed;
         this.L = msg.L;
-        this.objs = W.city(msg.seed, msg.L);
+        this.LX = LX;
+        this.objs = W.city(msg.seed, msg.L, LX);
         this.ys = Float32Array.from(this.objs, o => o.y);
       }
       this.alive = new Uint8Array(this.objs.length).fill(1);
@@ -617,16 +620,19 @@ const KoDraw = (() => {
   // Een kaartje van de hele stad met alle kolken (rechtsonder op het leerlingscherm).
   function minimap(ctx, scene, x, y, size, opts) {
     if (!scene.L) return;
-    const k = size / scene.L;
+    // De stad is breder dan diep: het kaartje ook, onderaan in zijn hoek.
+    const k = size / scene.LX, mh = scene.L * k;
+    y += size - mh;
     ctx.save();
     ctx.globalAlpha = .85;
     ctx.fillStyle = 'rgba(8,12,24,.8)';
     ctx.strokeStyle = 'rgba(90,230,255,.6)';
     ctx.lineWidth = 1.5;
-    ctx.fillRect(x, y, size, size);
-    ctx.strokeRect(x, y, size, size);
+    ctx.fillRect(x, y, size, mh);
+    ctx.strokeRect(x, y, size, mh);
     ctx.fillStyle = 'rgba(255,200,80,.18)';
-    for (let v = 0; v <= scene.L; v += 20) { ctx.fillRect(x + v * k - .5, y, 1, size); ctx.fillRect(x, y + v * k - .5, size, 1); }
+    for (let v = 0; v <= scene.LX; v += 20) ctx.fillRect(x + v * k - .5, y, 1, mh);
+    for (let v = 0; v <= scene.L; v += 20) ctx.fillRect(x, y + v * k - .5, size, 1);
     for (const [n, hx, hy, r] of scene.holes(performance.now())) {
       const c = ((opts.roster && opts.roster.get(n)) || {}).color || '#4cc9ff';
       ctx.fillStyle = c;

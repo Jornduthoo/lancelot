@@ -132,12 +132,13 @@ const BvDraw = (() => {
   // Elk vakje is een verhoogde tegel in de kleur van de ridder: lichte rand bovenaan, een donkere zijkant eronder
   // waar het land ophoudt. Een vakje opnieuw zetten = ook zijn buren (hun randen hangen ervan af).
   class Land {
-    constructor(G, C, colorOf) {
+    constructor(G, H, C, colorOf) {
       this.G = G;
+      this.H = H;
       this.C = C;
       this.colorOf = colorOf;
-      this.own = new Uint16Array(G * G);
-      this.canvas = mk(G * C, G * C);
+      this.own = new Uint16Array(G * H);
+      this.canvas = mk(G * C, H * C);
       this.g = this.canvas.getContext('2d');
       this.cols = new Map();
     }
@@ -162,7 +163,7 @@ const BvDraw = (() => {
         return;
       }
       const c = this.col(v);
-      const same = (dx, dy) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < G && ny < G && own[ny * G + nx] === v; };
+      const same = (dx, dy) => { const nx = x + dx, ny = y + dy; return nx >= 0 && ny >= 0 && nx < G && ny < this.H && own[ny * G + nx] === v; };
       g.fillStyle = c.top;
       g.fillRect(px, py, C, C);
       g.fillStyle = c.line;
@@ -182,7 +183,7 @@ const BvDraw = (() => {
       if (x > 0) this.paint(i - 1);
       if (x < G - 1) this.paint(i + 1);
       if (i >= G) this.paint(i - G);
-      if (i + G < G * G) this.paint(i + G);
+      if (i + G < this.own.length) this.paint(i + G);
     }
     // changes = [index, eigenaar, index, eigenaar, ...]
     apply(changes) {
@@ -203,6 +204,7 @@ const BvDraw = (() => {
       this.colorOf = colorOf;
       this.C = C;
       this.G = 0;
+      this.H = 0;
       this.land = null;
       this.trails = new Map(); // n -> [vakjes]
       this.homes = new Map();  // n -> vakje van de burcht
@@ -210,9 +212,11 @@ const BvDraw = (() => {
       this.onEvent = null;
     }
     setWorld(msg) {
-      if (!this.land || this.G !== msg.G) {
+      const H = msg.H || msg.G;
+      if (!this.land || this.G !== msg.G || this.H !== H) {
         this.G = msg.G;
-        this.land = new Land(msg.G, this.C, this.colorOf);
+        this.H = H;
+        this.land = new Land(msg.G, H, this.C, this.colorOf);
       }
       W.unrle(msg.own, this.land.own);
       this.land.cols.clear();
@@ -403,7 +407,7 @@ const BvDraw = (() => {
   function render(ctx, scene, cam, o) {
     const { w, h, s } = cam;
     const t = o.t;
-    const G = scene.G;
+    const G = scene.G, H = scene.H;
     const ox = w / 2 - cam.x * s, oy = h / 2 - cam.y * s;
     // Grond buiten het veld: donker met sterren
     ctx.fillStyle = '#04060f';
@@ -411,12 +415,12 @@ const BvDraw = (() => {
     if (!scene.land) return;
     // Grond op het veld
     const tl = tile(), tw = tileCells * s;
-    const fx0 = Math.max(0, ox), fy0 = Math.max(0, oy), fx1 = Math.min(w, ox + G * s), fy1 = Math.min(h, oy + G * s);
+    const fx0 = Math.max(0, ox), fy0 = Math.max(0, oy), fx1 = Math.min(w, ox + G * s), fy1 = Math.min(h, oy + H * s);
     if (fx1 > fx0 && fy1 > fy0) {
       const i0 = Math.floor((fx0 - ox) / tw), j0 = Math.floor((fy0 - oy) / tw);
       const i1 = Math.ceil((fx1 - ox) / tw), j1 = Math.ceil((fy1 - oy) / tw);
       ctx.save();
-      ctx.beginPath(); ctx.rect(ox, oy, G * s, G * s); ctx.clip();
+      ctx.beginPath(); ctx.rect(ox, oy, G * s, H * s); ctx.clip();
       for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) ctx.drawImage(tl, ox + i * tw, oy + j * tw, tw + .5, tw + .5);
       ctx.restore();
     }
@@ -424,15 +428,15 @@ const BvDraw = (() => {
     ctx.save();
     ctx.strokeStyle = rgba('#5ee7ff', .25);
     ctx.lineWidth = Math.max(4, s * .9);
-    ctx.strokeRect(ox - s * .45, oy - s * .45, G * s + s * .9, G * s + s * .9);
+    ctx.strokeRect(ox - s * .45, oy - s * .45, G * s + s * .9, H * s + s * .9);
     ctx.strokeStyle = '#ffc94a';
     ctx.lineWidth = Math.max(1.5, s * .16);
-    ctx.strokeRect(ox - s * .1, oy - s * .1, G * s + s * .2, G * s + s * .2);
+    ctx.strokeRect(ox - s * .1, oy - s * .1, G * s + s * .2, H * s + s * .2);
     ctx.restore();
     // Het land (alleen het stuk dat in beeld is)
     const C = scene.land.C, k = s / C;
     const sx = Math.max(0, -ox / k), sy = Math.max(0, -oy / k);
-    const sw = Math.min(G * C - sx, w / k - Math.max(0, ox) / k), sh = Math.min(G * C - sy, h / k - Math.max(0, oy) / k);
+    const sw = Math.min(G * C - sx, w / k - Math.max(0, ox) / k), sh = Math.min(H * C - sy, h / k - Math.max(0, oy) / k);
     if (sw > 0 && sh > 0) ctx.drawImage(scene.land.canvas, sx, sy, sw, sh, Math.max(0, ox), Math.max(0, oy), sw * k, sh * k);
     // De burchten
     for (const [n, i] of scene.homes) {
@@ -498,13 +502,15 @@ const BvDraw = (() => {
     if (!scene.land) return;
     ctx.save();
     ctx.fillStyle = 'rgba(4,8,22,.78)';
-    ctx.fillRect(x - 3, y - 3, size + 6, size + 6);
+    // Het veld is breder dan hoog: het kaartje ook, onderaan in zijn hoek.
+    const G = scene.G, mh = Math.round(size * scene.H / G);
+    y += size - mh;
+    ctx.fillRect(x - 3, y - 3, size + 6, mh + 6);
     ctx.strokeStyle = rgba('#ffc94a', .7);
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(x - 3, y - 3, size + 6, size + 6);
-    ctx.drawImage(scene.land.canvas, x, y, size, size);
+    ctx.strokeRect(x - 3, y - 3, size + 6, mh + 6);
+    ctx.drawImage(scene.land.canvas, x, y, size, mh);
     if (me) {
-      const G = scene.G;
       ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(x + (me[0] + .5) / G * size, y + (me[1] + .5) / G * size, Math.max(2.5, size * .025), 0, TAU); ctx.fill();
     }

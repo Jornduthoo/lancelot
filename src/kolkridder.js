@@ -38,6 +38,7 @@ class Kolkridder {
     this.endsAt = 0;
     this.seed = 1;
     this.L = W.size(1);
+    this.LX = W.breedte(this.L);
     this.objs = [];
     this.dead = new Map(); // index -> wanneer opgeslokt
     this.grid = null;
@@ -125,8 +126,9 @@ class Kolkridder {
     this.endsAt = this.startedAt + this.minutes * 60000;
     this.seed = Math.floor(Math.random() * 1e9);
     this.L = W.size(this.players.size);
-    this.objs = W.city(this.seed, this.L);
-    this.grid = W.grid(this.objs, this.L);
+    this.LX = W.breedte(this.L);
+    this.objs = W.city(this.seed, this.L, this.LX);
+    this.grid = W.grid(this.objs, this.L, this.LX);
     this.dead = new Map();
     for (const p of this.players.values()) {
       this.spawn(p, now);
@@ -147,8 +149,11 @@ class Kolkridder {
     const others = [...this.players.values()].filter(o => o !== p && o.alive);
     let best = null, bestScore = -Infinity;
     for (let i = 0; i < 30; i++) {
-      const x = (1 + Math.floor(Math.random() * (N - 1))) * B, y = 4 + Math.random() * (this.L - 8);
-      const pt = Math.random() < .5 ? { x, y } : { x: y, y: x };
+      // Op een straat van boven naar onder, of op een straat van links naar rechts.
+      const NX = Math.floor(this.LX / B);
+      const pt = Math.random() < .5
+        ? { x: (1 + Math.floor(Math.random() * (NX - 1))) * B, y: 4 + Math.random() * (this.L - 8) }
+        : { x: 4 + Math.random() * (this.LX - 8), y: (1 + Math.floor(Math.random() * (N - 1))) * B };
       let near = this.L;
       for (const o of others) near = Math.min(near, Math.hypot(o.x - pt.x, o.y - pt.y) - W.radius(o.area));
       const score = Math.min(near, 30) + Math.random() * 3;
@@ -232,7 +237,7 @@ class Kolkridder {
         const r = W.radius(p.area);
         const empty = now >= p.plasmaAt;
         const v = W.speed(r) * (empty ? .35 : 1) * dt;
-        p.x = Math.max(0, Math.min(this.L, p.x + p.dx * v));
+        p.x = Math.max(0, Math.min(this.LX, p.x + p.dx * v));
         p.y = Math.max(0, Math.min(this.L, p.y + p.dy * v));
         this.swallow(p, r, now);
       }
@@ -368,7 +373,7 @@ class Kolkridder {
 
   base0() {
     return {
-      active: this.active, run: this.run, phase: this.phase, title: this.quiz && this.quiz.title, tempo: this.tempo, duel: this.duel, L: this.L,
+      active: this.active, run: this.run, phase: this.phase, title: this.quiz && this.quiz.title, tempo: this.tempo, duel: this.duel, L: this.L, LX: this.LX,
       minutes: this.minutes, now: Date.now(), startedAt: this.startedAt, endsAt: this.endsAt, roster: this.roster(),
     };
   }
@@ -395,7 +400,7 @@ class Kolkridder {
 
   // De hele stad: alleen de seed en wat al opgeslokt is.
   worldMsg() {
-    return { seed: this.seed, L: this.L, dead: [...this.dead.keys()] };
+    return { seed: this.seed, L: this.L, LX: this.LX, dead: [...this.dead.keys()] };
   }
 
   sendWorld(only) {

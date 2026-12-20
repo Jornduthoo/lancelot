@@ -34,9 +34,7 @@ class Banierveld {
     this.tempo = 'normaal';
     this.startedAt = 0;
     this.endsAt = 0;
-    this.G = W.size(1);
-    this.own = new Uint16Array(this.G * this.G);
-    this.trail = new Uint16Array(this.G * this.G);
+    this.maat(1);
     this.ev = [];
     this.moved = false;
     this.nextN = 0;
@@ -111,9 +109,7 @@ class Banierveld {
     this.phase = 'play';
     this.startedAt = now + 3000;
     this.endsAt = this.startedAt + this.minutes * 60000;
-    this.G = W.size(this.players.size);
-    this.own = new Uint16Array(this.G * this.G);
-    this.trail = new Uint16Array(this.G * this.G);
+    this.maat(this.players.size);
     for (const p of this.players.values()) this.base(p, now, true);
     this.ev = [];
     this.addFeed('🏴 De banieren staan klaar. Verover het veld!');
@@ -125,13 +121,22 @@ class Banierveld {
 
   // ---------- Het veld ----------
 
+  // G vakjes breed, H vakjes hoog. Vakje i = y * G + x.
+  maat(n) {
+    const g = W.size(n);
+    this.G = W.breedte(g);
+    this.H = W.hoogte(g);
+    this.own = new Uint16Array(this.G * this.H);
+    this.trail = new Uint16Array(this.G * this.H);
+  }
+
   // Een nieuw startland van 5 x 5 met een burcht in het midden, zo ver mogelijk van de anderen.
   base(p, now, first = false) {
-    const G = this.G, R = W.START_R, m = R + 2;
+    const G = this.G, H = this.H, R = W.START_R, m = R + 2;
     const heads = [...this.players.values()].filter(o => o !== p && o.alive);
     let best = null, bestScore = -Infinity;
     for (let i = 0; i < 40; i++) {
-      const x = m + Math.floor(Math.random() * (G - 2 * m)), y = m + Math.floor(Math.random() * (G - 2 * m));
+      const x = m + Math.floor(Math.random() * (G - 2 * m)), y = m + Math.floor(Math.random() * (H - 2 * m));
       let free = 0;
       for (let yy = y - R - 1; yy <= y + R + 1; yy++) for (let xx = x - R - 1; xx <= x + R + 1; xx++) if (!this.own[yy * G + xx] && !this.trail[yy * G + xx]) free++;
       let near = G;
@@ -186,7 +191,7 @@ class Banierveld {
   // We kijken alleen in het kader rond je land en spoor: van de rand van dat kader vullen we alles wat niet van jou is;
   // wat we niet bereiken, ligt binnen je lus.
   capture(p) {
-    const G = this.G, me = p.n + 1;
+    const G = this.G, H = this.H, me = p.n + 1;
     const changes = [];
     for (const i of p.path) {
       if (this.trail[i] === me) this.trail[i] = 0;
@@ -205,7 +210,7 @@ class Banierveld {
     const stack = [];
     const mine = (lx, ly) => {
       const x = lx + bx, y = ly + by;
-      return x >= 0 && y >= 0 && x < G && y < G && this.own[y * G + x] === me;
+      return x >= 0 && y >= 0 && x < G && y < H && this.own[y * G + x] === me;
     };
     for (let lx = 0; lx < bw; lx++) for (const ly of [0, bh - 1]) { seen[ly * bw + lx] = 1; stack.push(lx, ly); }
     for (let ly = 1; ly < bh - 1; ly++) for (const lx of [0, bw - 1]) { seen[ly * bw + lx] = 1; stack.push(lx, ly); }
@@ -309,7 +314,7 @@ class Banierveld {
     }
     const [dx, dy] = W.DIRS[p.d];
     const nx = p.x + dx, ny = p.y + dy;
-    if (nx < 0 || ny < 0 || nx >= G || ny >= G) return; // tegen de rand: wachten tot je draait
+    if (nx < 0 || ny < 0 || nx >= G || ny >= this.H) return; // tegen de rand: wachten tot je draait
     p.x = nx;
     p.y = ny;
     this.moved = true;
@@ -456,7 +461,7 @@ class Banierveld {
 
   base0() {
     return {
-      active: this.active, run: this.run, phase: this.phase, title: this.quiz && this.quiz.title, tempo: this.tempo, G: this.G,
+      active: this.active, run: this.run, phase: this.phase, title: this.quiz && this.quiz.title, tempo: this.tempo, G: this.G, H: this.H,
       minutes: this.minutes, now: Date.now(), startedAt: this.startedAt, endsAt: this.endsAt, roster: this.roster(),
     };
   }
@@ -483,7 +488,7 @@ class Banierveld {
   // Het hele veld (bij de start, voor wie later binnenkomt of herlaadt).
   worldMsg() {
     return {
-      G: this.G, own: W.rle(this.own),
+      G: this.G, H: this.H, own: W.rle(this.own),
       paths: [...this.players.values()].filter(p => p.path.length).map(p => [p.n, p.path]),
       homes: [...this.players.values()].map(p => [p.n, p.home]),
     };
