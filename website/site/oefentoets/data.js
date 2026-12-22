@@ -2088,7 +2088,7 @@ window.WEKEN = [
      },
      {
       "t": "invul",
-      "v": "3/5 × 1/4 = …",
+      "v": "3/5 × 1/4 = … Schrijf je breuk zo: 3/20.",
       "a": [
        "3/20"
       ],
@@ -2096,7 +2096,7 @@ window.WEKEN = [
      },
      {
       "t": "invul",
-      "v": "2/3 × 5/6 = … (zo eenvoudig mogelijk)",
+      "v": "2/3 × 5/6 = … (zo eenvoudig mogelijk) Schrijf je breuk zo: 3/20.",
       "a": [
        "5/9"
       ],
@@ -2104,7 +2104,7 @@ window.WEKEN = [
      },
      {
       "t": "invul",
-      "v": "9/10 : 3 = … (zo eenvoudig mogelijk)",
+      "v": "9/10 : 3 = … (zo eenvoudig mogelijk) Schrijf je breuk zo: 3/20.",
       "a": [
        "3/10"
       ],
@@ -2112,7 +2112,7 @@ window.WEKEN = [
      },
      {
       "t": "invul",
-      "v": "4/5 : 6 = … (zo eenvoudig mogelijk)",
+      "v": "4/5 : 6 = … (zo eenvoudig mogelijk) Schrijf je breuk zo: 3/20.",
       "a": [
        "2/15"
       ],
@@ -2627,7 +2627,7 @@ window.WEKEN = [
      },
      {
       "t": "invul",
-      "v": "3/5 × 1/4 = …",
+      "v": "3/5 × 1/4 = … Schrijf je breuk zo: 3/20.",
       "a": [
        "3/20"
       ],
