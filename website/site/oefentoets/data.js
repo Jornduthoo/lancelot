@@ -770,5 +770,2508 @@ window.WEKEN = [
   }
   ]
 }
+,{
+  week: "2027-01-04",
+  label: "Week van 4 januari",
+  toetsen: [
+ {
+  "id": "spelling-t4-themadictee",
+  "vak": "Spelling",
+  "titel": "Thema 4: themadictee (werkwoorden, aanhalingstekens, moeilijke woorden)",
+  "datum": "dinsdag 5 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij had de bal naar haar gegooit.",
+       "Hij had de bal naar haar gegooid."
+      ],
+      "a": 1,
+      "u": "Gooien: 't kofschip? Stam 'gooi' eindigt op i, dus voltooid deelwoord op -d: gegooid."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het feest vind morgen plaats.",
+       "Het feest vindt morgen plaats."
+      ],
+      "a": 1,
+      "u": "Bij hij/zij/het komt er een -t: het feest vindt plaats."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Ze zuchtte drie keer en sprong toen.",
+       "Ze zuchte drie keer en sprong toen."
+      ],
+      "a": 0,
+      "u": "Stam 'zucht' eindigt op ch (’t kofschip): verleden tijd met -te: zuchtte."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Je deed het met opzet.",
+       "Je deet het met opzet."
+      ],
+      "a": 0,
+      "u": "De verleden tijd van doen is deed."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het konijn wordt voor papa verstopt.",
+       "Het konijn wordt voor papa verstopd."
+      ],
+      "a": 0,
+      "u": "Stam 'verstop' eindigt op p (’t kofschip): -t. Verstopt."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het geheim wordt door de meester ontdekt.",
+       "Het geheim wordt door de meester ontdekd."
+      ],
+      "a": 0,
+      "u": "Stam 'ontdek' eindigt op k (’t kofschip): -t. Ontdekt."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Nils verbindt de punten a en b.",
+       "Nils verbint de punten a en b."
+      ],
+      "a": 0,
+      "u": "Verbinden: stam 'verbind', bij hij/zij/het + t: verbindt."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "De beklaagde aanvaart zijn straf niet.",
+       "De beklaagde aanvaardt zijn straf niet."
+      ],
+      "a": 1,
+      "u": "Stam 'aanvaard' + t: aanvaardt."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "schaapskooi",
+       "schapenkooi",
+       "schaapkooi"
+      ],
+      "a": 0,
+      "u": "De schaapskooi: met -s-."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "intelectueel",
+       "intellectueel",
+       "intellektueel"
+      ],
+      "a": 1,
+      "u": "Intellectueel: dubbele l en -ct-."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "individueel",
+       "individuel",
+       "individueél"
+      ],
+      "a": 0,
+      "u": "Individueel."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "nauwkeurig",
+       "nauwkeurich",
+       "naukeurig"
+      ],
+      "a": 0,
+      "u": "Nauwkeurig."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "“Waarom vangt ze geen enkel eendje?” vraagt papa.",
+       "“Waarom vangt ze geen enkel eendje”? vraagt papa."
+      ],
+      "a": 0,
+      "u": "Het vraagteken hoort bij de aangehaalde zin, dus binnen de aanhalingstekens."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Mama roept: “Amélie, haast je nu toch!”",
+       "Mama roept, “Amélie, haast je nu toch!”"
+      ],
+      "a": 0,
+      "u": "Voor de aangehaalde zin staat een dubbele punt als de aanhaling achteraan komt."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "“Noa brandt zijn vingers straks”, zegt zijn zus.",
+       "“Noa brandt zijn vingers straks”. zegt zijn zus."
+      ],
+      "a": 0,
+      "u": "Na de aanhaling komt een komma, geen punt, als de zin verder gaat."
+     },
+     {
+      "t": "invul",
+      "exact": true,
+      "v": "Schrijf correct: Ze (lachen) heel wat af toen ze jong waren. Verleden tijd van lachen, bij ‘ze’ meervoud.",
+      "a": [
+       "lachten"
+      ],
+      "u": "Stam 'lach' eindigt op ch: -te, meervoud -ten: lachten."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "schaapskooi",
+       "schapenkooi"
+      ],
+      "a": 0,
+      "u": "De schaapskooi."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het feest vindt morgen plaats.",
+       "Het feest vind morgen plaats."
+      ],
+      "a": 0,
+      "u": "Bij het-woord: -t."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Je deed het met opzet.",
+       "Je deet het met opzet."
+      ],
+      "a": 0,
+      "u": "Deed is verleden tijd van doen."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "nauwkeurig",
+       "naukeurig"
+      ],
+      "a": 0,
+      "u": "Nauwkeurig."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Mama roept: “Haast je nu toch!”",
+       "Mama roept “Haast je nu toch!”"
+      ],
+      "a": 0,
+      "u": "Voor de aanhaling staat een dubbele punt."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij had de bal gegooid.",
+       "Hij had de bal gegooit."
+      ],
+      "a": 0,
+      "u": "Gegooid met -d."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "luisteren-t5",
+  "vak": "Luisteren",
+  "titel": "Luisteren thema 5",
+  "datum": "woensdag 6 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Wat doe je best vóór je luistert naar een tekst?",
+      "k": [
+       "Eerst de vragen lezen",
+       "Je ogen sluiten en niets doen",
+       "Alle antwoorden al invullen"
+      ],
+      "a": 0,
+      "u": "Lees eerst de vragen: zo weet je waarop je moet letten."
+     },
+     {
+      "t": "mc",
+      "v": "Je hoort een woord dat je niet kent. Wat doe je?",
+      "k": [
+       "Je zoekt het in de rest van de zin en gaat verder",
+       "Je stopt met luisteren",
+       "Je roept het door de klas"
+      ],
+      "a": 0,
+      "u": "Blijf luisteren: vaak helpt de rest van de zin."
+     },
+     {
+      "t": "mc",
+      "v": "Waar let je op bij een luistertekst?",
+      "k": [
+       "Het gaat over wie, wat, waar en wanneer",
+       "Alleen de eerste zin",
+       "Alleen het laatste woord"
+      ],
+      "a": 0,
+      "u": "Wie, wat, waar, wanneer: dat zijn de kernvragen."
+     },
+     {
+      "t": "mc",
+      "v": "Een spreker zegt ‘ten eerste… ten tweede… tot slot’. Wat helpt dat je te doen?",
+      "k": [
+       "De volgorde en de hoofdpunten volgen",
+       "Het geluid uitzetten",
+       "Alles opnieuw beginnen"
+      ],
+      "a": 0,
+      "u": "Signaalwoorden tonen de structuur."
+     },
+     {
+      "t": "jf",
+      "v": "Notities maken tijdens het luisteren mag met sleutelwoorden.",
+      "a": true,
+      "u": "Schrijf enkel sleutelwoorden, geen hele zinnen."
+     },
+     {
+      "t": "jf",
+      "v": "Je moet elk woord opschrijven wat je hoort.",
+      "a": false,
+      "u": "Dat lukt niet: schrijf enkel de belangrijkste woorden."
+     },
+     {
+      "t": "mc",
+      "v": "Wat is een sleutelwoord?",
+      "k": [
+       "Een belangrijk woord dat de inhoud samenvat",
+       "Een woord van drie letters",
+       "Het eerste woord van de zin"
+      ],
+      "a": 0,
+      "u": "Een sleutelwoord vat de kern samen."
+     },
+     {
+      "t": "mc",
+      "v": "Je mist een stukje. Wat is het beste?",
+      "k": [
+       "Rustig blijven luisteren en verder doen",
+       "Alles opgeven",
+       "De antwoorden van een buur overschrijven"
+      ],
+      "a": 0,
+      "u": "Blijf rustig en luister verder."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Wat doe je best voor je luistert?",
+      "k": [
+       "Eerst de vragen lezen",
+       "Niets doen"
+      ],
+      "a": 0,
+      "u": "Lees eerst de vragen."
+     },
+     {
+      "t": "mc",
+      "v": "Je kent een woord niet. Wat doe je?",
+      "k": [
+       "Ik luister gewoon verder",
+       "Ik stop met luisteren"
+      ],
+      "a": 0,
+      "u": "Gewoon verder luisteren."
+     },
+     {
+      "t": "jf",
+      "v": "Je schrijft best alleen belangrijke woorden op.",
+      "a": true,
+      "u": "Dat zijn sleutelwoorden."
+     },
+     {
+      "t": "mc",
+      "v": "Waar let je op?",
+      "k": [
+       "Wie, wat, waar en wanneer",
+       "Alleen het laatste woord"
+      ],
+      "a": 0,
+      "u": "Wie, wat, waar, wanneer."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "spelling-t5-les10",
+  "vak": "Spelling",
+  "titel": "Thema 5 les 10: voltooid deelwoord met ge-, be-, ver-, geï-",
+  "datum": "donderdag 7 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het boek werd prachtig geïllustreerd.",
+       "Het boek werd prachtig geïllustreert."
+      ],
+      "a": 0,
+      "u": "Illustreren: stam 'illustreer' + d. Voltooid deelwoord: geïllustreerd."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "De wedstrijd werd vroegtijdig beëindigd.",
+       "De wedstrijd werd vroegtijdig beëindigt."
+      ],
+      "a": 0,
+      "u": "Stam 'beëindig' eindigt op g (niet in ’t kofschip): -d."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Er worden hogere bedragen geëist.",
+       "Er worden hogere bedragen geëisd."
+      ],
+      "a": 0,
+      "u": "Stam 'eis' eindigt op s (’t kofschip): -t."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Ze hadden veel te lang geïnternet.",
+       "Ze hadden veel te lang geïnternett."
+      ],
+      "a": 0,
+      "u": "Stam 'internet' eindigt al op t: je schrijft maar één t."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Die dieven bleken vorig jaar al gearresteerd.",
+       "Die dieven bleken vorig jaar al gearresteert."
+      ],
+      "a": 0,
+      "u": "Arresteren: stam 'arresteer' + d."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "De deur wordt door een vreemde geopend.",
+       "De deur wordt door een vreemde geopent."
+      ],
+      "a": 0,
+      "u": "Stam 'open' eindigt op n: -d. Geopend."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Had je meer dan één bestemming geopperd?",
+       "Had je meer dan één bestemming geopperrd?"
+      ],
+      "a": 0,
+      "u": "Opperen: stam 'opper' + d: geopperd."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Ze had veel te snel over hem geoordeeld.",
+       "Ze had veel te snel over hem geoordeld."
+      ],
+      "a": 0,
+      "u": "Stam 'oordeel' + d: geoordeeld, met dubbele e."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Er werd lang met die machine geëxperimenteerd.",
+       "Er werd lang met die machine geëxperimenteert."
+      ],
+      "a": 0,
+      "u": "Experimenteren: stam 'experimenteer' + d."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij heeft zich op tijd geëxcuseerd.",
+       "Hij heeft zich op tijd geëxcuseert."
+      ],
+      "a": 0,
+      "u": "Excuseren: stam 'excuseer' + d."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "accepteren",
+       "aksepteren",
+       "accepteeren"
+      ],
+      "a": 0,
+      "u": "Accepteren."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "ontzettend",
+       "ontsettend",
+       "ontzetend"
+      ],
+      "a": 0,
+      "u": "Ontzettend."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "concreet",
+       "koncreet",
+       "concrèet"
+      ],
+      "a": 0,
+      "u": "Concreet."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "generatie",
+       "generasie",
+       "genneratie"
+      ],
+      "a": 0,
+      "u": "Generatie."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "accordeon",
+       "akkordeon",
+       "accordion"
+      ],
+      "a": 0,
+      "u": "Accordeon."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "De deur wordt geopend.",
+       "De deur wordt geopent."
+      ],
+      "a": 0,
+      "u": "Geopend met -d."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Er worden hogere bedragen geëist.",
+       "Er worden hogere bedragen geëisd."
+      ],
+      "a": 0,
+      "u": "Geëist met -t."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij heeft zich geëxcuseerd.",
+       "Hij heeft zich geëxcuseert."
+      ],
+      "a": 0,
+      "u": "Geëxcuseerd met -d."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "concreet",
+       "koncreet"
+      ],
+      "a": 0,
+      "u": "Concreet."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "accepteren",
+       "aksepteren"
+      ],
+      "a": 0,
+      "u": "Accepteren."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Ze hadden geïnternet.",
+       "Ze hadden geïnternett."
+      ],
+      "a": 0,
+      "u": "Maar één t."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "frans-mission17",
+  "vak": "Frans",
+  "titel": "Mission 17: la famille et les animaux",
+  "datum": "vrijdag 8 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "koppel",
+      "v": "Verbind het Franse woord met de vertaling.",
+      "paren": [
+       [
+        "le fils",
+        "de zoon"
+       ],
+       [
+        "le garçon",
+        "de jongen"
+       ],
+       [
+        "le lapin",
+        "het konijn"
+       ],
+       [
+        "la sœur",
+        "de zus"
+       ]
+      ],
+      "u": "Le fils = zoon, le garçon = jongen, le lapin = konijn, la sœur = zus."
+     },
+     {
+      "t": "koppel",
+      "v": "Verbind het Franse woord met de vertaling.",
+      "paren": [
+       [
+        "la grand-mère",
+        "de grootmoeder"
+       ],
+       [
+        "la tante",
+        "de tante"
+       ],
+       [
+        "le frère",
+        "de broer"
+       ],
+       [
+        "le grand-père",
+        "de grootvader"
+       ],
+       [
+        "l’oncle",
+        "de oom"
+       ]
+      ],
+      "u": "La grand-mère, la tante, le frère, le grand-père, l’oncle."
+     },
+     {
+      "t": "koppel",
+      "v": "Verbind het dier met de vertaling.",
+      "paren": [
+       [
+        "l’éléphant",
+        "de olifant"
+       ],
+       [
+        "la girafe",
+        "de giraf"
+       ],
+       [
+        "le lion",
+        "de leeuw"
+       ],
+       [
+        "le tigre",
+        "de tijger"
+       ]
+      ],
+      "u": "L’éléphant, la girafe, le lion, le tigre: les animaux sauvages."
+     },
+     {
+      "t": "mc",
+      "v": "Wat betekent 'la sœur'?",
+      "k": [
+       "de zus",
+       "de tante",
+       "de moeder"
+      ],
+      "a": 0,
+      "u": "La sœur = de zus."
+     },
+     {
+      "t": "mc",
+      "v": "Wat betekent 'le grand-père'?",
+      "k": [
+       "de grootvader",
+       "de oom",
+       "de papa"
+      ],
+      "a": 0,
+      "u": "Le grand-père = de grootvader."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe zeg je 'de oom'?",
+      "k": [
+       "l’oncle",
+       "le frère",
+       "la tante"
+      ],
+      "a": 0,
+      "u": "L’oncle = de oom."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe zeg je 'de baby'?",
+      "k": [
+       "le bébé",
+       "le garçon",
+       "le fils"
+      ],
+      "a": 0,
+      "u": "Le bébé = de baby."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord hoort bij 'les animaux sauvages' (wilde dieren)?",
+      "k": [
+       "le lion",
+       "le chat",
+       "le chien"
+      ],
+      "a": 0,
+      "u": "Le lion is een wild dier; chat en chien zijn huisdieren."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord hoort bij 'les animaux' (huisdieren)?",
+      "k": [
+       "le poisson",
+       "le tigre",
+       "la girafe"
+      ],
+      "a": 0,
+      "u": "Le poisson (de vis) is een huisdier hier."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord hoort bij 'les hommes'?",
+      "k": [
+       "le papa",
+       "la maman",
+       "la tante"
+      ],
+      "a": 0,
+      "u": "Le papa is een man; la maman en la tante zijn vrouwen."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord hoort bij 'les femmes'?",
+      "k": [
+       "la grand-mère",
+       "le frère",
+       "l’oncle"
+      ],
+      "a": 0,
+      "u": "La grand-mère is een vrouw."
+     },
+     {
+      "t": "mc",
+      "v": "Welk lidwoord hoort bij 'sœur'?",
+      "k": [
+       "la",
+       "le",
+       "l’"
+      ],
+      "a": 0,
+      "u": "La sœur."
+     },
+     {
+      "t": "mc",
+      "v": "Welk lidwoord hoort bij 'frère'?",
+      "k": [
+       "le",
+       "la",
+       "l’"
+      ],
+      "a": 0,
+      "u": "Le frère."
+     },
+     {
+      "t": "jf",
+      "v": "‘Le chat’ betekent ‘de hond’.",
+      "a": false,
+      "u": "Le chat = de kat, le chien = de hond."
+     },
+     {
+      "t": "jf",
+      "v": "‘Le lapin’ betekent ‘het konijn’.",
+      "a": true,
+      "u": "Juist."
+     }
+    ]
+   }
+  }
+ }
+]
+}
+,{
+  week: "2027-01-11",
+  label: "Week van 11 januari",
+  toetsen: [
+ {
+  "id": "wisk-getallenkennis-b5",
+  "vak": "Wiskunde",
+  "titel": "Getallenkennis blok 5: percenten",
+  "datum": "dinsdag 12 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "invul",
+      "v": "5 % van 1 800 = … ",
+      "a": [
+       "90"
+      ],
+      "u": "5 % = 5/100: 1 800 : 100 × 5 = 90."
+     },
+     {
+      "t": "invul",
+      "v": "12,5 % van 880 = …",
+      "a": [
+       "110"
+      ],
+      "u": "12,5 % = 1/8: 880 : 8 = 110."
+     },
+     {
+      "t": "invul",
+      "v": "40 % van 1 500 = …",
+      "a": [
+       "600"
+      ],
+      "u": "10 % = 150, dus 40 % = 600."
+     },
+     {
+      "t": "invul",
+      "v": "75 % van 320 = …",
+      "a": [
+       "240"
+      ],
+      "u": "75 % = 3/4: 320 : 4 × 3 = 240."
+     },
+     {
+      "t": "invul",
+      "v": "12 van de 40 kinderen eten liefst een appel. Hoeveel percent is dat? (zonder %-teken)",
+      "a": [
+       "30",
+       "30 %",
+       "30%"
+      ],
+      "u": "12/40 = 30/100 = 30 %."
+     },
+     {
+      "t": "invul",
+      "v": "In een klas zitten 25 leerlingen. Hoeveel percent kans heeft één leerling om getrokken te worden?",
+      "a": [
+       "4",
+       "4 %",
+       "4%"
+      ],
+      "u": "1/25 = 4/100 = 4 %."
+     },
+     {
+      "t": "invul",
+      "v": "Op een toets Frans scoorde Shakira 15 op 20. Hoeveel percent behaalde ze?",
+      "a": [
+       "75",
+       "75 %",
+       "75%"
+      ],
+      "u": "15/20 = 75/100 = 75 %."
+     },
+     {
+      "t": "mc",
+      "v": "Welke tabelrij klopt? 3/5 = ? = 0,6 = ?",
+      "k": [
+       "6/10 en 60 %",
+       "6/10 en 6 %",
+       "3/10 en 30 %"
+      ],
+      "a": 0,
+      "u": "3/5 = 6/10 = 0,6 = 60 %."
+     },
+     {
+      "t": "invul",
+      "v": "Schrijf 1/4 als percent (zonder %-teken).",
+      "a": [
+       "25",
+       "25 %",
+       "25%"
+      ],
+      "u": "1/4 = 25/100 = 25 %."
+     },
+     {
+      "t": "invul",
+      "v": "Schrijf 0,8 als percent (zonder %-teken).",
+      "a": [
+       "80",
+       "80 %",
+       "80%"
+      ],
+      "u": "0,8 = 8/10 = 80/100 = 80 %."
+     },
+     {
+      "t": "mc",
+      "v": "Winkel A geeft 30 % korting. Winkel B geeft 1/5 korting. Waar is de korting het grootst?",
+      "k": [
+       "winkel A",
+       "winkel B",
+       "even groot"
+      ],
+      "a": 0,
+      "u": "1/5 = 20 %. 30 % is groter dan 20 %."
+     },
+     {
+      "t": "mc",
+      "v": "Uit doos A (1 kg) is 0,4 kg opgegeten. Uit doos B (1 kg) is 25 % opgegeten. Uit welke doos werd het meest gesmuld?",
+      "k": [
+       "doos A",
+       "doos B",
+       "evenveel"
+      ],
+      "a": 0,
+      "u": "0,4 kg = 40 %, en 40 % is meer dan 25 %."
+     },
+     {
+      "t": "mc",
+      "v": "Welk getal is groter dan 50 %?",
+      "k": [
+       "3/4",
+       "1/4",
+       "0,3"
+      ],
+      "a": 0,
+      "u": "3/4 = 75 %."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "invul",
+      "v": "10 % van 100 = …",
+      "a": [
+       "10"
+      ],
+      "u": "10 % van 100 is 10."
+     },
+     {
+      "t": "invul",
+      "v": "50 % van 40 = …",
+      "a": [
+       "20"
+      ],
+      "u": "50 % is de helft: 20."
+     },
+     {
+      "t": "invul",
+      "v": "25 % van 80 = …",
+      "a": [
+       "20"
+      ],
+      "u": "25 % is een kwart: 80 : 4 = 20."
+     },
+     {
+      "t": "mc",
+      "v": "1/2 is hetzelfde als …",
+      "k": [
+       "50 %",
+       "20 %",
+       "5 %"
+      ],
+      "a": 0,
+      "u": "De helft = 50 %."
+     },
+     {
+      "t": "mc",
+      "v": "1/4 is hetzelfde als …",
+      "k": [
+       "25 %",
+       "14 %",
+       "40 %"
+      ],
+      "a": 0,
+      "u": "Een kwart = 25 %."
+     },
+     {
+      "t": "mc",
+      "v": "100 % betekent …",
+      "k": [
+       "alles",
+       "de helft",
+       "niets"
+      ],
+      "a": 0,
+      "u": "100 % = het hele."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "taal-bl-t5",
+  "vak": "Begrijpend lezen",
+  "titel": "Thema 5: fictie en non-fictie",
+  "datum": "woensdag 13 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat voor soort tekst is dit?",
+      "k": [
+       "Een verhaal (fictie)",
+       "Een informatieve tekst (non-fictie)"
+      ],
+      "a": 0,
+      "u": "Er zijn personages, een gebeurtenis en een verhaal: fictie."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarom is Lena zenuwachtig?",
+      "k": [
+       "Ze moet voor de klas een spreekbeurt geven.",
+       "Ze is haar boekentas vergeten.",
+       "Ze heeft ruzie met haar vriendin."
+      ],
+      "a": 0,
+      "u": "“Straks moest ze haar spreekbeurt geven.”"
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat doet Lena net voor haar beurt?",
+      "k": [
+       "Ze haalt diep adem en leest haar eerste zin nog eens.",
+       "Ze loopt weg uit de klas.",
+       "Ze vraagt de juf om uitstel."
+      ],
+      "a": 0,
+      "u": "Ze ademde diep in en las haar eerste zin nog eens."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Hoe voelt Lena zich op het einde?",
+      "k": [
+       "Trots en opgelucht",
+       "Boos",
+       "Verdrietig"
+      ],
+      "a": 0,
+      "u": "Ze glimlachte en voelde zich trots."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat betekent ‘haar knieën knikten’?",
+      "k": [
+       "Ze was erg zenuwachtig.",
+       "Ze deed pijn aan haar knieën.",
+       "Ze wilde gaan dansen."
+      ],
+      "a": 0,
+      "u": "Knikkende knieën zijn een teken van zenuwen."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Waarover gaat de tekst ‘Slapen helpt leren’?",
+      "k": [
+       "Waarom slaap goed is voor je hersenen",
+       "Hoe je een bed maakt",
+       "Welke dieren ’s nachts wakker zijn"
+      ],
+      "a": 0,
+      "u": "De tekst legt uit hoe slaap helpt om te onthouden."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Wat doen je hersenen tijdens het slapen volgens de tekst?",
+      "k": [
+       "Ze ordenen wat je overdag leerde.",
+       "Ze stoppen helemaal.",
+       "Ze worden kleiner."
+      ],
+      "a": 0,
+      "u": "Tijdens de slaap ordenen de hersenen wat je geleerd hebt."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Hoeveel uur slaap hebben kinderen van deze leeftijd nodig?",
+      "k": [
+       "Ongeveer 9 tot 11 uur",
+       "Ongeveer 4 uur",
+       "Ongeveer 14 uur"
+      ],
+      "a": 0,
+      "u": "De tekst zegt: 9 tot 11 uur."
+     },
+     {
+      "t": "jf",
+      "tekst": 1,
+      "v": "Een scherm tot vlak voor het slapengaan is goed voor je nachtrust.",
+      "a": false,
+      "u": "De tekst raadt aan om schermen een uur vóór het slapen uit te zetten."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Waarvoor dienen de tussentitels in de tekst?",
+      "k": [
+       "Ze vertellen waarover een stukje gaat.",
+       "Ze maken de tekst langer.",
+       "Het zijn vragen voor jou."
+      ],
+      "a": 0,
+      "u": "Tussentitels tonen waarover een alinea gaat."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Lena en de spreekbeurt",
+      "soort": "verhaal (fictie)",
+      "alineas": [
+       "Lena zat op haar stoel en haar knieën knikten. Straks moest ze haar spreekbeurt geven over pinguïns.",
+       "De juf riep haar naam. Lena stond op, haalde diep adem en las haar eerste zin nog eens. Dan liep ze naar voren.",
+       "Eerst trilde haar stem, maar al snel luisterde de klas stil. Op het einde klapte iedereen. Lena glimlachte en voelde zich trots."
+      ]
+     },
+     {
+      "titel": "Slapen helpt leren",
+      "soort": "informatieve tekst (non-fictie)",
+      "alineas": [
+       "Wat doen je hersenen ’s nachts? Als je slaapt, rust je lichaam uit. Je hersenen werken wel door: ze ordenen wat je overdag hebt geleerd.",
+       "Hoeveel slaap heb je nodig? Kinderen van jouw leeftijd hebben ongeveer 9 tot 11 uur slaap nodig.",
+       "Tips voor een goede nacht. Zet schermen een uur vóór het slapengaan uit en ga elke avond rond hetzelfde uur naar bed."
+      ]
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarom is Lena zenuwachtig?",
+      "k": [
+       "Ze moet een spreekbeurt geven.",
+       "Ze is haar tas vergeten."
+      ],
+      "a": 0,
+      "u": "Ze moet een spreekbeurt geven."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Hoe voelt Lena zich op het einde?",
+      "k": [
+       "trots",
+       "boos"
+      ],
+      "a": 0,
+      "u": "Ze voelt zich trots."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Waar gaat de tekst over?",
+      "k": [
+       "Slapen is goed voor je hersenen.",
+       "Hoe je een bed maakt."
+      ],
+      "a": 0,
+      "u": "Over slaap en leren."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Hoeveel uur slaap heb je nodig?",
+      "k": [
+       "9 tot 11 uur",
+       "4 uur"
+      ],
+      "a": 0,
+      "u": "9 tot 11 uur."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Lena en de spreekbeurt",
+      "soort": "verhaal (fictie)",
+      "alineas": [
+       "Lena zat op haar stoel en haar knieën knikten. Straks moest ze haar spreekbeurt geven over pinguïns.",
+       "De juf riep haar naam. Lena stond op, haalde diep adem en las haar eerste zin nog eens. Dan liep ze naar voren.",
+       "Eerst trilde haar stem, maar al snel luisterde de klas stil. Op het einde klapte iedereen. Lena glimlachte en voelde zich trots."
+      ]
+     },
+     {
+      "titel": "Slapen helpt leren",
+      "soort": "informatieve tekst (non-fictie)",
+      "alineas": [
+       "Wat doen je hersenen ’s nachts? Als je slaapt, rust je lichaam uit. Je hersenen werken wel door: ze ordenen wat je overdag hebt geleerd.",
+       "Hoeveel slaap heb je nodig? Kinderen van jouw leeftijd hebben ongeveer 9 tot 11 uur slaap nodig.",
+       "Tips voor een goede nacht. Zet schermen een uur vóór het slapengaan uit en ga elke avond rond hetzelfde uur naar bed."
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wisk-bewerkingen-b5",
+  "vak": "Wiskunde",
+  "titel": "Bewerkingen blok 5: kommagetallen en breuken delen en vermenigvuldigen",
+  "datum": "donderdag 14 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "invul",
+      "v": "2,1 : 7 =",
+      "a": [
+       "0,3",
+       "0.3",
+       ",3"
+      ],
+      "u": "21 : 7 = 3, dus 2,1 : 7 = 0,3."
+     },
+     {
+      "t": "invul",
+      "v": "15,6 : 3 =",
+      "a": [
+       "5,2",
+       "5.2"
+      ],
+      "u": "15 : 3 = 5 en 0,6 : 3 = 0,2."
+     },
+     {
+      "t": "invul",
+      "v": "28,8 : 9 =",
+      "a": [
+       "3,2",
+       "3.2"
+      ],
+      "u": "9 × 3,2 = 28,8."
+     },
+     {
+      "t": "invul",
+      "v": "15,92 : 8 =",
+      "a": [
+       "1,99",
+       "1.99"
+      ],
+      "u": "8 × 1,99 = 15,92."
+     },
+     {
+      "t": "invul",
+      "v": "0,48 : 16 =",
+      "a": [
+       "0,03",
+       "0.03"
+      ],
+      "u": "16 × 0,03 = 0,48."
+     },
+     {
+      "t": "invul",
+      "v": "Papa verdeelt 5,20 euro eerlijk onder zijn 4 kinderen. Hoeveel euro krijgt elk kind?",
+      "a": [
+       "1,30",
+       "1.30",
+       "1,3",
+       "1,30 euro"
+      ],
+      "u": "5,20 : 4 = 1,30."
+     },
+     {
+      "t": "invul",
+      "v": "Een rallypiloot legt in 7 ronden 48,3 kilometer af. Hoe lang is 1 ronde? (in km)",
+      "a": [
+       "6,9",
+       "6.9",
+       "6,9 km"
+      ],
+      "u": "48,3 : 7 = 6,9 km."
+     },
+     {
+      "t": "invul",
+      "v": "4 × 3/8 = … (schrijf zo eenvoudig mogelijk, bv. 1 1/2)",
+      "a": [
+       "1 1/2",
+       "1,5",
+       "3/2",
+       "1½"
+      ],
+      "u": "4 × 3/8 = 12/8 = 3/2 = 1 1/2."
+     },
+     {
+      "t": "invul",
+      "v": "3/5 × 1/4 = …",
+      "a": [
+       "3/20"
+      ],
+      "u": "3 × 1 = 3 en 5 × 4 = 20."
+     },
+     {
+      "t": "invul",
+      "v": "2/3 × 5/6 = … (zo eenvoudig mogelijk)",
+      "a": [
+       "5/9"
+      ],
+      "u": "10/18 = 5/9."
+     },
+     {
+      "t": "invul",
+      "v": "9/10 : 3 = … (zo eenvoudig mogelijk)",
+      "a": [
+       "3/10"
+      ],
+      "u": "9/10 : 3 = 9/30 = 3/10."
+     },
+     {
+      "t": "invul",
+      "v": "4/5 : 6 = … (zo eenvoudig mogelijk)",
+      "a": [
+       "2/15"
+      ],
+      "u": "4/30 = 2/15."
+     },
+     {
+      "t": "invul",
+      "v": "5/8 van de klas komt met de fiets. Daarvan draagt 1/3 geen fluohesje. Welk deel van de klas draagt geen fluohesje op de fiets?",
+      "a": [
+       "5/24"
+      ],
+      "u": "1/3 × 5/8 = 5/24."
+     },
+     {
+      "t": "invul",
+      "v": "13 492,8 : 7 ≈ … (afgerond op 0,01 nauwkeurig; je mag op papier cijferen)",
+      "a": [
+       "1927,54",
+       "1927.54",
+       "1 927,54"
+      ],
+      "u": "13 492,8 : 7 = 1 927,5428… ≈ 1 927,54."
+     },
+     {
+      "t": "invul",
+      "v": "Mama en moeke betalen 233,10 euro voor 18 wijnglazen. Wat kost 1 glas? (op 0,01 nauwkeurig)",
+      "a": [
+       "12,95",
+       "12.95",
+       "12,95 euro"
+      ],
+      "u": "233,10 : 18 = 12,95."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "invul",
+      "v": "2,4 : 2 =",
+      "a": [
+       "1,2",
+       "1.2"
+      ],
+      "u": "24 : 2 = 12, dus 2,4 : 2 = 1,2."
+     },
+     {
+      "t": "invul",
+      "v": "6,3 : 3 =",
+      "a": [
+       "2,1",
+       "2.1"
+      ],
+      "u": "3 × 2,1 = 6,3."
+     },
+     {
+      "t": "invul",
+      "v": "4,8 : 4 =",
+      "a": [
+       "1,2",
+       "1.2"
+      ],
+      "u": "4 × 1,2 = 4,8."
+     },
+     {
+      "t": "invul",
+      "v": "Je verdeelt 6 euro eerlijk onder 4 kinderen. Hoeveel krijgt elk kind? (in euro)",
+      "a": [
+       "1,50",
+       "1.50",
+       "1,5"
+      ],
+      "u": "6 : 4 = 1,50."
+     },
+     {
+      "t": "invul",
+      "v": "1/2 van 1/2 = …",
+      "a": [
+       "1/4"
+      ],
+      "u": "Een half van een half is een kwart."
+     },
+     {
+      "t": "invul",
+      "v": "10 : 4 = … (als kommagetal)",
+      "a": [
+       "2,5",
+       "2.5"
+      ],
+      "u": "10 : 4 = 2,5."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wisk-meten-b5",
+  "vak": "Wiskunde",
+  "titel": "Meten blok 5: de omtrek van de cirkel",
+  "datum": "donderdag 14 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Wat is de formule voor de omtrek van een cirkel?",
+      "k": [
+       "omtrek = π × diameter",
+       "omtrek = π × straal × straal",
+       "omtrek = diameter : 2"
+      ],
+      "a": 0,
+      "u": "Omtrek = π × d (of 2 × π × r)."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe hangen straal en diameter samen?",
+      "k": [
+       "diameter = 2 × straal",
+       "diameter = straal : 2",
+       "diameter = straal + 2"
+      ],
+      "a": 0,
+      "u": "De diameter is twee keer de straal."
+     },
+     {
+      "t": "invul",
+      "v": "Een cirkel heeft een diameter van 10 cm. Hoe groot is de omtrek? Gebruik π ≈ 3,14 (in cm)",
+      "a": [
+       "31,4",
+       "31.4",
+       "31,4 cm"
+      ],
+      "u": "3,14 × 10 = 31,4 cm."
+     },
+     {
+      "t": "invul",
+      "v": "Een reuzenrad heeft een diameter van 50 m. Hoe groot is de omtrek? Gebruik π ≈ 3,14 (in m)",
+      "a": [
+       "157",
+       "157 m",
+       "157,0"
+      ],
+      "u": "3,14 × 50 = 157 m."
+     },
+     {
+      "t": "invul",
+      "v": "Een hoepel heeft een straal van 35 cm. Hoe groot is de omtrek? Gebruik π ≈ 3,14 (in cm)",
+      "a": [
+       "219,8",
+       "219.8",
+       "219,8 cm"
+      ],
+      "u": "Diameter 70 cm: 3,14 × 70 = 219,8 cm."
+     },
+     {
+      "t": "invul",
+      "v": "Een cirkel heeft een diameter van 8 dm. Hoe groot is de omtrek? Gebruik π ≈ 3,14 (in dm)",
+      "a": [
+       "25,12",
+       "25.12",
+       "25,12 dm"
+      ],
+      "u": "3,14 × 8 = 25,12 dm."
+     },
+     {
+      "t": "mc",
+      "v": "Een cirkel heeft een straal van 4 cm. Hoe groot is de diameter?",
+      "k": [
+       "8 cm",
+       "2 cm",
+       "16 cm"
+      ],
+      "a": 0,
+      "u": "Diameter = 2 × 4 = 8 cm."
+     },
+     {
+      "t": "jf",
+      "v": "Hoe groter de diameter, hoe groter de omtrek.",
+      "a": true,
+      "u": "De omtrek is altijd π keer de diameter."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "De diameter is …",
+      "k": [
+       "twee keer de straal",
+       "de helft van de straal"
+      ],
+      "a": 0,
+      "u": "Diameter = 2 × straal."
+     },
+     {
+      "t": "mc",
+      "v": "De omtrek van een cirkel is …",
+      "k": [
+       "de lengte van de rand",
+       "de ruimte binnen de cirkel"
+      ],
+      "a": 0,
+      "u": "Omtrek = rond de cirkel."
+     },
+     {
+      "t": "invul",
+      "v": "Een cirkel heeft een diameter van 10 cm. Omtrek (π ≈ 3,14)?",
+      "a": [
+       "31,4",
+       "31.4"
+      ],
+      "u": "3,14 × 10 = 31,4 cm."
+     },
+     {
+      "t": "mc",
+      "v": "Een cirkel heeft een straal van 3 cm. Hoe groot is de diameter?",
+      "k": [
+       "6 cm",
+       "1,5 cm"
+      ],
+      "a": 0,
+      "u": "2 × 3 = 6 cm."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "wisk-meetkunde-b5",
+  "vak": "Wiskunde",
+  "titel": "Meetkunde blok 5: plattegronden en coördinaten",
+  "datum": "vrijdag 15 januari",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Je staat op een plattegrond en loopt naar het noorden. Waar ligt het noorden meestal op een kaart?",
+      "k": [
+       "bovenaan",
+       "onderaan",
+       "links"
+      ],
+      "a": 0,
+      "u": "Het noorden ligt meestal bovenaan."
+     },
+     {
+      "t": "mc",
+      "v": "Je loopt naar het noorden en slaat dan rechtsaf. In welke richting loop je nu?",
+      "k": [
+       "oost",
+       "west",
+       "zuid"
+      ],
+      "a": 0,
+      "u": "Rechts van noord is oost."
+     },
+     {
+      "t": "mc",
+      "v": "Je loopt naar het zuiden en slaat dan linksaf. In welke richting loop je nu?",
+      "k": [
+       "oost",
+       "west",
+       "noord"
+      ],
+      "a": 0,
+      "u": "Als je naar het zuiden kijkt, ligt links van je het oosten."
+     },
+     {
+      "t": "mc",
+      "v": "Wat is de tegenovergestelde richting van west?",
+      "k": [
+       "oost",
+       "zuid",
+       "noord"
+      ],
+      "a": 0,
+      "u": "West en oost zijn elkaars tegengestelde."
+     },
+     {
+      "t": "mc",
+      "v": "Wat staat er op een legende van een plattegrond?",
+      "k": [
+       "wat de tekens en kleuren betekenen",
+       "de naam van de tekenaar",
+       "de schaal van de foto"
+      ],
+      "a": 0,
+      "u": "De legende legt de tekens uit."
+     },
+     {
+      "t": "invul",
+      "v": "In een rooster is een punt (4, 2). Hoeveel stappen ga je eerst naar rechts?",
+      "a": [
+       "4"
+      ],
+      "u": "Het eerste getal is horizontaal (naar rechts): 4."
+     },
+     {
+      "t": "invul",
+      "v": "In een rooster is een punt (4, 2). Hoeveel stappen ga je daarna omhoog?",
+      "a": [
+       "2"
+      ],
+      "u": "Het tweede getal is verticaal (omhoog): 2."
+     },
+     {
+      "t": "mc",
+      "v": "Welk punt ligt het verst naar rechts?",
+      "k": [
+       "(7, 1)",
+       "(3, 6)",
+       "(5, 5)"
+      ],
+      "a": 0,
+      "u": "Het eerste getal telt voor rechts: 7 is het grootst."
+     },
+     {
+      "t": "mc",
+      "v": "Welk punt ligt het hoogst?",
+      "k": [
+       "(2, 8)",
+       "(6, 3)",
+       "(9, 1)"
+      ],
+      "a": 0,
+      "u": "Het tweede getal telt voor hoogte: 8."
+     },
+     {
+      "t": "invul",
+      "v": "Het frietkraam staat 3 vakjes naar rechts en 5 vakjes omhoog. Wat zijn de coördinaten? Schrijf zo: (3, 5)",
+      "a": [
+       "(3, 5)",
+       "(3,5)",
+       "3,5",
+       "3, 5"
+      ],
+      "u": "Eerst rechts, dan omhoog: (3, 5)."
+     },
+     {
+      "t": "mc",
+      "v": "De ballonnenstand staat op (7, 4). Hoe kom je daar?",
+      "k": [
+       "7 naar rechts, 4 omhoog",
+       "4 naar rechts, 7 omhoog",
+       "7 omhoog, 7 naar rechts"
+      ],
+      "a": 0,
+      "u": "Eerst het eerste getal naar rechts, dan het tweede omhoog."
+     },
+     {
+      "t": "mc",
+      "v": "Je beschrijft de weg: ‘Ga naar het noorden, sla links af.’ Naar welke richting ga je dan?",
+      "k": [
+       "west",
+       "oost",
+       "zuid"
+      ],
+      "a": 0,
+      "u": "Links van noord is west."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Waar ligt het noorden meestal op een kaart?",
+      "k": [
+       "bovenaan",
+       "onderaan"
+      ],
+      "a": 0,
+      "u": "Bovenaan."
+     },
+     {
+      "t": "mc",
+      "v": "Tegenovergestelde van oost is …",
+      "k": [
+       "west",
+       "noord"
+      ],
+      "a": 0,
+      "u": "West."
+     },
+     {
+      "t": "invul",
+      "v": "Punt (4, 2): hoeveel stappen eerst naar rechts?",
+      "a": [
+       "4"
+      ],
+      "u": "Eerst naar rechts: 4."
+     },
+     {
+      "t": "invul",
+      "v": "Punt (4, 2): hoeveel stappen dan omhoog?",
+      "a": [
+       "2"
+      ],
+      "u": "Dan omhoog: 2."
+     }
+    ]
+   }
+  }
+ }
+]
+}
+,{
+  week: "2027-01-04",
+  label: "Herhaling na het eerste trimester",
+  toetsen: [
+ {
+  "id": "herh-wiskunde",
+  "vak": "Wiskunde",
+  "titel": "Herhaling eerste trimester: wiskunde",
+  "datum": "herhaling",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Een driehoek heeft hoeken van 60°, 50° en 70°. Welke driehoek is dat?",
+      "k": [
+       "scherphoekig",
+       "rechthoekig",
+       "stomphoekig"
+      ],
+      "a": 0,
+      "u": "Alle hoeken kleiner dan 90°."
+     },
+     {
+      "t": "mc",
+      "v": "Een driehoek heeft zijden van 5 cm, 5 cm en 3 cm. Welke driehoek is dat?",
+      "k": [
+       "gelijkbenig",
+       "gelijkzijdig",
+       "ongelijkbenig"
+      ],
+      "a": 0,
+      "u": "Twee gelijke zijden: gelijkbenig."
+     },
+     {
+      "t": "jf",
+      "v": "Een vierkant is ook een ruit.",
+      "a": true,
+      "u": "Vierkant: 4 gelijke zijden, dus ook een ruit."
+     },
+     {
+      "t": "invul",
+      "v": "Een rechthoek is 8 cm lang en 5 cm breed. Hoe groot is de omtrek? (in cm)",
+      "a": [
+       "26",
+       "26 cm"
+      ],
+      "u": "2 × (8 + 5) = 26."
+     },
+     {
+      "t": "invul",
+      "v": "Een rechthoek is 8 cm lang en 5 cm breed. Hoe groot is de oppervlakte? (in cm²)",
+      "a": [
+       "40",
+       "40 cm²",
+       "40 cm2"
+      ],
+      "u": "8 × 5 = 40."
+     },
+     {
+      "t": "invul",
+      "v": "Een driehoek heeft een basis van 9 cm en een hoogte van 6 cm. Hoe groot is de oppervlakte? (in cm²)",
+      "a": [
+       "27",
+       "27 cm²",
+       "27 cm2"
+      ],
+      "u": "9 × 6 : 2 = 27."
+     },
+     {
+      "t": "invul",
+      "v": "3 m² = … cm²",
+      "a": [
+       "30000",
+       "30 000"
+      ],
+      "u": "1 m² = 10 000 cm²."
+     },
+     {
+      "t": "invul",
+      "v": "12,5 % van 880 = …",
+      "a": [
+       "110"
+      ],
+      "u": "12,5 % = 1/8."
+     },
+     {
+      "t": "invul",
+      "v": "75 % van 320 = …",
+      "a": [
+       "240"
+      ],
+      "u": "3/4 van 320."
+     },
+     {
+      "t": "invul",
+      "v": "15,6 : 3 =",
+      "a": [
+       "5,2",
+       "5.2"
+      ],
+      "u": "5,2."
+     },
+     {
+      "t": "invul",
+      "v": "3/5 × 1/4 = …",
+      "a": [
+       "3/20"
+      ],
+      "u": "3/20."
+     },
+     {
+      "t": "invul",
+      "v": "Een cirkel heeft een diameter van 10 cm. Omtrek met π ≈ 3,14 (in cm)?",
+      "a": [
+       "31,4",
+       "31.4"
+      ],
+      "u": "3,14 × 10 = 31,4."
+     },
+     {
+      "t": "mc",
+      "v": "Welk getal is het grootst?",
+      "k": [
+       "0,75",
+       "0,7",
+       "0,57"
+      ],
+      "a": 0,
+      "u": "0,75 is groter dan 0,7 en 0,57."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Een hoek van 90° heet een …",
+      "k": [
+       "rechte hoek",
+       "scherpe hoek"
+      ],
+      "a": 0,
+      "u": "90° = rechte hoek."
+     },
+     {
+      "t": "invul",
+      "v": "Een rechthoek is 6 cm lang en 4 cm breed. Hoe groot is de oppervlakte? (in cm²)",
+      "a": [
+       "24",
+       "24 cm²",
+       "24 cm2"
+      ],
+      "u": "6 × 4 = 24."
+     },
+     {
+      "t": "invul",
+      "v": "Een rechthoek is 6 cm lang en 4 cm breed. Hoe groot is de omtrek? (in cm)",
+      "a": [
+       "20",
+       "20 cm"
+      ],
+      "u": "6 + 4 + 6 + 4 = 20."
+     },
+     {
+      "t": "invul",
+      "v": "50 % van 40 = …",
+      "a": [
+       "20"
+      ],
+      "u": "De helft."
+     },
+     {
+      "t": "invul",
+      "v": "2,4 : 2 =",
+      "a": [
+       "1,2",
+       "1.2"
+      ],
+      "u": "1,2."
+     },
+     {
+      "t": "mc",
+      "v": "1/4 is hetzelfde als …",
+      "k": [
+       "25 %",
+       "14 %"
+      ],
+      "a": 0,
+      "u": "25 %."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "herh-spelling",
+  "vak": "Spelling en taal",
+  "titel": "Herhaling eerste trimester: spelling en taal",
+  "datum": "herhaling",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welke schrijfwijze is juist?",
+      "k": [
+       "noord-Spanje",
+       "Noord-Spanje",
+       "Noord-spanje"
+      ],
+      "a": 1,
+      "u": "Gebieden: beide delen met hoofdletter."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Met allerheiligen gaan we naar oma.",
+       "Met Allerheiligen gaan we naar oma.",
+       "Met Allerheiligen gaan we naar Oma."
+      ],
+      "a": 1,
+      "u": "Feestdagen krijgen een hoofdletter; oma niet (geen naam)."
+     },
+     {
+      "t": "invul",
+      "exact": true,
+      "v": "Schrijf correct: ’S AVONDS KIJKT YANA NAAR EEN BELGISCHE FILM.",
+      "a": [
+       "’s Avonds kijkt Yana naar een Belgische film.",
+       "'s Avonds kijkt Yana naar een Belgische film."
+      ],
+      "u": "’s Avonds (apostrof), Yana (naam), Belgische (nationaliteit)."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij had de bal naar haar gegooit.",
+       "Hij had de bal naar haar gegooid."
+      ],
+      "a": 1,
+      "u": "Gegooid."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het feest vind morgen plaats.",
+       "Het feest vindt morgen plaats."
+      ],
+      "a": 1,
+      "u": "Het feest vindt plaats."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "De wedstrijd werd beëindigd.",
+       "De wedstrijd werd beëindigt."
+      ],
+      "a": 0,
+      "u": "Beëindigd."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is een eigennaam?",
+      "k": [
+       "hond",
+       "Bobby",
+       "zaterdag",
+       "boek"
+      ],
+      "a": 1,
+      "u": "Bobby is de naam van een hond."
+     },
+     {
+      "t": "mc",
+      "v": "Welk voornaamwoord past? De vrouw leest. … zit in de zetel.",
+      "k": [
+       "Hij",
+       "Zij",
+       "Het"
+      ],
+      "a": 1,
+      "u": "Vrouw: zij."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is het bijvoeglijk naamwoord? De lieve juf geeft een cadeau.",
+      "k": [
+       "juf",
+       "lieve",
+       "geeft",
+       "cadeau"
+      ],
+      "a": 1,
+      "u": "Lieve zegt hoe de juf is."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "“Waarom vangt ze geen enkel eendje?” vraagt papa.",
+       "“Waarom vangt ze geen enkel eendje”? vraagt papa."
+      ],
+      "a": 0,
+      "u": "Het vraagteken hoort bij de aanhaling."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "nauwkeurig",
+       "nauwkeurich"
+      ],
+      "a": 0,
+      "u": "Nauwkeurig."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is juist geschreven?",
+      "k": [
+       "accepteren",
+       "aksepteren"
+      ],
+      "a": 0,
+      "u": "Accepteren."
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Welke naam is juist geschreven?",
+      "k": [
+       "emma",
+       "Emma"
+      ],
+      "a": 1,
+      "u": "Namen: hoofdletter."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "sara woont in Gent.",
+       "Sara woont in Gent."
+      ],
+      "a": 1,
+      "u": "Sara en Gent: hoofdletters."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Het feest vindt morgen plaats.",
+       "Het feest vind morgen plaats."
+      ],
+      "a": 0,
+      "u": "Vindt."
+     },
+     {
+      "t": "mc",
+      "v": "Welk woord is een eigennaam?",
+      "k": [
+       "hond",
+       "Bobby"
+      ],
+      "a": 1,
+      "u": "Bobby."
+     },
+     {
+      "t": "mc",
+      "v": "Welk voornaamwoord past? Het paard loopt. … heeft dorst.",
+      "k": [
+       "Hij",
+       "Het"
+      ],
+      "a": 1,
+      "u": "Paard is onzijdig: het."
+     },
+     {
+      "t": "mc",
+      "v": "Welke zin is juist?",
+      "k": [
+       "Hij had de bal gegooid.",
+       "Hij had de bal gegooit."
+      ],
+      "a": 0,
+      "u": "Gegooid."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "herh-lezen",
+  "vak": "Begrijpend lezen",
+  "titel": "Herhaling eerste trimester: begrijpend lezen",
+  "datum": "herhaling",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat voor soort tekst is dit?",
+      "k": [
+       "Een verhaal (fictie)",
+       "Een informatieve tekst (non-fictie)"
+      ],
+      "a": 1,
+      "u": "De tekst geeft informatie met tussentitels: non-fictie."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarover gaat de tekst?",
+      "k": [
+       "Hoe je een goede spreekbeurt voorbereidt",
+       "Hoe je een taart bakt",
+       "Waarom de zon opkomt"
+      ],
+      "a": 0,
+      "u": "De tekst geeft tips voor een spreekbeurt."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat is volgens de tekst een goede eerste stap?",
+      "k": [
+       "Een onderwerp kiezen dat je zelf boeiend vindt",
+       "Alles uit je hoofd leren",
+       "Zo snel mogelijk praten"
+      ],
+      "a": 0,
+      "u": "Kies een onderwerp dat jou interesseert."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat betekent ‘een rode draad’ in je spreekbeurt?",
+      "k": [
+       "Een logische lijn waar alles aan vasthangt",
+       "Een draad die je meebrengt",
+       "Een rood kleurpotlood"
+      ],
+      "a": 0,
+      "u": "De rode draad is de lijn die de delen verbindt."
+     },
+     {
+      "t": "jf",
+      "tekst": 0,
+      "v": "Oefenen voor je spreekbeurt helpt tegen zenuwen.",
+      "a": true,
+      "u": "De tekst raadt aan om vooraf te oefenen."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarvoor dienen de tussentitels?",
+      "k": [
+       "Ze tonen waarover elk stukje gaat.",
+       "Ze maken de tekst langer.",
+       "Ze zijn vragen voor jou."
+      ],
+      "a": 0,
+      "u": "Tussentitels geven het onderwerp van een alinea aan."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Een goede spreekbeurt",
+      "soort": "informatieve tekst (non-fictie)",
+      "alineas": [
+       "Kies een onderwerp. Kies iets wat je zelf boeiend vindt. Dan vertel je met meer plezier.",
+       "Zoek een rode draad. Bedenk een logische lijn waar alle delen aan vasthangen, zoals een begin, een midden en een einde.",
+       "Oefen vooraf. Oefen thuis hardop. Dat helpt tegen de zenuwen."
+      ]
+     }
+    ]
+   },
+   "1b": {
+    "vragen": [
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarover gaat de tekst?",
+      "k": [
+       "tips voor een spreekbeurt",
+       "een taart bakken"
+      ],
+      "a": 0,
+      "u": "Tips voor een spreekbeurt."
+     },
+     {
+      "t": "jf",
+      "tekst": 0,
+      "v": "Oefenen helpt tegen zenuwen.",
+      "a": true,
+      "u": "Ja, oefenen helpt."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat kies je best als onderwerp?",
+      "k": [
+       "iets wat je zelf leuk vindt",
+       "iets wat je niet kent"
+      ],
+      "a": 0,
+      "u": "Kies iets wat jij leuk vindt."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Een goede spreekbeurt",
+      "soort": "informatieve tekst (non-fictie)",
+      "alineas": [
+       "Kies een onderwerp. Kies iets wat je zelf boeiend vindt. Dan vertel je met meer plezier.",
+       "Zoek een rode draad. Bedenk een logische lijn waar alle delen aan vasthangen, zoals een begin, een midden en een einde.",
+       "Oefen vooraf. Oefen thuis hardop. Dat helpt tegen de zenuwen."
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "herh-frans",
+  "vak": "Frans",
+  "titel": "Herhaling eerste trimester: Frans",
+  "datum": "herhaling",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "koppel",
+      "v": "Verbind het seizoen met de vertaling.",
+      "paren": [
+       [
+        "le printemps",
+        "de lente"
+       ],
+       [
+        "l'été",
+        "de zomer"
+       ],
+       [
+        "l'automne",
+        "de herfst"
+       ],
+       [
+        "l'hiver",
+        "de winter"
+       ]
+      ],
+      "u": "Les saisons."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe zeg je 'in de zomer'?",
+      "k": [
+       "en été",
+       "au été",
+       "à l'été"
+      ],
+      "a": 0,
+      "u": "En été."
+     },
+     {
+      "t": "mc",
+      "v": "Quel temps fait-il ? Il pleut. Wat betekent dat?",
+      "k": [
+       "Het regent.",
+       "Het sneeuwt.",
+       "Het is warm."
+      ],
+      "a": 0,
+      "u": "Il pleut = het regent."
+     },
+     {
+      "t": "mc",
+      "v": "Il fait froid. Wat betekent dat?",
+      "k": [
+       "Het is koud.",
+       "Het is warm.",
+       "Het waait."
+      ],
+      "a": 0,
+      "u": "Froid = koud."
+     },
+     {
+      "t": "mc",
+      "v": "Wat betekent 'la sœur'?",
+      "k": [
+       "de zus",
+       "de tante",
+       "de moeder"
+      ],
+      "a": 0,
+      "u": "La sœur = de zus."
+     },
+     {
+      "t": "mc",
+      "v": "Wat betekent 'le grand-père'?",
+      "k": [
+       "de grootvader",
+       "de oom",
+       "de papa"
+      ],
+      "a": 0,
+      "u": "Le grand-père."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe zeg je 'de kat'?",
+      "k": [
+       "le chat",
+       "le chien",
+       "le lapin"
+      ],
+      "a": 0,
+      "u": "Le chat."
+     },
+     {
+      "t": "mc",
+      "v": "Welk lidwoord hoort bij 'frère'?",
+      "k": [
+       "le",
+       "la",
+       "l’"
+      ],
+      "a": 0,
+      "u": "Le frère."
+     },
+     {
+      "t": "mc",
+      "v": "Je mets mon bonnet … il fait froid.",
+      "k": [
+       "parce qu'",
+       "mais",
+       "et"
+      ],
+      "a": 0,
+      "u": "Parce que = omdat."
+     }
+    ]
+   }
+  }
+ },
+ {
+  "id": "herh-wero",
+  "vak": "Wereldoriëntatie",
+  "titel": "Herhaling eerste trimester: de Tweede Wereldoorlog",
+  "datum": "herhaling",
+  "niveaus": {
+   "gewoon": {
+    "vragen": [
+     {
+      "t": "mc",
+      "v": "Wanneer begon de Tweede Wereldoorlog?",
+      "k": [
+       "1939",
+       "1914",
+       "1945"
+      ],
+      "a": 0,
+      "u": "Op 1 september 1939 viel Duitsland Polen binnen."
+     },
+     {
+      "t": "mc",
+      "v": "Wanneer eindigde de oorlog in Europa?",
+      "k": [
+       "mei 1945",
+       "december 1941",
+       "augustus 1939"
+      ],
+      "a": 0,
+      "u": "In mei 1945 gaf Duitsland zich over."
+     },
+     {
+      "t": "mc",
+      "v": "Wat gebeurde er op 6 juni 1944 (D-Day)?",
+      "k": [
+       "De geallieerden landden in Normandië.",
+       "Duitsland viel Polen binnen.",
+       "De oorlog begon."
+      ],
+      "a": 0,
+      "u": "D-Day: de landing in Normandië."
+     },
+     {
+      "t": "mc",
+      "v": "Hoe heette de codenaam van die landing?",
+      "k": [
+       "operatie Overlord",
+       "operatie Sealion",
+       "operatie Bagration"
+      ],
+      "a": 0,
+      "u": "Operatie Overlord."
+     },
+     {
+      "t": "mc",
+      "v": "Wat was de Koude Oorlog?",
+      "k": [
+       "Een lange spanning tussen de VS en de Sovjet-Unie zonder rechtstreeks gevecht",
+       "Een oorlog in de winter",
+       "Een andere naam voor WO II"
+      ],
+      "a": 0,
+      "u": "Na WO II stonden Oost en West tegenover elkaar."
+     },
+     {
+      "t": "jf",
+      "v": "Tijdens de Holocaust werden miljoenen Joodse mensen vermoord.",
+      "a": true,
+      "u": "Zes miljoen Joodse mensen werden vermoord."
+     },
+     {
+      "t": "mc",
+      "v": "Wie is Anne Frank?",
+      "k": [
+       "Een Joods meisje dat een dagboek schreef tijdens haar onderduik",
+       "Een Duitse generaal",
+       "Een Belgische koningin"
+      ],
+      "a": 0,
+      "u": "Anne Frank hield een dagboek bij."
+     },
+     {
+      "t": "mc",
+      "v": "Wat is verzet?",
+      "k": [
+       "Het zich ongewapend of gewapend tegen de bezetter verzetten",
+       "Een wapenstilstand",
+       "Een soort voedselbon"
+      ],
+      "a": 0,
+      "u": "Verzet = je tegen de bezetter verzetten."
+     }
+    ]
+   }
+  }
+ }
+]
+}
 
 ];
