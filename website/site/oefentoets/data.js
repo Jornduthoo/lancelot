@@ -1016,88 +1016,150 @@ window.WEKEN = [
  {
   "id": "luisteren-t5",
   "vak": "Luisteren",
-  "titel": "Luisteren thema 5",
+  "titel": "Thema 5: luisteren naar reclame",
   "datum": "woensdag 6 januari",
   "niveaus": {
    "gewoon": {
     "vragen": [
      {
       "t": "mc",
-      "v": "Wat doe je best vóór je luistert naar een tekst?",
+      "tekst": 0,
+      "v": "Waarvoor wordt reclame gemaakt in de radioreclame?",
       "k": [
-       "Eerst de vragen lezen",
-       "Je ogen sluiten en niets doen",
-       "Alle antwoorden al invullen"
+       "voor sinaasappelsap van Zonnig",
+       "voor chips",
+       "voor een supermarkt"
       ],
       "a": 0,
-      "u": "Lees eerst de vragen: zo weet je waarop je moet letten."
+      "u": "Het gaat over Zonnig, sap van sinaasappelen."
      },
      {
       "t": "mc",
-      "v": "Je hoort een woord dat je niet kent. Wat doe je?",
+      "tekst": 0,
+      "v": "Wat belooft de reclamemaker bij Zonnig?",
       "k": [
-       "Je zoekt het in de rest van de zin en gaat verder",
-       "Je stopt met luisteren",
-       "Je roept het door de klas"
+       "Enkel sinaasappelsap, zonder suiker of kleurstoffen",
+       "Een gratis fiets",
+       "Een product met extra suiker"
       ],
       "a": 0,
-      "u": "Blijf luisteren: vaak helpt de rest van de zin."
+      "u": "“Enkel perssap, geen suiker erbij en geen kleurstoffen.”"
      },
      {
       "t": "mc",
-      "v": "Waar let je op bij een luistertekst?",
+      "tekst": 0,
+      "v": "Hoe zorgt de reclamemaker ervoor dat de reclame leuk is?",
       "k": [
-       "Het gaat over wie, wat, waar en wanneer",
-       "Alleen de eerste zin",
-       "Alleen het laatste woord"
+       "Het pak praat met een grappige stem en er zijn plopgeluidjes.",
+       "Er wordt luid geschreeuwd.",
+       "Er zijn erg lange zinnen."
       ],
       "a": 0,
-      "u": "Wie, wat, waar, wanneer: dat zijn de kernvragen."
+      "u": "Een pratend pak en grappige geluidjes maken de reclame leuk."
      },
      {
       "t": "mc",
-      "v": "Een spreker zegt ‘ten eerste… ten tweede… tot slot’. Wat helpt dat je te doen?",
+      "tekst": 0,
+      "v": "Wat bedoelt de reclamemaker met ‘puur sinaasappel en meer niet’?",
       "k": [
-       "De volgorde en de hoofdpunten volgen",
-       "Het geluid uitzetten",
-       "Alles opnieuw beginnen"
+       "Er zit niets anders dan sinaasappel in.",
+       "Het pak is erg groot.",
+       "Je mag maar één pak per dag kopen."
       ],
       "a": 0,
-      "u": "Signaalwoorden tonen de structuur."
-     },
-     {
-      "t": "jf",
-      "v": "Notities maken tijdens het luisteren mag met sleutelwoorden.",
-      "a": true,
-      "u": "Schrijf enkel sleutelwoorden, geen hele zinnen."
-     },
-     {
-      "t": "jf",
-      "v": "Je moet elk woord opschrijven wat je hoort.",
-      "a": false,
-      "u": "Dat lukt niet: schrijf enkel de belangrijkste woorden."
+      "u": "Puur sinaasappel: er zit niets anders in."
      },
      {
       "t": "mc",
-      "v": "Wat is een sleutelwoord?",
+      "tekst": 0,
+      "v": "Waarom geeft Zonnig een gratis rietje bij de eerste pakken?",
       "k": [
-       "Een belangrijk woord dat de inhoud samenvat",
-       "Een woord van drie letters",
-       "Het eerste woord van de zin"
+       "Om mensen te lokken om het product te kopen",
+       "Omdat de pakken kapot zijn",
+       "Omdat sap zonder rietje niet smaakt"
       ],
       "a": 0,
-      "u": "Een sleutelwoord vat de kern samen."
+      "u": "Een gratis extraatje lokt kopers."
      },
      {
       "t": "mc",
-      "v": "Je mist een stukje. Wat is het beste?",
+      "tekst": 1,
+      "v": "Waarvoor wordt reclame gemaakt in de tv-reclame?",
       "k": [
-       "Rustig blijven luisteren en verder doen",
-       "Alles opgeven",
-       "De antwoorden van een buur overschrijven"
+       "voor Turbo-chips",
+       "voor voetballen",
+       "voor sportdrank"
       ],
       "a": 0,
-      "u": "Blijf rustig en luister verder."
+      "u": "Het gaat over Turbo-chips."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Welk effect heeft het product volgens de reclamemaker?",
+      "k": [
+       "Je voelt je supersterk en vol energie.",
+       "Je wordt moe.",
+       "Je krijgt een nieuwe fiets."
+      ],
+      "a": 0,
+      "u": "“Eet ze en voel je supersterk!”"
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Welk voorbeeld toont dat effect in de reclame?",
+      "k": [
+       "De kinderen rennen sneller, springen hoger en dansen.",
+       "Een kind huilt.",
+       "De kinderen gaan naar huis."
+      ],
+      "a": 0,
+      "u": "Ze springen op, rennen sneller en dansen vrolijk."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Waarom is de reclame voor Turbo-chips misleidend?",
+      "k": [
+       "Chips geven niet echt supersterk, ze zijn niet gezond.",
+       "Er zijn geen kinderen te zien.",
+       "Er speelt geen muziek."
+      ],
+      "a": 0,
+      "u": "Chips zijn ongezond: de reclame doet alsof ze je sterk maken."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Welke techniek gebruikt de reclame voor Turbo-chips om kinderen te lokken?",
+      "k": [
+       "Een stripfiguurtje dat op de zak knipoogt",
+       "Een lange uitleg",
+       "Een zwart-witfilm"
+      ],
+      "a": 0,
+      "u": "Stripfiguurtjes spreken kinderen aan."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Radioreclame: Zonnig",
+      "soort": "reclametekst (luister of lees)",
+      "alineas": [
+       "Stem: Dorstig? Drink Zonnig! In elk pak zit enkel perssap van sinaasappelen. Geen suiker erbij en geen kleurstoffen.",
+       "Je hoort een pak dat met een grappige stem praat: “Hallo, ik ben Pak! Pas op, hier komt een sinaasappel aangesprongen!” Plop! Plop!",
+       "Stem: Zonnig, puur sinaasappel en meer niet! Nu in elke supermarkt, met een gratis rietje bij de eerste pakken."
+      ]
+     },
+     {
+      "titel": "Tv-reclame: Turbo-chips",
+      "soort": "reclametekst (luister of lees)",
+      "alineas": [
+       "Je ziet een groep kinderen op een voetbalveld. Ze zijn moe en zitten op de grond. Eén kind opent een zak Turbo-chips.",
+       "Plots springen ze op. Ze rennen sneller, springen hoger en dansen vrolijk. Op de achtergrond speelt een snelle, vrolijke liedje.",
+       "Een stem zegt: “Turbo-chips: eet ze en voel je supersterk!” Op het einde zie je een stripfiguurtje op de zak knipogen."
+      ]
      }
     ]
    },
@@ -1105,39 +1167,58 @@ window.WEKEN = [
     "vragen": [
      {
       "t": "mc",
-      "v": "Wat doe je best voor je luistert?",
+      "tekst": 0,
+      "v": "Waarvoor is de radioreclame?",
       "k": [
-       "Eerst de vragen lezen",
-       "Niets doen"
+       "sinaasappelsap",
+       "chips"
       ],
       "a": 0,
-      "u": "Lees eerst de vragen."
+      "u": "Zonnig is sap."
      },
      {
       "t": "mc",
-      "v": "Je kent een woord niet. Wat doe je?",
+      "tekst": 0,
+      "v": "Wat zit er in het sap?",
       "k": [
-       "Ik luister gewoon verder",
-       "Ik stop met luisteren"
+       "Alleen sinaasappel",
+       "Veel suiker"
       ],
       "a": 0,
-      "u": "Gewoon verder luisteren."
-     },
-     {
-      "t": "jf",
-      "v": "Je schrijft best alleen belangrijke woorden op.",
-      "a": true,
-      "u": "Dat zijn sleutelwoorden."
+      "u": "Alleen sinaasappel."
      },
      {
       "t": "mc",
-      "v": "Waar let je op?",
+      "tekst": 0,
+      "v": "Wat is leuk aan de reclame?",
       "k": [
-       "Wie, wat, waar en wanneer",
-       "Alleen het laatste woord"
+       "Het pak praat met een grappige stem.",
+       "Er is geen geluid."
       ],
       "a": 0,
-      "u": "Wie, wat, waar, wanneer."
+      "u": "Het pak praat."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarom geven ze een gratis rietje?",
+      "k": [
+       "Zodat meer mensen het kopen",
+       "Omdat het sap zuur is"
+      ],
+      "a": 0,
+      "u": "Een extraatje lokt kopers."
+     }
+    ],
+    "teksten": [
+     {
+      "titel": "Radioreclame: Zonnig",
+      "soort": "reclametekst (luister of lees)",
+      "alineas": [
+       "Stem: Dorstig? Drink Zonnig! In elk pak zit enkel perssap van sinaasappelen. Geen suiker erbij en geen kleurstoffen.",
+       "Je hoort een pak dat met een grappige stem praat: “Hallo, ik ben Pak! Pas op, hier komt een sinaasappel aangesprongen!” Plop! Plop!",
+       "Stem: Zonnig, puur sinaasappel en meer niet! Nu in elke supermarkt, met een gratis rietje bij de eerste pakken."
+      ]
      }
     ]
    }
@@ -1795,137 +1876,192 @@ window.WEKEN = [
    "gewoon": {
     "vragen": [
      {
-      "t": "mc",
-      "tekst": 0,
-      "v": "Wat voor soort tekst is dit?",
-      "k": [
-       "Een verhaal (fictie)",
-       "Een informatieve tekst (non-fictie)"
+      "t": "koppel",
+      "v": "Zoek oorzaak en gevolg in fragment A en B. Verbind de oorzaak met het gevolg.",
+      "paren": [
+       [
+        "Iedereen keek naar het optreden.",
+        "Niemand zag wie de kist opende."
+       ],
+       [
+        "De achterdeur is de enige uitweg.",
+        "De kinderen zoeken bij de achterdeur."
+       ],
+       [
+        "Bram wil bewijs hebben.",
+        "Hij filmt de man met zijn telefoon."
+       ]
       ],
-      "a": 0,
-      "u": "Er zijn personages, een gebeurtenis en een verhaal: fictie."
+      "u": "Lees fragment A en B nog eens: telkens staat er ‘dus’, ‘daarom’ of ‘anders’."
      },
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Waarom is Lena zenuwachtig?",
+      "v": "Waarvoor was het geld uit de kist bedoeld?",
       "k": [
-       "Ze moet voor de klas een spreekbeurt geven.",
-       "Ze is haar boekentas vergeten.",
-       "Ze heeft ruzie met haar vriendin."
+       "voor een nieuwe fietsenstalling",
+       "voor een schoolreis",
+       "voor nieuwe boeken"
       ],
       "a": 0,
-      "u": "“Straks moest ze haar spreekbeurt geven.”"
+      "u": "Meneer Peeters zegt: voor de nieuwe fietsenstalling."
      },
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Wat doet Lena net voor haar beurt?",
+      "v": "Waarom vermoedt Lotte dat de dief nog rondloopt?",
       "k": [
-       "Ze haalt diep adem en leest haar eerste zin nog eens.",
-       "Ze loopt weg uit de klas.",
-       "Ze vraagt de juf om uitstel."
+       "De achterdeur is de enige uitweg.",
+       "Ze hoort een alarm.",
+       "Meneer Peeters heeft het gezegd."
       ],
       "a": 0,
-      "u": "Ze ademde diep in en las haar eerste zin nog eens."
+      "u": "De achterdeur is de enige uitweg: daar kan de dief nog zijn."
      },
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Hoe voelt Lena zich op het einde?",
+      "v": "Wat is een aanwijzing dat de man in fragment B de dief kan zijn?",
       "k": [
-       "Trots en opgelucht",
-       "Boos",
-       "Verdrietig"
+       "Zijn rugzak is open en er steekt een geldzakje uit.",
+       "Hij draagt een rode jas.",
+       "Hij praat met meneer Peeters."
       ],
       "a": 0,
-      "u": "Ze glimlachte en voelde zich trots."
+      "u": "Het geldzakje in de rugzak is een duidelijke aanwijzing."
      },
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Wat betekent ‘haar knieën knikten’?",
+      "v": "Waarom filmt Bram de man?",
       "k": [
-       "Ze was erg zenuwachtig.",
-       "Ze deed pijn aan haar knieën.",
-       "Ze wilde gaan dansen."
+       "Zo hebben ze bewijs, anders ontkent de man alles.",
+       "Omdat hij een filmpje wil maken.",
+       "Omdat de man dat gevraagd heeft."
       ],
       "a": 0,
-      "u": "Knikkende knieën zijn een teken van zenuwen."
+      "u": "Ze hadden bewijs nodig."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Wat betekent ‘Sam voelde zijn hart bonzen’?",
+      "k": [
+       "Hij was erg opgewonden of bang.",
+       "Hij had pijn.",
+       "Hij was boos."
+      ],
+      "a": 0,
+      "u": "Een bonzend hart: opgewonden of bang."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Hoe voelt Sam zich op het einde?",
+      "k": [
+       "trots, maar ook een beetje bang",
+       "verdrietig",
+       "verveeld"
+      ],
+      "a": 0,
+      "u": "Hij was trots, maar ook een beetje bang."
      },
      {
       "t": "mc",
       "tekst": 1,
-      "v": "Waarover gaat de tekst ‘Slapen helpt leren’?",
+      "v": "Wat voor soort tekst is ‘Reclame voor ongezonde voeding verbieden?’",
       "k": [
-       "Waarom slaap goed is voor je hersenen",
-       "Hoe je een bed maakt",
-       "Welke dieren ’s nachts wakker zijn"
+       "Een informatieve tekst met argumenten",
+       "Een gedicht",
+       "Een verhaal"
       ],
       "a": 0,
-      "u": "De tekst legt uit hoe slaap helpt om te onthouden."
+      "u": "Er worden argumenten voor en tegen gegeven: non-fictie."
      },
      {
       "t": "mc",
       "tekst": 1,
-      "v": "Wat doen je hersenen tijdens het slapen volgens de tekst?",
+      "v": "Welk argument staat in de tekst voor een verbod?",
       "k": [
-       "Ze ordenen wat je overdag leerde.",
-       "Ze stoppen helemaal.",
-       "Ze worden kleiner."
+       "Kinderen vragen sneller om snoep en chips door de reclame.",
+       "Snoep is duur.",
+       "Ouders vinden reclame leuk."
       ],
       "a": 0,
-      "u": "Tijdens de slaap ordenen de hersenen wat je geleerd hebt."
+      "u": "Eerste argument: kinderen vragen er sneller om."
      },
      {
       "t": "mc",
       "tekst": 1,
-      "v": "Hoeveel uur slaap hebben kinderen van deze leeftijd nodig?",
+      "v": "Welke zin is het tegenargument?",
       "k": [
-       "Ongeveer 9 tot 11 uur",
-       "Ongeveer 4 uur",
-       "Ongeveer 14 uur"
+       "Ouders beslissen wat in het winkelmandje belandt.",
+       "Kinderen worden blij van stripfiguurtjes.",
+       "Er zijn drie redenen."
       ],
       "a": 0,
-      "u": "De tekst zegt: 9 tot 11 uur."
+      "u": "De tegenstanders zeggen: ouders beslissen."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Welk woordje kondigt het eerste argument aan?",
+      "k": [
+       "Ten eerste",
+       "Toch",
+       "Maar"
+      ],
+      "a": 0,
+      "u": "‘Ten eerste’ opent de lijst van argumenten."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Welk woord toont dat nu de tegenstanders aan het woord komen?",
+      "k": [
+       "Toch",
+       "Daardoor",
+       "Ten tweede"
+      ],
+      "a": 0,
+      "u": "‘Toch’ kondigt een tegengestelde mening aan."
+     },
+     {
+      "t": "mc",
+      "tekst": 1,
+      "v": "Wat betekent ‘overladen met reclame’?",
+      "k": [
+       "Heel veel reclame zien",
+       "Weinig reclame zien",
+       "Reclame maken"
+      ],
+      "a": 0,
+      "u": "Overladen = veel te veel."
      },
      {
       "t": "jf",
-      "tekst": 1,
-      "v": "Een scherm tot vlak voor het slapengaan is goed voor je nachtrust.",
+      "v": "Volgens de tegenstanders lost een verbod het probleem op.",
       "a": false,
-      "u": "De tekst raadt aan om schermen een uur vóór het slapen uit te zetten."
-     },
-     {
-      "t": "mc",
-      "tekst": 1,
-      "v": "Waarvoor dienen de tussentitels in de tekst?",
-      "k": [
-       "Ze vertellen waarover een stukje gaat.",
-       "Ze maken de tekst langer.",
-       "Het zijn vragen voor jou."
-      ],
-      "a": 0,
-      "u": "Tussentitels tonen waarover een alinea gaat."
+      "u": "Zij zeggen: het lost het probleem niet op."
      }
     ],
     "teksten": [
      {
-      "titel": "Lena en de spreekbeurt",
-      "soort": "verhaal (fictie)",
+      "titel": "De lege geldkist",
+      "soort": "verhaalfragmenten (fictie)",
       "alineas": [
-       "Lena zat op haar stoel en haar knieën knikten. Straks moest ze haar spreekbeurt geven over pinguïns.",
-       "De juf riep haar naam. Lena stond op, haalde diep adem en las haar eerste zin nog eens. Dan liep ze naar voren.",
-       "Eerst trilde haar stem, maar al snel luisterde de klas stil. Op het einde klapte iedereen. Lena glimlachte en voelde zich trots."
+       "Fragment A. Sam staarde naar de lege geldkist. Meneer Peeters leunde zwaar tegen de muur. “Dat geld was voor de nieuwe fietsenstalling”, zuchtte hij. Bram haalde zijn schouders op. “Misschien valt het mee.” “Nee”, zei Lotte. “Iedereen keek naar het optreden, dus niemand zag wie de kist opende. De achterdeur is de enige uitweg, daarom moeten we daar zoeken. De dief loopt misschien nog rond.”",
+       "Fragment B. Aan de achterdeur zag Bram een man met een grote rugzak. Hij keek steeds om zich heen en liep te snel. “Hij heeft haast”, fluisterde Sam. “En zijn rugzak is open, er steekt een geldzakje uit”, zei Lotte. Bram haalde zijn telefoon boven en filmde de man. Ze hadden bewijs nodig, anders zou de man alles ontkennen.",
+       "Fragment C. Meneer Peeters liep naar de directeur. “We moeten de politie bellen”, zei hij kalm. De directeur knikte. “Dat doen we meteen. En jullie drie: goed gedaan, maar blijf op afstand!” Sam voelde zijn hart bonzen. Hij was trots, maar ook een beetje bang."
       ]
      },
      {
-      "titel": "Slapen helpt leren",
+      "titel": "Reclame voor ongezonde voeding verbieden?",
       "soort": "informatieve tekst (non-fictie)",
       "alineas": [
-       "Wat doen je hersenen ’s nachts? Als je slaapt, rust je lichaam uit. Je hersenen werken wel door: ze ordenen wat je overdag hebt geleerd.",
-       "Hoeveel slaap heb je nodig? Kinderen van jouw leeftijd hebben ongeveer 9 tot 11 uur slaap nodig.",
-       "Tips voor een goede nacht. Zet schermen een uur vóór het slapengaan uit en ga elke avond rond hetzelfde uur naar bed."
+       "Steeds meer mensen willen dat reclame voor ongezonde voeding verdwijnt. Daar zijn drie redenen voor.",
+       "Ten eerste worden kinderen elke dag overladen met reclame voor snoep en chips. Daardoor vragen ze er sneller om in de winkel. Ten tweede lijkt het in reclames alsof ongezonde producten bij elk feestje horen, zodat kinderen denken dat ze elke dag mogen. Ten derde zien kinderen vrolijke stripfiguurtjes op de verpakking en worden ze daar blij van.",
+       "Toch zijn er ook tegenstanders. Zij zeggen dat ouders beslissen wat in het winkelmandje belandt. Reclame verbieden lost het probleem dus niet op. Maar volgens voorstanders is het wel een goed begin."
       ]
      }
     ]
@@ -1935,65 +2071,76 @@ window.WEKEN = [
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Waarom is Lena zenuwachtig?",
+      "v": "Wat voor soort tekst is ‘De lege geldkist’?",
       "k": [
-       "Ze moet een spreekbeurt geven.",
-       "Ze is haar tas vergeten."
+       "een verhaal",
+       "een krantenartikel"
       ],
       "a": 0,
-      "u": "Ze moet een spreekbeurt geven."
+      "u": "Het is een verhaal."
      },
      {
       "t": "mc",
       "tekst": 0,
-      "v": "Hoe voelt Lena zich op het einde?",
+      "v": "Waarvoor was het geld bedoeld?",
+      "k": [
+       "voor een fietsenstalling",
+       "voor een schoolreis"
+      ],
+      "a": 0,
+      "u": "Voor de fietsenstalling."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Waarom filmt Bram de man?",
+      "k": [
+       "Om bewijs te hebben",
+       "Voor de leuk"
+      ],
+      "a": 0,
+      "u": "Ze hadden bewijs nodig."
+     },
+     {
+      "t": "mc",
+      "tekst": 0,
+      "v": "Hoe voelt Sam zich op het einde?",
       "k": [
        "trots",
        "boos"
       ],
       "a": 0,
-      "u": "Ze voelt zich trots."
+      "u": "Hij is trots."
      },
      {
       "t": "mc",
       "tekst": 1,
-      "v": "Waar gaat de tekst over?",
+      "v": "Wat is een tegenargument in de tweede tekst?",
       "k": [
-       "Slapen is goed voor je hersenen.",
-       "Hoe je een bed maakt."
+       "Ouders beslissen wat in het winkelmandje komt.",
+       "Reclame is altijd gezond."
       ],
       "a": 0,
-      "u": "Over slaap en leren."
-     },
-     {
-      "t": "mc",
-      "tekst": 1,
-      "v": "Hoeveel uur slaap heb je nodig?",
-      "k": [
-       "9 tot 11 uur",
-       "4 uur"
-      ],
-      "a": 0,
-      "u": "9 tot 11 uur."
+      "u": "Dat zeggen de tegenstanders."
      }
     ],
     "teksten": [
      {
-      "titel": "Lena en de spreekbeurt",
-      "soort": "verhaal (fictie)",
+      "titel": "De lege geldkist",
+      "soort": "verhaalfragmenten (fictie)",
       "alineas": [
-       "Lena zat op haar stoel en haar knieën knikten. Straks moest ze haar spreekbeurt geven over pinguïns.",
-       "De juf riep haar naam. Lena stond op, haalde diep adem en las haar eerste zin nog eens. Dan liep ze naar voren.",
-       "Eerst trilde haar stem, maar al snel luisterde de klas stil. Op het einde klapte iedereen. Lena glimlachte en voelde zich trots."
+       "Fragment A. Sam staarde naar de lege geldkist. Meneer Peeters leunde zwaar tegen de muur. “Dat geld was voor de nieuwe fietsenstalling”, zuchtte hij. Bram haalde zijn schouders op. “Misschien valt het mee.” “Nee”, zei Lotte. “Iedereen keek naar het optreden, dus niemand zag wie de kist opende. De achterdeur is de enige uitweg, daarom moeten we daar zoeken. De dief loopt misschien nog rond.”",
+       "Fragment B. Aan de achterdeur zag Bram een man met een grote rugzak. Hij keek steeds om zich heen en liep te snel. “Hij heeft haast”, fluisterde Sam. “En zijn rugzak is open, er steekt een geldzakje uit”, zei Lotte. Bram haalde zijn telefoon boven en filmde de man. Ze hadden bewijs nodig, anders zou de man alles ontkennen.",
+       "Fragment C. Meneer Peeters liep naar de directeur. “We moeten de politie bellen”, zei hij kalm. De directeur knikte. “Dat doen we meteen. En jullie drie: goed gedaan, maar blijf op afstand!” Sam voelde zijn hart bonzen. Hij was trots, maar ook een beetje bang."
       ]
      },
      {
-      "titel": "Slapen helpt leren",
+      "titel": "Reclame voor ongezonde voeding verbieden?",
       "soort": "informatieve tekst (non-fictie)",
       "alineas": [
-       "Wat doen je hersenen ’s nachts? Als je slaapt, rust je lichaam uit. Je hersenen werken wel door: ze ordenen wat je overdag hebt geleerd.",
-       "Hoeveel slaap heb je nodig? Kinderen van jouw leeftijd hebben ongeveer 9 tot 11 uur slaap nodig.",
-       "Tips voor een goede nacht. Zet schermen een uur vóór het slapengaan uit en ga elke avond rond hetzelfde uur naar bed."
+       "Steeds meer mensen willen dat reclame voor ongezonde voeding verdwijnt. Daar zijn drie redenen voor.",
+       "Ten eerste worden kinderen elke dag overladen met reclame voor snoep en chips. Daardoor vragen ze er sneller om in de winkel. Ten tweede lijkt het in reclames alsof ongezonde producten bij elk feestje horen, zodat kinderen denken dat ze elke dag mogen. Ten derde zien kinderen vrolijke stripfiguurtjes op de verpakking en worden ze daar blij van.",
+       "Toch zijn er ook tegenstanders. Zij zeggen dat ouders beslissen wat in het winkelmandje belandt. Reclame verbieden lost het probleem dus niet op. Maar volgens voorstanders is het wel een goed begin."
       ]
      }
     ]
